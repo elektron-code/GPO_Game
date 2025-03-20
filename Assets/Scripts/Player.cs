@@ -1,36 +1,36 @@
 using UnityEngine;
 
 /// <summary>
-/// Хранит механики игрока.
+/// РҐСЂР°РЅРёС‚ РјРµС…Р°РЅРёРєРё РёРіСЂРѕРєР°.
 /// </summary>
 public class Player : MonoBehaviour
 {
     /// <summary>
-    /// Скорость игрока.
+    /// РЎРєРѕСЂРѕСЃС‚СЊ РёРіСЂРѕРєР°.
     /// </summary>
     [SerializeField] private float _movingSpeed = 4f;
 
     /// <summary>
-    /// Компонент для передвижения.
+    /// РљРѕРјРїРѕРЅРµРЅС‚ РґР»СЏ РїРµСЂРµРґРІРёР¶РµРЅРёСЏ.
     /// </summary>
     private Rigidbody2D rb;
 
 
     private void Awake()
     {
-        // Инициализация компонента Rigidbody.
+        // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РєРѕРјРїРѕРЅРµРЅС‚Р° Rigidbody.
         rb = GetComponent<Rigidbody2D>();
     }
 
     private void FixedUpdate()
     {
-        // Инициализация вектора передвижения
+        // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РІРµРєС‚РѕСЂР° РїРµСЂРµРґРІРёР¶РµРЅРёСЏ
         Vector2 inputVector = GameInput.Instance.GetMovementVector();
 
-        // Нормализация вектора
+        // РќРѕСЂРјР°Р»РёР·Р°С†РёСЏ РІРµРєС‚РѕСЂР°
         inputVector = inputVector.normalized;
 
-        // Реализация передвижения
+        // Р РµР°Р»РёР·Р°С†РёСЏ РїРµСЂРµРґРІРёР¶РµРЅРёСЏ
         rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
     }
 }
