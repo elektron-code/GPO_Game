@@ -1,32 +1,32 @@
 using UnityEngine;
 
 /// <summary>
-/// Отслеживает ввод данных игрока.
+/// РћС‚СЃР»РµР¶РёРІР°РµС‚ РІРІРѕРґ РґР°РЅРЅС‹С… РёРіСЂРѕРєР°.
 /// </summary>
 public class GameInput : MonoBehaviour
 {
     /// <summary>
-    /// Компонент для отслеживания ввода.
+    /// РљРѕРјРїРѕРЅРµРЅС‚ РґР»СЏ РѕС‚СЃР»РµР¶РёРІР°РЅРёСЏ РІРІРѕРґР°.
     /// </summary>
     private InputSystem_Actions _inputSystemActions;
 
     /// <summary>
-    /// Возвращает и задает объект GameInput.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Рё Р·Р°РґР°РµС‚ РѕР±СЉРµРєС‚ GameInput.
     /// </summary>
     public static GameInput Instance { get; private set; }
 
     private void Awake()
     {
-        // Инициализация компонентов
+        // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РєРѕРјРїРѕРЅРµРЅС‚РѕРІ
          Instance = this;
         _inputSystemActions = new InputSystem_Actions();
         _inputSystemActions.Enable();
     }
 
     /// <summary>
-    /// Создает и возвращает вектор для передвижения.
+    /// РЎРѕР·РґР°РµС‚ Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РІРµРєС‚РѕСЂ РґР»СЏ РїРµСЂРµРґРІРёР¶РµРЅРёСЏ.
     /// </summary>
-    /// <returns>Входной вектор.</returns>
+    /// <returns>Р’С…РѕРґРЅРѕР№ РІРµРєС‚РѕСЂ.</returns>
     public Vector2 GetMovementVector()
     {
         Vector2 inputVector = _inputSystemActions.Player.Move.ReadValue<Vector2>();
