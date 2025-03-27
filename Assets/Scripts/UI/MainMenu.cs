@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     /// <summary>
-    /// Запуск игры из меню.
+    /// Р—Р°РїСѓСЃРє РёРіСЂС‹ РёР· РјРµРЅСЋ.
     /// </summary>
     public void PlayGame()
     {
@@ -12,11 +12,11 @@ public class MainMenu : MonoBehaviour
     }
     
     /// <summary>
-    /// Выход из игры из меню. 
+    /// Р’С‹С…РѕРґ РёР· РёРіСЂС‹ РёР· РјРµРЅСЋ. 
     /// </summary>
     public void ExitGame()
     {
-        Debug.Log("Игра закрылась");
+        Debug.Log("РРіСЂР° Р·Р°РєСЂС‹Р»Р°СЃСЊ");
         Application.Quit();
     }
 }
