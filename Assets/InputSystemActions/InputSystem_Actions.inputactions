@@ -87,7 +87,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Inventory",
+                    "name": "ToggleInventory",
                     "type": "Button",
                     "id": "78dcdd7d-cf10-40db-8631-e3bac51b9abf",
                     "expectedControlType": "",
@@ -478,7 +478,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Inventory",
+                    "action": "ToggleInventory",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
