@@ -50,6 +50,7 @@ public class InventoryItem : MonoBehaviour
 
     public void OnBeginDrag()
     {
+        Debug.Log("InventoryItem.OnBeginDrag called");
         if (_empty)
         {
             return;
