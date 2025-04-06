@@ -7,6 +7,16 @@ public class Tool : Item
     private float _power;
 
     /// <summary>
+    /// Возвращает тип инструмента.
+    /// </summary>
+    public ToolType ToolType { get { return _toolType; } }
+
+    /// <summary>
+    /// Возвращает мощность предмета.
+    /// </summary>
+    public float Power { get {  return _power; } }
+
+    /// <summary>
     /// Создаёт экземпляр класса <see cref="Tool"/>.
     /// </summary>
     /// <param name="id">Уникальный идентификационный номер предмета.</param>

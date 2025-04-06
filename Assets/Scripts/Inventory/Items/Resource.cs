@@ -5,6 +5,8 @@ public class Resource : Item
 {
     private ResourceType _resourceType;
 
+    public ResourceType ResourceType {  get { return _resourceType; } }
+
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Resource"/>.
     /// </summary>

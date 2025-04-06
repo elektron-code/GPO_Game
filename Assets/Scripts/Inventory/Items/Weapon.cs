@@ -7,6 +7,16 @@ public class Weapon : Item
     private int _damage;
 
     /// <summary>
+    /// Возвращает тип оружия.
+    /// </summary>
+    public WeaponType WeaponType { get { return _weaponType; } }
+
+    /// <summary>
+    /// Возвращает урон оружия.
+    /// </summary>
+    public int Damage { get { return _damage; } }
+
+    /// <summary>
     /// Создаёт экземпляр класса <see cref="Weapon"/>.
     /// </summary>
     /// <param name="id">Уникальный идентификационный номер предмета.</param>
