@@ -1,5 +1,5 @@
 /// <summary>
-/// Хранит информацию об оружии.
+/// РҐСЂР°РЅРёС‚ РёРЅС„РѕСЂРјР°С†РёСЋ РѕР± РѕСЂСѓР¶РёРё.
 /// </summary>
 public class Weapon : Item
 {
@@ -7,25 +7,25 @@ public class Weapon : Item
     private int _damage;
 
     /// <summary>
-    /// Возвращает тип оружия.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ С‚РёРї РѕСЂСѓР¶РёСЏ.
     /// </summary>
     public WeaponType WeaponType { get { return _weaponType; } }
 
     /// <summary>
-    /// Возвращает урон оружия.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СѓСЂРѕРЅ РѕСЂСѓР¶РёСЏ.
     /// </summary>
     public int Damage { get { return _damage; } }
 
     /// <summary>
-    /// Создаёт экземпляр класса <see cref="Weapon"/>.
+    /// РЎРѕР·РґР°С‘С‚ СЌРєР·РµРјРїР»СЏСЂ РєР»Р°СЃСЃР° <see cref="Weapon"/>.
     /// </summary>
-    /// <param name="id">Уникальный идентификационный номер предмета.</param>
-    /// <param name="name">Название предмета.</param>
-    /// <param name="description">Описание предмета.</param>
-    /// <param name="pathToIcon">Путь к иконке предмета.</param>
-    /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
-    /// <param name="weaponType">Тип оружия.</param>
-    /// <param name="damage">Урон оружия.</param>
+    /// <param name="id">РЈРЅРёРєР°Р»СЊРЅС‹Р№ РёРґРµРЅС‚РёС„РёРєР°С†РёРѕРЅРЅС‹Р№ РЅРѕРјРµСЂ РїСЂРµРґРјРµС‚Р°.</param>
+    /// <param name="name">РќР°Р·РІР°РЅРёРµ РїСЂРµРґРјРµС‚Р°.</param>
+    /// <param name="description">РћРїРёСЃР°РЅРёРµ РїСЂРµРґРјРµС‚Р°.</param>
+    /// <param name="pathToIcon">РџСѓС‚СЊ Рє РёРєРѕРЅРєРµ РїСЂРµРґРјРµС‚Р°.</param>
+    /// <param name="isStackable">РћРїСЂРµРґРµР»СЏРµС‚ РІРѕР·РјРѕР¶РЅРѕСЃС‚СЊ СЃРєР»Р°РґС‹РІР°С‚СЊ РїСЂРµРґРјРµС‚ РІ СЃС‚РѕРїРєРё.</param>
+    /// <param name="weaponType">РўРёРї РѕСЂСѓР¶РёСЏ.</param>
+    /// <param name="damage">РЈСЂРѕРЅ РѕСЂСѓР¶РёСЏ.</param>
     public Weapon(string id, string name, string description, string pathToIcon, bool isStackable,
            WeaponType weaponType, int damage) : base(id, name, description, pathToIcon,
            ItemType.Weapon, isStackable)
