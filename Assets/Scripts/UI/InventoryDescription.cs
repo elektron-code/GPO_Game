@@ -3,35 +3,59 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class InventoryDescription : MonoBehaviour
+namespace Inventory.UI
 {
-    [SerializeField]
-    private Image _itemImage;
-
-    [SerializeField]
-    private TMP_Text _title;
-
-    [SerializeField]
-    private TMP_Text _description;
-
-    public void Awake()
+    /// <summary>
+    /// Хранит данные для панели описания предмета.
+    /// </summary>
+    public class InventoryDescription : MonoBehaviour
     {
-        ResetDescription();
-    }
+        /// <summary>
+        /// Изображение предмета.
+        /// </summary>
+        [SerializeField]
+        private Image _itemImage;
 
-    public void ResetDescription()
-    {
-        this._itemImage.gameObject.SetActive(false);
-        this._title.text = "";
-        this._description.text = "";
-    }
+        /// <summary>
+        /// Название предмета.
+        /// </summary>
+        [SerializeField]
+        private TMP_Text _title;
 
-    public void SetDescription(Sprite sprite, string itemName,
-        string itemDescription)
-    {
-        this._itemImage.gameObject.SetActive(true);
-        this._itemImage.sprite = sprite;
-        this._title.text = itemName;
-        this._description.text = itemDescription;
+        /// <summary>
+        /// Описание предмета.
+        /// </summary>
+        [SerializeField]
+        private TMP_Text _description;
+
+        public void Awake()
+        {
+            ResetDescription();
+        }
+
+        /// <summary>
+        /// Сбрасывает описание.
+        /// </summary>
+        public void ResetDescription()
+        {
+            _itemImage.gameObject.SetActive(false);
+            _title.text = "";
+            _description.text = "";
+        }
+
+        /// <summary>
+        /// Устанавливает описание.
+        /// </summary>
+        /// <param name="sprite">Спрайт.</param>
+        /// <param name="itemName">Название.</param>
+        /// <param name="itemDescription">Описание.</param>
+        public void SetDescription(Sprite sprite, string itemName,
+            string itemDescription)
+        {
+            _itemImage.gameObject.SetActive(true);
+            _itemImage.sprite = sprite;
+            _title.text = itemName;
+            _description.text = itemDescription;
+        }
     }
 }

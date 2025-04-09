@@ -4,88 +4,249 @@ using System.Collections.Generic;
 using System;
 using UnityEngine.UI;
 
-public class InventoryPage : MonoBehaviour
+namespace Inventory.UI
 {
-    [SerializeField]
-    private InventoryItem _itemPrefab;
-
-    [SerializeField]
-    private RectTransform _contentPanel;
-
-    [SerializeField]
-    private InventoryDescription _itemDescription;
-
-    [SerializeField]
-    private MouseFollower _mouseFollower;
-
-    public Sprite Image;
-    public int Quantity;
-    public string Title;
-    public string Description;
-
-    List<InventoryItem> listOfUIItems = new List<InventoryItem>();
-
-    private void Awake()
+    /// <summary>
+    /// Описывает интерфейс инвентаря.
+    /// </summary>
+    public class InventoryPage : MonoBehaviour
     {
-        Hide();
-        _mouseFollower.Toggle(false);
-        _itemDescription.ResetDescription();
-    }
+        /// <summary>
+        /// Префаб предмета инвентаря.
+        /// </summary>
+        [SerializeField]
+        private InventoryItem _inventoryItemUIPrefab;
 
-    public void InitializeInventoryUI(int inventorysize)
-    {
-        for (int i = 0; i < inventorysize; i++)
+        /// <summary>
+        /// Панель со слотами инвентаря.
+        /// </summary>
+        [SerializeField]
+        private RectTransform _contentPanel;
+
+        /// <summary>
+        /// Панель с описанием предмета.
+        /// </summary>
+        [SerializeField]
+        private InventoryDescription _inventoryItemUIDescription;
+
+        /// <summary>
+        /// Следователь за мышкой.
+        /// </summary>
+        [SerializeField]
+        private MouseFollower _mouseFollower;
+
+        /// <summary>
+        /// Индекс текущего перетаскиваемого предмета.
+        /// </summary>
+        private int _currentlyDraggedItemIndex = -1;
+
+        /// <summary>
+        /// Список, хранящий внешний вид предметов в ячейках.
+        /// </summary>
+        List<InventoryItem> listOfUIItems = new List<InventoryItem>();
+
+        /// <summary>
+        /// Возвращает и задает 
+        /// события для описания предметов, действий с предметами, начала перетаскивания.
+        /// </summary>
+        public event Action<int> OnDescriptionRequested,
+            OnItemActionRequested,
+            OnStartDragging;
+
+        /// <summary>
+        /// Возвращает и задает событие смены предметов в ячейках.
+        /// </summary>
+        public event Action<int, int> OnSwapItems;
+
+        private void Awake()
         {
-            InventoryItem uiItem = Instantiate(_itemPrefab, Vector3.zero, Quaternion.identity);
-            uiItem.transform.SetParent(_contentPanel);
-            listOfUIItems.Add(uiItem);
-
-            uiItem.OnItemClicked += HandlItemSelection;
-            uiItem.OnItemBeginDrag += HandlBeginDrag;
-            uiItem.OnItemDroppedOn += HandleSwap;
-            uiItem.OnItemEndDrag += HandleEndDrag;
-            uiItem.OnRightMouseBtnClick += HandleShowItemActions;
+            Hide();
+            _mouseFollower.Toggle(false);
+            _inventoryItemUIDescription.ResetDescription();
         }
-    }
 
-    private void HandleShowItemActions(InventoryItem item)
-    {
-        
-    }
+        /// <summary>
+        /// Инициализация интерфейса инвентаря.
+        /// </summary>
+        /// <param name="inventorysize"></param>
+        public void InitializeInventoryUI(int inventorysize)
+        {
+            for (int i = 0; i < inventorysize; i++)
+            {
+                InventoryItem uiItem = Instantiate(_inventoryItemUIPrefab, Vector3.zero, Quaternion.identity);
+                uiItem.transform.SetParent(_contentPanel);
+                listOfUIItems.Add(uiItem);
 
-    private void HandleEndDrag(InventoryItem item)
-    {
-        _mouseFollower.Toggle(false);
-    }
+                uiItem.OnItemClicked += HandleItemSelection;
+                uiItem.OnItemBeginDrag += HandlBeginDrag;
+                uiItem.OnItemDroppedOn += HandleSwap;
+                uiItem.OnItemEndDrag += HandleEndDrag;
+                uiItem.OnRightMouseBtnClick += HandleShowItemActions;
+            }
+        }
 
-    private void HandleSwap(InventoryItem item)
-    {
-       
-    }
+        /// <summary>
+        /// Обновляет данные для внешнего вида предметов.
+        /// </summary>
+        /// <param name="itemIndex"></param>
+        /// <param name="itemImage"></param>
+        /// <param name="itemQuantity"></param>
+        public void UpdateData(int itemIndex, Sprite itemImage, int itemQuantity)
+        {
+            if (listOfUIItems.Count > itemIndex)
+            {
+                listOfUIItems[itemIndex].SetData(itemImage, itemQuantity);
+            }
+        }
 
-    private void HandlBeginDrag(InventoryItem item)
-    {
-        Debug.Log("Begin drag triggered");
-        _mouseFollower.Toggle(true);
-        _mouseFollower.SetData(Image, Quantity);
-        _mouseFollower.transform.position = Input.mousePosition;
-    }
+        /// <summary>
+        /// Создает перетаскиваемый предмет.
+        /// </summary>
+        /// <param name="sprite">Спрайт предмета.</param>
+        /// <param name="quantity">Количество предмета.</param>
+        public void CreateDraggedItem(Sprite sprite, int quantity)
+        {
+            _mouseFollower.Toggle(true);
+            _mouseFollower.SetData(sprite, quantity);
+        }
 
-    private void HandlItemSelection(InventoryItem item)
-    {
-        _itemDescription.SetDescription(Image, Title, Description);
-        listOfUIItems[0].Select();
-    }
+        /// <summary>
+        /// Обрабатывает действия с отображаемыми предметами.
+        /// </summary>
+        /// <param name="inventoryItemUI">Отображаемый предмет.</param>
+        private void HandleShowItemActions(InventoryItem inventoryItemUI)
+        {
 
-    public void Show()
-    {
-        gameObject.SetActive(true);
-        _itemDescription.ResetDescription();
-        listOfUIItems[0].SetData(Image, Quantity);
-    }
+        }
 
-    public void Hide()
-    {
-        gameObject.SetActive(false);
+        /// <summary>
+        /// Заканчиваает перемещение.
+        /// </summary>
+        /// <param name="inventoryItemUI"></param>
+        private void HandleEndDrag(InventoryItem inventoryItemUI)
+        {
+            ResetDraggedItem();
+        }
+
+        /// <summary>
+        /// Меняет местами предметы.
+        /// </summary>
+        /// <param name="inventoryItemUI"></param>
+        private void HandleSwap(InventoryItem inventoryItemUI)
+        {
+            int index = listOfUIItems.IndexOf(inventoryItemUI);
+            if (index == -1)
+            {
+                return;
+            }
+
+            OnSwapItems?.Invoke(_currentlyDraggedItemIndex, index);
+            HandleItemSelection(inventoryItemUI);
+        }
+
+        /// <summary>
+        /// Сбрасывает перетаскиваемый предмет.
+        /// </summary>
+        private void ResetDraggedItem()
+        {
+            _mouseFollower.Toggle(false);
+            _currentlyDraggedItemIndex = -1;
+        }
+
+        /// <summary>
+        /// Начинает перетаскивание предмета.
+        /// </summary>
+        /// <param name="inventoryItemUI">Перетаскиваемый предмет.</param>
+        private void HandlBeginDrag(InventoryItem inventoryItemUI)
+        {
+            int index = listOfUIItems.IndexOf(inventoryItemUI);
+            if (index == -1)
+            {
+                return;
+            }
+
+            _currentlyDraggedItemIndex = index;
+
+            HandleItemSelection(inventoryItemUI);
+            OnStartDragging?.Invoke(index);
+        }
+
+        /// <summary>
+        /// Обробатывает выбор предмета в инветаре.
+        /// </summary>
+        /// <param name="inventoryItemUI"></param>
+        private void HandleItemSelection(InventoryItem inventoryItemUI)
+        {
+            int index = listOfUIItems.IndexOf(inventoryItemUI);
+            if (index == -1)
+            {
+                return;
+            }
+            OnDescriptionRequested?.Invoke(index);
+        }
+
+        /// <summary>
+        /// Отображает выбранный предмет.
+        /// </summary>
+        public void Show()
+        {
+            gameObject.SetActive(true);
+            ResetSelection();
+        }
+
+        /// <summary>
+        /// Сбрасывает выбранный предмет.
+        /// </summary>
+        public void ResetSelection()
+        {
+            _inventoryItemUIDescription.ResetDescription();
+            DeselectAllItems();
+        }
+
+        /// <summary>
+        /// Отменяет выбор всех элементов.
+        /// </summary>
+        private void DeselectAllItems()
+        {
+            foreach (InventoryItem item in listOfUIItems)
+            {
+                item.Deselect();
+            }
+        }
+
+        /// <summary>
+        /// Скрывает перетаскиваемый предмет.
+        /// </summary>
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+            ResetDraggedItem();
+        }
+
+        /// <summary>
+        /// Обновляет описание.
+        /// </summary>
+        /// <param name="itemIndex">Индекс предмета.</param>
+        /// <param name="itemImage">Картинка предмета.</param>
+        /// <param name="name">Название.</param>
+        /// <param name="description">Описание.</param>
+        internal void UpdateDescription(int itemIndex, Sprite itemImage, string name, string description)
+        {
+            _inventoryItemUIDescription.SetDescription(itemImage, name, description);
+            DeselectAllItems();
+            listOfUIItems[itemIndex].Select();
+        }
+
+        /// <summary>
+        /// Сбрасывает все предметы.
+        /// </summary>
+        internal void ResetAllItems()
+        {
+            foreach (var item in listOfUIItems)
+            {
+                item.ResetData();
+                item.Select();
+            }
+        }
     }
 }
