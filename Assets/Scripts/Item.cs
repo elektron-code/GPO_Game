@@ -1,27 +1,19 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 /// <summary>
-/// Описание характеристик предметов
+/// РћРїРёСЃР°РЅРёРµ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє РїСЂРµРґРјРµС‚РѕРІ
 /// </summary>
 [CreateAssetMenu(menuName = "Scriptable object/Item")]
 public class Item : ScriptableObject
 {
     [Header("UI")]
-    public Sprite image;
-    public bool stackable = true;
     public string item_name = "Name";
     public string item_description = "Unidentified";
-
+    public Sprite image;
+    public bool stackable = true;
+    
     [Header("Gameplay")]
-    public const bool isIngredient = false;
     public ItemType type;
-}
-
-/// <summary>
-/// Типы предметов
-/// </summary>
-public enum ItemType
-{
-    Tool,
-    Other
+    public IngredientType ingredientType;
+    public EffectType[] effectTypes;
 }

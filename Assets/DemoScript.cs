@@ -1,6 +1,6 @@
-using UnityEngine;
+п»їusing UnityEngine;
 /// <summary>
-/// Демо скрипт для спавна предметов
+/// Р”РµРјРѕ СЃРєСЂРёРїС‚ РґР»СЏ СЃРїР°РІРЅР° РїСЂРµРґРјРµС‚РѕРІ
 /// </summary>
 public class DemoScript : MonoBehaviour
 {

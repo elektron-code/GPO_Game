@@ -1,9 +1,9 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Логика при взаимодействии с предметами
+/// Р›РѕРіРёРєР° РїСЂРё РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёРё СЃ РїСЂРµРґРјРµС‚Р°РјРё
 /// </summary>
 public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {

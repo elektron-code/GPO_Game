@@ -9,13 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dcb75a00fe26a3b439f2d3b47ad38373, type: 3}
+  m_Script: {fileID: 11500000, guid: 71b63615f533d394e8043ecc0df08265, type: 3}
   m_Name: RedGrass
   m_EditorClassIdentifier: 
-  image: {fileID: 0}
+  item_name: Red Grass
+  item_description: Adds heal 3 level and Stamina Up
+  image: {fileID: -6115162356206078136, guid: 11b37c96dba06384f81cf278b1be8330, type: 3}
   stackable: 1
-  item_name: 
-  item_description: 
-  type: 0
+  type: 2
   ingredientType: 0
-  effectType: 0
+  effectTypes: 0300000004000000
