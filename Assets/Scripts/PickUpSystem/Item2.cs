@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Предмет инвентаря.
 /// </summary>
-public class Item : MonoBehaviour
+public class Item2 : MonoBehaviour
 {
     /// <summary>
     /// Источник аудио для звука подбирания предмета.

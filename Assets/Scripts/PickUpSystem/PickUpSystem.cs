@@ -18,7 +18,7 @@ public class PickUpSystem : MonoBehaviour
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Item item = collision.GetComponent<Item>();
+        Item2 item = collision.GetComponent<Item2>();
         if (item != null)
         {
             int reminder = _inventoryData.AddItem(item.InventoryItem, item.Quantity);
