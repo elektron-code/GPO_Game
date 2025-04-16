@@ -49,4 +49,37 @@ public class Inventory : MonoBehaviour
         }
         return false;
     }
+
+    /// <summary>
+    /// Выполняет удаление предмета из инвентаря.
+    /// </summary>
+    /// <param name="index"></param>
+    /// <returns></returns>
+    public bool RemoveItemAtIndex(int index)
+    {
+        if (Items[index] != null)
+        {
+            Items[index] = null;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Переставляет 2 предмета местами.
+    /// </summary>
+    /// <param name="firstIndex"></param>
+    /// <param name="secondIndex"></param>
+    /// <returns></returns>
+    public bool SwapItems(int firstIndex, int secondIndex)
+    {
+        if (Items[firstIndex] != null && Items[secondIndex] != null)
+        {
+            Item tempItem = Items[firstIndex];
+            Items[firstIndex] = Items[secondIndex];
+            Items[secondIndex] = tempItem;
+            return true;
+        }
+        return false;
+    }
 }

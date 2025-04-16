@@ -3,26 +3,12 @@ using UnityEngine.UI;
 
 public class InventorySlot : MonoBehaviour
 {
-
-    /// <summary>
-    /// 
-    /// </summary>
     public Image Icon; // Ссылка на Image, отображающий иконку предмета
 
-    /// <summary>
-    /// 
-    /// </summary>
     public int SlotIndex { get; set; }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    public Item CurrentItem { get;  private set; } // Ссылка на текущий Item
+    public Item CurrentItem { get; set; } // Ссылка на текущий Item
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="item"></param>
     public void SetItem(Item item)
     {
         CurrentItem = item;
@@ -30,5 +16,11 @@ public class InventorySlot : MonoBehaviour
         Icon.sprite = Resources.Load<Sprite>(CurrentItem.IconPath);
         Icon.enabled = true;
     }
-    
+
+    public void ClearSlot()
+    {
+        Icon.sprite = null;
+        Icon.enabled = false; //Hide Icon
+        CurrentItem = null;
+    }
 }

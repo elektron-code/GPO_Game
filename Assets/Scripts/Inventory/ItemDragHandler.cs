@@ -41,21 +41,24 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
         if (dropSlot != null)
         {
+            Item currentItem = originalSlot.CurrentItem;
+            Item dropItem = dropSlot.CurrentItem;
             //Is a slot under drop point
             if (dropSlot.CurrentItem != null)
             {
                 //Slot has an item - swap items
-                //dropSlot.CurrentItem.transform.SetParent(originalSlot.transform);
-                originalSlot.CurrentItem = dropSlot.CurrentItem;
-                //dropSlot.CurrentItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                dropSlot.Icon.transform.SetParent(originalSlot.transform);
+                originalSlot.SetItem(currentItem);
+                dropSlot.Icon.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
             }
             else
             {
-                originalSlot.CurrentItem = null;
+                originalSlot.ClearSlot();
             }
 
             //Move item into drop slot
-
+            transform.SetParent(dropSlot.transform);
+            dropSlot.SetItem(currentItem);
         }
         else
         {

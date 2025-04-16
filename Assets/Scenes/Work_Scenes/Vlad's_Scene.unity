@@ -596,8 +596,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventory: {fileID: 333319420}
   inventorySlotPrefab: {fileID: 8870314800599933125, guid: cd74a711d39415143b794655bb68c7f3, type: 3}
-  topInventoryPanel: {fileID: 320577061}
-  bottomInventoryPanel: {fileID: 1082085805}
+  HotBarPanel: {fileID: 320577061}
+  InventoryPanel: {fileID: 1082085805}
 --- !u!114 &333319420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -610,7 +610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89e880b721ce74a468740b50f17f5212, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InventorySize: 20
+  InventorySize: 60
 --- !u!1 &386920436
 GameObject:
   m_ObjectHideFlags: 0
