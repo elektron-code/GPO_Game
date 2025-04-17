@@ -38,4 +38,20 @@ public class SwordVisual : MonoBehaviour
         // Получение триггера
         _animator.SetTrigger(_attackTrigger);
     }
+
+    /// <summary>
+    /// Срабатывание триггера для отключения коллайдер и меч.
+    /// </summary>
+    public void TriggerEndAttackAnimation()
+    {
+        _sword.AttackColiderTurnOff();
+    }
+
+    /// <summary>
+    /// Срабатывание триггера для включения коллайдер и меч.
+    /// </summary>
+    public void TriggerStartAttackAnimation()
+    {
+        _sword.AttackColiderTurnOn();
+    }
 }
