@@ -1,71 +1,71 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    Transform originalParent;
-    CanvasGroup canvasGroup;
+    public Transform originalParent;
+    private Image _image;
+    private InventoryController _inventoryController;
+    private int _sourceSlotIndex; // Индекс слота, из которого начали перетаскивание
 
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
-        canvasGroup = GetComponent<CanvasGroup>();
+        _image = GetComponent<Image>();
+    }
+
+    private void Start()
+    {
+        _inventoryController = FindAnyObjectByType<InventoryController>(); // Или FindFirstObjectByType, если уверен, что контроллер только один
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        originalParent = transform.parent; //Save OG parent
-        transform.SetParent(transform.root); //Above other canvas'
-        canvasGroup.blocksRaycasts = false;
+        originalParent = transform.parent;
+        transform.SetParent(transform.root);
+        transform.SetAsLastSibling();
+        _image.raycastTarget = false;
+        _sourceSlotIndex = originalParent.GetComponent<InventorySlot>().slotIndex; // Запоминаем исходный индекс
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = eventData.position; //Follow the mouse
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.blocksRaycasts = true; //Enables raycasts
+        _image.raycastTarget = true;
 
-        InventorySlot dropSlot = eventData.pointerEnter?.GetComponent<InventorySlot>(); //Slot where item dropped
-        if (dropSlot == null)
+        // Raycast, чтобы найти слот под курсором
+        List<RaycastResult> results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(eventData, results);
+
+        int destinationSlotIndex = -1; // -1 означает, что не попали ни в один слот
+
+        foreach (RaycastResult result in results)
         {
-            GameObject dropItem = eventData.pointerEnter;
-            if (dropItem != null)
+            InventorySlot slot = result.gameObject.GetComponent<InventorySlot>();
+            if (slot != null)
             {
-                dropSlot = dropItem.GetComponentInParent<InventorySlot>();
+                destinationSlotIndex = slot.slotIndex;
+                break; // Нашли слот, выходим
             }
         }
-        InventorySlot originalSlot = originalParent.GetComponent<InventorySlot>();
 
-        if (dropSlot != null)
+        transform.SetParent(originalParent);
+        transform.localPosition = Vector3.zero;
+
+        // Вызываем метод контроллера для перемещения предмета
+        if (destinationSlotIndex != -1)
         {
-            Item currentItem = originalSlot.CurrentItem;
-            Item dropItem = dropSlot.CurrentItem;
-            //Is a slot under drop point
-            if (dropSlot.CurrentItem != null)
-            {
-                //Slot has an item - swap items
-                dropSlot.Icon.transform.SetParent(originalSlot.transform);
-                originalSlot.SetItem(currentItem);
-                dropSlot.Icon.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-            }
-            else
-            {
-                originalSlot.ClearSlot();
-            }
-
-            //Move item into drop slot
-            transform.SetParent(dropSlot.transform);
-            dropSlot.SetItem(currentItem);
+            _inventoryController.HandleItemDrop(_sourceSlotIndex, destinationSlotIndex);
         }
         else
         {
-            //No slot under drop point
-            transform.SetParent(originalParent);
+            // Если не попали ни в один слот, возвращаем предмет на место
+            _inventoryController.UpdateInventoryUI(); // Просто обновляем UI
         }
-
-        GetComponent<RectTransform>().anchoredPosition = Vector2.zero; //Center
     }
 }

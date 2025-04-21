@@ -1,105 +1,71 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class InventoryController : MonoBehaviour
 {
-    private int _inventorySize;
-    public Inventory inventory; // Ссылка на инвентарь
-    public GameObject inventorySlotPrefab; // Префаб ячейки инвентаря
-    public Transform HotBarPanel; // Верхние ячейки инвентаря
-    public Transform InventoryPanel; // Нижние ячейки инвентаря
+    public Inventory inventory; // Ссылка на модель инвентаря
+    public Transform HotBarPanel; // Ссылка на панель инвентаря в UI
+    public Transform InventoryPanel; // Ссылка на панель инвентаря в UI
+    public GameObject inventorySlotPrefab; // Префаб слота инвентаря
+    public int inventorySize; // Размер инвентаря
 
-    private List<InventorySlot> _inventorySlots; // Список ячеек инвентаря
+    private List<InventorySlot> _slots = new List<InventorySlot>();
 
-    private void Start()
+    void Start()
     {
-        InitializeInventory();
+        inventory = new Inventory(inventorySize);
+        CreateInventoryUI();
+
+        AddItemToInventory(new Resource("wood_001", "Wood", "A basic resource.", "Sprites/Icons/Items/Resources/Wood", true, ResourceType.Wood), 1);
+        AddItemToInventory(new Resource("stone_001", "Stone", "Another basic resource.", "Sprites/Icons/Items/Resources/Kapusta", true, ResourceType.Stone), 21);
+        AddItemToInventory(new Weapon("sword_001", "Rusted Sword", "Old rusted sward.", "Sprites/Icons/Items/Weapons/item1", false, WeaponType.Sword, 5), 1);
+        AddItemToInventory(new Weapon("sword_001", "Rusted Sword", "Old rusted sward.", "Sprites/Icons/Items/Weapons/item1", false, WeaponType.Sword, 5), 1);
     }
 
-    private void InitializeInventory()
+    // Создает UI инвентаря, заполняя панель слотами
+    private void CreateInventoryUI()
     {
-        //Инициализируем слоты инвентаря.
-        _inventorySize = inventory.InventorySize;
-        _inventorySlots = new List<InventorySlot>(_inventorySize);
-        for (int i = 0; i < _inventorySize; i++)
+        for (int i = 0; i < inventorySize; i++)
         {
-            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel; // Выбор панели
+            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel; // Выбор панели для добавления слота
             GameObject slotGO = Instantiate(inventorySlotPrefab, panel);
             InventorySlot slot = slotGO.GetComponent<InventorySlot>();
-
-            if (slot != null)
-            {
-                _inventorySlots.Add(slot);
-                slot.SlotIndex = i; 
-
-                slot.Icon = slot.transform.GetChild(0).GetComponent<Image>();
-            }
+            slot.slotIndex = i;
+            _slots.Add(slot);
         }
-        LoadTestItems();
-        UpdateAllSlotsUI();
+        UpdateInventoryUI();
     }
 
-    /// <summary>
-    /// Обновляет UI все слотов инвентаря
-    /// </summary>
-    public void UpdateAllSlotsUI()
+    // Обновляет UI инвентаря на основе данных из модели
+    public void UpdateInventoryUI()
     {
-        for (int i = 0; i < _inventorySlots.Count; i++)
+        for (int i = 0; i < inventorySize; i++)
         {
-            UpdateSlotUI(i);
-        }
-    }
-
-    /// <summary>
-    /// Обновляет UI конкретного слота инвентаря
-    /// </summary>
-    /// <param name="index"></param>
-    private void UpdateSlotUI(int index)
-    {
-        Item item = inventory.Items[index];
-        InventorySlot slot = _inventorySlots[index];
-
-        if (item != null)
-        {
-            if (slot.Icon != null)
+            InventorySlotData slotData = inventory.Slots[i];
+            if (slotData.Item != null)
             {
-                slot.SetItem(item); 
+                _slots[i].SetItem(slotData.Item, slotData.Amount);
             }
             else
             {
-                Debug.LogError("Could not load sprite at path: " + item.IconPath);
-                slot.ClearSlot();
+                _slots[i].ClearSlot();
             }
         }
-        else
-        {
-            slot.ClearSlot(); // Очищаем иконку, если ячейка пуста
-        }
     }
 
-    /// <summary>
-    /// Adds a specific item into inventory
-    /// </summary>
-    /// <param name="item"></param>
-    public bool AddItem(Item item)
+    // Обрабатывает событие перетаскивания предмета
+    public void HandleItemDrop(int sourceSlotIndex, int destinationSlotIndex)
     {
-        if (inventory != null)
-        {
-            return inventory.AddItem(item);
-        }
-        return false;
+        inventory.MoveItem(sourceSlotIndex, destinationSlotIndex);
+        UpdateInventoryUI();
     }
 
-    /// <summary>
-    /// Loads test items into inventory for testing purposes
-    /// </summary>
-    private void LoadTestItems()
+    // Публичный метод для добавления предмета в инвентарь (например, из лута)
+    public void AddItemToInventory(Item item, int amount = 1)
     {
-        Resource wood = new Resource("wood_001", "Wood", "A basic resource.", "Sprites/Icons/Items/Resources/Wood", true, ResourceType.Wood);
-        Resource stone = new Resource("stone_001", "Stone", "Another basic resource.", "Sprites/Icons/Items/Resources/Kapusta", true, ResourceType.Stone);
-
-        inventory.AddItem(wood);
-        inventory.AddItem(stone);
+        inventory.AddItem(item, amount);
+        UpdateInventoryUI();
     }
 }

@@ -559,7 +559,6 @@ GameObject:
   m_Component:
   - component: {fileID: 333319418}
   - component: {fileID: 333319419}
-  - component: {fileID: 333319420}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -594,23 +593,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aad923f386a3e7419c2676de0027c2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inventory: {fileID: 333319420}
-  inventorySlotPrefab: {fileID: 8870314800599933125, guid: cd74a711d39415143b794655bb68c7f3, type: 3}
   HotBarPanel: {fileID: 320577061}
   InventoryPanel: {fileID: 1082085805}
---- !u!114 &333319420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 333319416}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89e880b721ce74a468740b50f17f5212, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  InventorySize: 60
+  inventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
+  inventorySize: 60
 --- !u!1 &386920436
 GameObject:
   m_ObjectHideFlags: 0

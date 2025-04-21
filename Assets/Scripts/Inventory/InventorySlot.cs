@@ -1,26 +1,48 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class InventorySlot : MonoBehaviour
 {
-    public Image Icon; // Ссылка на Image, отображающий иконку предмета
+    public Image slotImage; // Спрайт слота (фон)
+    public Image itemImage; // Спрайт предмета
+    public TextMeshProUGUI itemCountText; // Текст количества (если стакается)
+    public int slotIndex; // Индекс слота в инвентаре
 
-    public int SlotIndex { get; set; }
-
-    public Item CurrentItem { get; set; } // Ссылка на текущий Item
-
-    public void SetItem(Item item)
+    /// <summary>
+    /// Устанавливает в слот заданное количество предметов.
+    /// </summary>
+    /// <param name="item"></param>
+    /// <param name="amount"></param>
+    public void SetItem(Item item, int amount)
     {
-        CurrentItem = item;
-
-        Icon.sprite = Resources.Load<Sprite>(CurrentItem.IconPath);
-        Icon.enabled = true;
+        if (item != null)
+        {
+            itemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+            itemImage.enabled = true;
+            if (item.IsStackable && amount > 1)
+            {
+                itemCountText.text = amount.ToString();
+                itemCountText.enabled = true;
+            }
+            else
+            {
+                itemCountText.enabled = false;
+            }
+        }
+        else
+        {
+            itemImage.sprite = null;
+            itemImage.enabled = false;
+            itemCountText.enabled = false;
+        }
     }
 
+    /// <summary>
+    /// Очищает слот.
+    /// </summary>
     public void ClearSlot()
     {
-        Icon.sprite = null;
-        Icon.enabled = false; //Hide Icon
-        CurrentItem = null;
+        SetItem(null, 0);
     }
 }
