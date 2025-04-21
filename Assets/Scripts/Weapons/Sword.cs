@@ -18,6 +18,9 @@ public class Sword : MonoBehaviour
     /// </summary>
     private bool _canAttack = true;
 
+    /// <summary>
+    /// Урон для меча.
+    /// </summary>
     [SerializeField] public int _damageAmount = 2;
 
     /// <summary>
@@ -40,7 +43,6 @@ public class Sword : MonoBehaviour
     public void AttackColiderTurnOff()
     {
         _polygonColider2D.enabled = false;
-        
     }
 
     /// <summary>
@@ -49,8 +51,11 @@ public class Sword : MonoBehaviour
     public void AttackColiderTurnOn()
     {
         _polygonColider2D.enabled = true;
-        
     }
+
+    /// <summary>
+    /// Выполняет атаку.
+    /// </summary>
     public void Attack()
     {
         if (!_canAttack) return;
@@ -63,6 +68,10 @@ public class Sword : MonoBehaviour
         //Запускаем таймер отката
         Invoke(nameof(ResetAttack), _attackCooldown);
     }
+
+    /// <summary>
+    /// Сбрасывает атаку.
+    /// </summary>
     private void ResetAttack()
     {
         AttackColiderTurnOff();
