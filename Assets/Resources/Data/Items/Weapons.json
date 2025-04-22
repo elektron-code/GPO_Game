@@ -1,0 +1,12 @@
+[
+  {
+    "id": "0004",
+    "name": "Ржавый меч",
+    "description": "Старое, надолго забытое кем-то оружие",
+    "pathToIcon": "Sprites/Icons/Items/Weapons/item1",
+    "type": 0,
+    "isStackable": false,
+    "weaponType": 0,
+    "damage": 5
+  }
+]

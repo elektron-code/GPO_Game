@@ -1,0 +1,12 @@
+[
+  {
+    "id": "0005",
+    "name": "Медная кирка",
+    "description": "Малоэффективный, но рабочий инструмент.",
+    "pathToIcon": "Sprites/Icons/Items/Tools/item21",
+    "type": 1,
+    "isStackable": false,
+    "toolType": 1,
+    "power": 2
+  }
+]
