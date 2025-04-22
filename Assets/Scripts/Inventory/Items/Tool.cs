@@ -4,7 +4,7 @@
 public class Tool : Item
 {
     private ToolType _toolType;
-    private float _power;
+    private int _power;
 
     /// <summary>
     /// Возвращает тип инструмента.
@@ -14,7 +14,7 @@ public class Tool : Item
     /// <summary>
     /// Возвращает мощность предмета.
     /// </summary>
-    public float Power { get {  return _power; } }
+    public int Power { get {  return _power; } }
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Tool"/>.
@@ -26,7 +26,7 @@ public class Tool : Item
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
     /// <param name="toolType">Тип инструмента.</param>
     /// <param name="power">Мощность инструмента.</param>
-    public Tool(string id, string name, string description, string pathToIcon, bool isStackable, ToolType toolType, float power)
+    public Tool(string id, string name, string description, string pathToIcon, bool isStackable, ToolType toolType, int power)
         : base(id, name, description, pathToIcon, ItemType.Tool, isStackable)
     {
         this._toolType = toolType;
