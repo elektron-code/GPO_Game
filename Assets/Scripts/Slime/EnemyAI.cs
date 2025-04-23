@@ -1,17 +1,25 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using Alchemist.Utils;
 
 public class EnemyAI : MonoBehaviour
 {
     [SerializeField] private State _startingState;
     [SerializeField] private float _roamingDistanceMax = 7f;
     [SerializeField] private float _roamingDistanceMin = 3f;
-    [SerializeField] private float _roamingTimeMax = 2f;
+    [SerializeField] private float _roamingTimerMax = 2f;
 
     private NavMeshAgent _navMeshAgent;
     private State _state;
+    private float _roamingTime;
+    private Vector3 _roamPosition;
+    private Vector3 _startingPosition;
 
+    private void Start()
+    {
+        _startingPosition = transform.position;
+    }
     private enum State
     {
         Idle,
@@ -34,7 +42,25 @@ public class EnemyAI : MonoBehaviour
             case State.Idle:
                 break;
             case State.Roaming:
+                _roamingTime -= Time.deltaTime;
+                if (_roamingTime < 0)
+                {
+                    Roaming();
+                    _roamingTime = _roamingTimerMax;
+                }
                 break;
         }
+    }
+
+    private void Roaming()
+    {
+        _roamPosition = GetRoamingPosition();
+        _navMeshAgent.SetDestination(_roamPosition);
+    }
+
+    private Vector3 GetRoamingPosition()
+    {
+        return _startingPosition + Utils.GetRandomDir() * UnityEngine.Random.Range(_roamingDistanceMin
+            , _roamingDistanceMax);
     }
 }
