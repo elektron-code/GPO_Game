@@ -2562,6 +2562,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _OutlineWidth: 0
+    - _ScaleRatioA: 0.85714287
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

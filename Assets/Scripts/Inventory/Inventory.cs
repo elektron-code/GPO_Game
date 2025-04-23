@@ -20,17 +20,24 @@ public class Inventory
         }
     }
 
-    // Добавить предмет в инвентарь
-    public bool AddItem(Item item, int amount = 1)
+    // Добавить предмет в инвентарь (теперь принимает ID предмета)
+    public bool AddItem(string itemId, int amount = 1)
     {
-        if (item == null) return false;
+        if (string.IsNullOrEmpty(itemId)) return false;
+
+        Item item = ItemController.Instance.GetItem(itemId); // Получаем Item из ItemController
+        if (item == null)
+        {
+            Debug.LogError($"Item with ID {itemId} not found!");
+            return false;
+        }
 
         // Сначала ищем существующие стаки, если предмет стакающийся
         if (item.IsStackable)
         {
             foreach (var slot in _slots)
             {
-                if (slot.Item != null && slot.Item.ID == item.ID && slot.Amount < 99) // Предполагаем максимальный размер стака = 99
+                if (slot.ItemId == itemId && slot.Amount < 99) // Предполагаем максимальный размер стака = 99
                 {
                     int spaceInStack = 99 - slot.Amount;
                     int amountToAdd = Mathf.Min(amount, spaceInStack);
@@ -48,9 +55,9 @@ public class Inventory
         // Если остались предметы для добавления, ищем пустые слоты
         for (int i = 0; i < _inventorySize; i++)
         {
-            if (_slots[i].Item == null)
+            if (string.IsNullOrEmpty(_slots[i].ItemId)) // Проверяем, что слот пустой
             {
-                _slots[i].Item = item;
+                _slots[i].ItemId = itemId; // Сохраняем ID предмета
                 _slots[i].Amount = amount;
                 return true; // Добавили в пустой слот
             }
@@ -68,7 +75,7 @@ public class Inventory
 
         for (int i = 0; i < _inventorySize; i++)
         {
-            if (_slots[i].Item != null && _slots[i].Item.ID == itemId)
+            if (_slots[i].ItemId == itemId)
             {
                 if (_slots[i].Amount > amount)
                 {
@@ -78,7 +85,7 @@ public class Inventory
                 else
                 {
                     amount -= _slots[i].Amount;
-                    _slots[i].Item = null;
+                    _slots[i].ItemId = null; // Слот теперь пустой
                     _slots[i].Amount = 0;
                     if (amount <= 0) return true; // Удалили все из слота и все, что нужно
                 }
@@ -106,24 +113,35 @@ public class Inventory
         // 2. destination содержит предмет того же типа и стакающийся: добавляем в стак
         // 3. destination содержит предмет другого типа: меняем местами
 
-        if (destinationSlot.Item == null)
+        if (string.IsNullOrEmpty(destinationSlot.ItemId))
         {
             // Destination пустой, просто перемещаем
             _slots[destinationSlotIndex] = sourceSlot;
             _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
         }
-        else if (sourceSlot.Item.ID == destinationSlot.Item.ID && sourceSlot.Item.IsStackable)
+        else if (sourceSlot.ItemId == destinationSlot.ItemId)
         {
             // Destination содержит предмет того же типа и стакающийся
-            int spaceInStack = 99 - destinationSlot.Amount; // Предполагаем максимальный размер стака = 99
-            int amountToMove = Mathf.Min(sourceSlot.Amount, spaceInStack);
-
-            destinationSlot.Amount += amountToMove;
-            sourceSlot.Amount -= amountToMove;
-
-            if (sourceSlot.Amount <= 0)
+            Item item = ItemController.Instance.GetItem(sourceSlot.ItemId);
+            if (item != null && item.IsStackable)
             {
-                _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
+                int spaceInStack = 99 - destinationSlot.Amount; // Предполагаем максимальный размер стака = 99
+                int amountToMove = Mathf.Min(sourceSlot.Amount, spaceInStack);
+
+                destinationSlot.Amount += amountToMove;
+                sourceSlot.Amount -= amountToMove;
+
+                if (sourceSlot.Amount <= 0)
+                {
+                    _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
+                }
+            }
+            else
+            {
+                // Destination содержит предмет другого типа, меняем местами
+                InventorySlotData temp = destinationSlot;
+                _slots[destinationSlotIndex] = sourceSlot;
+                _slots[sourceSlotIndex] = temp;
             }
         }
         else
@@ -137,8 +155,8 @@ public class Inventory
         return true;
     }
 
-    // Получить предмет из слота
-    public Item GetItem(int slotIndex)
+    // Получить ID предмета из слота
+    public string GetItemId(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= _inventorySize)
         {
@@ -146,7 +164,7 @@ public class Inventory
             return null;
         }
 
-        return _slots[slotIndex].Item;
+        return _slots[slotIndex].ItemId;
     }
 
     // Получить количество предмета в слоте
@@ -161,22 +179,27 @@ public class Inventory
         return _slots[slotIndex].Amount;
     }
 
-    // Проверить, есть ли свободное место для предмета (хотя бы 1 пустой слот)
-    public bool HasFreeSlot(Item item)
+    // Проверить, есть ли свободное место для предмета (хотя бы 1 пустой слот или место в стаке)
+    public bool HasFreeSlot(string itemId)
     {
-        if (item == null) return false;
+        if (string.IsNullOrEmpty(itemId)) return false;
 
-        if (item.IsStackable)
+        Item item = ItemController.Instance.GetItem(itemId);
+        if (item != null)
         {
-            foreach (var slot in _slots)
+            if (item.IsStackable)
             {
-                if (slot.Item != null && slot.Item.ID == item.ID && slot.Amount < 99)
+                foreach (var slot in _slots)
                 {
-                    return true;
+                    if (slot.ItemId == itemId && slot.Amount < 99)
+                    {
+                        return true;
+                    }
                 }
             }
-        }
 
-        return _slots.Any(slot => slot.Item == null);
+            return _slots.Any(slot => string.IsNullOrEmpty(slot.ItemId));
+        }
+        return false;
     }
 }

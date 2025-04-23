@@ -122,7 +122,7 @@ public class ItemController : MonoBehaviour
 
     // Придобавлении нового типа предмета нужно:
     // Добавить новый метод Create<ТипПредмета>Item
-    // Добавить новый case в switch в GetItem*(
+    // Добавить новый case в switch в GetItem()
 
     // Готово!
 }

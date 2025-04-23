@@ -8,7 +8,9 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public Transform OriginalParent;
     private Image _image;
     private InventoryController _inventoryController;
-    private int _sourceSlotIndex; // Индекс слота, из которого начали перетаскивание
+    private int _sourceSlotIndex;
+    private string _itemId; // ID предмета, который перетаскивается
+    private InventorySlot _inventorySlot;
 
     private void Awake()
     {
@@ -17,7 +19,8 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     private void Start()
     {
-        _inventoryController = FindAnyObjectByType<InventoryController>(); // Или FindFirstObjectByType, если уверен, что контроллер только один
+        _inventoryController = FindAnyObjectByType<InventoryController>();
+        _inventorySlot = GetComponentInParent<InventorySlot>();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -26,7 +29,13 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         _image.raycastTarget = false;
-        _sourceSlotIndex = OriginalParent.GetComponent<InventorySlot>().slotIndex; // Запоминаем исходный индекс
+        InventorySlot slot = OriginalParent.GetComponent<InventorySlot>();
+        _sourceSlotIndex = slot.slotIndex;
+
+        // Получаем ID предмета из инвентаря
+        _itemId = _inventoryController.Inventory.GetItemId(_sourceSlotIndex);
+
+        _inventorySlot.IsDragging = true;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -38,11 +47,10 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     {
         _image.raycastTarget = true;
 
-        // Raycast, чтобы найти слот под курсором
         List<RaycastResult> results = new List<RaycastResult>();
         EventSystem.current.RaycastAll(eventData, results);
 
-        int destinationSlotIndex = -1; // -1 означает, что не попали ни в один слот
+        int destinationSlotIndex = -1;
 
         foreach (RaycastResult result in results)
         {
@@ -50,22 +58,21 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             if (slot != null)
             {
                 destinationSlotIndex = slot.slotIndex;
-                break; // Нашли слот, выходим
+                break;
             }
         }
 
         transform.SetParent(OriginalParent);
         transform.localPosition = Vector2.zero;
 
-        // Вызываем метод контроллера для перемещения предмета
         if (destinationSlotIndex != -1)
         {
             _inventoryController.HandleItemDrop(_sourceSlotIndex, destinationSlotIndex);
         }
         else
         {
-            // Если не попали ни в один слот, возвращаем предмет на место
-            _inventoryController.UpdateInventoryUI(); // Просто обновляем UI
+            _inventoryController.UpdateInventoryUI();
         }
+        _inventorySlot.IsDragging = false;
     }
 }

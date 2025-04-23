@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using static UnityEditor.Progress;
 
 public class InventoryController : MonoBehaviour
 {
@@ -18,10 +19,12 @@ public class InventoryController : MonoBehaviour
         Inventory = new Inventory(InventorySize);
         CreateInventoryUI();
 
-        AddItemToInventory(new Resource("wood_001", "Wood", "A basic resource.", "Sprites/Icons/Items/Resources/Wood", true, ResourceType.Wood), 1);
-        AddItemToInventory(new Resource("stone_001", "Stone", "Another basic resource.", "Sprites/Icons/Items/Resources/Stone", true, ResourceType.Stone), 21);
-        AddItemToInventory(new Weapon("sword_001", "Rusted Sword", "Old rusted sword.", "Sprites/Icons/Items/Weapons/item1", false, WeaponType.Sword, 5), 1);
-        AddItemToInventory(new Tool("tool_001", "Rusted Pickaxe", "Old rusted pickaxe.", "Sprites/Icons/Items/Tools/item21", false, ToolType.Pickaxe, 5), 1);
+        AddItemToInventory("0001", 2);
+        AddItemToInventory("0002", 3);
+        AddItemToInventory("0003", 4);
+        AddItemToInventory("0004", 1);
+        AddItemToInventory("0004", 1);
+        AddItemToInventory("0005", 1);
     }
 
     // Создает UI инвентаря, заполняя панель слотами
@@ -43,15 +46,9 @@ public class InventoryController : MonoBehaviour
     {
         for (int i = 0; i < InventorySize; i++)
         {
-            InventorySlotData slotData = Inventory.Slots[i];
-            if (slotData.Item != null)
-            {
-                _slots[i].SetItem(slotData.Item, slotData.Amount);
-            }
-            else
-            {
-                _slots[i].ClearSlot();
-            }
+            string itemId = Inventory.Slots[i].ItemId;
+            int amount = Inventory.Slots[i].Amount;
+            _slots[i].SetItem(itemId, amount); // Передаем ID предмета и количество
         }
     }
 
@@ -63,9 +60,9 @@ public class InventoryController : MonoBehaviour
     }
 
     // Публичный метод для добавления предмета в инвентарь (например, из лута)
-    public void AddItemToInventory(Item item, int amount = 1)
+    public void AddItemToInventory(string itemId, int amount = 1)
     {
-        Inventory.AddItem(item, amount);
+        Inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
     }
 }

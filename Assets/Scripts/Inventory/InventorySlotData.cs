@@ -1,11 +1,11 @@
 public class InventorySlotData
 {
-    public Item Item { get; set; }
+    public string ItemId { get; set; } // Храним ID предмета вместо объекта Item
     public int Amount { get; set; }
 
     public InventorySlotData()
     {
-        Item = null;
+        ItemId = null;
         Amount = 0;
     }
 }
