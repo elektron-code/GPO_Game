@@ -8,7 +8,13 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Скорость игрока.
     /// </summary>
-    [SerializeField] private float _movingSpeed = 4f;
+    [SerializeField] private float _movingSpeed = 18f;
+
+    private float _minMovingSpeed = 0.1f;
+
+    private bool _isWalking = false;
+
+    Vector2 inputVector;
 
     /// <summary>
     /// Компонент для передвижения.
@@ -35,9 +41,12 @@ public class Player : MonoBehaviour
     /// </summary>
     private Vector2 lastMoveDir = Vector2.up; 
 
+    public static Player Instance { get; private set; }
 
     private void Awake()
     {
+        Instance = this;
+
         // Инициализация компонента Rigidbody.
         rb = GetComponent<Rigidbody2D>();
     }
@@ -48,8 +57,17 @@ public class Player : MonoBehaviour
         GameInput.Instance.OnPlayerAttack += Player_OnPlayerAttack;
     }
 
-    void Update()
+    private void Player_OnPlayerAttack(object sender, System.EventArgs e)
     {
+        // Берем текущее оружие и атакуем
+        ActivateWeapon.Instance.GetActivateWeapon.Attack();
+    }
+
+    private void Update()
+    {
+        // Инициализация вектора передвижения
+        inputVector = GameInput.Instance.GetMovementVector();
+
         // Чтение нажатий клавиш
         moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
@@ -63,17 +81,13 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void Player_OnPlayerAttack(object sender, System.EventArgs e)
-    {
-        // Берем текущее оружие и атакуем
-        ActivateWeapon.Instance.GetActivateWeapon.Attack();
-    }
-
     private void FixedUpdate()
     {
-        // Инициализация вектора передвижения
-        Vector2 inputVector = GameInput.Instance.GetMovementVector();
+       HandleMovement();
+    }
 
+    private void HandleMovement()
+    {
         // Нормализация вектора
         inputVector = inputVector.normalized;
 
@@ -86,5 +100,19 @@ public class Player : MonoBehaviour
         // Позиция меча — всегда смещён в направлении взгляда
         Vector3 rotatedOffset = Quaternion.Euler(0, 0, swordTransform.eulerAngles.z) * swordOffset;
         swordTransform.position = transform.position + rotatedOffset;
+        if (Mathf.Abs(inputVector.x) > _minMovingSpeed || 
+            Mathf.Abs(inputVector.y) > _minMovingSpeed)
+        {
+            _isWalking = true;
+        }
+        else
+        {
+            _isWalking = false;
+        }
+    }
+
+    public bool IsWalking()
+    {
+        return _isWalking;
     }
 }
