@@ -595,8 +595,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HotBarPanel: {fileID: 320577061}
   InventoryPanel: {fileID: 1082085805}
-  inventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
-  inventorySize: 60
+  InventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
+  InventorySize: 60
 --- !u!1 &386920436
 GameObject:
   m_ObjectHideFlags: 0

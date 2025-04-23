@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public Transform originalParent;
+    public Transform OriginalParent;
     private Image _image;
     private InventoryController _inventoryController;
     private int _sourceSlotIndex; // Индекс слота, из которого начали перетаскивание
@@ -22,11 +22,11 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        originalParent = transform.parent;
+        OriginalParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         _image.raycastTarget = false;
-        _sourceSlotIndex = originalParent.GetComponent<InventorySlot>().slotIndex; // Запоминаем исходный индекс
+        _sourceSlotIndex = OriginalParent.GetComponent<InventorySlot>().slotIndex; // Запоминаем исходный индекс
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -54,8 +54,8 @@ public class ItemDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             }
         }
 
-        transform.SetParent(originalParent);
-        transform.localPosition = Vector3.zero;
+        transform.SetParent(OriginalParent);
+        transform.localPosition = Vector2.zero;
 
         // Вызываем метод контроллера для перемещения предмета
         if (destinationSlotIndex != -1)
