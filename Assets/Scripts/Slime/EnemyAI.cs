@@ -16,13 +16,8 @@ public class EnemyAI : MonoBehaviour
     private Vector3 _roamPosition;
     private Vector3 _startingPosition;
 
-    private void Start()
-    {
-        _startingPosition = transform.position;
-    }
     private enum State
     {
-        Idle,
         Roaming
     }
 
@@ -39,8 +34,6 @@ public class EnemyAI : MonoBehaviour
         switch (_state)
         {
             default:
-            case State.Idle:
-                break;
             case State.Roaming:
                 _roamingTime -= Time.deltaTime;
                 if (_roamingTime < 0)
@@ -54,7 +47,9 @@ public class EnemyAI : MonoBehaviour
 
     private void Roaming()
     {
+        _startingPosition = transform.position;
         _roamPosition = GetRoamingPosition();
+        ChangeFacingDirection(_startingPosition, _roamPosition);
         _navMeshAgent.SetDestination(_roamPosition);
     }
 
@@ -62,5 +57,17 @@ public class EnemyAI : MonoBehaviour
     {
         return _startingPosition + Utils.GetRandomDir() * UnityEngine.Random.Range(_roamingDistanceMin
             , _roamingDistanceMax);
+    }
+
+    private void ChangeFacingDirection(Vector3 sourcePosition, Vector3 targetPosition)
+    {
+        if (sourcePosition.x > targetPosition.x)
+        {
+            transform.rotation = Quaternion.Euler(0, -180, 0);
+        }
+        else
+        {
+            transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
     }
 }
