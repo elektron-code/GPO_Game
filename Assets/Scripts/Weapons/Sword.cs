@@ -1,6 +1,9 @@
 using UnityEngine;
 using System;
 
+/// <summary>
+/// Хранит логику меча.
+/// </summary>
 public class Sword : MonoBehaviour
 {
     /// <summary>
@@ -11,7 +14,7 @@ public class Sword : MonoBehaviour
     /// <summary>
     /// Время между атаками.
     /// </summary>
-    [SerializeField] private float _attackCooldown = 0.6f;
+    [SerializeField] private float _attackCooldown = 0.4f;
 
     /// <summary>
     /// Флаг на атаку.

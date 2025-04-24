@@ -1,6 +1,9 @@
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
+/// <summary>
+/// Хранит выбранное оружие.
+/// </summary>
 public class ActivateWeapon : MonoBehaviour
 {
     /// <summary>
