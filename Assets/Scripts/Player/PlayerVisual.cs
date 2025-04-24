@@ -13,7 +13,7 @@ public class PlayerVisual : MonoBehaviour
     /// <summary>
     /// Направление движения главного героя.
     /// </summary>
-    private Vector2 _movement;
+    private Vector2 _movementDirection;
 
     /// <summary>
     /// Последнее направление движения.
@@ -30,8 +30,8 @@ public class PlayerVisual : MonoBehaviour
     private void Update()
     {
         // Получаем движение по осям
-        _movement.x = Input.GetAxisRaw("Horizontal");
-        _movement.y = Input.GetAxisRaw("Vertical");
+        _movementDirection.x = Input.GetAxisRaw("Horizontal");
+        _movementDirection.y = Input.GetAxisRaw("Vertical");
 
         // Обновляем анимацию
         UpdateAnimation();
@@ -42,25 +42,25 @@ public class PlayerVisual : MonoBehaviour
     /// </summary>
     private void UpdateAnimation()
     {
-        if (_movement != Vector2.zero)
+        if (_movementDirection != Vector2.zero)
         {
-            _lastMovementDirection = _movement;
+            _lastMovementDirection = _movementDirection;
 
             // Если есть движение по X — всегда приоритет на горизонтальное движение
-            if (_movement.x != 0)
+            if (_movementDirection.x != 0)
             {
                 // Горизонтальная анимация
                 _animator.Play("Walking");
 
                 // Отражаем спрайт, если идём влево
-                _spriteRenderer.flipX = _movement.x < 0;
+                _spriteRenderer.flipX = _movementDirection.x < 0;
             }
             // Если движение только по Y (нет X)
-            else if (_movement.y > 0)
+            else if (_movementDirection.y > 0)
             {
                 _animator.Play("WalkingUp");
             }
-            else if (_movement.y < 0)
+            else if (_movementDirection.y < 0)
             {
                 _animator.Play("WalkingDown");
             }

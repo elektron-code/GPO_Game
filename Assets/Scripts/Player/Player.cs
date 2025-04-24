@@ -14,6 +14,17 @@ public class Player : MonoBehaviour
 
     private bool _isWalking = false;
 
+    /// <summary>
+    /// Возвращает флаг для передвижения персонажа.
+    /// </summary>
+    public bool IsWalking
+    {
+        get
+        {
+            return _isWalking;
+        }
+    }
+
     Vector2 inputVector;
 
     /// <summary>
@@ -31,15 +42,12 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private void Update()
-    {
-        // Инициализация вектора передвижения
-        inputVector = GameInput.Instance.GetMovementVector();
-    }
 
     private void FixedUpdate()
     {
-       HandleMovement();
+        // Инициализация вектора передвижения
+        inputVector = GameInput.Instance.GetMovementVector();
+        HandleMovement();
     }
 
     private void HandleMovement()
@@ -59,10 +67,5 @@ public class Player : MonoBehaviour
         {
             _isWalking = false;
         }
-    }
-
-    public bool IsWalking()
-    {
-        return _isWalking;
     }
 }
