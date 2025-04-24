@@ -2,26 +2,26 @@
 using UnityEngine.UI;
 
 /// <summary>
-/// Функции для инициализации голода
+/// Функции для инициализации голода.
 /// </summary>
 public class HungerBar : MonoBehaviour
 {
-    public Slider hungerSlider;
-    public Text hungerText;
+    public Slider HungerSlider;
+    public Text HungerText;
 
     public void SetMaxHunger(int hunger)
     {
-        hungerSlider.maxValue = hunger;
-        hungerSlider.value = hunger;
+        HungerSlider.maxValue = hunger;
+        HungerSlider.value = hunger;
     }
 
-    public void SetHunger(int hunger)
+    public void UpdateHunger(int hunger)
     {
-        hungerSlider.value = hunger;
+        HungerSlider.value = hunger;
     }
     void Update()
     {
-        hungerText.text = "Hunger: " + hungerSlider.value.ToString("");
+        HungerText.text = "Hunger: " + HungerSlider.value.ToString("");
     }
 
 }

@@ -1,88 +1,100 @@
-﻿using System.Xml.Serialization;
-using UnityEngine;
+﻿using UnityEngine;
 
+/// <summary>
+/// Система здоровья игрока.
+/// </summary>
 public class PlayerHealthSystem : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 100;
-    [SerializeField] private int maxHunger = 100;
-    [SerializeField] private int currentHealth;
-    [SerializeField] private int currentHunger;
+    [SerializeField] private int _maxHealth = 100;
+    [SerializeField] private int _currentHealth; 
 
-    private float invincibleCooldown = 1f;
-    private float hungerCooldown = 3f;
+    private float _invincibleCooldown = 1f;
 
-    public float invincibleTimer = 0f;
-    public float hungerTimer = 0f;
-    public bool isInvincible = false;
+    public float InvincibleTimer = 0f;
+    public bool IsInvincible = false;
 
-    public HealthBar healthBar;
-    public HungerBar hungerBar;
+    public HealthBar HealthBar;
+
+    /// <summary>
+    /// Возвращает и задает текущее здоровье.
+    /// </summary>
+    public int CurrentHealth
+    {
+        get
+        {
+            return _currentHealth;
+        }
+        private set
+        {
+            if (_currentHealth != value)
+            {
+                _currentHealth = value;
+            }
+        }
+    }
 
     public void Start()
     {
-        currentHunger = maxHunger;
-        currentHealth = maxHealth;
-        healthBar.SetMaxHealth(maxHealth);
-        hungerBar.SetMaxHunger(maxHunger);
-        hungerTimer = hungerCooldown;
+        CurrentHealth = _maxHealth;
+        HealthBar.SetMaxHealth(_maxHealth);
     }
+
     public void FixedUpdate()
     {
-        CooldownDamage();  // Проверка кулдауна на неуязвимость + отсчитывающий таймер
-        HungerCountdown(); // Отсчет таймера голода со временем
+        CooldownDamage();
     }
 
     public void Update()
     {
-        healthBar.SetHealth(currentHealth);
-        hungerBar.SetHunger(currentHunger);
-        // Временные функции для отладки урона
-        if (Input.GetKeyDown(KeyCode.Space) && !isInvincible)
+        // Получение 20 ед. урона на пробел
+        if (Input.GetKeyDown(KeyCode.Space) && !IsInvincible)
         {
             TakeDamage(20);
         }
+        // Восстановление фулл хп на R
         if (Input.GetKeyDown(KeyCode.R))
         {
-            currentHealth = maxHealth;
+            CurrentHealth = _maxHealth;
+            HealthBar.UpdateHealth(CurrentHealth);
         }
     }
 
+    /// <summary>
+    /// Получение урона.
+    /// </summary>
+    /// <param name="damage"></param>
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
+        CurrentHealth -= damage;
+        HealthBar.UpdateHealth(CurrentHealth);
 
-        if (currentHealth <= 0)
+        if (CurrentHealth <= 0)
         {
             Die();
         }
 
-        isInvincible = true;
-        invincibleTimer = invincibleCooldown;
+        IsInvincible = true;
+        InvincibleTimer = _invincibleCooldown;
     }
 
+    /// <summary>
+    /// Откат неуязвимости.
+    /// </summary>
     private void CooldownDamage()
     {
-        if (isInvincible)
+        if (IsInvincible)
         {
-            invincibleTimer -= Time.deltaTime;
+            InvincibleTimer -= Time.deltaTime;
 
-            if (invincibleTimer <= 0)
+            if (InvincibleTimer <= 0)
             {
-                isInvincible = false;
+                IsInvincible = false;
             }
         }
     }
-    private void HungerCountdown()
-    {
-        hungerTimer -= Time.deltaTime;
-
-        if (hungerTimer <= 0)
-        {
-            currentHunger -= 1;
-            hungerTimer = hungerCooldown;
-        }
-    }
-
+    /// <summary>
+    /// Функция, вызываемая при смерти.
+    /// </summary>
     public void Die()
     {
         Debug.Log("Player died!");

@@ -1,16 +1,23 @@
-using UnityEngine;
+﻿using UnityEngine;
 
+/// <summary>
+/// Тестовая система врага.
+/// </summary>
 public class EnemyDamage : MonoBehaviour
 {
-    public int damageAmount = 10;
+    public int DamageAmount = 10;
 
-    public PlayerHealthSystem playerHealth;
+    public PlayerHealthSystem PlayerHealth;
 
+    /// <summary>
+    /// Отнятие здоровья, при вхождении в хитбокс противника.
+    /// </summary>
+    /// <param name="collision"></param>
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && !playerHealth.isInvincible)
+        if (collision.gameObject.CompareTag("Player") && !PlayerHealth.IsInvincible)
         {
-            playerHealth.TakeDamage(30);
+            PlayerHealth.TakeDamage(DamageAmount);
             Debug.Log("Player stays in Enemy");
         }
     }

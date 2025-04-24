@@ -2,26 +2,26 @@
 using UnityEngine.UI;
 
 /// <summary>
-/// Функции для инициализации здоровья
+/// Функции для инициализации здоровья.
 /// </summary>
 public class HealthBar : MonoBehaviour
 {
-    public Slider healthSlider;
-    public Text healthText;
+    public Slider HealthSlider;
+    public Text HealthText;
 
     public void SetMaxHealth(int health)
     {
-        healthSlider.maxValue = health;
-        healthSlider.value = health;
+        HealthSlider.maxValue = health;
+        HealthSlider.value = health;
     }
 
-    public void SetHealth(int health)
+    public void UpdateHealth(int health)
     {
-        healthSlider.value = health;
+        HealthSlider.value = health;
     }
     void Update()
     {
-        healthText.text = "HP: " + healthSlider.value.ToString("");
+        HealthText.text = "HP: " + HealthSlider.value.ToString("");
     }
 
 }

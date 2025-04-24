@@ -1,15 +1,19 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Панель отладки значений для голода и здоровья.
+/// </summary>
 public class DebugInfoText : MonoBehaviour
 {
-    public PlayerHealthSystem healthSystem;
+    public PlayerHealthSystem HealthSystem;
+    public PlayerHungerSystem HungerSystem;
     public Text debugText;
 
     void Update()
     {
-        debugText.text = "Invisibility: " + healthSystem.isInvincible.ToString() +
-            "\nInvisibilityCooldown: " + healthSystem.invincibleTimer.ToString("0.00") +
-            "\nHungerCountdown: " + healthSystem.hungerTimer.ToString("0.00");
+        debugText.text = "Invisibility: " + HealthSystem.IsInvincible.ToString() +
+            "\nInvisibilityCooldown: " + HealthSystem.InvincibleTimer.ToString("0.00") +
+            "\nHungerCountdown: " + HungerSystem.HungerTimer.ToString("0.00");
     }
 }
