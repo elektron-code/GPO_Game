@@ -1,25 +1,47 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using static UnityEditor.Progress;
 
 public class InventoryController : MonoBehaviour
 {
-    public Inventory Inventory; // Ссылка на модель инвентаря
-    public Transform HotBarPanel; // Ссылка на панель инвентаря в UI
-    public Transform InventoryPanel; // Ссылка на панель инвентаря в UI
-    public GameObject InventorySlotPrefab; // Префаб слота инвентаря
-    public int InventorySize; // Размер инвентаря
-
+   /// <summary>
+   /// Список слотов инвентаря (содержат именно UI часть).
+   /// Вся логика в Inventory.
+   /// </summary>
     private List<InventorySlot> _slots = new List<InventorySlot>();
+
+    /// <summary>
+    /// Ссылка на инвентарь.
+    /// </summary>
+    public Inventory Inventory; 
+
+    /// <summary>
+    /// Ссылка на UI хотабара для размещения в нём слотов.
+    /// </summary>
+    public Transform HotBarPanel; 
+
+    /// <summary>
+    /// Ссылка на UI инвентаря для размещения в нём слотов.
+    /// </summary>
+    public Transform InventoryPanel;
+
+    /// <summary>
+    /// Префаб слота инвентаря.
+    /// </summary>
+    public GameObject InventorySlotPrefab; 
+
+    /// <summary>
+    /// Размер инвентаря.
+    /// </summary>
+    public int InventorySize; 
+
 
     void Start()
     {
         Inventory = new Inventory(InventorySize);
         CreateInventoryUI();
 
-        AddItemToInventory("0001", 2);
+        AddItemToInventory("0001", 2000);
+        AddItemToInventory("0001", 500);
         AddItemToInventory("0002", 3);
         AddItemToInventory("0003", 4);
         AddItemToInventory("0004", 1);
@@ -27,42 +49,72 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0005", 1);
     }
 
-    // Создает UI инвентаря, заполняя панель слотами
+    /// <summary>
+    /// Создает UI инвентаря, заполняя панели слотами.
+    /// </summary>
     private void CreateInventoryUI()
     {
         for (int i = 0; i < InventorySize; i++)
         {
-            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel; // Выбор панели для добавления слота
+            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel;
+
             GameObject slotGO = Instantiate(InventorySlotPrefab, panel);
+
             InventorySlot slot = slotGO.GetComponent<InventorySlot>();
-            slot.slotIndex = i;
+            slot.SlotIndex = i;
             _slots.Add(slot);
         }
         UpdateInventoryUI();
     }
 
-    // Обновляет UI инвентаря на основе данных из модели
+    /// <summary>
+    /// Обновляет UI инвентаря на основе текущих значений.
+    /// </summary>
     public void UpdateInventoryUI()
     {
         for (int i = 0; i < InventorySize; i++)
         {
             string itemId = Inventory.Slots[i].ItemId;
             int amount = Inventory.Slots[i].Amount;
-            _slots[i].SetItem(itemId, amount); // Передаем ID предмета и количество
+
+            // Передаем ID предмета и количество
+            _slots[i].SetItem(itemId, amount); 
         }
     }
 
-    // Обрабатывает событие перетаскивания предмета
+    /// <summary>
+    /// Обрабатывает событие перетаскивания предмета.
+    /// </summary>
+    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
+    /// <param name="destinationSlotIndex">Индекс нового слота.</param>
     public void HandleItemDrop(int sourceSlotIndex, int destinationSlotIndex)
     {
         Inventory.MoveItem(sourceSlotIndex, destinationSlotIndex);
         UpdateInventoryUI();
     }
 
-    // Публичный метод для добавления предмета в инвентарь (например, из лута)
-    public void AddItemToInventory(string itemId, int amount = 1)
+    /// <summary>
+    /// Добавляет предмет в инвентарь в инвентарь.
+    /// </summary>
+    /// <param name="itemId">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество добавляемого предмета.</param>
+    /// <returns>true если успешно, иначе false.</returns>
+    public bool AddItemToInventory(string itemId, int amount = 1)
     {
-        Inventory.AddItem(itemId, amount);
+        bool result = Inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
+        return result;
+    }
+
+    /// <summary>
+    /// Удаляет предмет из определённого слота инвентаря.
+    /// </summary>
+    /// <param name="slotId">ID слота из которого удаляем предмет.</param>
+    /// <returns>true если успешно, иначе false.</returns>
+    public bool RemoveItemFromInventorySlot(int slotId)
+    {
+        bool result = Inventory.RemoveItemAtSlot(slotId);
+        UpdateInventoryUI();
+        return result;
     }
 }

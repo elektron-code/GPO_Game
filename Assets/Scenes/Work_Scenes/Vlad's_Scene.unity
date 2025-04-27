@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 83113471}
   m_Layer: 5
   m_Name: Menu
-  m_TagString: Untagged
+  m_TagString: Menu
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -559,6 +559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 333319418}
   - component: {fileID: 333319419}
+  - component: {fileID: 333319420}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -597,6 +598,18 @@ MonoBehaviour:
   InventoryPanel: {fileID: 1082085805}
   InventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
   InventorySize: 60
+--- !u!114 &333319420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333319416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c64dd07f6470ad48b20b9f3101c6e08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &386920436
 GameObject:
   m_ObjectHideFlags: 0
@@ -689,7 +702,7 @@ GameObject:
   - component: {fileID: 599905383}
   m_Layer: 5
   m_Name: MapPage
-  m_TagString: Untagged
+  m_TagString: MenuPage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1119,12 +1132,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1127709296}
   - component: {fileID: 1127709295}
-  - component: {fileID: 1127709294}
   - component: {fileID: 1127709297}
   - component: {fileID: 1127709299}
+  - component: {fileID: 1127709294}
+  - component: {fileID: 1127709301}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1285,6 +1299,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1127709301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127709293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0c91074aa4e38f41a339239babb83e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventoryController: {fileID: 333319419}
 --- !u!1 &1140393680
 GameObject:
   m_ObjectHideFlags: 0
@@ -1299,7 +1326,7 @@ GameObject:
   - component: {fileID: 1140393684}
   m_Layer: 5
   m_Name: MapTab
-  m_TagString: Untagged
+  m_TagString: MenuTab
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1404,7 +1431,7 @@ GameObject:
   - component: {fileID: 1194016286}
   m_Layer: 5
   m_Name: AdditionalPage
-  m_TagString: Untagged
+  m_TagString: MenuPage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1475,9 +1502,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1264185255}
+  - component: {fileID: 1264185257}
+  - component: {fileID: 1264185256}
   m_Layer: 5
   m_Name: InventoryPage
-  m_TagString: Untagged
+  m_TagString: MenuPage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1504,6 +1533,44 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1720, y: 760}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1264185256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264185254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1264185257
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264185254}
+  m_CullTransparentMesh: 1
 --- !u!1 &1430267847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1518,7 +1585,7 @@ GameObject:
   - component: {fileID: 1430267851}
   m_Layer: 5
   m_Name: InventoryTab
-  m_TagString: Untagged
+  m_TagString: MenuTab
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1624,7 +1691,7 @@ GameObject:
   - component: {fileID: 1556370320}
   m_Layer: 5
   m_Name: AdditionalTab
-  m_TagString: Untagged
+  m_TagString: MenuTab
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

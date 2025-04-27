@@ -5,18 +5,56 @@ using UnityEngine.EventSystems;
 
 public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    public Image slotImage; // Спрайт слота (фон)
-    public Image itemImage; // Спрайт предмета
-    public TextMeshProUGUI itemCountText; // Текст количества (если стакается)
-    public int slotIndex; // Индекс слота в инвентаре
+    /// <summary>
+    /// Исходный размер спрайта предмета в слоте.
+    /// </summary>
+    private Vector2 _originalScale; 
 
-    private Vector2 _originalScale; // Сохраняем изначальный размер
-    public float ScaleFactor = 1.1f; // Коэффициент увеличения
+    /// <summary>
+    /// Спрайт слота (фон).
+    /// </summary>
+    private Image _slotImage; 
+
+    /// <summary>
+    /// Коэффициент увеличения спрайта предмета при наведении.
+    /// </summary>
+    private float _scaleFactor = 1.1f; 
+
+    /// <summary>
+    /// Ссылка на спрайт предмета.
+    /// </summary>
+    public Image ItemImage; 
+
+    /// <summary>
+    /// Ссылка на текст количества предмета в слоте.
+    /// </summary>
+    public TextMeshProUGUI ItemCountText; // Текст количества (если стакается)
+
+    /// <summary>
+    /// Индекс слота в инвентаре.
+    /// </summary>
+    public int SlotIndex; 
+
+    /// <summary>
+    /// Флаг, показывающий, перетаскивается ли сейчас предмет.
+    /// </summary>
     public bool IsDragging = false;
 
-    void Start()
+    private void Awake()
     {
-        _originalScale = itemImage.transform.localScale; // Сохраняем изначальный размер при старте
+        //Поиск SpriteRenderer на том же GameObject'е
+        _slotImage = GetComponent<Image>();
+
+        //Проверка, был ли найден SpriteRenderer
+        if (_slotImage == null)
+        {
+            Debug.LogError("Image not found on " + gameObject.name);
+        }
+    }
+
+    private void Start()
+    {
+        _originalScale = ItemImage.transform.localScale; 
     }
 
     /// <summary>
@@ -26,31 +64,31 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="amount"></param>
     public void SetItem(string itemId, int amount)
     {
-        if (string.IsNullOrEmpty(itemId)) // Проверяем, пустой ли ID
+        if (string.IsNullOrEmpty(itemId)) 
         {
             ClearSlot();
             return;
         }
 
-        Item item = ItemController.Instance.GetItem(itemId); // Получаем предмет из ItemController
+        Item item = ItemController.Instance.GetItem(itemId); 
         if (item != null)
         {
-            itemImage.sprite = Resources.Load<Sprite>(item.IconPath);
-            itemImage.enabled = true;
+            ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+            ItemImage.enabled = true;
             if (item.IsStackable && amount > 1)
             {
-                itemCountText.text = amount.ToString();
-                itemCountText.enabled = true;
+                ItemCountText.text = amount.ToString();
+                ItemCountText.enabled = true;
             }
             else
             {
-                itemCountText.enabled = false;
+                ItemCountText.enabled = false;
             }
         }
         else
         {
             Debug.LogError($"Item with ID {itemId} not found!");
-            ClearSlot(); // Очищаем слот, если предмет не найден
+            ClearSlot(); 
         }
     }
 
@@ -59,24 +97,33 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// </summary>
     public void ClearSlot()
     {
-        itemImage.sprite = null;
-        itemImage.enabled = false;
-        itemCountText.enabled = false; ;
+        ItemImage.sprite = null;
+        ItemImage.enabled = false;
+        ItemCountText.enabled = false; ;
     }
 
+    /// <summary>
+    /// Увеличивает размер изображения предмета при наведении курсора мыши на него.
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(itemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null && !IsDragging)
         {
-            itemImage.transform.localScale = _originalScale * ScaleFactor; // Увеличиваем размер
+            ItemImage.transform.localScale = _originalScale * _scaleFactor; 
         }
     }
 
+    /// <summary>
+    /// Возвращает размер изображения предмета к исходному значению 
+    /// при покидании курсором мыши области предмета.
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if(itemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null && !IsDragging)
         {
-            itemImage.transform.localScale = _originalScale; // Возвращаем исходный размер
+            ItemImage.transform.localScale = _originalScale; 
         }
     }
 }

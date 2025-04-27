@@ -89,11 +89,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72138335beca0a945a0a85b37a41774d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotImage: {fileID: 3957372948348392935}
-  itemImage: {fileID: 2451770243248064384}
-  itemCountText: {fileID: 9174765002226771645}
-  slotIndex: 0
-  ScaleFactor: 1.1
+  ItemImage: {fileID: 2451770243248064384}
+  ItemCountText: {fileID: 9174765002226771645}
+  SlotIndex: 0
+  IsDragging: 0
 --- !u!1 &747879607606532300
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,6 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OriginalParent: {fileID: 0}
+  itemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
 --- !u!1 &2057874806130876077
 GameObject:
   m_ObjectHideFlags: 0
