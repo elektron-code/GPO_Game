@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(SpriteRenderer))]
 public class SlimeVisual : MonoBehaviour
 {
     [SerializeField] private EnemyAI _enemyAI;
@@ -13,10 +14,14 @@ public class SlimeVisual : MonoBehaviour
     private const string _chasingSpeedMultiplier = "ChasingSpeedMultiplier";
     private const string _attack = "Attack";
     private const string _takeHit = "TakeHit";
+    private const string _isDie = "IsDie";
+
+    SpriteRenderer _spriteRenderer;
 
     private void Awake()
     {
         _animator = GetComponent<Animator>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Start()
@@ -25,10 +30,16 @@ public class SlimeVisual : MonoBehaviour
         _enemyEntity.OnTakeHit += _enemyEntity_OnTakeHit;
     }
 
+    private void _enemyEntity_OnDeath(object sender, EventArgs e)
+    {
+        _animator.SetBool(_isDie, true);
+        _spriteRenderer.sortingOrder = -1;
+    }
+
     private void _enemyEntity_OnTakeHit(object sender, EventArgs e)
     {
         _animator.SetTrigger(_takeHit);
-        Debug.Log("TakeHit");
+        Debug.Log("Враг получил урон");
     }
 
     private void OnDestroy()

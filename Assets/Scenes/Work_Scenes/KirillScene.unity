@@ -552,7 +552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _movingSpeed: 4
   swordTransform: {fileID: 1619166156}
-  swordOffset: {x: 0.5, y: 0.5, z: 0}
+  swordOffset: {x: -0.5, y: 0, z: 0}
 --- !u!212 &950911433
 SpriteRenderer:
   m_ObjectHideFlags: 0

@@ -2,9 +2,12 @@ using System;
 using UnityEngine;
 
 [RequireComponent (typeof(PolygonCollider2D))]
+[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(EnemyAI))]
 public class EnemyEntity : MonoBehaviour
 {
-    [SerializeField] private int _maxHealth;
+    [SerializeField] private EnemySO _enemySO;
+    //[SerializeField] private int _maxHealth;
     [SerializeField] private int _currentHealth;
 
     private PolygonCollider2D _polygonCollider2D;
@@ -18,7 +21,7 @@ public class EnemyEntity : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _maxHealth;
+        _currentHealth = _enemySO.enemyHealth;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
