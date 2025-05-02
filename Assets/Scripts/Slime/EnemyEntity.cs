@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent (typeof(PolygonCollider2D))]
@@ -7,6 +8,8 @@ public class EnemyEntity : MonoBehaviour
     [SerializeField] private int _currentHealth;
 
     private PolygonCollider2D _polygonCollider2D;
+
+    public event EventHandler OnTakeHit;
 
     private void Awake()
     {
@@ -26,6 +29,7 @@ public class EnemyEntity : MonoBehaviour
     public void TakeDamage(int damage)
     {
         _currentHealth -= damage;
+        OnTakeHit?.Invoke(this, EventArgs.Empty);
         DetectDeath();
     }
 

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
@@ -11,6 +12,7 @@ public class SlimeVisual : MonoBehaviour
     private const string _isRunning = "IsRunning";
     private const string _chasingSpeedMultiplier = "ChasingSpeedMultiplier";
     private const string _attack = "Attack";
+    private const string _takeHit = "TakeHit";
 
     private void Awake()
     {
@@ -20,6 +22,13 @@ public class SlimeVisual : MonoBehaviour
     private void Start()
     {
         _enemyAI.OnEnemyAttack += _enemyAI_OnEnemyAttack;
+        _enemyEntity.OnTakeHit += _enemyEntity_OnTakeHit;
+    }
+
+    private void _enemyEntity_OnTakeHit(object sender, EventArgs e)
+    {
+        _animator.SetTrigger(_takeHit);
+        Debug.Log("TakeHit");
     }
 
     private void OnDestroy()
