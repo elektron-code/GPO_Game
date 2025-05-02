@@ -1,13 +1,26 @@
 using UnityEngine;
 
+[RequireComponent (typeof(PolygonCollider2D))]
 public class EnemyEntity : MonoBehaviour
 {
-    [SerializeField] public int _maxHealth;
-    public int _currentHealth;
+    [SerializeField] private int _maxHealth;
+    [SerializeField] private int _currentHealth;
+
+    private PolygonCollider2D _polygonCollider2D;
+
+    private void Awake()
+    {
+        _polygonCollider2D = GetComponent<PolygonCollider2D>();
+    }
 
     private void Start()
     {
         _currentHealth = _maxHealth;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Attack");    
     }
 
     public void TakeDamage(int damage)
@@ -16,11 +29,21 @@ public class EnemyEntity : MonoBehaviour
         DetectDeath();
     }
 
-    public void DetectDeath()
+    private void DetectDeath()
     {
         if (_currentHealth <= 0)
         {
             Destroy(gameObject);
         }
+    }
+
+    public void PolygonColliderTurnOff()
+    {
+        _polygonCollider2D.enabled = false;
+    }
+
+    public void PolygonColliderTurnOn()
+    {
+        _polygonCollider2D.enabled = true;
     }
 }

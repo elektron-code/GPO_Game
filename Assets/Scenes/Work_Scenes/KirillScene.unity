@@ -1305,6 +1305,10 @@ PrefabInstance:
       propertyPath: _roamingTimerMax
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 3072139246194401639, guid: 2a559b22ea4642443891b8c4a036020d, type: 3}
+      propertyPath: _isAttackingEnemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3918034627084306001, guid: 2a559b22ea4642443891b8c4a036020d, type: 3}
       propertyPath: _enemyAI
       value: 
