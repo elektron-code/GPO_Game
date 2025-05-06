@@ -1293,6 +1293,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1682936104945017177, guid: 2a559b22ea4642443891b8c4a036020d, type: 3}
+      propertyPath: _enemySO
+      value: 
+      objectReference: {fileID: 11400000, guid: 34ba6fdca557fc64ba4abb7775b94892, type: 2}
     - target: {fileID: 3072139246194401639, guid: 2a559b22ea4642443891b8c4a036020d, type: 3}
       propertyPath: _startingState
       value: 1

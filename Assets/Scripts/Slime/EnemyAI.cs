@@ -1,37 +1,121 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering;
 using Alchemist.Utils;
-using Unity.VisualScripting;
 using System;
 
+/// <summary>
+/// Описывает логику поведения врага.
+/// </summary>
 public class EnemyAI : MonoBehaviour
 {
+    /// <summary>
+    /// Начальное состояние варага.
+    /// </summary>
     [SerializeField] private State _startingState;
+
+    /// <summary>
+    /// Максимальное расстояние брождения.
+    /// </summary>
     [SerializeField] private float _roamingDistanceMax = 7f;
+
+    /// <summary>
+    /// Минимальное расстояние брождения.
+    /// </summary>
     [SerializeField] private float _roamingDistanceMin = 3f;
+
+    /// <summary>
+    /// Максимальное время, в течение которого может передвигаться враг до новой точки.
+    /// </summary>
     [SerializeField] private float _roamingTimerMax = 2f;
+
+    /// <summary>
+    /// Флаг, обозначающий, может ли враг преследовать игрока.
+    /// </summary>
     [SerializeField] private bool _isChasingEnemy = false;
 
+    /// <summary>
+    /// Флаг, обозначающий, может лм враг атаковать игрока.
+    /// </summary>
     [SerializeField] private bool _isAttackingEnemy = false;
+
+    /// <summary>
+    /// Расстояние, с которого враг может атаковать игрока.
+    /// </summary>
     [SerializeField] private float _attackingDistance = 2f;
+
+    /// <summary>
+    /// Скорость атаки врага.
+    /// </summary>
     [SerializeField] private float _attackRate = 2f;
+
+    /// <summary>
+    /// Расстояние, с которого враг "видит" игрока и начинает преследование.
+    /// </summary>
     [SerializeField] private float _chasingDistance = 4f;
+
+    /// <summary>
+    /// Во сколько раз увеличивается скорость врага при преследовании.
+    /// </summary>
     [SerializeField] private float _chasingSpeedMultiplier = 2f;
+
+    /// <summary>
+    /// Время, через которое наступит следующая атака.
+    /// </summary>
     private float _nextAttackTime = 0f;
 
+    /// <summary>
+    /// Компонент navMeshAgent.
+    /// </summary>
     private NavMeshAgent _navMeshAgent;
+
+    /// <summary>
+    /// Текущее состояние врага.
+    /// </summary>
     private State _currentState;
+
+    /// <summary>
+    /// Время, в течение которого бродит враг.
+    /// </summary>
     private float _roamingTimer;
+
+    /// <summary>
+    /// Точка, к которой движется враг.
+    /// </summary>
     private Vector3 _roamPosition;
+
+    /// <summary>
+    /// Начальная позиция врага.
+    /// </summary>
     private Vector3 _startingPosition;
+
+    /// <summary>
+    /// Скорость брождения.
+    /// </summary>
     private float _roamingSpeed;
+
+    /// <summary>
+    /// Скорость преследования.
+    /// </summary>
     private float _chasingSpeed;
 
+    /// <summary>
+    /// Время, когда должна произойти следующая проверка направления движения.
+    /// </summary>
     private float _nextCheckDirectionTime = 0f;
+
+    /// <summary>
+    /// Время, которое определяет как часто должна проходить проверка направления движения.
+    /// </summary>
     private float _checkDirectionDuration = 0.1f;
+
+    /// <summary>
+    /// Последняя позиция врага.
+    /// </summary>
     private Vector3 _lastPosition;
 
+    /// <summary>
+    /// Хранит состояни врага.
+    /// </summary>
     private enum State
     {
         Idle,
@@ -41,6 +125,9 @@ public class EnemyAI : MonoBehaviour
         Death
     }
 
+    /// <summary>
+    /// Возвращает флаг, указывающий бежит ли враг.
+    /// </summary>
     public bool IsRunning
     {
         get
@@ -56,6 +143,9 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Событие атаки врага.
+    /// </summary>
     public event EventHandler OnEnemyAttack;
 
     private void Awake()
@@ -75,6 +165,9 @@ public class EnemyAI : MonoBehaviour
         MovementDirectionHandler();
     }
 
+    /// <summary>
+    /// Обрабатывает состояния врага.
+    /// </summary>
     private void StateHandler()
     {
         switch (_currentState)
@@ -87,15 +180,15 @@ public class EnemyAI : MonoBehaviour
                     _roamingTimer = _roamingTimerMax;
                 }
 
-                CheckCurrentState();
+                CheckAndChangeCurrentState();
                 break;
             case State.Chasing:
                 ChasingTarget();
-                CheckCurrentState();
+                CheckAndChangeCurrentState();
                 break;
             case State.Attacking:
                 AttackingTarget();
-                CheckCurrentState();
+                CheckAndChangeCurrentState();
                 break;
             case State.Death:
                 break;
@@ -105,7 +198,10 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void CheckCurrentState()
+    /// <summary>
+    /// Проверяет текущее состояние и меняет его.
+    /// </summary>
+    private void CheckAndChangeCurrentState()
     {
         float distanceToPlayer = Vector3.Distance(transform.position,
             Player.Instance.transform.position);
@@ -147,6 +243,9 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Вызывает атаку врага через определенные промежутки времени.
+    /// </summary>
     private void AttackingTarget()
     {
         if (Time.time > _nextAttackTime)
@@ -158,11 +257,17 @@ public class EnemyAI : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Вычисляет, достаточное ли расстояние до игрока, чтобы начать преследование.
+    /// </summary>
     private void ChasingTarget()
     {
         _navMeshAgent.SetDestination(Player.Instance.transform.position);
     }
 
+    /// <summary>
+    /// Описывает брождение врага.
+    /// </summary>
     private void Roaming()
     {
         _startingPosition = transform.position;
@@ -170,12 +275,21 @@ public class EnemyAI : MonoBehaviour
         _navMeshAgent.SetDestination(_roamPosition);
     }
 
+    /// <summary>
+    /// Задает точку, к которой будет двигатсья враг во время процесса брождения.
+    /// </summary>
+    /// <returns>Координаты точки в виде вектора, к торой будет двигаться врга во время брождения.</returns>
     private Vector3 GetRoamingPosition()
     {
         return _startingPosition + Utils.GetRandomDir() * UnityEngine.Random.Range(_roamingDistanceMin
             , _roamingDistanceMax);
     }
 
+    /// <summary>
+    /// Делает так, чтобы врга смотрел в ту сторону, в которую он идет.
+    /// </summary>
+    /// <param name="sourcePosition">Исходная позиция.</param>
+    /// <param name="targetPosition">Позиция игрока.</param>
     private void ChangeFacingDirection(Vector3 sourcePosition, Vector3 targetPosition)
     {
         if (sourcePosition.x > targetPosition.x)
@@ -188,6 +302,9 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Обрабатывает направление движения.
+    /// </summary>
     private void MovementDirectionHandler()
     {
         if (Time.time > _nextCheckDirectionTime)
@@ -206,6 +323,10 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Задает скорость анимации брождения.
+    /// </summary>
+    /// <returns>Скорость анимации. Представленно в виде float.</returns>
     public float GetRoamingAnimationSpeed()
     {
         return _navMeshAgent.speed / _roamingSpeed;
