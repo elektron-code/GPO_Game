@@ -4,117 +4,117 @@ using Alchemist.Utils;
 using System;
 
 /// <summary>
-/// Описывает логику поведения врага.
+/// РћРїРёСЃС‹РІР°РµС‚ Р»РѕРіРёРєСѓ РїРѕРІРµРґРµРЅРёСЏ РІСЂР°РіР°.
 /// </summary>
 public class EnemyAI : MonoBehaviour
 {
     /// <summary>
-    /// Начальное состояние варага.
+    /// РќР°С‡Р°Р»СЊРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РІР°СЂР°РіР°.
     /// </summary>
     [SerializeField] private State _startingState;
 
     /// <summary>
-    /// Максимальное расстояние брождения.
+    /// РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ СЂР°СЃСЃС‚РѕСЏРЅРёРµ Р±СЂРѕР¶РґРµРЅРёСЏ.
     /// </summary>
     [SerializeField] private float _roamingDistanceMax = 7f;
 
     /// <summary>
-    /// Минимальное расстояние брождения.
+    /// РњРёРЅРёРјР°Р»СЊРЅРѕРµ СЂР°СЃСЃС‚РѕСЏРЅРёРµ Р±СЂРѕР¶РґРµРЅРёСЏ.
     /// </summary>
     [SerializeField] private float _roamingDistanceMin = 3f;
 
     /// <summary>
-    /// Максимальное время, в течение которого может передвигаться враг до новой точки.
+    /// РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ РІСЂРµРјСЏ, РІ С‚РµС‡РµРЅРёРµ РєРѕС‚РѕСЂРѕРіРѕ РјРѕР¶РµС‚ РїРµСЂРµРґРІРёРіР°С‚СЊСЃСЏ РІСЂР°Рі РґРѕ РЅРѕРІРѕР№ С‚РѕС‡РєРё.
     /// </summary>
     [SerializeField] private float _roamingTimerMax = 2f;
 
     /// <summary>
-    /// Флаг, обозначающий, может ли враг преследовать игрока.
+    /// Р¤Р»Р°Рі, РѕР±РѕР·РЅР°С‡Р°СЋС‰РёР№, РјРѕР¶РµС‚ Р»Рё РІСЂР°Рі РїСЂРµСЃР»РµРґРѕРІР°С‚СЊ РёРіСЂРѕРєР°.
     /// </summary>
     [SerializeField] private bool _isChasingEnemy = false;
 
     /// <summary>
-    /// Флаг, обозначающий, может лм враг атаковать игрока.
+    /// Р¤Р»Р°Рі, РѕР±РѕР·РЅР°С‡Р°СЋС‰РёР№, РјРѕР¶РµС‚ Р»Рј РІСЂР°Рі Р°С‚Р°РєРѕРІР°С‚СЊ РёРіСЂРѕРєР°.
     /// </summary>
     [SerializeField] private bool _isAttackingEnemy = false;
 
     /// <summary>
-    /// Расстояние, с которого враг может атаковать игрока.
+    /// Р Р°СЃСЃС‚РѕСЏРЅРёРµ, СЃ РєРѕС‚РѕСЂРѕРіРѕ РІСЂР°Рі РјРѕР¶РµС‚ Р°С‚Р°РєРѕРІР°С‚СЊ РёРіСЂРѕРєР°.
     /// </summary>
     [SerializeField] private float _attackingDistance = 2f;
 
     /// <summary>
-    /// Скорость атаки врага.
+    /// РЎРєРѕСЂРѕСЃС‚СЊ Р°С‚Р°РєРё РІСЂР°РіР°.
     /// </summary>
     [SerializeField] private float _attackRate = 2f;
 
     /// <summary>
-    /// Расстояние, с которого враг "видит" игрока и начинает преследование.
+    /// Р Р°СЃСЃС‚РѕСЏРЅРёРµ, СЃ РєРѕС‚РѕСЂРѕРіРѕ РІСЂР°Рі "РІРёРґРёС‚" РёРіСЂРѕРєР° Рё РЅР°С‡РёРЅР°РµС‚ РїСЂРµСЃР»РµРґРѕРІР°РЅРёРµ.
     /// </summary>
     [SerializeField] private float _chasingDistance = 4f;
 
     /// <summary>
-    /// Во сколько раз увеличивается скорость врага при преследовании.
+    /// Р’Рѕ СЃРєРѕР»СЊРєРѕ СЂР°Р· СѓРІРµР»РёС‡РёРІР°РµС‚СЃСЏ СЃРєРѕСЂРѕСЃС‚СЊ РІСЂР°РіР° РїСЂРё РїСЂРµСЃР»РµРґРѕРІР°РЅРёРё.
     /// </summary>
     [SerializeField] private float _chasingSpeedMultiplier = 2f;
 
     /// <summary>
-    /// Время, через которое наступит следующая атака.
+    /// Р’СЂРµРјСЏ, С‡РµСЂРµР· РєРѕС‚РѕСЂРѕРµ РЅР°СЃС‚СѓРїРёС‚ СЃР»РµРґСѓСЋС‰Р°СЏ Р°С‚Р°РєР°.
     /// </summary>
     private float _nextAttackTime = 0f;
 
     /// <summary>
-    /// Компонент navMeshAgent.
+    /// РљРѕРјРїРѕРЅРµРЅС‚ navMeshAgent.
     /// </summary>
     private NavMeshAgent _navMeshAgent;
 
     /// <summary>
-    /// Текущее состояние врага.
+    /// РўРµРєСѓС‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РІСЂР°РіР°.
     /// </summary>
     private State _currentState;
 
     /// <summary>
-    /// Время, в течение которого бродит враг.
+    /// Р’СЂРµРјСЏ, РІ С‚РµС‡РµРЅРёРµ РєРѕС‚РѕСЂРѕРіРѕ Р±СЂРѕРґРёС‚ РІСЂР°Рі.
     /// </summary>
     private float _roamingTimer;
 
     /// <summary>
-    /// Точка, к которой движется враг.
+    /// РўРѕС‡РєР°, Рє РєРѕС‚РѕСЂРѕР№ РґРІРёР¶РµС‚СЃСЏ РІСЂР°Рі.
     /// </summary>
     private Vector3 _roamPosition;
 
     /// <summary>
-    /// Начальная позиция врага.
+    /// РќР°С‡Р°Р»СЊРЅР°СЏ РїРѕР·РёС†РёСЏ РІСЂР°РіР°.
     /// </summary>
     private Vector3 _startingPosition;
 
     /// <summary>
-    /// Скорость брождения.
+    /// РЎРєРѕСЂРѕСЃС‚СЊ Р±СЂРѕР¶РґРµРЅРёСЏ.
     /// </summary>
     private float _roamingSpeed;
 
     /// <summary>
-    /// Скорость преследования.
+    /// РЎРєРѕСЂРѕСЃС‚СЊ РїСЂРµСЃР»РµРґРѕРІР°РЅРёСЏ.
     /// </summary>
     private float _chasingSpeed;
 
     /// <summary>
-    /// Время, когда должна произойти следующая проверка направления движения.
+    /// Р’СЂРµРјСЏ, РєРѕРіРґР° РґРѕР»Р¶РЅР° РїСЂРѕРёР·РѕР№С‚Рё СЃР»РµРґСѓСЋС‰Р°СЏ РїСЂРѕРІРµСЂРєР° РЅР°РїСЂР°РІР»РµРЅРёСЏ РґРІРёР¶РµРЅРёСЏ.
     /// </summary>
     private float _nextCheckDirectionTime = 0f;
 
     /// <summary>
-    /// Время, которое определяет как часто должна проходить проверка направления движения.
+    /// Р’СЂРµРјСЏ, РєРѕС‚РѕСЂРѕРµ РѕРїСЂРµРґРµР»СЏРµС‚ РєР°Рє С‡Р°СЃС‚Рѕ РґРѕР»Р¶РЅР° РїСЂРѕС…РѕРґРёС‚СЊ РїСЂРѕРІРµСЂРєР° РЅР°РїСЂР°РІР»РµРЅРёСЏ РґРІРёР¶РµРЅРёСЏ.
     /// </summary>
     private float _checkDirectionDuration = 0.1f;
 
     /// <summary>
-    /// Последняя позиция врага.
+    /// РџРѕСЃР»РµРґРЅСЏСЏ РїРѕР·РёС†РёСЏ РІСЂР°РіР°.
     /// </summary>
     private Vector3 _lastPosition;
 
     /// <summary>
-    /// Хранит состояни врага.
+    /// РҐСЂР°РЅРёС‚ СЃРѕСЃС‚РѕСЏРЅРё РІСЂР°РіР°.
     /// </summary>
     private enum State
     {
@@ -126,7 +126,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Возвращает флаг, указывающий бежит ли враг.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ С„Р»Р°Рі, СѓРєР°Р·С‹РІР°СЋС‰РёР№ Р±РµР¶РёС‚ Р»Рё РІСЂР°Рі.
     /// </summary>
     public bool IsRunning
     {
@@ -144,7 +144,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Событие атаки врага.
+    /// РЎРѕР±С‹С‚РёРµ Р°С‚Р°РєРё РІСЂР°РіР°.
     /// </summary>
     public event EventHandler OnEnemyAttack;
 
@@ -166,7 +166,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Обрабатывает состояния врага.
+    /// РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ СЃРѕСЃС‚РѕСЏРЅРёСЏ РІСЂР°РіР°.
     /// </summary>
     private void StateHandler()
     {
@@ -199,7 +199,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Проверяет текущее состояние и меняет его.
+    /// РџСЂРѕРІРµСЂСЏРµС‚ С‚РµРєСѓС‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ Рё РјРµРЅСЏРµС‚ РµРіРѕ.
     /// </summary>
     private void CheckAndChangeCurrentState()
     {
@@ -244,7 +244,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Вызывает атаку врага через определенные промежутки времени.
+    /// Р’С‹Р·С‹РІР°РµС‚ Р°С‚Р°РєСѓ РІСЂР°РіР° С‡РµСЂРµР· РѕРїСЂРµРґРµР»РµРЅРЅС‹Рµ РїСЂРѕРјРµР¶СѓС‚РєРё РІСЂРµРјРµРЅРё.
     /// </summary>
     private void AttackingTarget()
     {
@@ -258,7 +258,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Вычисляет, достаточное ли расстояние до игрока, чтобы начать преследование.
+    /// Р’С‹С‡РёСЃР»СЏРµС‚, РґРѕСЃС‚Р°С‚РѕС‡РЅРѕРµ Р»Рё СЂР°СЃСЃС‚РѕСЏРЅРёРµ РґРѕ РёРіСЂРѕРєР°, С‡С‚РѕР±С‹ РЅР°С‡Р°С‚СЊ РїСЂРµСЃР»РµРґРѕРІР°РЅРёРµ.
     /// </summary>
     private void ChasingTarget()
     {
@@ -266,7 +266,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Описывает брождение врага.
+    /// РћРїРёСЃС‹РІР°РµС‚ Р±СЂРѕР¶РґРµРЅРёРµ РІСЂР°РіР°.
     /// </summary>
     private void Roaming()
     {
@@ -276,9 +276,9 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Задает точку, к которой будет двигатсья враг во время процесса брождения.
+    /// Р—Р°РґР°РµС‚ С‚РѕС‡РєСѓ, Рє РєРѕС‚РѕСЂРѕР№ Р±СѓРґРµС‚ РґРІРёРіР°С‚СЃСЊСЏ РІСЂР°Рі РІРѕ РІСЂРµРјСЏ РїСЂРѕС†РµСЃСЃР° Р±СЂРѕР¶РґРµРЅРёСЏ.
     /// </summary>
-    /// <returns>Координаты точки в виде вектора, к торой будет двигаться врга во время брождения.</returns>
+    /// <returns>РљРѕРѕСЂРґРёРЅР°С‚С‹ С‚РѕС‡РєРё РІ РІРёРґРµ РІРµРєС‚РѕСЂР°, Рє С‚РѕСЂРѕР№ Р±СѓРґРµС‚ РґРІРёРіР°С‚СЊСЃСЏ РІСЂРіР° РІРѕ РІСЂРµРјСЏ Р±СЂРѕР¶РґРµРЅРёСЏ.</returns>
     private Vector3 GetRoamingPosition()
     {
         return _startingPosition + Utils.GetRandomDir() * UnityEngine.Random.Range(_roamingDistanceMin
@@ -286,10 +286,10 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Делает так, чтобы врга смотрел в ту сторону, в которую он идет.
+    /// Р”РµР»Р°РµС‚ С‚Р°Рє, С‡С‚РѕР±С‹ РІСЂРіР° СЃРјРѕС‚СЂРµР» РІ С‚Сѓ СЃС‚РѕСЂРѕРЅСѓ, РІ РєРѕС‚РѕСЂСѓСЋ РѕРЅ РёРґРµС‚.
     /// </summary>
-    /// <param name="sourcePosition">Исходная позиция.</param>
-    /// <param name="targetPosition">Позиция игрока.</param>
+    /// <param name="sourcePosition">РСЃС…РѕРґРЅР°СЏ РїРѕР·РёС†РёСЏ.</param>
+    /// <param name="targetPosition">РџРѕР·РёС†РёСЏ РёРіСЂРѕРєР°.</param>
     private void ChangeFacingDirection(Vector3 sourcePosition, Vector3 targetPosition)
     {
         if (sourcePosition.x > targetPosition.x)
@@ -303,7 +303,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Обрабатывает направление движения.
+    /// РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РЅР°РїСЂР°РІР»РµРЅРёРµ РґРІРёР¶РµРЅРёСЏ.
     /// </summary>
     private void MovementDirectionHandler()
     {
@@ -324,9 +324,9 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// Задает скорость анимации брождения.
+    /// Р—Р°РґР°РµС‚ СЃРєРѕСЂРѕСЃС‚СЊ Р°РЅРёРјР°С†РёРё Р±СЂРѕР¶РґРµРЅРёСЏ.
     /// </summary>
-    /// <returns>Скорость анимации. Представленно в виде float.</returns>
+    /// <returns>РЎРєРѕСЂРѕСЃС‚СЊ Р°РЅРёРјР°С†РёРё. РџСЂРµРґСЃС‚Р°РІР»РµРЅРЅРѕ РІ РІРёРґРµ float.</returns>
     public float GetRoamingAnimationSpeed()
     {
         return _navMeshAgent.speed / _roamingSpeed;

@@ -3,14 +3,14 @@ using UnityEngine;
 namespace Alchemist.Utils
 {
     /// <summary>
-    /// Утилиты.
+    /// РЈС‚РёР»РёС‚С‹.
     /// </summary>
     public static class Utils
     {
         /// <summary>
-        /// Задает случайную точку в определенной области.
+        /// Р—Р°РґР°РµС‚ СЃР»СѓС‡Р°Р№РЅСѓСЋ С‚РѕС‡РєСѓ РІ РѕРїСЂРµРґРµР»РµРЅРЅРѕР№ РѕР±Р»Р°СЃС‚Рё.
         /// </summary>
-        /// <returns>Вектор с координатами точки.</returns>
+        /// <returns>Р’РµРєС‚РѕСЂ СЃ РєРѕРѕСЂРґРёРЅР°С‚Р°РјРё С‚РѕС‡РєРё.</returns>
         public static Vector3 GetRandomDir()
         {
             return new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;

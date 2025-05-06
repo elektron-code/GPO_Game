@@ -2,54 +2,54 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Описывает логику смены анимаций врага.
+/// РћРїРёСЃС‹РІР°РµС‚ Р»РѕРіРёРєСѓ СЃРјРµРЅС‹ Р°РЅРёРјР°С†РёР№ РІСЂР°РіР°.
 /// </summary>
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class EnemyVisual : MonoBehaviour
 {
     /// <summary>
-    /// Объект ИИ врага.
+    /// РћР±СЉРµРєС‚ РР РІСЂР°РіР°.
     /// </summary>
     [SerializeField] private EnemyAI _enemyAI;
 
     /// <summary>
-    /// Объект сущности врага.
+    /// РћР±СЉРµРєС‚ СЃСѓС‰РЅРѕСЃС‚Рё РІСЂР°РіР°.
     /// </summary>
     [SerializeField] private EnemyEntity _enemyEntity;
 
     /// <summary>
-    /// Аниматор.
+    /// РђРЅРёРјР°С‚РѕСЂ.
     /// </summary>
     private Animator _animator;
 
     /// <summary>
-    /// Флаг для анимации "IsRunning".
+    /// Р¤Р»Р°Рі РґР»СЏ Р°РЅРёРјР°С†РёРё "IsRunning".
     /// </summary>
     private const string _isRunning = "IsRunning";
 
     /// <summary>
-    /// Флаг для анимации "ChasingSpeedMultiplier".
+    /// Р¤Р»Р°Рі РґР»СЏ Р°РЅРёРјР°С†РёРё "ChasingSpeedMultiplier".
     /// </summary>
     private const string _chasingSpeedMultiplier = "ChasingSpeedMultiplier";
 
     /// <summary>
-    /// Флаг для анимации "Attack".
+    /// Р¤Р»Р°Рі РґР»СЏ Р°РЅРёРјР°С†РёРё "Attack".
     /// </summary>
     private const string _attack = "Attack";
 
     /// <summary>
-    /// Флаг для анимации "TakeHit".
+    /// Р¤Р»Р°Рі РґР»СЏ Р°РЅРёРјР°С†РёРё "TakeHit".
     /// </summary>
     private const string _takeHit = "TakeHit";
 
     /// <summary>
-    /// Флаг для анимации "IsDie".
+    /// Р¤Р»Р°Рі РґР»СЏ Р°РЅРёРјР°С†РёРё "IsDie".
     /// </summary>
     private const string _isDie = "IsDie";
 
     /// <summary>
-    /// Объект SptiteRenderer.
+    /// РћР±СЉРµРєС‚ SptiteRenderer.
     /// </summary>
     SpriteRenderer _spriteRenderer;
 
@@ -66,7 +66,7 @@ public class EnemyVisual : MonoBehaviour
     }
 
     /// <summary>
-    /// Активирует анимацию смерти врага.
+    /// РђРєС‚РёРІРёСЂСѓРµС‚ Р°РЅРёРјР°С†РёСЋ СЃРјРµСЂС‚Рё РІСЂР°РіР°.
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
@@ -77,18 +77,18 @@ public class EnemyVisual : MonoBehaviour
     }
 
     /// <summary>
-    /// Активирует анмиацию получения урона врагом.
+    /// РђРєС‚РёРІРёСЂСѓРµС‚ Р°РЅРјРёР°С†РёСЋ РїРѕР»СѓС‡РµРЅРёСЏ СѓСЂРѕРЅР° РІСЂР°РіРѕРј.
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
     private void OnTakeHit(object sender, EventArgs e)
     {
         _animator.SetTrigger(_takeHit);
-        Debug.Log("Враг получил урон");
+        Debug.Log("Р’СЂР°Рі РїРѕР»СѓС‡РёР» СѓСЂРѕРЅ");
     }
 
     /// <summary>
-    /// Отписывается от события нанесения урона врагом.
+    /// РћС‚РїРёСЃС‹РІР°РµС‚СЃСЏ РѕС‚ СЃРѕР±С‹С‚РёСЏ РЅР°РЅРµСЃРµРЅРёСЏ СѓСЂРѕРЅР° РІСЂР°РіРѕРј.
     /// </summary>
     private void OnDestroy()
     {
@@ -102,7 +102,7 @@ public class EnemyVisual : MonoBehaviour
     }
 
     /// <summary>
-    /// Активирует анимацию атаки врага.
+    /// РђРєС‚РёРІРёСЂСѓРµС‚ Р°РЅРёРјР°С†РёСЋ Р°С‚Р°РєРё РІСЂР°РіР°.
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
@@ -112,7 +112,7 @@ public class EnemyVisual : MonoBehaviour
     }
 
     /// <summary>
-    /// Вызываает отключение PolygonCollider.
+    /// Р’С‹Р·С‹РІР°Р°РµС‚ РѕС‚РєР»СЋС‡РµРЅРёРµ PolygonCollider.
     /// </summary>
     public void TriggerAttackAnimationTurnOff()
     {
@@ -120,7 +120,7 @@ public class EnemyVisual : MonoBehaviour
     }
 
     /// <summary>
-    /// Вызываеи включение PolygonCollider.
+    /// Р’С‹Р·С‹РІР°РµРё РІРєР»СЋС‡РµРЅРёРµ PolygonCollider.
     /// </summary>
     public void TriggerAttackAnimationTurnOn()
     {

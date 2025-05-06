@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Описывает сущность врага.
+/// РћРїРёСЃС‹РІР°РµС‚ СЃСѓС‰РЅРѕСЃС‚СЊ РІСЂР°РіР°.
 /// </summary>
 [RequireComponent (typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -11,12 +11,12 @@ using UnityEngine;
 public class EnemyEntity : MonoBehaviour
 {
     /// <summary>
-    /// Объект scriptable object.
+    /// РћР±СЉРµРєС‚ scriptable object.
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
 
     /// <summary>
-    /// Текущее здоровье врага.
+    /// РўРµРєСѓС‰РµРµ Р·РґРѕСЂРѕРІСЊРµ РІСЂР°РіР°.
     /// </summary>
     [SerializeField] private int _currentHealth;
 
@@ -26,7 +26,7 @@ public class EnemyEntity : MonoBehaviour
     private PolygonCollider2D _polygonCollider2D;
 
     /// <summary>
-    /// Событие получения урона врагом.
+    /// РЎРѕР±С‹С‚РёРµ РїРѕР»СѓС‡РµРЅРёСЏ СѓСЂРѕРЅР° РІСЂР°РіРѕРј.
     /// </summary>
     public event EventHandler OnTakeHit;
 
@@ -41,7 +41,7 @@ public class EnemyEntity : MonoBehaviour
     }
 
     /// <summary>
-    /// Отслеживает аттаку врага.
+    /// РћС‚СЃР»РµР¶РёРІР°РµС‚ Р°С‚С‚Р°РєСѓ РІСЂР°РіР°.
     /// </summary>
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
@@ -50,7 +50,7 @@ public class EnemyEntity : MonoBehaviour
     }
 
     /// <summary>
-    /// Отслеживает получение урона врагом.
+    /// РћС‚СЃР»РµР¶РёРІР°РµС‚ РїРѕР»СѓС‡РµРЅРёРµ СѓСЂРѕРЅР° РІСЂР°РіРѕРј.
     /// </summary>
     /// <param name="damage"></param>
     public void TakeDamage(int damage)
@@ -61,7 +61,7 @@ public class EnemyEntity : MonoBehaviour
     }
 
     /// <summary>
-    /// Отслеживает момент смерти врага.
+    /// РћС‚СЃР»РµР¶РёРІР°РµС‚ РјРѕРјРµРЅС‚ СЃРјРµСЂС‚Рё РІСЂР°РіР°.
     /// </summary>
     private void DetectDeath()
     {
@@ -72,7 +72,7 @@ public class EnemyEntity : MonoBehaviour
     }
 
     /// <summary>
-    /// Выключает PolygonCollider.
+    /// Р’С‹РєР»СЋС‡Р°РµС‚ PolygonCollider.
     /// </summary>
     public void PolygonColliderTurnOff()
     {
@@ -80,7 +80,7 @@ public class EnemyEntity : MonoBehaviour
     }
 
     /// <summary>
-    /// Включает PolygonCollider.
+    /// Р’РєР»СЋС‡Р°РµС‚ PolygonCollider.
     /// </summary>
     public void PolygonColliderTurnOn()
     {
