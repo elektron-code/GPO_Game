@@ -416,8 +416,8 @@ GameObject:
   m_Component:
   - component: {fileID: 800208359}
   - component: {fileID: 800208358}
-  - component: {fileID: 800208361}
   - component: {fileID: 800208360}
+  - component: {fileID: 800208361}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -525,7 +525,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1006,8 +1006,7 @@ MonoBehaviour:
   hungerTimer: 0
   isInvincible: 0
   healthBar: {fileID: 1867621955}
-  HungerBar: {fileID: 1298996968}
-  hungerBar: {fileID: 0}
+  hungerBar: {fileID: 1298996968}
 --- !u!61 &1127709299
 BoxCollider2D:
   m_ObjectHideFlags: 0

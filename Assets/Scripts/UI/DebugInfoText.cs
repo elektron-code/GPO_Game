@@ -10,7 +10,7 @@ public class DebugInfoText : MonoBehaviour
     public PlayerHungerSystem HungerSystem;
     public Text debugText;
 
-    void Update()
+    private void Update()
     {
         debugText.text = "Invisibility: " + HealthSystem.IsInvincible.ToString() +
             "\nInvisibilityCooldown: " + HealthSystem.InvincibleTimer.ToString("0.00") +

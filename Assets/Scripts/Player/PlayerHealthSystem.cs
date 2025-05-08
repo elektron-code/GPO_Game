@@ -15,6 +15,56 @@ public class PlayerHealthSystem : MonoBehaviour
 
     public HealthBar HealthBar;
 
+    private void Start()
+    {
+        CurrentHealth = _maxHealth;
+        HealthBar.SetMaxHealth(_maxHealth);
+    }
+
+    private void FixedUpdate()
+    {
+        CooldownDamage();
+    }
+
+    private void Update()
+    {
+        // Получение 20 ед. урона на пробел
+        if (Input.GetKeyDown(KeyCode.Space) && !IsInvincible)
+        {
+            TakeDamage(20);
+        }
+        // Восстановление фулл хп на R
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            CurrentHealth = _maxHealth;
+            HealthBar.UpdateHealth(CurrentHealth);
+        }
+    }
+
+    /// <summary>
+    /// Откат неуязвимости.
+    /// </summary>
+    private void CooldownDamage()
+    {
+        if (IsInvincible)
+        {
+            InvincibleTimer -= Time.deltaTime;
+
+            if (InvincibleTimer <= 0)
+            {
+                IsInvincible = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Функция, вызываемая при смерти.
+    /// </summary>
+    private void Die()
+    {
+        Debug.Log("Player died!");
+    }
+
     /// <summary>
     /// Возвращает и задает текущее здоровье.
     /// </summary>
@@ -30,32 +80,6 @@ public class PlayerHealthSystem : MonoBehaviour
             {
                 _currentHealth = value;
             }
-        }
-    }
-
-    public void Start()
-    {
-        CurrentHealth = _maxHealth;
-        HealthBar.SetMaxHealth(_maxHealth);
-    }
-
-    public void FixedUpdate()
-    {
-        CooldownDamage();
-    }
-
-    public void Update()
-    {
-        // Получение 20 ед. урона на пробел
-        if (Input.GetKeyDown(KeyCode.Space) && !IsInvincible)
-        {
-            TakeDamage(20);
-        }
-        // Восстановление фулл хп на R
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            CurrentHealth = _maxHealth;
-            HealthBar.UpdateHealth(CurrentHealth);
         }
     }
 
@@ -75,28 +99,5 @@ public class PlayerHealthSystem : MonoBehaviour
 
         IsInvincible = true;
         InvincibleTimer = _invincibleCooldown;
-    }
-
-    /// <summary>
-    /// Откат неуязвимости.
-    /// </summary>
-    private void CooldownDamage()
-    {
-        if (IsInvincible)
-        {
-            InvincibleTimer -= Time.deltaTime;
-
-            if (InvincibleTimer <= 0)
-            {
-                IsInvincible = false;
-            }
-        }
-    }
-    /// <summary>
-    /// Функция, вызываемая при смерти.
-    /// </summary>
-    public void Die()
-    {
-        Debug.Log("Player died!");
     }
 }

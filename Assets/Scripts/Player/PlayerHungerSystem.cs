@@ -1,5 +1,4 @@
-﻿using System.Xml.Serialization;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Система голода игрока.
@@ -10,12 +9,17 @@ public class PlayerHungerSystem : MonoBehaviour
     [SerializeField] private int _currentHunger;
 
     [SerializeField] private float _hungerCooldown = 10f;
-    public float HungerTimer = 0f;
 
     private const int _starvationDamage = 5;
 
+    public float HungerTimer = 0f;
+    
     public HungerBar HungerBar;
     public PlayerHealthSystem PlayerHealthSystem;
+
+    /// <summary>
+    /// Текущий голод
+    /// </summary>
     public int CurrentHunger
     {
         get
@@ -31,19 +35,19 @@ public class PlayerHungerSystem : MonoBehaviour
         }
     }
 
-    public void Start()
+    private void Start()
     {
         _currentHunger = _maxHunger;
         HungerBar.SetMaxHunger(_maxHunger);
         HungerTimer = _hungerCooldown;
     }
 
-    public void FixedUpdate()
+    private void FixedUpdate()
     {
         HungerCountdown();
     }
 
-    public void Update()
+    private void Update()
     {
         // Отнятие 20 голода на T
         if (Input.GetKeyDown(KeyCode.T))
