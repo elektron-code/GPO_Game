@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Расположение меча относительно игрока.
     /// </summary>
-    public Vector3 swordOffset = new Vector3(0.5f, 0.5f, 0f);
+    public Vector3 swordOffset = new Vector3(-0.5f, 0f, 0f);
 
     /// <summary>
     /// Направление движения.
