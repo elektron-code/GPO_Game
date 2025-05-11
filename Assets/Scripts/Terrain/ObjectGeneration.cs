@@ -7,7 +7,7 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public class ObjectGeneration
 {
-    private Sprite mySprite;
+    private Sprite rockSprite;
     private BiomeGeneratorTilemap biomeGenerator;
     private Tilemap terrainTilemap;
     private int width, height;
@@ -46,7 +46,7 @@ public class ObjectGeneration
         this.waterTile = biomeGenerator.waterTile;
 
         // Инициализация списков спрайтов 
-        this.mySprite = biomeGenerator.mySprite;
+        this.rockSprite = biomeGenerator.rockSprite;
         this.treeSprites = biomeGenerator.treeSprites;
         this.berrySprites = biomeGenerator.berrySprites;
         this.grassSprites = biomeGenerator.grassSprites;
@@ -117,7 +117,7 @@ public class ObjectGeneration
         else
         {
             // 5% шанс, что ничего не появится
-            Debug.Log("Nothing forest.");
+            //TODO
         }
     }
 
@@ -148,7 +148,7 @@ public class ObjectGeneration
         else
         {
             // 5% шанс, что ничего не появится
-            Debug.Log("Nothing swamp.");
+            //TODO
         }
     }
 
@@ -166,7 +166,7 @@ public class ObjectGeneration
         }
         else if (randomNum < 30) // 20% шанс появления камней
         {
-            GenerateObject(mySprite, objectPosition, true); // Можно использовать префаб камня
+            GenerateObject(rockSprite, objectPosition, true); // Можно использовать префаб камня
         }
         else if (randomNum < 95) // 65% шанс появления травы
         {
@@ -175,7 +175,7 @@ public class ObjectGeneration
         else
         {
             // 5% шанс, что ничего не появится
-            Debug.Log("Nothing steppe.");
+            //TODO
         }
     }
 

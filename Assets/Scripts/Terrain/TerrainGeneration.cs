@@ -17,7 +17,8 @@ public class TerrainGeneration
     private TileBase rockTile;
     private TileBase desertTile;
     private TileBase jungleTile;
-
+    
+    
     public TerrainGeneration(BiomeGeneratorTilemap biomeGenerator, MapGeneration mapGen)
     {
         this.biomeGenerator = biomeGenerator;
@@ -36,25 +37,60 @@ public class TerrainGeneration
         desertTile = biomeGenerator.desertTile;
         jungleTile = biomeGenerator.jungleTile;
     }
-
+    public Tilemap getTerrainTilemap()
+    {
+        return this.terrainTilemap;
+    }
     /// <summary>
     /// Генерирует ландшафт на основе карт высоты, температуры и влажности.
     /// </summary>
     public void GenerateTerrain()
     {
-        for (int x = 0; x < width; x++)
+        for (int x = -20; x < width+20; x++)
         {
-            for (int y = 0; y < height; y++)
+            for (int y = -20; y < height+20; y++)
             {
-                float heightValue = mapGen.heightMap[x, y];
-                float temperatureValue = mapGen.temperatureMap[x, y];
-                float moistureValue = mapGen.moistureMap[x, y];
-                int regionIndex = mapGen.regionMap[x, y];
+                // Проверка, является ли клетка граничной
 
-                TileBase tile = GetTileForRegion(regionIndex, x, y, heightValue, temperatureValue, moistureValue);
-                terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
+                if (IsBorderCell(x, y))
+                {
+                    float heightValue = mapGen.heightMap[50-x%50, 50-y%50];
+                    TileBase tile = GetBorderTile(x,y, heightValue);
+                    terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
+                }
+                else
+                {
+                    float heightValue = mapGen.heightMap[x, y];
+                    float temperatureValue = mapGen.temperatureMap[x, y];
+                    float moistureValue = mapGen.moistureMap[x, y];
+                    int regionIndex = mapGen.regionMap[x, y];
+                    TileBase tile = GetTileForRegion(regionIndex, x, y, heightValue, temperatureValue, moistureValue);
+                    terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
+                }
+     
+                
             }
         }
+    }
+
+    /// <summary>
+    /// Проверяет, является ли клетка граничной.
+    /// </summary>
+    private bool IsBorderCell(int x, int y)
+    {
+        return x < 0 || x >= width || y < 0 || y >= height;
+    }
+
+    /// <summary>
+    /// Возвращает тайл для граничной клетки.
+    /// </summary>
+    private TileBase GetBorderTile(int x, int y, float heightValue)
+    {
+        if (x < -10 || x >= width + 10 || y < -10 || y >= height + 10) return waterTile;
+
+        if (heightValue < 0.25f) return waterTile; // Океан или море
+        else  return sandTile; // Берег
+ 
     }
 
     /// <summary>

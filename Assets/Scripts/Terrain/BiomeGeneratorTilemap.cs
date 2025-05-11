@@ -8,7 +8,7 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public class BiomeGeneratorTilemap : MonoBehaviour
 {
-    public Sprite mySprite;
+    public Sprite rockSprite;
     public List<Sprite> treeSprites;
     public List<Sprite> berrySprites;
     public List<Sprite> grassSprites;
@@ -24,6 +24,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public TileBase desertTile;   // Тайл для пустыни
     public TileBase jungleTile;   // Тайл для джунглей
     public TileBase testTitle;   // Тайл для джунглей
+    [Header("Текстура")]
+    public Texture2D mapTexture;
+    public Sprite spriteRenderer;
 
     [Header("Параметры генерации")]
     public int width = 100;       // Ширина карты
@@ -42,6 +45,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
     private ObjectGeneration ObjectGen;
+    private test testMap;
 
     void Start()
     {
@@ -51,7 +55,8 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         
         terrainGen = new TerrainGeneration(this, mapGen);
         terrainGen.GenerateTerrain();
-        
+
+        terrainTilemap = terrainGen.getTerrainTilemap();
         heightMap = mapGen.heightMap;
 
         riverGen = new RiverGeneration(this, waterTile); 
@@ -59,6 +64,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
 
         ObjectGen = new ObjectGeneration(this);
         ObjectGen.MapGeneration();
+
+        testMap = new test(this);
+        testMap.GenerateMap();
     }
 
     /// <summary>
