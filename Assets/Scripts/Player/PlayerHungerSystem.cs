@@ -18,7 +18,7 @@ public class PlayerHungerSystem : MonoBehaviour
     public PlayerHealthSystem PlayerHealthSystem;
 
     /// <summary>
-    /// Текущий голод
+    /// Текущий голод.
     /// </summary>
     public int CurrentHunger
     {

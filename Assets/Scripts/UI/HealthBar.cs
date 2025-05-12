@@ -15,7 +15,7 @@ public class HealthBar : MonoBehaviour
     }
 
     /// <summary>
-    /// Фиксирование здоровья
+    /// Фиксирование здоровья.
     /// </summary>
     /// <param name="health"></param>
     public void SetMaxHealth(int health)
@@ -25,7 +25,7 @@ public class HealthBar : MonoBehaviour
     }
 
     /// <summary>
-    /// Обновление здоровья
+    /// Обновление здоровья.
     /// </summary>
     /// <param name="health"></param>
     public void UpdateHealth(int health)

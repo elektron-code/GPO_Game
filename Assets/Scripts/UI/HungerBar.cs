@@ -15,7 +15,7 @@ public class HungerBar : MonoBehaviour
     }
 
     /// <summary>
-    /// Фиксирование голода
+    /// Фиксирование голода.
     /// </summary>
     /// <param name="hunger"></param>
     public void SetMaxHunger(int hunger)
@@ -25,7 +25,7 @@ public class HungerBar : MonoBehaviour
     }
 
     /// <summary>
-    /// Обновление голода
+    /// Обновление голода.
     /// </summary>
     /// <param name="hunger"></param>
     public void UpdateHunger(int hunger)

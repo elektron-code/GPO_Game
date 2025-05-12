@@ -15,6 +15,24 @@ public class PlayerHealthSystem : MonoBehaviour
 
     public HealthBar HealthBar;
 
+    /// <summary>
+    /// Возвращает и задает текущее здоровье.
+    /// </summary>
+    public int CurrentHealth
+    {
+        get
+        {
+            return _currentHealth;
+        }
+        private set
+        {
+            if (_currentHealth != value)
+            {
+                _currentHealth = value;
+            }
+        }
+    }
+
     private void Start()
     {
         CurrentHealth = _maxHealth;
@@ -63,24 +81,6 @@ public class PlayerHealthSystem : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player died!");
-    }
-
-    /// <summary>
-    /// Возвращает и задает текущее здоровье.
-    /// </summary>
-    public int CurrentHealth
-    {
-        get
-        {
-            return _currentHealth;
-        }
-        private set
-        {
-            if (_currentHealth != value)
-            {
-                _currentHealth = value;
-            }
-        }
     }
 
     /// <summary>
