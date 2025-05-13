@@ -1,0 +1,29 @@
+[
+  {
+    "id": "0001",
+    "name": "Древесина",
+    "description": "Срубленная часть дерева",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 0
+  },
+  {
+    "id": "0002",
+    "name": "Руда",
+    "description": "Отколотый кусок руды",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Ore",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 2
+  },
+  {
+    "id": "0003",
+    "name": "Камень",
+    "description": "Отколотый кусок камня",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Stone",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 1
+  }
+]
