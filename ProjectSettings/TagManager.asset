@@ -8,6 +8,8 @@ TagManager:
   - Menu
   - MenuTab
   - MenuPage
+  - BaseSlot
+  - IngredientSlot
   layers:
   - Default
   - TransparentFX
