@@ -1,9 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BaseSlotCraftController : RBContextMenuController, IPointerEnterHandler
+public class CraftSlotController : RBContextMenuController, IPointerEnterHandler
 {
-    //private status
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -11,6 +10,4 @@ public class BaseSlotCraftController : RBContextMenuController, IPointerEnterHan
         /// только соответствующие айтему (только база или ингредиенты)
         return;
     }
-
-
 }

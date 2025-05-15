@@ -7,7 +7,6 @@ using UnityEngine.EventSystems;
 public class RBContextMenuController : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject _contextMenuPanel;
-    private GameObject _currentItem;
 
     /// <summary>
     /// Добавляет меню как дочерний объект.
@@ -29,6 +28,11 @@ public class RBContextMenuController : MonoBehaviour, IPointerClickHandler, IPoi
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
+    {
+        CloseMenu();
+    }
+
+    public void CloseMenu()
     {
         _contextMenuPanel.SetActive(false);
     }
