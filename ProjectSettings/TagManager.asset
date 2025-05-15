@@ -4,7 +4,11 @@
 TagManager:
   serializedVersion: 3
   tags:
+<<<<<<< HEAD
   - Item
+=======
+  - Enemy
+>>>>>>> develop
   layers:
   - Default
   - TransparentFX
