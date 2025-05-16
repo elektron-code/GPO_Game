@@ -13,7 +13,9 @@ public class ItemController : MonoBehaviour
 
     private Dictionary<string, Item> _itemCache = new Dictionary<string, Item>();
 
-    void Awake()
+    public int Counter { get; set; }
+
+    private void Awake()
     {
         if (_instance != null && _instance != this)
         {
@@ -26,8 +28,8 @@ public class ItemController : MonoBehaviour
         }
 
         LoadItemsFromJson();
+    
     }
-
     private void LoadItemsFromJson()
     {
         TextAsset[] itemFiles = Resources.LoadAll<TextAsset>("Data/Items"); // Папка Resources/Data/Items
@@ -44,6 +46,7 @@ public class ItemController : MonoBehaviour
                 else
                 {
                     _itemData.Add(id, item);
+                    Counter++; 
                 }
             }
         }

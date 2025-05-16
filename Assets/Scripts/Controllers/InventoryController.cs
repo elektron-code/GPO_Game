@@ -34,7 +34,6 @@ public class InventoryController : MonoBehaviour
     /// </summary>
     public int InventorySize; 
 
-
     void Start()
     {
         Inventory = new Inventory(InventorySize);
@@ -114,6 +113,19 @@ public class InventoryController : MonoBehaviour
     public bool RemoveItemFromInventorySlot(int slotId)
     {
         bool result = Inventory.RemoveItemAtSlot(slotId);
+        UpdateInventoryUI();
+        return result;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemId"></param>
+    /// <param name="amount"></param>
+    /// <returns></returns>
+    public bool RemoveItem(string itemId, int amount)
+    {
+        bool result = Inventory.RemoveItem(itemId, amount);
         UpdateInventoryUI();
         return result;
     }
