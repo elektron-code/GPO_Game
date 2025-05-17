@@ -1,21 +1,23 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// Контроллер контекстного меню.
+/// РљРѕРЅС‚СЂРѕР»Р»РµСЂ РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ.
 /// </summary>
-public class RBContextMenuController : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
+public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 {
-    [SerializeField] private GameObject _contextMenuPanel;
+    [SerializeField] private GameObject _contextMenuPanel; // ItemsContextMenu
+    //[SerializeField] public GameObject clickedSlot;
 
     /// <summary>
-    /// Добавляет меню как дочерний объект.
+    /// Р”РѕР±Р°РІР»СЏРµС‚ РјРµРЅСЋ РєР°Рє РґРѕС‡РµСЂРЅРёР№ РѕР±СЉРµРєС‚.
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Right)
         {
+            //clickedSlot = eventData.pointerCurrentRaycast.gameObject;
             _contextMenuPanel.transform.position = eventData.position;
             _contextMenuPanel.SetActive(true);
             transform.SetAsLastSibling();
@@ -24,7 +26,7 @@ public class RBContextMenuController : MonoBehaviour, IPointerClickHandler, IPoi
     }
 
     /// <summary>
-    /// Убирает контекстное меню при покидании курсором мыши области предмета.
+    /// РЈР±РёСЂР°РµС‚ РєРѕРЅС‚РµРєСЃС‚РЅРѕРµ РјРµРЅСЋ РїСЂРё РїРѕРєРёРґР°РЅРёРё РєСѓСЂСЃРѕСЂРѕРј РјС‹С€Рё РѕР±Р»Р°СЃС‚Рё РїСЂРµРґРјРµС‚Р°.
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
