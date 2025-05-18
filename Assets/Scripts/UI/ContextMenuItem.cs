@@ -4,7 +4,8 @@ using UnityEngine.EventSystems;
 public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private string _itemStatus;           // Например Water / Wood / etc.
-    [SerializeField] private GameObject _contextMenuPanel; // ItemsContextMenu
+    [SerializeField] public IngredientType itemType;       // Сделать на более защищенное потом
+    [SerializeField] public GameObject contextMenuPanel;   // ItemsContextMenu
 
     public PotionCraftController potionCraftController;
     public ContextMenuController contextMenu;
@@ -14,9 +15,9 @@ public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
         if (eventData.button == PointerEventData.InputButton.Left)
         {
             Debug.Log("Родительский объект к контекстному меню: " 
-                + _contextMenuPanel.transform.parent.name);
+                + contextMenuPanel.transform.parent.name);
 
-            switch (_contextMenuPanel.transform.parent.name)
+            switch (contextMenuPanel.transform.parent.name)
             {
                 case "BaseSlot":
                     potionCraftController.SetBaseIngredient(GetItemStatus());
@@ -29,8 +30,10 @@ public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
                     break;
             }
 
-            _contextMenuPanel.transform.parent.gameObject.SetActive(true); // TODO: здесь заменять потом по спрайту
-                                                                           // выбранного ингредиента
+
+            Transform ingredientSlot = contextMenuPanel.transform.parent;
+            ingredientSlot.GetComponent<CraftSlotController>()?.SetImageActive(true);
+
             potionCraftController.AllIngredientsCheck();
             contextMenu.CloseMenu();
         }

@@ -7,7 +7,6 @@ using UnityEngine.EventSystems;
 public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject _contextMenuPanel; // ItemsContextMenu
-    //[SerializeField] public GameObject clickedSlot;
 
     /// <summary>
     /// Добавляет меню как дочерний объект.
@@ -17,7 +16,6 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
     {
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            //clickedSlot = eventData.pointerCurrentRaycast.gameObject;
             _contextMenuPanel.transform.position = eventData.position;
             _contextMenuPanel.SetActive(true);
             transform.SetAsLastSibling();
@@ -33,7 +31,10 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
     {
         CloseMenu();
     }
-
+    
+    /// <summary>
+    /// Закрывает контекстное меню.
+    /// </summary>
     public void CloseMenu()
     {
         _contextMenuPanel.SetActive(false);

@@ -18,11 +18,11 @@ public class PotionStat : MonoBehaviour
     public void UpdateStatText()
     {
         TMP_Text tmpText = GetComponentInChildren<TMP_Text>();
-        tmpText.text = $"Potion name: {_potionName}\n" +
+        tmpText.text = $"Potion name: {_potionName}\n" +  // TODO брать потом из таблицы мб 
             $"Potion type: {_potionType}\n" +
             $"Status: {_status}\n" +
             $"Additional status {_statusAdditional} \n" +
-            $"Is potion showed: {_isPotionShowed} \n";
+            $"Is potion showed: {_isPotionShowed} \n"; // TODO сделать обновление
     }
 
     public void SetStats(string potionName, string status, string statusAdd, string potionType, bool PotionShow)

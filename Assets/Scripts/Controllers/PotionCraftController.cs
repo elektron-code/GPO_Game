@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PotionCraftController : MonoBehaviour
 {
-    [SerializeField] private string _baseIngredient { set; get; } = "";
+    [SerializeField] private string _baseIngredient = "";
     [SerializeField] private string _firstIngredient = ""; // поместить по слотам?
     [SerializeField] private string _secondIngredient = "";
 
@@ -12,9 +12,8 @@ public class PotionCraftController : MonoBehaviour
     // Лист для тестов статусов (!!временно, потом сделать через код) 
     // Данный список предполагает инициализацию статусов, которые будут присвоены объектам Item[n]
     // Должны быть ингредиенты (вода, масло, трава, мох), но сделал напрямую передачу в получаемое зелье
-    public List<string> contextMenuItemStatusList = new() { "Зелье", "Намазка", "Heal 25 hp", "Heal 50 hp", "Take 20 damage" }; 
+    public List<string> contextMenuItemStatusList = new() { "Вода", "Масло", "Трава", "Мох", "Цветы" };  // TODO исправить что в эдиторе не ставятся в списке
 
-    public CraftSlotController[] CraftSlot;
     public GameObject PotionSlot;
     public PotionStat PotionStat;
 
