@@ -129,4 +129,9 @@ public class InventoryController : MonoBehaviour
         UpdateInventoryUI();
         return result;
     }
+
+    public bool HasEnoughItems(string itemId, int amount)
+    {
+        return Inventory.HasEnoughItems(itemId, amount);
+    }
 }

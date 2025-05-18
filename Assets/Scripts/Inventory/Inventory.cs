@@ -267,4 +267,20 @@ public class Inventory
 
         return _slots[slotIndex].Amount;
     }
+
+    public bool HasEnoughItems(string itemId, int amount)
+    {
+        if (string.IsNullOrEmpty(itemId)) return false;
+
+        int totalAmount = 0;
+        for (int i = 0; i < _inventorySize; i++)
+        {
+            if (_slots[i].ItemId == itemId)
+            {
+                totalAmount += _slots[i].Amount;
+            }
+        }
+
+        return totalAmount >= amount;
+    }
 }

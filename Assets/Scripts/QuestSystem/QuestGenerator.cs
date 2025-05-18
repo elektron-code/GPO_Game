@@ -4,34 +4,48 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
+/// <summary>
+/// Генератор квестов.
+/// </summary>
 public class QuestGenerator : MonoBehaviour
 {
+    /// <summary>
+    /// Счетчик.
+    /// </summary>
     private int _counter;
 
+    /// <summary>
+    /// Случайное значение.
+    /// </summary>
     private int _randomValue;
 
+    /// <summary>
+    /// id предмета.
+    /// </summary>
     private string _id;
 
+    /// <summary>
+    /// Квест.
+    /// </summary>
     private Quest _quest;
 
+    /// <summary>
+    /// Возвращает и задает квест.
+    /// </summary>
     public Quest Quest
     {
         get { return _quest; }
         set { _quest = value; }
     }
 
-    //������ ������ ������ �� ����� ����������
-   /// <summary>
-   /// public GameObject questUIPrefab;
-   /// </summary>
-   // public Transform questBoard;
-
-    // ������� �������� ������� (������ ��� ���� Collect)
+    /// <summary>
+    /// Шаблоны описания для квеста.
+    /// </summary>
     public List<string> collectQuestTemplates = new List<string>()
     {
-        "��� ����� [����������] [������]. �� ��� �� �� ������?",
-        "� ��� [����������] [������]. ��� ����� ��� ����.",
-        "��� ������ ����� [����������] [������]. ��������� ��� ����� �������!"
+        "Мне нужно [количество] [объект]. Не мог бы ты помочь?",
+        "Я ищу [количество] [объект]. Мне нужно для дома.",
+        "Мне срочно нужно [количество] [объект]. Доставить как можно быстрее!"
     };
 
     
@@ -40,6 +54,10 @@ public class QuestGenerator : MonoBehaviour
         _counter = ItemController.Instance.Counter;
     }
 
+    /// <summary>
+    /// Создает объект квеста.
+    /// </summary>
+    /// <returns>Объект квеста.</returns>
     public Quest GenerateQuest()
     {
         Quest newQuest = ScriptableObject.CreateInstance<Quest>();
@@ -60,6 +78,10 @@ public class QuestGenerator : MonoBehaviour
         return newQuest;
     }
 
+    /// <summary>
+    /// Выбирает случайно предмет для квеста.
+    /// </summary>
+    /// <returns>Объект item.</returns>
     private Item GetRandomItem()
     {
         _randomValue = UnityEngine.Random.Range(1, 5);
@@ -71,12 +93,24 @@ public class QuestGenerator : MonoBehaviour
         return item;
     }
 
+    /// <summary>
+    /// Выбирает случайное количество предметов, которые надо принести для
+    /// квеста.
+    /// </summary>
+    /// <returns></returns>
     private int GetRandomAmount()
     {
         int randomAmount = UnityEngine.Random.Range(2, 6);
         return randomAmount;
     }
 
+    /// <summary>
+    /// Выбирает описание для квеста.
+    /// </summary>
+    /// <param name="questType">Тип квеста.</param>
+    /// <param name="item">Предмет квеста.</param>
+    /// <param name="amount">Количество предметов для квеста.</param>
+    /// <returns></returns>
     private string GetDescription(QuestType questType, Item item, int amount)
     {
         string description = "";
@@ -86,22 +120,21 @@ public class QuestGenerator : MonoBehaviour
             string template = collectQuestTemplates[UnityEngine.Random.
             Range(0, collectQuestTemplates.Count)];
 
-            description = template.Replace("[����������]", amount.
-                ToString()).Replace("[������]", item.Name);
+            description = template.Replace("[количество]", amount.
+                ToString()).Replace("[объект]", item.Name);
         }
 
         return description;
     }
 
+    /*
     public void SpawnQuest()
     {
         Debug.Log("SpawnQuest() called");
         Quest = GenerateQuest();
-        //GameObject questUI = Instantiate(questUIPrefab, questBoard);
-        //QuestUI questUIComponent = questUI.GetComponent<QuestUI>();
 
         Debug.Log(Quest.questDescription + "\n" + Quest.questType + "\n" +
             Quest.questAmount +"\n");
-    }
+    } */
 }
 
