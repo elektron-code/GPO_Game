@@ -47,18 +47,13 @@ public class QuestsBoardInteraction : MonoBehaviour
             if (inventoryController.HasEnoughItems(_quest.questObject.ID, 
                 _quest.questAmount))
             {
-                if (inventoryController.RemoveItem(_quest.questObject.ID,
-                _quest.questAmount))
-                {
-                    _isQuestAccepted = false;
+                inventoryController.RemoveItem(_quest.questObject.ID,
+                _quest.questAmount);
 
-                    Debug.Log("Квест сдан!");
-                }
+                _isQuestAccepted = false;
 
-                else
-                {
-                    Debug.LogError("Ошибка при удалении ресурсов!");
-                }
+                Debug.Log("Квест сдан!");
+
             }
             else
             {
