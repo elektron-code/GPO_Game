@@ -6,120 +6,126 @@ using UnityEngine.Tilemaps;
 
 public class MapGlobal
 {
-    private Tilemap tilemap; // ������ �� Tilemap
-    private int mapWidth = 2048; // ������ �������� ����� (��������� �� 2048)
-    private int mapHeight = 2048; // ������ �������� ����� (��������� �� 2048)
-    private Texture2D mapTexture; // �������� �����
-    private SpriteRenderer spriteRenderer; // ��������� SpriteRenderer ��� ����������� �������
+    // Ссылка на Tilemap — карта из тайлов (поля, воды и т.д.)
+    private Tilemap tilemap;
 
+    // Размеры финальной текстуры карты
+    private int mapWidth = 2048;
+    private int mapHeight = 2048;
+
+    // Текстура, которая будет содержать изображение всей карты
+    private Texture2D mapTexture;
+
+    // SpriteRenderer для отображения итоговой карты как спрайта
+    private SpriteRenderer spriteRenderer;
+
+    // Конструктор класса, принимает генератор биомов для получения данных
     public MapGlobal(BiomeGeneratorTilemap biomeGenerator)
     {
-        this.tilemap = biomeGenerator.terrainTilemap;
-        this.mapWidth = biomeGenerator.width * 4; // ����������� ���������� � 4 ����
-        this.mapHeight = biomeGenerator.height * 4; // ����������� ���������� � 4 ����
+        this.tilemap = biomeGenerator.terrainTilemap; // Получаем ссылку на Tilemap
+        this.mapWidth = biomeGenerator.width * 4;     // Увеличиваем ширину в 4 раза
+        this.mapHeight = biomeGenerator.height * 4;   // Увеличиваем высоту в 4 раза
 
-        // �������� ������ �� ��������� SpriteRenderer
-        this.spriteRenderer = biomeGenerator.GetComponent<SpriteRenderer>();
+        // Получаем SpriteRenderer у объекта, чтобы потом отобразить карту
+        this.spriteRenderer = biomeGenerator.spriteRenderer;
         if (this.spriteRenderer == null)
         {
-            Debug.LogError("��������� SpriteRenderer �� ������!");
+            Debug.LogError("У объекта отсутствует SpriteRenderer!");
         }
     }
 
+    // Основной метод для генерации текстуры карты
     public void GenerateMap()
     {
-        // �������� ������� Tilemap
+        // Получаем границы Tilemap
         BoundsInt bounds = tilemap.cellBounds;
 
-        // ������ ����� �������� � ����������� �����������
+        // Создаём новую текстуру нужного размера
         mapTexture = new Texture2D(mapWidth, mapHeight, TextureFormat.RGBA32, false);
-        mapTexture.filterMode = FilterMode.Point; // ��������� ������������ ��� ��������
+        mapTexture.filterMode = FilterMode.Point; // Резкие края, без сглаживания
 
-        // ������ ������ ����� � ��������
+        // Вычисляем размер одного тайла в пикселях на текстуре
         int tileSize = Mathf.Min(mapWidth / bounds.size.x, mapHeight / bounds.size.y);
 
+        // Проходим по всем пикселям текстуры
         for (int x = 0; x < mapWidth; x++)
         {
             for (int y = 0; y < mapHeight; y++)
             {
-                // ����������� ���������� �������� � ���������� Tilemap
+                // Определяем, какой тайл соответствует текущему пикселю
                 int tileX = x / tileSize + bounds.xMin;
                 int tileY = y / tileSize + bounds.yMin;
 
-                // �������� ���� �� �����������
+                // Получаем тайл по координатам
                 TileBase tile = tilemap.GetTile(new Vector3Int(tileX, tileY, 0));
-                // ���������� ���� �������
-                Color pixelColor = GetTileColor(tile);
 
+                // Получаем цвет этого тайла и устанавливаем его пикселю текстуры
+                Color pixelColor = GetTileColor(tile);
                 mapTexture.SetPixel(x, y, pixelColor);
             }
         }
 
-        // ��������� ��������� � ��������
+        // Применяем изменения к текстуре
         mapTexture.Apply();
 
-        // ������� ������ �� �������� � ��������� ��� � ����
+        // Создаём спрайт из полученной текстуры и показываем его
         CreateSpriteFromTexture();
     }
 
+    // Метод возвращает цвет, соответствующий типу тайла
     private Color GetTileColor(TileBase tile)
     {
-        // ������: ��������� ����� �� ������ �������� �����
-        if (tile == null) return Color.black; // ������ ����
-        if (tile.name.Contains("1 sand")) return new Color(1f, 0.92f, 0.6f); // ����-������
-        if (tile.name.Contains("2 grass")) return new Color(0.2f, 0.8f, 0.2f); // ����-�������
-        if (tile.name.Contains("3 forest")) return new Color(0f, 0.5f, 0f); // �����-�������
-        if (tile.name.Contains("4 swamp")) return new Color(0.5f, 0.5f, 0.5f); // �����
-        if (tile.name.Contains("5 rock")) return new Color(0.3f, 0.3f, 0.3f); // �����-�����
-        if (tile.name.Contains("8 testriver")) return new Color(0f, 0.5f, 1f); // �������
-        if (tile.name.Contains("waterAnim")) return new Color(0f, 0.7f, 1f); // ������-�������
-        return Color.white; // �� ���������
+        if (tile == null) return Color.black; // Пустые места — черные
+        if (tile.name.Contains("1 sand")) return new Color(1f, 0.92f, 0.6f); // Песок
+        if (tile.name.Contains("2 grass")) return new Color(0.2f, 0.8f, 0.2f); // Трава
+        if (tile.name.Contains("3 forest")) return new Color(0f, 0.5f, 0f); // Лес
+        if (tile.name.Contains("4 swamp")) return new Color(0.5f, 0.5f, 0.5f); // Болото
+        if (tile.name.Contains("5 rock")) return new Color(0.3f, 0.3f, 0.3f); // Горы
+        if (tile.name.Contains("8 testriver")) return new Color(0f, 0.7f, 1f); // Река
+        if (tile.name.Contains("waterAnim")) return new Color(0f, 0.7f, 1f); // Вода
+        return Color.white; // Все остальные типы — белый
     }
 
+    // Метод создаёт спрайт из текстуры и применяет его к SpriteRenderer
     private void CreateSpriteFromTexture()
     {
 #if UNITY_EDITOR
         if (mapTexture == null)
         {
-            Debug.LogError("�������� �� ���������!");
+            Debug.LogError("Текстура карты не была создана!");
             return;
         }
 
-        // ���� ��� ���������� �����
+        // Путь, куда сохранится текстура карты
         string path = Application.dataPath + "/Resources/Sprites/Terrain/Map.png";
 
-        // ���������, ���������� �� ����� ��� ����������
+        // Создаём папки, если их нет
         string directory = System.IO.Path.GetDirectoryName(path);
         if (!System.IO.Directory.Exists(directory))
         {
             System.IO.Directory.CreateDirectory(directory);
         }
 
-        // ����������� �������� � �����
+        // Кодируем текстуру в PNG-формат
         byte[] bytes = mapTexture.EncodeToPNG();
 
-        // ��������� ����
+        // Сохраняем изображение на диск
         System.IO.File.WriteAllBytes(path, bytes);
 
-        Debug.Log("������ ������� ��������: " + path);
+        Debug.Log("Карта успешно сохранена: " + path);
 
-        // ��������� ���� ������ ������� Unity
+        // Обновляем базу активов Unity, чтобы она увидела новый файл
         AssetDatabase.Refresh();
 
-        // ������� ����� ������ �� ��������
+        // Создаём спрайт из текстуры
         Sprite newSprite = Sprite.Create(
             mapTexture,
             new Rect(0, 0, mapTexture.width, mapTexture.height),
-            new Vector2(0.5f, 0.5f) // ������� ������ �������
+            new Vector2(0.5f, 0.5f) // Центр привязки спрайта
         );
 
-        // ��������� ����� ������ ���������� SpriteRenderer
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.sprite = newSprite;
-        }
 #else
-        Debug.LogError("���������� �������� � ���� �������� ������ � Editor Mode.");
+        Debug.LogError("Сохранение карты доступно только в режиме редактора.");
 #endif
     }
 }

@@ -26,7 +26,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public TileBase testTitle;   // Тайл для джунглей
     [Header("Текстура")]
     public Texture2D mapTexture;
-    public Sprite spriteRenderer;
+    public SpriteRenderer spriteRenderer;
 
     [Header("Параметры генерации")]
     public int width = 100;       // Ширина карты
@@ -45,7 +45,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
     private ObjectGeneration ObjectGen;
-    private test testMap;
+    private MapGlobal mapGlobal;
 
     void Start()
     {
@@ -65,8 +65,8 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         ObjectGen = new ObjectGeneration(this);
         ObjectGen.MapGeneration();
 
-        testMap = new test(this);
-        testMap.GenerateMap();
+        mapGlobal = new MapGlobal(this);
+        mapGlobal.GenerateMap();
     }
 
     /// <summary>

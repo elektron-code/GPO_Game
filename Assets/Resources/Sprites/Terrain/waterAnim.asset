@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: waterAnim
   m_EditorClassIdentifier: 
   m_AnimatedSprites:
-  - {fileID: -417596334, guid: 321b4325dc868834aa8db79b02d28b46, type: 3}
-  - {fileID: -1713230134, guid: 321b4325dc868834aa8db79b02d28b46, type: 3}
-  - {fileID: -694013913, guid: 321b4325dc868834aa8db79b02d28b46, type: 3}
+  - {fileID: -9153290457803940368, guid: f5e5ec2105a27bd49b91c4dcca7ff68f, type: 3}
   m_MinSpeed: 0.5
   m_MaxSpeed: 0.5
   m_AnimationStartTime: 0

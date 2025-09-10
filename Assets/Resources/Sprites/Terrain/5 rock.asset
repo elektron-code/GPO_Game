@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: 5 rock
   m_EditorClassIdentifier: 
-  m_DefaultSprite: {fileID: -6343577470576366861, guid: 15ff8f6cd19d4f740925a17a58984429, type: 3}
+  m_DefaultSprite: {fileID: -8724323361410377488, guid: 25f11efb53102c249a6c726c1f440316, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules: []

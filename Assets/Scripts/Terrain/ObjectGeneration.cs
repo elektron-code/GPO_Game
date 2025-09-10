@@ -27,6 +27,7 @@ public class ObjectGeneration
     public List<Sprite> grassSprites = new List<Sprite>();
     public List<Sprite> mushroomSprites = new List<Sprite>();
 
+    private int posTree = 32767;
     /// <summary>
     /// Конструктор класса.
     /// Инициализирует необходимые параметры из генератора биомов.
@@ -44,7 +45,6 @@ public class ObjectGeneration
         this.rockTile = biomeGenerator.rockTile;
         this.grassTile = biomeGenerator.grassTile;
         this.waterTile = biomeGenerator.waterTile;
-
         // Инициализация списков спрайтов 
         this.rockSprite = biomeGenerator.rockSprite;
         this.treeSprites = biomeGenerator.treeSprites;
@@ -58,9 +58,9 @@ public class ObjectGeneration
     /// </summary>
     public void MapGeneration()
     {
-        for (int i = 0; i < height; i++)
+        for (int j = 0; j < width; j++)
         {
-            for (int j = 0; j < width; j++)
+            for (int i = height-1; i >= 0 ; i--) 
             {
                 Vector3Int tilePosition = new Vector3Int(i, j);
                 TileBase currentTile = terrainTilemap.GetTile(tilePosition);
@@ -100,7 +100,7 @@ public class ObjectGeneration
 
         if (randomNum < 40) // 40% шанс появления дерева
         {
-            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true);
+            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
         }
         else if (randomNum < 60) // 20% шанс появления ягод
         {
@@ -131,7 +131,7 @@ public class ObjectGeneration
 
         if (randomNum < 30) // 30% шанс появления дерева
         {
-            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true);
+            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
         }
         else if (randomNum < 50) // 20% шанс появления ягод
         {
@@ -162,7 +162,7 @@ public class ObjectGeneration
 
         if (randomNum < 10) // 10% шанс появления дерева
         {
-            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true);
+            GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
         }
         else if (randomNum < 30) // 20% шанс появления камней
         {
@@ -184,20 +184,31 @@ public class ObjectGeneration
     /// </summary>
     /// <param name="sprite">Спрайт объекта (если null, используется префаб).</param>
     /// <param name="position">Позиция объекта.</param>
-    private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider)
+    private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider, bool itTree = false)
     {
         if (sprite == null)
         {
             return;
         }
-        GameObject newObject = new GameObject("GeneratedObject");
+        GameObject newObject = new GameObject(sprite.name);
         newObject.transform.position = position;
         SpriteRenderer spriteRenderer = newObject.AddComponent<SpriteRenderer>();
         spriteRenderer.sprite = sprite;
         spriteRenderer.color = Color.white;
-        
 
-        if (setCollider) newObject.AddComponent<BoxCollider2D>();
+
+        if (setCollider)
+        {
+            BoxCollider2D collider2D_obj = newObject.AddComponent<BoxCollider2D>();
+            if (itTree) {
+                spriteRenderer.sortingOrder = posTree--;
+                newObject.transform.position = new Vector3(position.x , position.y+1, position.z);
+                collider2D_obj.size = new Vector2(1,1);
+                collider2D_obj.offset = new Vector2(0, -1);
+            }
+            
+        }
+
     }
 
     /// <summary>
