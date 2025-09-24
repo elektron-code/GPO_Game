@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private string _itemStatus;           // Например Water / Wood / etc.
-    [SerializeField] public IngredientType itemType;       // Сделать на более защищенное потом
+    // [SerializeField] public IngredientType itemType;       // Сделать на более защищенное потом
     [SerializeField] public GameObject contextMenuPanel;   // ItemsContextMenu
 
     public PotionCraftController potionCraftController;

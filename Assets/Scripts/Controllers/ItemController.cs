@@ -69,6 +69,8 @@ public class ItemController : MonoBehaviour
                     return CreateWeaponItem(itemData);
                 case ItemType.Tool:
                     return CreateToolItem(itemData);
+                case ItemType.Ingredient:
+                    return CreateIngredientItem(itemData);
                 default:
                     Debug.LogError($"Unknown item type: {type} for item ID: {id}");
                     return null;
@@ -93,7 +95,7 @@ public class ItemController : MonoBehaviour
             (ResourceType)itemData["resourceType"].ToObject<int>()
         );
     }
-    
+
     private Weapon CreateWeaponItem(JObject itemData)
     {
         return new Weapon(
@@ -106,7 +108,7 @@ public class ItemController : MonoBehaviour
             itemData["damage"].ToObject<int>()
         );
     }
-    
+
     private Tool CreateToolItem(JObject itemData)
     {
         return new Tool(
@@ -117,6 +119,18 @@ public class ItemController : MonoBehaviour
             (bool)itemData["isStackable"],
             (ToolType)itemData["toolType"].ToObject<int>(),
             itemData["power"].ToObject<int>()
+        );
+    }
+
+    private Ingredient CreateIngredientItem(JObject itemData)
+    {
+        return new Ingredient(
+            itemData["id"].ToString(),
+            itemData["name"].ToString(),
+            itemData["description"].ToString(),
+            itemData["pathToIcon"].ToString(),
+            (bool)itemData["isStackable"],
+            (IngredientType)itemData["ingredientType"].ToObject<int>()
         );
     }
 

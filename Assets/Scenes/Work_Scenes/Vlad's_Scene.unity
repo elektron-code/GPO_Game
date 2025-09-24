@@ -301,6 +301,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326543788}
     - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
+      propertyPath: contextMenuPanel
+      value: 
+      objectReference: {fileID: 1777499250}
+    - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
       propertyPath: _contextMenuPanel
       value: 
       objectReference: {fileID: 1777499250}
@@ -1305,6 +1309,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1591d7a53b07661419c64662a4b841b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _baseIngredient: 
   _firstIngredient: 
   _secondIngredient: 
   contextMenuItemList: []
@@ -1314,7 +1319,6 @@ MonoBehaviour:
   - Grass
   - Moss
   - Wood
-  CraftSlot: []
   PotionSlot: {fileID: 1779377046}
   PotionStat: {fileID: 171643989}
 --- !u!1001 &766660237
@@ -1417,6 +1421,10 @@ PrefabInstance:
       propertyPath: contextMenu
       value: 
       objectReference: {fileID: 326543788}
+    - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
+      propertyPath: contextMenuPanel
+      value: 
+      objectReference: {fileID: 1777499250}
     - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
       propertyPath: _contextMenuPanel
       value: 
@@ -1599,6 +1607,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43d8a181ecb40546b595d3030c69975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slotSprite: {fileID: 0}
+  slotType: 0
+  potionCraftController: {fileID: 701957618}
 --- !u!114 &1071671371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1624,6 +1635,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43d8a181ecb40546b595d3030c69975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slotSprite: {fileID: 0}
+  slotType: 0
+  potionCraftController: {fileID: 701957618}
 --- !u!1 &1080842524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2157,6 +2171,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2178,6 +2194,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -3052,6 +3069,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326543788}
     - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
+      propertyPath: contextMenuPanel
+      value: 
+      objectReference: {fileID: 1777499250}
+    - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
       propertyPath: _contextMenuPanel
       value: 
       objectReference: {fileID: 1777499250}
@@ -3696,6 +3717,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326543788}
     - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
+      propertyPath: contextMenuPanel
+      value: 
+      objectReference: {fileID: 1777499250}
+    - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
       propertyPath: _contextMenuPanel
       value: 
       objectReference: {fileID: 1777499250}
@@ -3930,7 +3955,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -3938,6 +3962,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!224 &227926489769739799
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4321,6 +4346,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326543788}
     - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
+      propertyPath: contextMenuPanel
+      value: 
+      objectReference: {fileID: 1777499250}
+    - target: {fileID: 7681613646789137295, guid: 0cbd5efe341961f45a999cd125990881, type: 3}
       propertyPath: _contextMenuPanel
       value: 
       objectReference: {fileID: 1777499250}
@@ -4367,6 +4396,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43d8a181ecb40546b595d3030c69975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slotSprite: {fileID: 0}
+  slotType: 0
+  potionCraftController: {fileID: 701957618}
 --- !u!222 &7199227889996938713
 CanvasRenderer:
   m_ObjectHideFlags: 0

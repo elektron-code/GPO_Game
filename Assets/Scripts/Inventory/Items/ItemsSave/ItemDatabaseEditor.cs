@@ -11,7 +11,7 @@ public class ItemDatabaseEditor : Editor
     private ItemDatabase _itemDatabase;
     private string _newId = ""; // Initialize _newId
 
-    // Настройки сериализации для игнорирования null значений и добавления отступов
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ null пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     private static readonly JsonSerializerSettings _jsonSettings = new JsonSerializerSettings
     {
         NullValueHandling = NullValueHandling.Ignore,
@@ -69,13 +69,13 @@ public class ItemDatabaseEditor : Editor
 
     private void DrawItemData(ItemData itemData, int index)
     {
-        // Use EditorGUILayout.BeginHorizontal() и EditorGUILayout.EndHorizontal() для более гибкой компоновки
+        // Use EditorGUILayout.BeginHorizontal() пїЅ EditorGUILayout.EndHorizontal() пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         EditorGUILayout.BeginHorizontal();
         itemData.id = EditorGUILayout.TextField("ID", itemData.id);
         if (GUILayout.Button("Remove", GUILayout.Width(70)))
         {
             RemoveItemAtIndex(index);
-            return; // Чтобы избежать ошибок индексации
+            return; // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         }
         EditorGUILayout.EndHorizontal();
 
@@ -98,6 +98,9 @@ public class ItemDatabaseEditor : Editor
                 break;
             case ItemType.Resource:
                 itemData.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource Type", itemData.resourceType);
+                break;
+            case ItemType.Ingredient:
+                itemData.ingredientType = (IngredientType)EditorGUILayout.EnumPopup("Ingredient Type", itemData.ingredientType);
                 break;
         }
     }

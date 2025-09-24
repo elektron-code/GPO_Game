@@ -1,5 +1,6 @@
 public enum IngredientType
 {
     Base,
-    Ingredient
+    Status
+
 }

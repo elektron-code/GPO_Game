@@ -1,0 +1,20 @@
+[
+  {
+    "id": "0006",
+    "name": "Мох",
+    "description": "Болотный мох",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "ingredientType" : 0
+  },
+  {
+    "id": "0007",
+    "name": "Ромашка",
+    "description": "Ромашка обыкновенная",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "ingredientType" : 0
+  }
+]

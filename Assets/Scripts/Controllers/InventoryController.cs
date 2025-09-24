@@ -32,7 +32,7 @@ public class InventoryController : MonoBehaviour
     /// <summary>
     /// Размер инвентаря.
     /// </summary>
-    public int InventorySize; 
+    public int InventorySize;
 
 
     void Start()
@@ -47,6 +47,8 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0005", 1);
+        AddItemToInventory("0006", 20);
+        AddItemToInventory("0007", 20);
     }
 
     /// <summary>
@@ -103,6 +105,7 @@ public class InventoryController : MonoBehaviour
     {
         bool result = Inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
+        Debug.Log(itemId + result.ToString());
         return result;
     }
 

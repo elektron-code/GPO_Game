@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class CraftSlotController : MonoBehaviour, IPointerEnterHandler
 {
     [SerializeField] public Image slotSprite;
-    [SerializeField] public IngredientType slotType;
+    // [SerializeField] public IngredientType slotType;
     [SerializeField] public PotionCraftController potionCraftController;
 
 
@@ -17,14 +17,14 @@ public class CraftSlotController : MonoBehaviour, IPointerEnterHandler
             ContextMenuItem contextMenuItem = item.GetComponent<ContextMenuItem>();
             //Debug.Log($"Имя: {item.name}\nТип: {contextMenuItem.itemType}");
 
-            if (contextMenuItem.itemType != slotType)
-            {
-                item.SetActive(false);
-            }
-            else
-            {
-                item.SetActive(true);
-            }
+            // if (contextMenuItem.itemType != slotType)
+            // {
+            //     item.SetActive(false);
+            // }
+            // else
+            // {
+            //     item.SetActive(true);
+            // }
         }
 
     }

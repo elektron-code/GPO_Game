@@ -5,7 +5,7 @@ public class Resource : Item
 {
     private ResourceType _resourceType;
 
-    public ResourceType ResourceType {  get { return _resourceType; } }
+    public ResourceType ResourceType { get { return _resourceType; } }
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Resource"/>.
@@ -17,7 +17,7 @@ public class Resource : Item
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
     /// <param name="resourceType">Тип ресурса.</param>
     public Resource(string id, string name, string description, string pathToIcon, bool isStackable,
-           ResourceType resourceType) : base(id, name, description, pathToIcon, 
+           ResourceType resourceType) : base(id, name, description, pathToIcon,
            ItemType.Resource, isStackable)
     {
         this._resourceType = resourceType;

@@ -12,4 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5554a6b7eaa229f4bacb9f16a0808ec4, type: 3}
   m_Name: ItemDatabase
   m_EditorClassIdentifier: 
-  items: []
+  items:
+  - id: 1
+    name: 2
+    description: 2
+    pathToIcon: 2
+    type: 4
+    isStackable: 1
+    weaponType: 0
+    damage: 0
+    toolType: 0
+    power: 0
+    resourceType: 0
+    ingredientType: 0
