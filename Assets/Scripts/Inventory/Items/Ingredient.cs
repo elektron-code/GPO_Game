@@ -1,0 +1,33 @@
+﻿/// <summary>
+/// Хранит информацию о ингредиенте.
+/// </summary>
+public class Ingredient : Item
+{
+    private IngredientAttribute _attribute;
+
+    private int _power;
+
+    /// <summary>
+    /// Возвращает атрибут ингредиента.
+    /// </summary>
+    public IngredientAttribute Attribute => _attribute;
+
+    /// <summary>
+    /// Возвращает силу ингредиента.
+    /// </summary>
+    public int Power => _power;
+
+    /// <summary>
+    /// Создаёт экземпляр класса <see cref="Ingredient"/>.
+    /// </summary>
+    /// <param name="id">Уникальный идентификационный номер предмета.</param>
+    /// <param name="name">Название предмета.</param>
+    /// <param name="description">Описание предмета.</param>
+    /// <param name="pathToIcon">Путь к иконке предмета.</param>
+    /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
+    public Ingredient(string id, string name, string description, string pathToIcon, bool isStackable, IngredientAttribute attribute)
+        : base(id, name, description, pathToIcon, ItemType.Ingredient, isStackable)
+    {
+        _attribute = attribute;
+    }
+}

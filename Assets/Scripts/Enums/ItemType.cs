@@ -5,5 +5,6 @@ public enum ItemType
     Resource,
     Ingredient,
     Potion,
+    Food,
 
 }
