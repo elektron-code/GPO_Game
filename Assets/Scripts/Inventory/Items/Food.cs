@@ -18,9 +18,10 @@ public class Food : Item
     /// <param name="description">Описание предмета.</param>
     /// <param name="pathToIcon">Путь к иконке предмета.</param>
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
-    public Food(string id, string name, string description, string pathToIcon, bool isStackable) 
+    /// <param name="hungerRestore">Количество восстанавливаемой сытости.</param>
+    public Food(string id, string name, string description, string pathToIcon, bool isStackable, int hungerRestore) 
         : base(id, name, description, pathToIcon, ItemType.Food, isStackable)
     {
-
+        _hungerRestore = hungerRestore;
     }
 }

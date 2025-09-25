@@ -18,10 +18,11 @@ public class Potion  : Item
     /// <param name="description">Описание предмета.</param>
     /// <param name="pathToIcon">Путь к иконке предмета.</param>
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
-    public Potion(string id, string name, string description, string pathToIcon, bool isStackable)
+    public Potion(string id, string name, string description, string pathToIcon, 
+            bool isStackable, PotionEffect potionEffect)
         : base(id, name, description, pathToIcon, ItemType.Potion, isStackable)
     {
-
+        _potionEffect = potionEffect;
     }
 }
 

@@ -25,9 +25,11 @@ public class Ingredient : Item
     /// <param name="description">Описание предмета.</param>
     /// <param name="pathToIcon">Путь к иконке предмета.</param>
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
-    public Ingredient(string id, string name, string description, string pathToIcon, bool isStackable, IngredientAttribute attribute)
+    public Ingredient(string id, string name, string description, string pathToIcon, 
+            bool isStackable, IngredientAttribute attribute, int power)
         : base(id, name, description, pathToIcon, ItemType.Ingredient, isStackable)
     {
         _attribute = attribute;
+        _power = power;
     }
 }
