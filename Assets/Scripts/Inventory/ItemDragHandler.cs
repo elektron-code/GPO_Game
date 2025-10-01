@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemDragHandler : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+public class ItemDragHandler : MonoBehaviour, IPointerClickHandler
 {
     /// <summary>
     /// Перетаскиваемое изображение (текущий предмет в слоте).
@@ -19,11 +19,6 @@ public class ItemDragHandler : MonoBehaviour, IPointerClickHandler, IPointerEnte
     /// Индекс исходного слота.
     /// </summary>
     private int _sourceSlotIndex;
-
-    /// <summary>
-    /// ID предмета, который перетаскивается.
-    /// </summary>
-    private string _itemId; 
 
     /// <summary>
     /// Слот, в котором находится предмет.
@@ -79,22 +74,6 @@ public class ItemDragHandler : MonoBehaviour, IPointerClickHandler, IPointerEnte
         }
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        // Если предмет прикреплен к курсору и мы наводим на слот
-        if (_isAttachedToCursor)
-        {
-            // Визуальная обратная связь - можно изменить цвет слота
-            _image.color = new Color(0.8f, 0.8f, 1f, 0.7f);
-        }
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        // Восстанавливаем нормальный цвет при уходе курсора
-        _image.color = Color.white;
-    }
-
     /// <summary>
     /// Прикрепляет предмет к курсору
     /// </summary>
@@ -117,15 +96,10 @@ public class ItemDragHandler : MonoBehaviour, IPointerClickHandler, IPointerEnte
         if (cursorDragHandler != null)
             cursorDragHandler.enabled = false;
 
-        // Делаем копию полупрозрачной
-        if (cursorImage != null)
-            cursorImage.color = new Color(1f, 1f, 1f, 0.7f);
-
         // Запоминаем исходные данные
         OriginalParent = transform.parent;
         InventorySlot slot = OriginalParent.GetComponent<InventorySlot>();
         _sourceSlotIndex = slot.SlotIndex;
-        _itemId = _inventoryController.Inventory.GetItemId(_sourceSlotIndex);
 
         _inventorySlot.IsDragging = true;
 
