@@ -1,23 +1,25 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.InputSystem.Processors;
 
 public class InventoryController : MonoBehaviour
 {
-   /// <summary>
-   /// Список слотов инвентаря (содержат именно UI часть).
-   /// Вся логика в Inventory.
-   /// </summary>
+    /// <summary>
+    /// Список слотов инвентаря (содержат именно UI часть).
+    /// Вся логика в Inventory.
+    /// </summary>
     private List<InventorySlot> _slots = new List<InventorySlot>();
 
     /// <summary>
     /// Ссылка на инвентарь.
     /// </summary>
-    public Inventory Inventory; 
+    public Inventory Inventory;
 
     /// <summary>
     /// Ссылка на UI хотабара для размещения в нём слотов.
     /// </summary>
-    public Transform HotBarPanel; 
+    public Transform HotBarPanel;
 
     /// <summary>
     /// Ссылка на UI инвентаря для размещения в нём слотов.
@@ -27,13 +29,12 @@ public class InventoryController : MonoBehaviour
     /// <summary>
     /// Префаб слота инвентаря.
     /// </summary>
-    public GameObject InventorySlotPrefab; 
+    public GameObject InventorySlotPrefab;
 
     /// <summary>
     /// Размер инвентаря.
     /// </summary>
     public int InventorySize;
-
 
     void Start()
     {
@@ -66,6 +67,7 @@ public class InventoryController : MonoBehaviour
             slot.SlotIndex = i;
             _slots.Add(slot);
         }
+        Debug.Log("Inventory created");
         UpdateInventoryUI();
     }
 
@@ -80,7 +82,7 @@ public class InventoryController : MonoBehaviour
             int amount = Inventory.Slots[i].Amount;
 
             // Передаем ID предмета и количество
-            _slots[i].SetItem(itemId, amount); 
+            _slots[i].SetItem(itemId, amount);
         }
     }
 
@@ -105,7 +107,6 @@ public class InventoryController : MonoBehaviour
     {
         bool result = Inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
-        Debug.Log(itemId + result.ToString());
         return result;
     }
 
@@ -119,5 +120,29 @@ public class InventoryController : MonoBehaviour
         bool result = Inventory.RemoveItemAtSlot(slotId);
         UpdateInventoryUI();
         return result;
+    }
+
+    /// <summary>
+    /// Проверка предметов в инвентаре на определенный тип
+    /// </summary>
+    /// <param name="itemType">Нужный тип</param>
+    public List<Item> CheckItemType(ItemType itemType)
+    {
+        List<Item> foundItems = new List<Item>();
+        for (int i = 0; i < InventorySize; i++)
+        {
+            string itemId = Inventory.Slots[i].ItemId; // берем ид от слота в инвентаре
+            if (!string.IsNullOrEmpty(itemId))         // если не нуль
+            {
+                Item item = ItemController.Instance.GetItem(itemId);
+                if (item.Type == itemType)             // если совпадает
+                {
+                    // Debug.Log("CheckItemType: " + itemId + " in");
+                    // Debug.Log("Sprite path: " + item.IconPath + " in");
+                    foundItems.Add(item);
+                }
+            }
+        }
+        return foundItems;
     }
 }

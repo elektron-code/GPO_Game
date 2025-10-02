@@ -13,12 +13,24 @@ MonoBehaviour:
   m_Name: ItemDatabase
   m_EditorClassIdentifier: 
   items:
-  - id: 1
-    name: 2
-    description: 2
-    pathToIcon: 2
+  - id: 9
+    name: 4
+    description: 44
+    pathToIcon: 4
     type: 4
     isStackable: 1
+    weaponType: 0
+    damage: 0
+    toolType: 0
+    power: 0
+    resourceType: 0
+    ingredientType: 0
+  - id: 4
+    name: 
+    description: 
+    pathToIcon: 
+    type: 0
+    isStackable: 0
     weaponType: 0
     damage: 0
     toolType: 0

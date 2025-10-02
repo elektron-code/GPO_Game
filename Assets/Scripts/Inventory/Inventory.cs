@@ -53,19 +53,19 @@ public class Inventory
     {
         if (string.IsNullOrEmpty(itemId)) return false;
 
-        Item item = ItemController.Instance.GetItem(itemId); 
+        Item item = ItemController.Instance.GetItem(itemId);
         if (item == null)
         {
             Debug.LogError($"Item with ID {itemId} not found!");
             return false;
         }
-        
+
         if (item.IsStackable)
         {
             // 1. Сначала ищем существующие стаки, если предмет стакающийся
             foreach (var slot in _slots)
             {
-                if (slot.ItemId == itemId && slot.Amount < _maxStackSize) 
+                if (slot.ItemId == itemId && slot.Amount < _maxStackSize)
                 {
                     int spaceInStack = _maxStackSize - slot.Amount;
                     int amountToAdd = Mathf.Min(amount, spaceInStack);
@@ -75,7 +75,7 @@ public class Inventory
 
                     if (amount <= 0)
                     {
-                        return true; 
+                        return true;
                     }
                 }
             }
@@ -88,8 +88,8 @@ public class Inventory
                     // Сколько можно добавить в этот новый стак (не больше amount и maxStackSize)
                     int amountToAdd = Mathf.Min(amount, _maxStackSize);
 
-                    _slots[i].ItemId = itemId; 
-                    _slots[i].Amount = amountToAdd; 
+                    _slots[i].ItemId = itemId;
+                    _slots[i].Amount = amountToAdd;
 
                     amount -= amountToAdd; // Обновляем остаток
 
@@ -108,11 +108,11 @@ public class Inventory
                 if (string.IsNullOrEmpty(_slots[i].ItemId))
                 {
                     _slots[i].ItemId = itemId;
-                    _slots[i].Amount = 1; 
-                    break; 
+                    _slots[i].Amount = 1;
+                    break;
                 }
             }
-            return true;  
+            return true;
         }
 
         // Если нет свободных слотов или мест в стаках
@@ -159,9 +159,9 @@ public class Inventory
     /// <returns>true, если успешно, иначе false.</returns>
     public bool RemoveItemAtSlot(int slotId)
     {
-         if (_slots[slotId].ItemId != null)
+        if (_slots[slotId].ItemId != null)
         {
-            _slots[slotId].ItemId = null; 
+            _slots[slotId].ItemId = null;
             _slots[slotId].Amount = 0;
             Debug.Log("Item removed!");
             return true;
@@ -205,7 +205,7 @@ public class Inventory
             Item item = ItemController.Instance.GetItem(sourceSlot.ItemId);
             if (item != null && item.IsStackable)
             {
-                int spaceInStack = _maxStackSize - destinationSlot.Amount; 
+                int spaceInStack = _maxStackSize - destinationSlot.Amount;
                 int amountToMove = Mathf.Min(sourceSlot.Amount, spaceInStack);
 
                 destinationSlot.Amount += amountToMove;
@@ -267,4 +267,5 @@ public class Inventory
 
         return _slots[slotIndex].Amount;
     }
+    
 }

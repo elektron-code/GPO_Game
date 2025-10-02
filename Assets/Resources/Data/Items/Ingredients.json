@@ -6,7 +6,7 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType" : 0
+    "ingredientType" : 1
   },
   {
     "id": "0007",
@@ -15,6 +15,6 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType" : 0
+    "ingredientType" : 1
   }
 ]

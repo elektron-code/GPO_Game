@@ -1,51 +1,62 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
+public class ContextMenuItem : MonoBehaviour
 {
-    [SerializeField] private string _itemStatus;           // Например Water / Wood / etc.
-    // [SerializeField] public IngredientType itemType;       // Сделать на более защищенное потом
-    [SerializeField] public GameObject contextMenuPanel;   // ItemsContextMenu
+    private Image ItemImage;
+    [SerializeField] public TextMeshProUGUI itemText;
 
-    public PotionCraftController potionCraftController;
-    public ContextMenuController contextMenu;
 
-    public void OnPointerClick(PointerEventData eventData)
+
+
+    // public void OnPointerClick(PointerEventData eventData)
+    // {
+    //     // if (eventData.button == PointerEventData.InputButton.Left)
+    //     // {
+    //     //     Debug.Log("Родительский объект к контекстному меню: " 
+    //     //         + contextMenuPanel.transform.parent.name);
+
+    //     //     switch (contextMenuPanel.transform.parent.name)
+    //     //     {
+    //     //         case "BaseSlot":
+    //     //             potionCraftController.SetBaseIngredient(GetItemStatus());
+    //     //             break;
+    //     //         case "IngredientSlot":
+    //     //             potionCraftController.SetFirstIngredient(GetItemStatus());
+    //     //             break;
+    //     //         case "IngredientSlotAdd":
+    //     //             potionCraftController.SetSecondIngredient(GetItemStatus());
+    //     //             break;
+    //     //     }
+
+
+    //     //     Transform ingredientSlot = contextMenuPanel.transform.parent;
+    //     //     ingredientSlot.GetComponent<CraftSlotController>()?.SetImageActive(true);
+
+    //     //     potionCraftController.AllIngredientsCheck();
+    //     //     contextMenu.CloseMenu();
+    //     // }
+    // }
+
+    public void Awake()
     {
-        if (eventData.button == PointerEventData.InputButton.Left)
+        ItemImage = GetComponent<Image>();
+
+        if (ItemImage == null)
         {
-            Debug.Log("Родительский объект к контекстному меню: " 
-                + contextMenuPanel.transform.parent.name);
-
-            switch (contextMenuPanel.transform.parent.name)
-            {
-                case "BaseSlot":
-                    potionCraftController.SetBaseIngredient(GetItemStatus());
-                    break;
-                case "IngredientSlot":
-                    potionCraftController.SetFirstIngredient(GetItemStatus());
-                    break;
-                case "IngredientSlotAdd":
-                    potionCraftController.SetSecondIngredient(GetItemStatus());
-                    break;
-            }
-
-
-            Transform ingredientSlot = contextMenuPanel.transform.parent;
-            ingredientSlot.GetComponent<CraftSlotController>()?.SetImageActive(true);
-
-            potionCraftController.AllIngredientsCheck();
-            contextMenu.CloseMenu();
+            Debug.Log("ItemImage is NULL");
         }
     }
 
-    public void SetItemStatus(string itemStatusToSet)
+    public void SetName(string itemNameToSet)
     {
-        _itemStatus = itemStatusToSet;
+        itemText.text = itemNameToSet;
     }
 
-    public string GetItemStatus()
+    public void SetIcon(string iconPath)
     {
-        return _itemStatus;
+        ItemImage = Resources.Load<Image>(iconPath);
     }
 }
