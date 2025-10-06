@@ -91,5 +91,6 @@ public class MenuController : MonoBehaviour
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
         }
+        InventoryController.Instance.ReturnCursorItemToInventory();
     }
 }

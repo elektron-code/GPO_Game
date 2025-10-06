@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
 
-public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     /// <summary>
     /// Исходный размер спрайта предмета в слоте.
@@ -125,5 +125,11 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         {
             ItemImage.transform.localScale = _originalScale; 
         }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        
+        InventoryController.Instance.HandleSlotClick(SlotIndex, eventData);
     }
 }
