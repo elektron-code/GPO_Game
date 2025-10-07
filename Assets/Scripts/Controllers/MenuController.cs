@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Управляет открытием и закрытием меню.
+/// </summary>
 public class MenuController : MonoBehaviour
 {
     public GameObject MenuCanvas;

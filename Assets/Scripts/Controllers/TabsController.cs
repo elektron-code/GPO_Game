@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Управляет переключением вкладок.
+/// </summary>
 public class TabsController : MonoBehaviour
 {
     public Image[] TabImages;

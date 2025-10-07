@@ -382,7 +382,8 @@ public class InventoryController : MonoBehaviour
     }
 
     /// <summary>
-    /// Возвращает предмет с курсора обратно в инвентарь
+    /// Возвращает предмет с курсора обратно в инвентарь.
+    /// Вызывается при переключении вкладок и закрытии инфентаря.
     /// </summary>
     public void ReturnCursorItemToInventory()
     {
@@ -409,7 +410,7 @@ public class InventoryController : MonoBehaviour
     }
 
     /// <summary>
-    /// Выбрасывает предмет с курсора в мир
+    /// Выбрасывает предмет с курсора в мир.
     /// </summary>
     public void DropCursorItem()
     {

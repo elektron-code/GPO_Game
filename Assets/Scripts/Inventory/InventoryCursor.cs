@@ -2,28 +2,53 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+/// <summary>
+/// Управляет привязанным к курсору предметом.
+/// </summary>
 public class InventoryCursor : MonoBehaviour
 {
-    public static InventoryCursor Instance;
-
-    public Image ItemImage;
-    public TextMeshProUGUI ItemCountText;
-    public CanvasGroup CanvasGroup;
-
+    /// <summary>
+    /// Id прикреплённого к курсору предмета.
+    /// </summary>
     private string _currentItemId;
+
+    /// <summary>
+    /// 
+    /// </summary>
     private int _currentAmount;
 
+    /// <summary>
+    /// Ссылка на сомпонент <see cref="CanvasGroup"/> для управления видимостью.
+    /// </summary>
+    private CanvasGroup _canvasGroup;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static InventoryCursor Instance;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public Image ItemImage;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public TextMeshProUGUI ItemCountText;
+    
     private void Awake()
     {
+        _canvasGroup = GetComponent<CanvasGroup>();
         Instance = this;
-        CanvasGroup.alpha = 0f;
-        CanvasGroup.blocksRaycasts = false; // Важно! Курсор не должен блокировать клики
+        _canvasGroup.alpha = 0f;
+        _canvasGroup.blocksRaycasts = false; // Важно! Курсор не должен блокировать клики
     }
 
     private void Update()
     {
         // Следим за позицией курсора
-        if (CanvasGroup.alpha > 0)
+        if (_canvasGroup.alpha > 0)
         {
             transform.position = Input.mousePosition;
         }
@@ -36,7 +61,7 @@ public class InventoryCursor : MonoBehaviour
 
         if (string.IsNullOrEmpty(itemId))
         {
-            CanvasGroup.alpha = 0f;
+            _canvasGroup.alpha = 0f;
             return;
         }
 
@@ -45,7 +70,7 @@ public class InventoryCursor : MonoBehaviour
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
             ItemCountText.text = amount > 1 ? amount.ToString() : "";
-            CanvasGroup.alpha = 1f;
+            _canvasGroup.alpha = 1f;
         }
     }
 
