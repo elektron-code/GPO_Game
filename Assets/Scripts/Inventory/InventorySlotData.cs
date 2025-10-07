@@ -1,17 +1,20 @@
+п»ї/// <summary>
+/// РҐСЂР°РЅРёС‚ РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ РїСЂРµРґРјРµС‚Рµ РІ СЃР»РѕС‚Рµ РёРЅРІРµРЅС‚Р°СЂСЏ.
+/// </summary>
 public class InventorySlotData
 {
     /// <summary>
-    /// Возвращает и задаёт ID предмета.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Рё Р·Р°РґР°С‘С‚ ID РїСЂРµРґРјРµС‚Р°.
     /// </summary>
     public string ItemId { get; set; }
 
     /// <summary>
-    /// Возвращает и задаёт количество предмета.
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Рё Р·Р°РґР°С‘С‚ РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРµРґРјРµС‚Р°.
     /// </summary>
     public int Amount { get; set; }
 
     /// <summary>
-    /// Создаёт экземпляр класса <see cref="InventorySlotData"/>.
+    /// РЎРѕР·РґР°С‘С‚ СЌРєР·РµРјРїР»СЏСЂ РєР»Р°СЃСЃР° <see cref="InventorySlotData"/>.
     /// </summary>
     public InventorySlotData()
     {
@@ -20,10 +23,10 @@ public class InventorySlotData
     }
 
     /// <summary>
-    /// Создаёт экземпляр класса <see cref="InventorySlotData"/>.
+    /// РЎРѕР·РґР°С‘С‚ СЌРєР·РµРјРїР»СЏСЂ РєР»Р°СЃСЃР° <see cref="InventorySlotData"/>.
     /// </summary>
-    /// <param name="itemId">Id предмета.</param>
-    /// <param name="amount">Количество предмета.</param>
+    /// <param name="itemId">Id РїСЂРµРґРјРµС‚Р°.</param>
+    /// <param name="amount">РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРµРґРјРµС‚Р°.</param>
     public InventorySlotData(string itemId, int amount)
     {
         ItemId = itemId;
@@ -31,7 +34,7 @@ public class InventorySlotData
     }
     
     /// <summary>
-    /// Создаёт копию объекта класса <see cref="InventorySlotData"/>.
+    /// РЎРѕР·РґР°С‘С‚ РєРѕРїРёСЋ РѕР±СЉРµРєС‚Р° РєР»Р°СЃСЃР° <see cref="InventorySlotData"/>.
     /// </summary>
     /// <param name="data"></param>
     public InventorySlotData(InventorySlotData data)

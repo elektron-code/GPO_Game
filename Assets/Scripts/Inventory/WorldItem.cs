@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Хранит информацию о созданном в мире предмете
+/// Хранит информацию о созданном в мире предмете.
 /// </summary>
 public class WorldItem : MonoBehaviour
 {

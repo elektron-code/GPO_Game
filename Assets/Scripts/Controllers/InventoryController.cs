@@ -37,11 +37,14 @@ public class InventoryController : MonoBehaviour
     public int InventorySize; 
 
     /// <summary>
-    /// 
+    /// Глобальная точка доступа к <see cref="InventoryController"/>.
     /// </summary>
     public static InventoryController Instance;
 
-    public GameObject itemPrefab;
+    /// <summary>
+    /// Префаб для создания выброшенного из инвентаря объекта в мире.
+    /// </summary>
+    public GameObject ItemPrefab;
 
     private void Awake()
     {
@@ -111,33 +114,6 @@ public class InventoryController : MonoBehaviour
     }
 
     /// <summary>
-    /// Обрабатывает событие перетаскивания предмета.
-    /// </summary>
-    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
-    /// <param name="destinationSlotIndex">Индекс нового слота.</param>
-    public bool HandleItemDrop(int sourceSlotIndex, int destinationSlotIndex)
-    {
-        bool result = Inventory.MoveItem(sourceSlotIndex, destinationSlotIndex);
-        UpdateInventoryUI(sourceSlotIndex);
-        UpdateInventoryUI(destinationSlotIndex);
-        return result;
-    }
-
-    /// <summary>
-    /// Обрабатывает событие перетаскивания предмета.
-    /// </summary>
-    /// <param name="sourceSlotIndex"></param>
-    /// <param name="destinationSlotIndex"></param>
-    /// <param name="amount"></param>
-    public bool HandleItemDrop(int sourceSlotIndex, int destinationSlotIndex, int amount)
-    {
-        bool result = Inventory.MoveItem(sourceSlotIndex, destinationSlotIndex, amount);
-        UpdateInventoryUI(sourceSlotIndex);
-        UpdateInventoryUI(destinationSlotIndex);
-        return result;
-    }
-
-    /// <summary>
     /// Добавляет предмет в инвентарь в инвентарь.
     /// </summary>
     /// <param name="itemId">ID добавляемого предмета.</param>
@@ -162,6 +138,11 @@ public class InventoryController : MonoBehaviour
         return result;
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие на слот инвентаря.
+    /// </summary>
+    /// <param name="slotIndex">Id нажатого слота.</param>
+    /// <param name="eventData"></param>
     public void HandleSlotClick(int slotIndex, PointerEventData eventData)
     {
         bool hasCursorItem = InventoryCursor.Instance.HasItem();
@@ -204,6 +185,15 @@ public class InventoryController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие лкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
     private void HandleLeftClick(int slotIndex, bool hasCursorItem,
                                string cursorItemId, int cursorAmount,
                                string slotItemId, int slotAmount)
@@ -266,6 +256,15 @@ public class InventoryController : MonoBehaviour
         UpdateInventoryUI(slotIndex);
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие пкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
     private void HandleRightClick(int slotIndex, bool hasCursorItem,
                             string cursorItemId, int cursorAmount,
                             string slotItemId, int slotAmount)
@@ -332,14 +331,32 @@ public class InventoryController : MonoBehaviour
         UpdateInventoryUI(slotIndex);
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие shift + лкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
     private void HandleShiftLeftClick(int slotIndex, bool hasCursorItem,
                                     string cursorItemId, int cursorAmount,
                                     string slotItemId, int slotAmount)
     {
         // Shift+ЛКМ - быстрая переброска между инвентарем и хотбаром
-        // Реализуйте по необходимости
+        // Реализовать по необходимости
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие shift + пкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
     private void HandleShiftRightClick(int slotIndex, bool hasCursorItem,
                                  string cursorItemId, int cursorAmount,
                                  string slotItemId, int slotAmount)
@@ -348,7 +365,7 @@ public class InventoryController : MonoBehaviour
             cursorItemId == slotItemId)
         {
             // Добавляем один предмет к курсору из стопки
-            if (slotAmount >= 1) // Изменено: было slotAmount > 1
+            if (slotAmount >= 1) 
             {
                 Inventory.Slots[slotIndex].Amount -= 1;
                 InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount + 1);
@@ -365,6 +382,15 @@ public class InventoryController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Обрабатывает разделение стопки надвое путём нажатия пкм + ctrl.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
     private void HandleControlRightClick(int slotIndex, bool hasCursorItem,
                                        string cursorItemId, int cursorAmount,
                                        string slotItemId, int slotAmount)
@@ -420,9 +446,9 @@ public class InventoryController : MonoBehaviour
         int amount = InventoryCursor.Instance.GetAmount();
 
         Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
-        if (playerTransform != null && itemPrefab != null)
+        if (playerTransform != null && ItemPrefab != null)
         {
-            GameObject droppedItemGO = Instantiate(itemPrefab, playerTransform.position, Quaternion.identity);
+            GameObject droppedItemGO = Instantiate(ItemPrefab, playerTransform.position, Quaternion.identity);
             WorldItem worldItem = droppedItemGO.GetComponent<WorldItem>();
 
             if (worldItem != null)
