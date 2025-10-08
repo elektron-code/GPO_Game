@@ -31,9 +31,15 @@ public class Sword : MonoBehaviour
     /// </summary>
     public event EventHandler OnSwordSwing;
 
+    /// <summary>
+    /// Звук взмахивания меча.
+    /// </summary>
+    private AudioSource _swingSwordSound;
+
     private void Awake()
     {
         _polygonColider2D = GetComponent<PolygonCollider2D>();
+        _swingSwordSound = GetComponent<AudioSource>();
     }
     private void Start()
     {
@@ -67,6 +73,7 @@ public class Sword : MonoBehaviour
         this.gameObject.SetActive(true);
         AttackColiderTurnOn();
         OnSwordSwing?.Invoke(this, EventArgs.Empty);
+        _swingSwordSound.Play();
 
         //Запускаем таймер отката
         Invoke(nameof(ResetAttack), _attackCooldown);

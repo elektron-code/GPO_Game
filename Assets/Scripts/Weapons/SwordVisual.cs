@@ -43,13 +43,11 @@ public class SwordVisual : MonoBehaviour
 
     private void Awake()
     {
-        // Инициализация аниматора
         _animator = GetComponent<Animator>();
     }
 
     private void Start()
     {
-        // Получение триггера и выполнение логики меча
         _sword.OnSwordSwing += Sword_OnSwordSwing;
         _sword.gameObject.SetActive(false);
     }
@@ -62,7 +60,6 @@ public class SwordVisual : MonoBehaviour
         {
             if (!_isAttacking)
             {
-                // Начинаем первую атаку
                 _attackStep = 1;
                 _animator.SetInteger("AttackStep", _attackStep);
                 _animator.SetTrigger(_attackTrigger);
@@ -73,14 +70,12 @@ public class SwordVisual : MonoBehaviour
 
             else if (_attackStep == 1 && _timeSinceLastAttack <= _comboMaxDelay)
             {
-                // Продолжаем комбо
                 _attackStep = 2;
                 _animator.SetInteger("AttackStep", _attackStep);
                 _timeSinceLastAttack = 0f;
             }
         }
 
-        // Если слишком долго нет нажатия — сбрасываем
         if (_isAttacking && _timeSinceLastAttack > _comboMaxDelay)
         {
             ResetAttack();
@@ -100,7 +95,6 @@ public class SwordVisual : MonoBehaviour
 
     private void Sword_OnSwordSwing(object sender, EventArgs e)
     {
-        // Получение триггера
         _animator.SetTrigger(_attackTrigger);
     }
 
