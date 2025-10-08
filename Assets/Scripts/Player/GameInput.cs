@@ -1,5 +1,4 @@
 using UnityEngine;
-using System;
 
 /// <summary>
 /// Отслеживает ввод данных игрока.
@@ -16,24 +15,12 @@ public class GameInput : MonoBehaviour
     /// </summary>
     public static GameInput Instance { get; private set; }
 
-    /// <summary>
-    /// Событие при атаке игрока.
-    /// </summary>
-    public event EventHandler OnPlayerAttack;
-
     private void Awake()
     {
         // Инициализация компонентов
          Instance = this;
         _inputSystemActions = new InputSystem_Actions();
         _inputSystemActions.Enable();
-        _inputSystemActions.Player.Attack.started += Player_Attack_started;
-    }
-
-    private void Player_Attack_started(UnityEngine.InputSystem.InputAction.CallbackContext obj)
-    {
-        // Начало атаки игрока
-        OnPlayerAttack?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
