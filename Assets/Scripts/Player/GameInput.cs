@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -18,7 +19,7 @@ public class GameInput : MonoBehaviour
     private void Awake()
     {
         // Инициализация компонентов
-         Instance = this;
+        Instance = this;
         _inputSystemActions = new InputSystem_Actions();
         _inputSystemActions.Enable();
     }
