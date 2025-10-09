@@ -134,4 +134,10 @@ public class InventoryController : MonoBehaviour
     {
         return Inventory.HasEnoughItems(itemId, amount);
     }
+
+    public int GetItemCount(string itemID)
+    {
+        return Inventory.GetItemCount(itemID);
+    }
 }
+

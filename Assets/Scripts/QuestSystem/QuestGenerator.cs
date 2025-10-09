@@ -1,140 +1,138 @@
-using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor;
+using System;
 using UnityEngine;
 
-/// <summary>
-/// Р“РµРЅРµСЂР°С‚РѕСЂ РєРІРµСЃС‚РѕРІ.
-/// </summary>
 public class QuestGenerator : MonoBehaviour
 {
-    /// <summary>
-    /// РЎС‡РµС‚С‡РёРє.
-    /// </summary>
-    private int _counter;
+    [Header("Quest Resources")]
+    public List<Item> collectibleItems = new List<Item>();  // Все предметы которые можно собирать
+    //public EnemyType[] enemyTypes;   // Все типы монстров для квестов на убийство
 
-    /// <summary>
-    /// РЎР»СѓС‡Р°Р№РЅРѕРµ Р·РЅР°С‡РµРЅРёРµ.
-    /// </summary>
-    private int _randomValue;
-
-    /// <summary>
-    /// id РїСЂРµРґРјРµС‚Р°.
-    /// </summary>
-    private string _id;
-
-    /// <summary>
-    /// РљРІРµСЃС‚.
-    /// </summary>
-    private Quest _quest;
-
-    /// <summary>
-    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Рё Р·Р°РґР°РµС‚ РєРІРµСЃС‚.
-    /// </summary>
-    public Quest Quest
-    {
-        get { return _quest; }
-        set { _quest = value; }
-    }
-
-    /// <summary>
-    /// РЁР°Р±Р»РѕРЅС‹ РѕРїРёСЃР°РЅРёСЏ РґР»СЏ РєРІРµСЃС‚Р°.
-    /// </summary>
+    [Header("Description Templates")]
     public List<string> collectQuestTemplates = new List<string>()
     {
-        "РњРЅРµ РЅСѓР¶РЅРѕ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. РќРµ РјРѕРі Р±С‹ С‚С‹ РїРѕРјРѕС‡СЊ?",
-        "РЇ РёС‰Сѓ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. РњРЅРµ РЅСѓР¶РЅРѕ РґР»СЏ РґРѕРјР°.",
-        "РњРЅРµ СЃСЂРѕС‡РЅРѕ РЅСѓР¶РЅРѕ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. Р”РѕСЃС‚Р°РІРёС‚СЊ РєР°Рє РјРѕР¶РЅРѕ Р±С‹СЃС‚СЂРµРµ!"
+        "Мне нужно [количество] [объект]. Не мог бы ты помочь?",
+        "Я ищу [количество] [объект]. Мне нужно для дома.",
+        "Мне срочно нужно [количество] [объект]. Доставить как можно быстрее!"
     };
 
-    
-    private void Start()
+    public List<string> killQuestTemplates = new List<string>()
     {
-        _counter = ItemController.Instance.Counter;
-    }
+        "Монстры [тип] атакуют нашу деревню! Убей [количество] из них.",
+        "Нам нужно очистить территорию от [тип]. Уничтожь [количество].",
+        "Охотник ищет помощь против [тип]. Принеси доказательства убийства [количество]."
+    };
 
     /// <summary>
-    /// РЎРѕР·РґР°РµС‚ РѕР±СЉРµРєС‚ РєРІРµСЃС‚Р°.
+    /// Создает новый квест на сбор предметов со случайными параметрами
     /// </summary>
-    /// <returns>РћР±СЉРµРєС‚ РєРІРµСЃС‚Р°.</returns>
-    public Quest GenerateQuest()
+    public CollectQuest GenerateCollectQuest()
     {
-        Quest newQuest = ScriptableObject.CreateInstance<Quest>();
+        CollectQuest quest = ScriptableObject.CreateInstance<CollectQuest>();
 
-        newQuest.questType = QuestType.Collect;
+        // Базовая настройка квеста
+        quest.questType = QuestType.Collect;
+        quest.questID = GenerateQuestID(); // Уникальный ID
+        quest.targetItem = GetRandomCollectibleItem(); // Случайный предмет
+        //quest.targetItem = ItemController.Instance.GetItem("0001");
+        quest.requiredAmount = UnityEngine.Random.Range(5, 16); // Случайное количество
 
-        newQuest.questObject = GetRandomItem();
+        // Баланс наград based on difficulty
+        quest.experienceReward = quest.requiredAmount * 10;
+        quest.goldReward = quest.requiredAmount * 5;
 
-        while (newQuest.questObject.Type != ItemType.Resource)
-        {
-            newQuest.questObject = GetRandomItem();
-        }
+        // Генерация описания из шаблонов
+        quest.questDescription = GetCollectDescription(quest.targetItem, quest.requiredAmount);
 
-        newQuest.questAmount = GetRandomAmount();
-
-        newQuest.questDescription = GetDescription(newQuest.questType, newQuest.questObject, newQuest.questAmount);
-
-        return newQuest;
-    }
-
-    /// <summary>
-    /// Р’С‹Р±РёСЂР°РµС‚ СЃР»СѓС‡Р°Р№РЅРѕ РїСЂРµРґРјРµС‚ РґР»СЏ РєРІРµСЃС‚Р°.
-    /// </summary>
-    /// <returns>РћР±СЉРµРєС‚ item.</returns>
-    private Item GetRandomItem()
-    {
-        _randomValue = UnityEngine.Random.Range(1, 5);
-
-        _id = "000" + Convert.ToString(_randomValue);
-
-        Item item = ItemController.Instance.GetItem(_id);
-
-        return item;
-    }
-
-    /// <summary>
-    /// Р’С‹Р±РёСЂР°РµС‚ СЃР»СѓС‡Р°Р№РЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРµРґРјРµС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ РЅР°РґРѕ РїСЂРёРЅРµСЃС‚Рё РґР»СЏ
-    /// РєРІРµСЃС‚Р°.
-    /// </summary>
-    /// <returns></returns>
-    private int GetRandomAmount()
-    {
-        int randomAmount = UnityEngine.Random.Range(2, 6);
-        return randomAmount;
-    }
-
-    /// <summary>
-    /// Р’С‹Р±РёСЂР°РµС‚ РѕРїРёСЃР°РЅРёРµ РґР»СЏ РєРІРµСЃС‚Р°.
-    /// </summary>
-    /// <param name="questType">РўРёРї РєРІРµСЃС‚Р°.</param>
-    /// <param name="item">РџСЂРµРґРјРµС‚ РєРІРµСЃС‚Р°.</param>
-    /// <param name="amount">РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРµРґРјРµС‚РѕРІ РґР»СЏ РєРІРµСЃС‚Р°.</param>
-    /// <returns></returns>
-    private string GetDescription(QuestType questType, Item item, int amount)
-    {
-        string description = "";
-
-        if (questType == QuestType.Collect)
-        {
-            string template = collectQuestTemplates[UnityEngine.Random.
-            Range(0, collectQuestTemplates.Count)];
-
-            description = template.Replace("[РєРѕР»РёС‡РµСЃС‚РІРѕ]", amount.
-                ToString()).Replace("[РѕР±СЉРµРєС‚]", item.Name);
-        }
-
-        return description;
+        quest.status = QuestStatus.Active;
+        return quest;
     }
 
     /*
-    public void SpawnQuest()
+    /// <summary>
+    /// Создает новый квест на убийство монстров со случайными параметрами
+    /// </summary>
+    public KillQuest GenerateKillQuest()
     {
-        Debug.Log("SpawnQuest() called");
-        Quest = GenerateQuest();
+        KillQuest quest = ScriptableObject.CreateInstance<KillQuest>();
 
-        Debug.Log(Quest.questDescription + "\n" + Quest.questType + "\n" +
-            Quest.questAmount +"\n");
-    } */
+        // Базовая настройка квеста
+        quest.questType = QuestType.Kill;
+        quest.questID = GenerateQuestID();
+        quest.targetEnemyType = GetRandomEnemyType(); // Случайный тип монстра
+        quest.requiredKills = UnityEngine.Random.Range(3, 11); // Случайное количество убийств
+
+        // Баланс наград
+        quest.experienceReward = quest.requiredKills * 15;
+        quest.goldReward = quest.requiredKills * 8;
+
+        // Генерация описания
+        quest.questDescription = GetKillDescription(quest.targetEnemyType, quest.requiredKills);
+
+        return quest;
+    }
+    */
+
+    /// <summary>
+    /// Генерирует уникальный ID для квеста на основе времени
+    /// </summary>
+    private string GenerateQuestID()
+    {
+        return $"QUEST_{DateTime.Now:yyyyMMddHHmmssfff}";
+    }
+
+    /// <summary>
+    /// Выбирает случайный предмет из доступных для сбора
+    /// </summary>
+    private Item GetRandomCollectibleItem()
+    {
+        //return collectibleItems[UnityEngine.Random.Range(0, 5)];
+        /// <summary>
+        /// Выбирает случайно предмет для квеста.
+        /// </summary>
+        /// <returns>Объект item.</returns>
+
+        int randomValue = UnityEngine.Random.Range(1, 5);
+
+        string id = "000" + Convert.ToString(randomValue);
+
+        Item item = ItemController.Instance.GetItem(id);
+
+        return item;
+
+    }
+
+    /*
+    /// <summary>
+    /// Выбирает случайный тип монстра из доступных
+    /// </summary>
+    private EnemyType GetRandomEnemyType()
+    {
+        return enemyTypes[UnityEngine.Random.Range(0, enemyTypes.Length)];
+    }
+    */
+
+    /// <summary>
+    /// Генерирует описание для квеста на сбор из шаблонов
+    /// </summary>
+    private string GetCollectDescription(Item item, int amount)
+    {
+        // Выбор случайного шаблона
+        string template = collectQuestTemplates[UnityEngine.Random.Range(0, collectQuestTemplates.Count)];
+        // Замена плейсхолдеров на реальные значения
+        return template.Replace("[количество]", amount.ToString())
+                      .Replace("[объект]", item.Name);
+    }
+
+    /*
+    /// <summary>
+    /// Генерирует описание для квеста на убийство из шаблонов
+    /// </summary>
+    private string GetKillDescription(EnemyType enemyType, int amount)
+    {
+        string template = killQuestTemplates[UnityEngine.Random.Range(0, killQuestTemplates.Count)];
+        return template.Replace("[количество]", amount.ToString())
+                      .Replace("[тип]", enemyType.displayName);
+    }
+    */
 }
-

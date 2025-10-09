@@ -1,3 +1,4 @@
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
 /// <summary>
@@ -5,25 +6,16 @@ using UnityEngine;
 /// </summary>
 public class QuestsBoardInteraction : MonoBehaviour
 {
-    /// <summary>
-    /// Флаг, который показывает, создан ли квест.
-    /// </summary>
-    private bool _isQuestAccepted = false;
+    public QuestGenerator questGenerator; // Ссылка на генератор
+                                          //public GameObject questUI;            // UI панель квестов
+                                          //public Text questDescriptionText;     // Текст описания квеста
+                                          //public Button acceptButton;           // Кнопка принятия
+                                          //public Button turnInButton;           // Кнопка сдачи
 
-    /// <summary>
-    /// Генератор квеста.
-    /// </summary>
-    public QuestGenerator questGenerator;
-
-    /// <summary>
-    /// Контроллер инвентаря.
-    /// </summary>
     private InventoryController inventoryController;
+    private CollectQuest currentQuest; // Текущий предлагаемый квест
 
-    /// <summary>
-    /// Квест.
-    /// </summary>
-    private Quest _quest;
+    private int currentQestsCount = 0;
 
     private void Start()
     {
@@ -34,31 +26,28 @@ public class QuestsBoardInteraction : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            if (!_isQuestAccepted)
-            {
-                _quest = questGenerator.GenerateQuest();
-                _isQuestAccepted = true;
 
-                Debug.Log(_quest.questDescription + "\n" + _quest.questType + "\n" +
-                _quest.questAmount + "\n");
-                return;
+            if (QuestManager.Instance.IsListEmpty())
+            {
+                currentQuest = questGenerator.GenerateCollectQuest();
+                
+                QuestManager.Instance.AcceptQuest(currentQuest);
+
+                Debug.Log($"Принят квест: {currentQuest.questName}, {currentQuest.targetItem.Name}, {currentQuest.requiredAmount}");
             }
 
-            if (inventoryController.HasEnoughItems(_quest.questObject.ID, 
-                _quest.questAmount))
-            {
-                inventoryController.RemoveItem(_quest.questObject.ID,
-                _quest.questAmount);
-
-                _isQuestAccepted = false;
-
-                Debug.Log("Квест сдан!");
-
-            }
             else
             {
-                Debug.Log("Ресурсов нет");
-            }    
+                QuestManager.Instance.TurnInQuest();
+
+                if (inventoryController.HasEnoughItems(currentQuest.targetItem.ID, currentQuest.requiredAmount))
+                {
+                    inventoryController.RemoveItem(currentQuest.targetItem.ID,
+                    currentQuest.requiredAmount);
+
+                    QuestManager.Instance.CompleteQuest();
+                }
+            }
         }
     }
 

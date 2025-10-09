@@ -449,61 +449,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 207373249}
   m_CullTransparentMesh: 1
---- !u!1 &279145909
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 279145911}
-  - component: {fileID: 279145910}
-  m_Layer: 0
-  m_Name: QuestGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &279145910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 279145909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59bee79b07c83974499bce57b970e128, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  collectQuestTemplates:
-  - "\u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u043E [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]
-    [\u043E\u0431\u044A\u0435\u043A\u0442]. \u041D\u0435 \u043C\u043E\u0433 \u0431\u044B
-    \u0442\u044B \u043F\u043E\u043C\u043E\u0447\u044C?"
-  - "\u042F \u0438\u0449\u0443 [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]
-    [\u043E\u0431\u044A\u0435\u043A\u0442]. \u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u043E
-    \u0434\u043B\u044F \u0434\u043E\u043C\u0430."
-  - "\u041C\u043D\u0435 \u0441\u0440\u043E\u0447\u043D\u043E \u043D\u0443\u0436\u043D\u043E
-    [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E] [\u043E\u0431\u044A\u0435\u043A\u0442].
-    \u0414\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043A\u0430\u043A \u043C\u043E\u0436\u043D\u043E
-    \u0431\u044B\u0441\u0442\u0440\u0435\u0435!"
---- !u!4 &279145911
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 279145909}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.665278, y: 5.9126887, z: -0.39030433}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &320577060
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,6 +689,72 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &409600089
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 409600091}
+  - component: {fileID: 409600090}
+  m_Layer: 0
+  m_Name: QuestGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &409600090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409600089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59bee79b07c83974499bce57b970e128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collectQuestTemplates:
+  - "\u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u043E [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]
+    [\u043E\u0431\u044A\u0435\u043A\u0442]. \u041D\u0435 \u043C\u043E\u0433 \u0431\u044B
+    \u0442\u044B \u043F\u043E\u043C\u043E\u0447\u044C?"
+  - "\u042F \u0438\u0449\u0443 [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]
+    [\u043E\u0431\u044A\u0435\u043A\u0442]. \u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u043E
+    \u0434\u043B\u044F \u0434\u043E\u043C\u0430."
+  - "\u041C\u043D\u0435 \u0441\u0440\u043E\u0447\u043D\u043E \u043D\u0443\u0436\u043D\u043E
+    [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E] [\u043E\u0431\u044A\u0435\u043A\u0442].
+    \u0414\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043A\u0430\u043A \u043C\u043E\u0436\u043D\u043E
+    \u0431\u044B\u0441\u0442\u0440\u0435\u0435!"
+  killQuestTemplates:
+  - "\u041C\u043E\u043D\u0441\u0442\u0440\u044B [\u0442\u0438\u043F] \u0430\u0442\u0430\u043A\u0443\u044E\u0442
+    \u043D\u0430\u0448\u0443 \u0434\u0435\u0440\u0435\u0432\u043D\u044E! \u0423\u0431\u0435\u0439
+    [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E] \u0438\u0437 \u043D\u0438\u0445."
+  - "\u041D\u0430\u043C \u043D\u0443\u0436\u043D\u043E \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C
+    \u0442\u0435\u0440\u0440\u0438\u0442\u043E\u0440\u0438\u044E \u043E\u0442 [\u0442\u0438\u043F].
+    \u0423\u043D\u0438\u0447\u0442\u043E\u0436\u044C [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]."
+  - "\u041E\u0445\u043E\u0442\u043D\u0438\u043A \u0438\u0449\u0435\u0442 \u043F\u043E\u043C\u043E\u0449\u044C
+    \u043F\u0440\u043E\u0442\u0438\u0432 [\u0442\u0438\u043F]. \u041F\u0440\u0438\u043D\u0435\u0441\u0438
+    \u0434\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C\u0441\u0442\u0432\u0430
+    \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u0430 [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]."
+--- !u!4 &409600091
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409600089}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.484962, y: -0.52574426, z: -0.2571587}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &599905381
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,6 +830,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599905381}
   m_CullTransparentMesh: 1
+--- !u!1 &911712992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 911712994}
+  - component: {fileID: 911712993}
+  m_Layer: 0
+  m_Name: QuestManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &911712993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911712992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781932f5999b5ed4b9e2ec6568735143, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnQuestAccepted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnQuestCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnQuestTurnedIn:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &911712994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911712992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.484962, y: -0.52574426, z: -0.2571587}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1080842524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2164,7 +2228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d43dcfaa89dfd848a4d7336db720e09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  questGenerator: {fileID: 279145910}
+  questGenerator: {fileID: 409600090}
 --- !u!1 &1934910342
 GameObject:
   m_ObjectHideFlags: 0
@@ -2404,5 +2468,6 @@ SceneRoots:
   - {fileID: 1835223975}
   - {fileID: 1127709296}
   - {fileID: 386920439}
-  - {fileID: 279145911}
   - {fileID: 1870464087}
+  - {fileID: 409600091}
+  - {fileID: 911712994}
