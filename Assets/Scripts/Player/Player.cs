@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 /// <summary>
 /// Хранит механики игрока.
@@ -13,6 +14,8 @@ public class Player : MonoBehaviour
     private float _minMovingSpeed = 0.1f;
 
     private bool _isWalking = false;
+
+    private AudioSource _stepsSound;
 
     /// <summary>
     /// Возвращает флаг для передвижения персонажа.
@@ -40,6 +43,13 @@ public class Player : MonoBehaviour
 
         // Инициализация компонента Rigidbody.
         rb = GetComponent<Rigidbody2D>();
+        _stepsSound = GetComponent<AudioSource>();
+    }
+
+    private void Start()
+    {
+        // Атака игрока в зависимости какой оружие выбрано
+        GameInput.Instance.OnPlayerAttack += Player_OnPlayerAttack;
     }
 
     private void FixedUpdate()
@@ -47,6 +57,7 @@ public class Player : MonoBehaviour
         // Инициализация вектора передвижения
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
+        HandleFootsteps();
     }
 
     private void HandleMovement()
@@ -72,5 +83,23 @@ public class Player : MonoBehaviour
     {
         // Берем текущее оружие и атакуем
         ActivateWeapon.Instance.GetActivateWeapon.Attack();
+    }
+
+    private void HandleFootsteps()
+    {
+        if (_isWalking)
+        {
+            if (!_stepsSound.isPlaying)
+            {
+                _stepsSound.Play();
+            }
+        }
+        else
+        {
+            if (_stepsSound.isPlaying)
+            {
+                _stepsSound.Stop();
+            }
+        }
     }
 }
