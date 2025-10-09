@@ -1,7 +1,8 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
-using UnityEngine.UI;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class InventoryController : MonoBehaviour
 {
@@ -11,11 +12,18 @@ public class InventoryController : MonoBehaviour
    /// </summary>
     private List<InventorySlot> _slots = new List<InventorySlot>();
 
+    private List<HotbarSlot> _hotbarSlots = new List<HotbarSlot>();
+
     /// <summary>
     /// Ссылка на инвентарь.
     /// </summary>
     public Inventory Inventory; 
 
+    /// <summary>
+    /// Ссылка на UI хотабара в инвентаре для размещения в нём слотов.
+    /// </summary>
+    public Transform InventoryHotBarPanel; 
+    
     /// <summary>
     /// Ссылка на UI хотабара для размещения в нём слотов.
     /// </summary>
@@ -30,6 +38,11 @@ public class InventoryController : MonoBehaviour
     /// Префаб слота инвентаря.
     /// </summary>
     public GameObject InventorySlotPrefab; 
+    
+    /// <summary>
+    /// Префаб слота хотбара.
+    /// </summary>
+    public GameObject HotbarSlotPrefab; 
 
     /// <summary>
     /// Размер инвентаря.
@@ -73,13 +86,23 @@ public class InventoryController : MonoBehaviour
     {
         for (int i = 0; i < InventorySize; i++)
         {
-            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel;
+            Transform panel = (i < 10) ? InventoryHotBarPanel : InventoryPanel;
 
             GameObject slotGO = Instantiate(InventorySlotPrefab, panel);
 
             InventorySlot slot = slotGO.GetComponent<InventorySlot>();
             slot.SlotIndex = i;
             _slots.Add(slot);
+        }
+        for (int i = 0; i < 10 ; i++)
+        {
+            GameObject slotGO = Instantiate(HotbarSlotPrefab, HotBarPanel);
+
+            HotbarSlot slot = slotGO.GetComponent<HotbarSlot>();
+            slot.InventorySlot = _slots[i];
+            slot.UpdateImage();
+
+            _hotbarSlots.Add(slot);
         }
         UpdateInventoryUI();
     }
@@ -91,6 +114,10 @@ public class InventoryController : MonoBehaviour
     {
         for (int i = 0; i < InventorySize; i++)
         {
+            if (i < 10)
+            {
+                _hotbarSlots[i].UpdateImage();
+            }
             string itemId = Inventory.Slots[i].ItemId;
             int amount = Inventory.Slots[i].Amount;
 
@@ -105,6 +132,10 @@ public class InventoryController : MonoBehaviour
     /// <param name="slotId">Id слота для обновления UI.</param>
     public void UpdateInventoryUI(int slotId)
     {
+        if (slotId < 10)
+        {
+            _hotbarSlots[slotId].UpdateImage();
+        }
         //Обновляем информацию в первом слоте
         string itemId = Inventory.Slots[slotId].ItemId;
         int amount = Inventory.Slots[slotId].Amount;

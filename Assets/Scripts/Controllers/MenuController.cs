@@ -10,6 +10,8 @@ public class MenuController : MonoBehaviour
 
     public TabsController TabsController;
 
+    public GameObject HotbarPanel;
+
     /// <summary>
     /// Имя Action Map, где находится действие "ToggleMenu".
     /// </summary>
@@ -85,12 +87,16 @@ public class MenuController : MonoBehaviour
 
         if (_isMenuOpen)
         {
+            HotbarPanel.SetActive(false);
+
             MenuCanvas.SetActive(true);
             TabsController.ActivateTab(tabIndex);
             Time.timeScale = 0;
         }
         else
         {
+            HotbarPanel.SetActive(true);
+
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
         }
