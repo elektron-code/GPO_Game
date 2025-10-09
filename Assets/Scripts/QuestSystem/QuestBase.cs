@@ -1,32 +1,29 @@
 using UnityEngine;
 
-
+/// <summary>
+/// Базовый класс для всех квестов
+/// </summary>
 public abstract class QuestBase : ScriptableObject
 {
-    [Header("Basic Quest Info")]
-    public string questID;           // Уникальный идентификатор квеста
-    public string questName;         // Название квеста для отображения
-    public string questDescription;  // Описание задачи для игрока
+    // Уникальный идентификатор квеста
+    public string QuestID { get; set; }
 
-    [Header("Quest Configuration")]
-    public QuestType questType;      // Тип квеста (Collect, Kill, etc.)
-    public QuestStatus status;       // Текущее состояние квеста в жизненном цикле
+    // Название квеста для отображения
+    public string QuestName { get; set; }
 
-    [Header("Rewards")]
-    public int experienceReward;     // Количество опыта за выполнение
-    public int goldReward;           // Количество золота за выполнение
-    public Item[] itemRewards;       // Предметные награды (может быть пустым)
+    // Описание задачи для игрока
+    public string QuestDescription { get; set; }
+
+    // Тип квеста (Collect, Kill, etc.)
+    public QuestType QuestType { get; set; }
+
+    // Текущее состояние квеста в жизненном цикле
+    public QuestStatus Status { get; set; }
 
     /// <summary>
     /// Проверяет выполнены ли условия завершения квеста
     /// </summary>
     /// <returns>True если квест можно завершить, иначе False</returns>
     public abstract bool CheckCompletion();
-
-    /// <summary>
-    /// Генерирует строку с описанием текущего прогресса выполнения
-    /// </summary>
-    /// <returns>Форматированная строка прогресса</returns>
-    public abstract string GetProgressDescription();
 
 }

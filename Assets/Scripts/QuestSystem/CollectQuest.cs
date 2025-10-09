@@ -1,43 +1,38 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 /// <summary>
-/// Конкретная реализация квеста на сбор предметов
-/// Наследует базовый функционал и добавляет специфичную логику
+/// РљРѕРЅРєСЂРµС‚РЅР°СЏ СЂРµР°Р»РёР·Р°С†РёСЏ РєРІРµСЃС‚Р° РЅР° СЃР±РѕСЂ РїСЂРµРґРјРµС‚РѕРІ
+/// РќР°СЃР»РµРґСѓРµС‚ Р±Р°Р·РѕРІС‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» Рё РґРѕР±Р°РІР»СЏРµС‚ СЃРїРµС†РёС„РёС‡РЅСѓСЋ Р»РѕРіРёРєСѓ
 /// </summary>
 [CreateAssetMenu(fileName = "CollectQuest", menuName = "Quests/CollectQuest")]
 public class CollectQuest : QuestBase
 {
-    [Header("Collect Quest Specific")]
-    public Item targetItem;       // Какой предмет нужно собирать
-    public int requiredAmount;    // Сколько предметов требуется собрать
-    public int currentAmount;     // Текущее количество собранных предметов
+    // РљР°РєРѕР№ РїСЂРµРґРјРµС‚ РЅСѓР¶РЅРѕ СЃРѕР±РёСЂР°С‚СЊ.
+    public Item TargetItem { get; set; }
+
+    // РЎРєРѕР»СЊРєРѕ РїСЂРµРґРјРµС‚РѕРІ С‚СЂРµР±СѓРµС‚СЃСЏ СЃРѕР±СЂР°С‚СЊ
+    public int RequiredAmount { get; set; }
+
+    // РўРµРєСѓС‰РµРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЃРѕР±СЂР°РЅРЅС‹С… РїСЂРµРґРјРµС‚РѕРІ
+    public int CurrentAmount { get; set; }    
 
     /// <summary>
-    /// Проверяет достаточно ли предметов в инвентаре для завершения квеста
-    /// Автоматически обновляет текущий прогресс
+    /// РџСЂРѕРІРµСЂСЏРµС‚ РґРѕСЃС‚Р°С‚РѕС‡РЅРѕ Р»Рё РїСЂРµРґРјРµС‚РѕРІ РІ РёРЅРІРµРЅС‚Р°СЂРµ РґР»СЏ Р·Р°РІРµСЂС€РµРЅРёСЏ РєРІРµСЃС‚Р°
+    /// РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РѕР±РЅРѕРІР»СЏРµС‚ С‚РµРєСѓС‰РёР№ РїСЂРѕРіСЂРµСЃСЃ
     /// </summary>
     public override bool CheckCompletion()
     {
-        // Получаем контроллер инвентаря из сцены
+        // РџРѕР»СѓС‡Р°РµРј РєРѕРЅС‚СЂРѕР»Р»РµСЂ РёРЅРІРµРЅС‚Р°СЂСЏ РёР· СЃС†РµРЅС‹
         var inventory = FindObjectOfType<InventoryController>();
         if (inventory != null)
         {
-            // Запрашиваем количество нужного предмета в инвентаре
-            int itemCount = inventory.GetItemCount(targetItem.ID);
-            // Обновляем текущий прогресс (не больше требуемого)
-            currentAmount = Mathf.Min(itemCount, requiredAmount);
-            // Возвращаем true если собрано достаточно
-            return itemCount >= requiredAmount;
+            // Р—Р°РїСЂР°С€РёРІР°РµРј РєРѕР»РёС‡РµСЃС‚РІРѕ РЅСѓР¶РЅРѕРіРѕ РїСЂРµРґРјРµС‚Р° РІ РёРЅРІРµРЅС‚Р°СЂРµ
+            int itemCount = inventory.GetItemCount(TargetItem.ID);
+            // РћР±РЅРѕРІР»СЏРµРј С‚РµРєСѓС‰РёР№ РїСЂРѕРіСЂРµСЃСЃ (РЅРµ Р±РѕР»СЊС€Рµ С‚СЂРµР±СѓРµРјРѕРіРѕ)
+            CurrentAmount = Mathf.Min(itemCount, RequiredAmount);
+            // Р’РѕР·РІСЂР°С‰Р°РµРј true РµСЃР»Рё СЃРѕР±СЂР°РЅРѕ РґРѕСЃС‚Р°С‚РѕС‡РЅРѕ
+            return itemCount >= RequiredAmount;
         }
-        return false; // Если инвентарь не найден, возвращаем false
-    }
-
-    /// <summary>
-    /// Генерирует строку с текущим прогрессом сбора
-    /// Формат: "Соберите 10 дерева (5/10)"
-    /// </summary>
-    public override string GetProgressDescription()
-    {
-        return $"{questDescription} ({currentAmount}/{requiredAmount})";
+        return false; // Р•СЃР»Рё РёРЅРІРµРЅС‚Р°СЂСЊ РЅРµ РЅР°Р№РґРµРЅ, РІРѕР·РІСЂР°С‰Р°РµРј false
     }
 }

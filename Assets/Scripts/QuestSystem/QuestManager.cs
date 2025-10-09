@@ -1,60 +1,62 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// РЈРїСЂР°РІР»СЏРµС‚ РєРІРµСЃС‚Р°РјРё
+/// </summary>
 public class QuestManager : MonoBehaviour
 {
     /// <summary>
-    /// Singleton instance для глобального доступа к менеджеру
+    /// Singleton instance РґР»СЏ РіР»РѕР±Р°Р»СЊРЅРѕРіРѕ РґРѕСЃС‚СѓРїР° Рє РјРµРЅРµРґР¶РµСЂСѓ
     /// </summary>
     public static QuestManager Instance { get; private set; }
 
-    // Хранилища для разных состояний квестов
+    // РЎРїРёСЃРѕРє Р°РєС‚РёРІРЅС‹С… РєРІРµСЃС‚РѕРІ
     private List<QuestBase> activeQuests = new List<QuestBase>();
-    //private Dictionary<string, QuestBase> completedQuests = new Dictionary<string, QuestBase>();
 
     /// <summary>
-    /// Инициализация Singleton при создании объекта
+    /// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ Singleton РїСЂРё СЃРѕР·РґР°РЅРёРё РѕР±СЉРµРєС‚Р°
     /// </summary>
     private void Awake()
     {
-        // Реализация паттерна Singleton
+        // Р РµР°Р»РёР·Р°С†РёСЏ РїР°С‚С‚РµСЂРЅР° Singleton
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); // Сохраняем между сценами
+            DontDestroyOnLoad(gameObject); // РЎРѕС…СЂР°РЅСЏРµРј РјРµР¶РґСѓ СЃС†РµРЅР°РјРё
         }
         else
         {
-            Destroy(gameObject); // Уничтожаем дубликаты
+            Destroy(gameObject); // РЈРЅРёС‡С‚РѕР¶Р°РµРј РґСѓР±Р»РёРєР°С‚С‹
         }
         Debug.Log("QuestManager initialized!");
     }
 
     /// <summary>
-    /// Добавляет квест в список активных и меняет его статус
+    /// Р”РѕР±Р°РІР»СЏРµС‚ РєРІРµСЃС‚ РІ СЃРїРёСЃРѕРє Р°РєС‚РёРІРЅС‹С… Рё РјРµРЅСЏРµС‚ РµРіРѕ СЃС‚Р°С‚СѓСЃ
     /// </summary>
-    /// <param name="quest">Квест для принятия</param>
+    /// <param name="quest">РљРІРµСЃС‚ РґР»СЏ РїСЂРёРЅСЏС‚РёСЏ</param>
     public void AcceptQuest(QuestBase quest)
     {
-        // Проверяем что квест еще не был принят или завершен
-        if (quest.status != QuestStatus.Completed)
+        // РџСЂРѕРІРµСЂСЏРµРј С‡С‚Рѕ РєРІРµСЃС‚ РµС‰Рµ РЅРµ Р±С‹Р» РїСЂРёРЅСЏС‚ РёР»Рё Р·Р°РІРµСЂС€РµРЅ
+        if (quest.Status != QuestStatus.Completed)
         {
-            //quest.status = QuestStatus.Active; // Меняем статус
-            activeQuests.Add(quest); // Добавляем в активные
+            //quest.status = QuestStatus.Active; // РњРµРЅСЏРµРј СЃС‚Р°С‚СѓСЃ
+            activeQuests.Add(quest); // Р”РѕР±Р°РІР»СЏРµРј РІ Р°РєС‚РёРІРЅС‹Рµ
         }
     }
 
     /// <summary>
-    /// Удаляет квест из списка активных.
+    /// РЈРґР°Р»СЏРµС‚ РєРІРµСЃС‚ РёР· СЃРїРёСЃРєР° Р°РєС‚РёРІРЅС‹С….
     /// </summary>
-    /// <param name="questID">ID квеста для завершения</param>
-    public void CompleteQuest()
+    /// <param name="questID">ID РєРІРµСЃС‚Р° РґР»СЏ Р·Р°РІРµСЂС€РµРЅРёСЏ</param>
+    public void DeleteActiveQuest()
     {
         for (int i = 0; i < activeQuests.Count; i++)
         {
-            if (activeQuests[i].status == QuestStatus.Completed)
+            if (activeQuests[i].Status == QuestStatus.Completed)
             {
                 activeQuests.RemoveAt(i);
                 
@@ -63,36 +65,36 @@ public class QuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Завершает квест
+    /// Р—Р°РІРµСЂС€Р°РµС‚ РєРІРµСЃС‚
     /// </summary>
-    /// <param name="questID">ID квеста для сдачи</param>
-    public void TurnInQuest()
+    /// <param name="questID">ID РєРІРµСЃС‚Р° РґР»СЏ СЃРґР°С‡Рё</param>
+    public void CompleteQuest()
     {
         foreach (QuestBase quest in activeQuests)
         {
             if (quest.CheckCompletion())
             {
-                quest.status = QuestStatus.Completed;
+                quest.Status = QuestStatus.Completed;
 
-                Debug.Log(quest.status);
+                Debug.Log(quest.Status);
             }
         }
     }
 
     /*
     /// <summary>
-    /// Выдает все положенные награды за выполнение квеста
+    /// Р’С‹РґР°РµС‚ РІСЃРµ РїРѕР»РѕР¶РµРЅРЅС‹Рµ РЅР°РіСЂР°РґС‹ Р·Р° РІС‹РїРѕР»РЅРµРЅРёРµ РєРІРµСЃС‚Р°
     /// </summary>
-    /// <param name="quest">Квест для выдачи наград</param>
+    /// <param name="quest">РљРІРµСЃС‚ РґР»СЏ РІС‹РґР°С‡Рё РЅР°РіСЂР°Рґ</param>
     private void GiveRewards(QuestBase quest)
     {
-        // Выдача опыта (предполагается что есть система статистики игрока)
+        // Р’С‹РґР°С‡Р° РѕРїС‹С‚Р° (РїСЂРµРґРїРѕР»Р°РіР°РµС‚СЃСЏ С‡С‚Рѕ РµСЃС‚СЊ СЃРёСЃС‚РµРјР° СЃС‚Р°С‚РёСЃС‚РёРєРё РёРіСЂРѕРєР°)
         PlayerStats.Instance.AddExperience(quest.experienceReward);
 
-        // Выдача золота
+        // Р’С‹РґР°С‡Р° Р·РѕР»РѕС‚Р°
         PlayerStats.Instance.AddGold(quest.goldReward);
 
-        // Выдача предметных наград
+        // Р’С‹РґР°С‡Р° РїСЂРµРґРјРµС‚РЅС‹С… РЅР°РіСЂР°Рґ
         foreach (var item in quest.itemRewards)
         {
             InventoryController.Instance.AddItem(item, 1);
@@ -101,35 +103,9 @@ public class QuestManager : MonoBehaviour
     */
 
     /// <summary>
-    /// Проверяет есть ли активный квест с указанным ID
+    /// РџСЂРѕРІРµСЂСЏРµС‚, РїСѓСЃС‚РѕР№ Р»Рё СЃРїРёСЃРѕРє Р°РєС‚РёРІРЅС‹С… РєРІРµСЃС‚РѕРІ
     /// </summary>
-    public bool HasActiveQuest()
-    {
-        foreach (var quest in activeQuests)
-        {
-            if (quest.status == QuestStatus.Active)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// Проверяет был ли уже завершен квест с указанным ID
-    /// </summary>
-    public bool HasCompletedQuest()
-    {
-        foreach (var quest in activeQuests)
-        {
-            if (quest.status == QuestStatus.Completed)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
+    /// <returns>true, РµСЃР»Рё РїСѓСЃС‚. false, РµСЃР»Рё РЅРµ РїСѓСЃС‚</returns>
     public bool IsListEmpty()
     {
         if (activeQuests.Count > 0)

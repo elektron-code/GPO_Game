@@ -1,72 +1,67 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using System;
 using UnityEngine;
 
+/// <summary>
+/// РЎРѕР·РґР°РµС‚ РєРІРµСЃС‚С‹
+/// </summary>
 public class QuestGenerator : MonoBehaviour
 {
-    [Header("Quest Resources")]
-    public List<Item> collectibleItems = new List<Item>();  // Все предметы которые можно собирать
-    //public EnemyType[] enemyTypes;   // Все типы монстров для квестов на убийство
-
     [Header("Description Templates")]
     public List<string> collectQuestTemplates = new List<string>()
     {
-        "Мне нужно [количество] [объект]. Не мог бы ты помочь?",
-        "Я ищу [количество] [объект]. Мне нужно для дома.",
-        "Мне срочно нужно [количество] [объект]. Доставить как можно быстрее!"
+        "РњРЅРµ РЅСѓР¶РЅРѕ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. РќРµ РјРѕРі Р±С‹ С‚С‹ РїРѕРјРѕС‡СЊ?",
+        "РЇ РёС‰Сѓ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. РњРЅРµ РЅСѓР¶РЅРѕ РґР»СЏ РґРѕРјР°.",
+        "РњРЅРµ СЃСЂРѕС‡РЅРѕ РЅСѓР¶РЅРѕ [РєРѕР»РёС‡РµСЃС‚РІРѕ] [РѕР±СЉРµРєС‚]. Р”РѕСЃС‚Р°РІРёС‚СЊ РєР°Рє РјРѕР¶РЅРѕ Р±С‹СЃС‚СЂРµРµ!"
     };
 
     public List<string> killQuestTemplates = new List<string>()
     {
-        "Монстры [тип] атакуют нашу деревню! Убей [количество] из них.",
-        "Нам нужно очистить территорию от [тип]. Уничтожь [количество].",
-        "Охотник ищет помощь против [тип]. Принеси доказательства убийства [количество]."
+        "РњРѕРЅСЃС‚СЂС‹ [С‚РёРї] Р°С‚Р°РєСѓСЋС‚ РЅР°С€Сѓ РґРµСЂРµРІРЅСЋ! РЈР±РµР№ [РєРѕР»РёС‡РµСЃС‚РІРѕ] РёР· РЅРёС….",
+        "РќР°Рј РЅСѓР¶РЅРѕ РѕС‡РёСЃС‚РёС‚СЊ С‚РµСЂСЂРёС‚РѕСЂРёСЋ РѕС‚ [С‚РёРї]. РЈРЅРёС‡С‚РѕР¶СЊ [РєРѕР»РёС‡РµСЃС‚РІРѕ].",
+        "РћС…РѕС‚РЅРёРє РёС‰РµС‚ РїРѕРјРѕС‰СЊ РїСЂРѕС‚РёРІ [С‚РёРї]. РџСЂРёРЅРµСЃРё РґРѕРєР°Р·Р°С‚РµР»СЊСЃС‚РІР° СѓР±РёР№СЃС‚РІР° [РєРѕР»РёС‡РµСЃС‚РІРѕ]."
     };
 
     /// <summary>
-    /// Создает новый квест на сбор предметов со случайными параметрами
+    /// РЎРѕР·РґР°РµС‚ РЅРѕРІС‹Р№ РєРІРµСЃС‚ РЅР° СЃР±РѕСЂ РїСЂРµРґРјРµС‚РѕРІ СЃРѕ СЃР»СѓС‡Р°Р№РЅС‹РјРё РїР°СЂР°РјРµС‚СЂР°РјРё
     /// </summary>
     public CollectQuest GenerateCollectQuest()
     {
         CollectQuest quest = ScriptableObject.CreateInstance<CollectQuest>();
 
-        // Базовая настройка квеста
-        quest.questType = QuestType.Collect;
-        quest.questID = GenerateQuestID(); // Уникальный ID
-        quest.targetItem = GetRandomCollectibleItem(); // Случайный предмет
-        //quest.targetItem = ItemController.Instance.GetItem("0001");
-        quest.requiredAmount = UnityEngine.Random.Range(5, 16); // Случайное количество
+        // Р‘Р°Р·РѕРІР°СЏ РЅР°СЃС‚СЂРѕР№РєР° РєРІРµСЃС‚Р°
+        quest.QuestType = QuestType.Collect;
+        quest.QuestID = GenerateQuestID(); // РЈРЅРёРєР°Р»СЊРЅС‹Р№ ID
+        quest.TargetItem = GetRandomCollectibleItem(); // РЎР»СѓС‡Р°Р№РЅС‹Р№ РїСЂРµРґРјРµС‚
 
-        // Баланс наград based on difficulty
-        quest.experienceReward = quest.requiredAmount * 10;
-        quest.goldReward = quest.requiredAmount * 5;
+        quest.RequiredAmount = UnityEngine.Random.Range(5, 16); // РЎР»СѓС‡Р°Р№РЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ
 
-        // Генерация описания из шаблонов
-        quest.questDescription = GetCollectDescription(quest.targetItem, quest.requiredAmount);
+        // Р“РµРЅРµСЂР°С†РёСЏ РѕРїРёСЃР°РЅРёСЏ РёР· С€Р°Р±Р»РѕРЅРѕРІ
+        quest.QuestDescription = GetCollectDescription(quest.TargetItem, quest.RequiredAmount);
 
-        quest.status = QuestStatus.Active;
+        quest.Status = QuestStatus.Active;
         return quest;
     }
 
     /*
     /// <summary>
-    /// Создает новый квест на убийство монстров со случайными параметрами
+    /// РЎРѕР·РґР°РµС‚ РЅРѕРІС‹Р№ РєРІРµСЃС‚ РЅР° СѓР±РёР№СЃС‚РІРѕ РјРѕРЅСЃС‚СЂРѕРІ СЃРѕ СЃР»СѓС‡Р°Р№РЅС‹РјРё РїР°СЂР°РјРµС‚СЂР°РјРё
     /// </summary>
     public KillQuest GenerateKillQuest()
     {
         KillQuest quest = ScriptableObject.CreateInstance<KillQuest>();
 
-        // Базовая настройка квеста
+        // Р‘Р°Р·РѕРІР°СЏ РЅР°СЃС‚СЂРѕР№РєР° РєРІРµСЃС‚Р°
         quest.questType = QuestType.Kill;
         quest.questID = GenerateQuestID();
-        quest.targetEnemyType = GetRandomEnemyType(); // Случайный тип монстра
-        quest.requiredKills = UnityEngine.Random.Range(3, 11); // Случайное количество убийств
+        quest.targetEnemyType = GetRandomEnemyType(); // РЎР»СѓС‡Р°Р№РЅС‹Р№ С‚РёРї РјРѕРЅСЃС‚СЂР°
+        quest.requiredKills = UnityEngine.Random.Range(3, 11); // РЎР»СѓС‡Р°Р№РЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СѓР±РёР№СЃС‚РІ
 
-        // Баланс наград
+        // Р‘Р°Р»Р°РЅСЃ РЅР°РіСЂР°Рґ
         quest.experienceReward = quest.requiredKills * 15;
         quest.goldReward = quest.requiredKills * 8;
 
-        // Генерация описания
+        // Р“РµРЅРµСЂР°С†РёСЏ РѕРїРёСЃР°РЅРёСЏ
         quest.questDescription = GetKillDescription(quest.targetEnemyType, quest.requiredKills);
 
         return quest;
@@ -74,7 +69,7 @@ public class QuestGenerator : MonoBehaviour
     */
 
     /// <summary>
-    /// Генерирует уникальный ID для квеста на основе времени
+    /// Р“РµРЅРµСЂРёСЂСѓРµС‚ СѓРЅРёРєР°Р»СЊРЅС‹Р№ ID РґР»СЏ РєРІРµСЃС‚Р° РЅР° РѕСЃРЅРѕРІРµ РІСЂРµРјРµРЅРё
     /// </summary>
     private string GenerateQuestID()
     {
@@ -82,15 +77,15 @@ public class QuestGenerator : MonoBehaviour
     }
 
     /// <summary>
-    /// Выбирает случайный предмет из доступных для сбора
+    /// Р’С‹Р±РёСЂР°РµС‚ СЃР»СѓС‡Р°Р№РЅС‹Р№ РїСЂРµРґРјРµС‚ РёР· РґРѕСЃС‚СѓРїРЅС‹С… РґР»СЏ СЃР±РѕСЂР°
     /// </summary>
     private Item GetRandomCollectibleItem()
     {
         //return collectibleItems[UnityEngine.Random.Range(0, 5)];
         /// <summary>
-        /// Выбирает случайно предмет для квеста.
+        /// Р’С‹Р±РёСЂР°РµС‚ СЃР»СѓС‡Р°Р№РЅРѕ РїСЂРµРґРјРµС‚ РґР»СЏ РєРІРµСЃС‚Р°.
         /// </summary>
-        /// <returns>Объект item.</returns>
+        /// <returns>РћР±СЉРµРєС‚ item.</returns>
 
         int randomValue = UnityEngine.Random.Range(1, 5);
 
@@ -104,7 +99,7 @@ public class QuestGenerator : MonoBehaviour
 
     /*
     /// <summary>
-    /// Выбирает случайный тип монстра из доступных
+    /// Р’С‹Р±РёСЂР°РµС‚ СЃР»СѓС‡Р°Р№РЅС‹Р№ С‚РёРї РјРѕРЅСЃС‚СЂР° РёР· РґРѕСЃС‚СѓРїРЅС‹С…
     /// </summary>
     private EnemyType GetRandomEnemyType()
     {
@@ -113,26 +108,26 @@ public class QuestGenerator : MonoBehaviour
     */
 
     /// <summary>
-    /// Генерирует описание для квеста на сбор из шаблонов
+    /// Р“РµРЅРµСЂРёСЂСѓРµС‚ РѕРїРёСЃР°РЅРёРµ РґР»СЏ РєРІРµСЃС‚Р° РЅР° СЃР±РѕСЂ РёР· С€Р°Р±Р»РѕРЅРѕРІ
     /// </summary>
     private string GetCollectDescription(Item item, int amount)
     {
-        // Выбор случайного шаблона
+        // Р’С‹Р±РѕСЂ СЃР»СѓС‡Р°Р№РЅРѕРіРѕ С€Р°Р±Р»РѕРЅР°
         string template = collectQuestTemplates[UnityEngine.Random.Range(0, collectQuestTemplates.Count)];
-        // Замена плейсхолдеров на реальные значения
-        return template.Replace("[количество]", amount.ToString())
-                      .Replace("[объект]", item.Name);
+        // Р—Р°РјРµРЅР° РїР»РµР№СЃС…РѕР»РґРµСЂРѕРІ РЅР° СЂРµР°Р»СЊРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ
+        return template.Replace("[РєРѕР»РёС‡РµСЃС‚РІРѕ]", amount.ToString())
+                      .Replace("[РѕР±СЉРµРєС‚]", item.Name);
     }
 
     /*
     /// <summary>
-    /// Генерирует описание для квеста на убийство из шаблонов
+    /// Р“РµРЅРµСЂРёСЂСѓРµС‚ РѕРїРёСЃР°РЅРёРµ РґР»СЏ РєРІРµСЃС‚Р° РЅР° СѓР±РёР№СЃС‚РІРѕ РёР· С€Р°Р±Р»РѕРЅРѕРІ
     /// </summary>
     private string GetKillDescription(EnemyType enemyType, int amount)
     {
         string template = killQuestTemplates[UnityEngine.Random.Range(0, killQuestTemplates.Count)];
-        return template.Replace("[количество]", amount.ToString())
-                      .Replace("[тип]", enemyType.displayName);
+        return template.Replace("[РєРѕР»РёС‡РµСЃС‚РІРѕ]", amount.ToString())
+                      .Replace("[С‚РёРї]", enemyType.displayName);
     }
     */
 }

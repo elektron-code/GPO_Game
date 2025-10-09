@@ -6,14 +6,13 @@ using UnityEngine;
 /// </summary>
 public class QuestsBoardInteraction : MonoBehaviour
 {
-    public QuestGenerator questGenerator; // Ссылка на генератор
-                                          //public GameObject questUI;            // UI панель квестов
-                                          //public Text questDescriptionText;     // Текст описания квеста
-                                          //public Button acceptButton;           // Кнопка принятия
-                                          //public Button turnInButton;           // Кнопка сдачи
+    // Ссылка на генератор
+    public QuestGenerator questGenerator; 
 
     private InventoryController inventoryController;
-    private CollectQuest currentQuest; // Текущий предлагаемый квест
+
+    // Текущий предлагаемый квест
+    private CollectQuest currentQuest; 
 
     private int currentQestsCount = 0;
 
@@ -33,19 +32,19 @@ public class QuestsBoardInteraction : MonoBehaviour
                 
                 QuestManager.Instance.AcceptQuest(currentQuest);
 
-                Debug.Log($"Принят квест: {currentQuest.questName}, {currentQuest.targetItem.Name}, {currentQuest.requiredAmount}");
+                Debug.Log($"Принят квест: {currentQuest.QuestDescription}");
             }
 
             else
             {
-                QuestManager.Instance.TurnInQuest();
+                QuestManager.Instance.CompleteQuest();
 
-                if (inventoryController.HasEnoughItems(currentQuest.targetItem.ID, currentQuest.requiredAmount))
+                if (inventoryController.HasEnoughItems(currentQuest.TargetItem.ID, currentQuest.RequiredAmount))
                 {
-                    inventoryController.RemoveItem(currentQuest.targetItem.ID,
-                    currentQuest.requiredAmount);
+                    inventoryController.RemoveItem(currentQuest.TargetItem.ID,
+                    currentQuest.RequiredAmount);
 
-                    QuestManager.Instance.CompleteQuest();
+                    QuestManager.Instance.DeleteActiveQuest();
                 }
             }
         }
