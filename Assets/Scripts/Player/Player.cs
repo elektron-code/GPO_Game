@@ -29,7 +29,7 @@ public class Player : MonoBehaviour
 
     /// <summary>
     /// Компонент для передвижения.
-    /// </summary>
+    /// </summary> 
     private Rigidbody2D rb;
 
     public static Player Instance { get; private set; }
@@ -58,7 +58,7 @@ public class Player : MonoBehaviour
         // Реализация передвижения
         rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
 
-        if (Mathf.Abs(inputVector.x) > _minMovingSpeed || 
+        if (Mathf.Abs(inputVector.x) > _minMovingSpeed ||
             Mathf.Abs(inputVector.y) > _minMovingSpeed)
         {
             _isWalking = true;
