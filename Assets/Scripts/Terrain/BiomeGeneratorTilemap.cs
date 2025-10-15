@@ -1,11 +1,13 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.IO;
 
 /// <summary>
 /// Класс для генерации биомов на Tilemap.
-/// Поддерживает следующие биомы: Океан/море, Берег, Болото, Лес, Горы, Степи, Пустыня, Джунгли.
+/// Поддерживает сохранение карты и объектов.
+/// Генерация выполняется асинхронно через корутину с прогрессом.
 /// </summary>
 public class BiomeGeneratorTilemap : MonoBehaviour
 {
@@ -16,23 +18,23 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public List<Sprite> mushroomSprites;
 
     [Header("Tilemap")]
-    public Tilemap terrainTilemap; // Tilemap для размещения тайлов
-    public TileBase waterTile;    // Тайл для воды (океан/море)
-    public TileBase sandTile;     // Тайл для берега
-    public TileBase grassTile;    // Тайл для травы (степь)
-    public TileBase forestTile;   // Тайл для леса
-    public TileBase swampTile;    // Тайл для болота
-    public TileBase rockTile;     // Тайл для гор
-    public TileBase desertTile;   // Тайл для пустыни
-    public TileBase jungleTile;   // Тайл для джунглей
-    public TileBase testTitle;    // Тайл для реки
+    public Tilemap terrainTilemap;
+    public TileBase waterTile;
+    public TileBase sandTile;
+    public TileBase grassTile;
+    public TileBase forestTile;
+    public TileBase swampTile;
+    public TileBase rockTile;
+    public TileBase desertTile;
+    public TileBase jungleTile;
+    public TileBase testTitle;
 
     [Header("Текстура")]
     public SpriteRenderer spriteRenderer;
 
     [Header("Параметры генерации")]
-    public int width = 100;       // Ширина карты
-    public int height = 100;      // Высота карты
+    public int width = 100;
+    public int height = 100;
     [HideInInspector] public float offsetX, offsetY;
     [HideInInspector] public float heightScale, temperatureScale, moistureScale;
     [HideInInspector] public int regionCount = 4;
@@ -45,74 +47,110 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     private MapGeneration mapGen;
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
-    private ObjectGeneration objectGen;
+    public ObjectGeneration ObjectGen;
     private MapGlobal mapGlobal;
 
-    void Start()
+    // Start оставлен пустым — генерацию запускает SceneLoader
+    void Start(){ }
+
+    /// <summary>
+    /// Запускает полную генерацию мира с прогрессом.
+    /// </summary>
+    public IEnumerator GenerateMapWithProgress(System.Action<float> onProgress = null, System.Action onComplete = null)
     {
         bool isNewGame = PlayerPrefs.GetInt("IsNewGame", 1) == 1;
+        PlayerPrefs.DeleteKey("IsNewGame");
 
         if (isNewGame)
         {
-            GenerateNewMap();
+            InitializeParameters();
+            yield return RunFullGenerationWithProgress(onProgress, generateObjects: true);
             SaveMap();
+            SaveObjects();
         }
         else
         {
-            if (!LoadMap())
+
+            if (LoadMap())
             {
-                // Если сохранения нет — создаём новую карту
-                GenerateNewMap();
+                Debug.Log(true);
+                yield return RunFullGenerationWithProgress(onProgress, generateObjects: false);
+                LoadObjects();
+            }
+            else
+            {
+                
+                InitializeParameters();
+                yield return RunFullGenerationWithProgress(onProgress, generateObjects: true);
                 SaveMap();
+                SaveObjects();
             }
         }
+
+        onComplete?.Invoke();
     }
 
-    /// <summary>
-    /// Генерирует новую карту с новыми случайными параметрами.
-    /// </summary>
-    public void GenerateNewMap()
+    void InitializeParameters()
     {
-        InitializeParameters();
-        RunFullGeneration();
+        offsetX = Random.Range(0f, 10000f);
+        offsetY = Random.Range(0f, 10000f);
+        heightScale = Random.Range(5f, 10f);
+        temperatureScale = Random.Range(5f, 10f);
+        moistureScale = Random.Range(5f, 10f);
     }
 
-    /// <summary>
-    /// Загружает сохранённую карту из файла и генерирует её.
-    /// </summary>
-    /// <returns>true, если загрузка успешна</returns>
-    public bool LoadMap(string fileName = "map_save.json")
+    IEnumerator RunFullGenerationWithProgress(System.Action<float> onProgress, bool generateObjects = true)
     {
-        string fullPath = Path.Combine(Application.persistentDataPath, fileName);
-        if (!File.Exists(fullPath))
+        float totalSteps = generateObjects ? 5f : 4f;
+        int step = 0;
+
+        // Шаг 1: Генерация карт
+        mapGen = new MapGeneration(this);
+        mapGen.GenerateMaps();
+        ReportProgress(++step, totalSteps, onProgress);
+        yield return null;
+
+        // Шаг 2: Террейн
+        terrainGen = new TerrainGeneration(this, mapGen);
+        terrainGen.GenerateTerrain();
+        terrainTilemap = terrainGen.getTerrainTilemap();
+        heightMap = mapGen.heightMap;
+        ReportProgress(++step, totalSteps, onProgress);
+        yield return null;
+
+        // Шаг 3: Реки
+        riverGen = new RiverGeneration(this, waterTile);
+        riverGen.GenerateRivers();
+        ReportProgress(++step, totalSteps, onProgress);
+        yield return null;
+
+        // Шаг 4: Глобальная карта
+        mapGlobal = new MapGlobal(this);
+        mapGlobal.GenerateMap();
+        ReportProgress(++step, totalSteps, onProgress);
+        yield return null;
+
+        // Шаг 5: Объекты
+        if (generateObjects)
         {
-            Debug.LogWarning("Сохранённая карта не найдена: " + fullPath);
-            return false;
+            ObjectGen = new ObjectGeneration(this);
+            ObjectGen.MapGeneration();
+            ReportProgress(++step, totalSteps, onProgress);
+            yield return null;
         }
-
-        string json = File.ReadAllText(fullPath);
-        MapSaveData data = JsonUtility.FromJson<MapSaveData>(json);
-
-        // Восстанавливаем параметры
-        offsetX = data.offsetX;
-        offsetY = data.offsetY;
-        heightScale = data.heightScale;
-        temperatureScale = data.temperatureScale;
-        moistureScale = data.moistureScale;
-        width = data.width;
-        height = data.height;
-        regionCount = data.regionCount;
-
-        RunFullGeneration(isNew: false);
-        return true;
     }
 
-    /// <summary>
-    /// Сохраняет параметры текущей карты в файл.
-    /// </summary>
+    void ReportProgress(int current, float total, System.Action<float> onProgress)
+    {
+        if (onProgress != null)
+            onProgress(Mathf.Clamp01(current / total));
+    }
+
+    // === СОХРАНЕНИЕ И ЗАГРУЗКА КАРТЫ ===
+
     public void SaveMap(string fileName = "map_save.json")
     {
-        MapSaveData data = new MapSaveData
+        var data = new MapSaveData
         {
             offsetX = offsetX,
             offsetY = offsetY,
@@ -123,62 +161,115 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             height = height,
             regionCount = regionCount
         };
-
         string json = JsonUtility.ToJson(data, true);
-        string fullPath = Path.Combine(Application.persistentDataPath, fileName);
-        File.WriteAllText(fullPath, json);
-        Debug.Log("Карта сохранена: " + fullPath);
+        File.WriteAllText(Path.Combine(Application.persistentDataPath, fileName), json);
+        Debug.Log("Карта сохранена: " + Path.Combine(Application.persistentDataPath, fileName));
     }
 
-    /// <summary>
-    /// Инициализирует случайные параметры генерации.
-    /// Вызывается ТОЛЬКО при создании новой карты.
-    /// </summary>
-    void InitializeParameters()
+    public bool LoadMap(string fileName = "map_save.json")
     {
-        offsetX = Random.Range(0f, 10000f);
-        offsetY = Random.Range(0f, 10000f);
-        heightScale = Random.Range(5f, 10f);
-        temperatureScale = Random.Range(5f, 10f);
-        moistureScale = Random.Range(5f, 10f);
+        string path = Path.Combine(Application.persistentDataPath, fileName);
+        if (!File.Exists(path)) return false;
+
+        string json = File.ReadAllText(path);
+        var data = JsonUtility.FromJson<MapSaveData>(json);
+
+        offsetX = data.offsetX;
+        offsetY = data.offsetY;
+        heightScale = data.heightScale;
+        temperatureScale = data.temperatureScale;
+        moistureScale = data.moistureScale;
+        width = data.width;
+        height = data.height;
+        regionCount = data.regionCount;
+
+        return true;
     }
 
-    /// <summary>
-    /// Запускает полный процесс генерации карты.
-    /// </summary>
-    void RunFullGeneration(bool isNew = true)
+    // === СОХРАНЕНИЕ И ЗАГРУЗКА ОБЪЕКТОВ ===
+
+    public void SaveObjects(string fileName = "objects_save.json")
     {
-        if (isNew)
+        if (ObjectGen == null || ObjectGen.generatedObjects == null) return;
+
+        var data = new ObjectSaveData { objects = ObjectGen.generatedObjects };
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(Path.Combine(Application.persistentDataPath, fileName), json);
+        Debug.Log("Объекты сохранены: " + Path.Combine(Application.persistentDataPath, fileName));
+    }
+
+    public bool LoadObjects(string fileName = "objects_save.json")
+    {
+        string path = Path.Combine(Application.persistentDataPath, fileName);
+        if (!File.Exists(path)) return false;
+
+        GameObject[] existing = GameObject.FindGameObjectsWithTag("GeneratedObject");
+        foreach (var obj in existing) Destroy(obj);
+
+        string json = File.ReadAllText(path);
+        var data = JsonUtility.FromJson<ObjectSaveData>(json);
+
+        foreach (var saved in data.objects)
         {
-            InitializeParameters();
+            Sprite sprite = FindSpriteByName(saved.spriteName);
+            if (sprite == null) continue;
+
+            Vector3 pos = new Vector3(saved.x, saved.y, -0.1f);
+            GameObject go = new GameObject(saved.spriteName);
+            go.tag = "GeneratedObject";
+            go.transform.position = pos;
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.color = Color.white;
+
+            if (saved.hasCollider)
+            {
+                BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+                if (saved.isTree)
+                {
+                    // Убедимся, что posTree инициализирован
+                    if (ObjectGen == null) ObjectGen = new ObjectGeneration(this);
+                    sr.sortingOrder = ObjectGen.posTree--;
+                    go.transform.position += Vector3.up * 1f;
+                    col.size = new Vector2(1, 1);
+                    col.offset = new Vector2(0, -1);
+                }
+            }
         }
+        return true;
+    }
 
-        mapGen = new MapGeneration(this);
-        mapGen.GenerateMaps();
-
-        terrainGen = new TerrainGeneration(this, mapGen);
-        terrainGen.GenerateTerrain();
-        terrainTilemap = terrainGen.getTerrainTilemap();
-        heightMap = mapGen.heightMap;
-
-        riverGen = new RiverGeneration(this, waterTile);
-        riverGen.GenerateRivers();
-
-        objectGen = new ObjectGeneration(this);
-        objectGen.MapGeneration();
-
-        mapGlobal = new MapGlobal(this);
-        mapGlobal.GenerateMap();
+    private Sprite FindSpriteByName(string name)
+    {
+        foreach (var s in treeSprites) if (s != null && s.name == name) return s;
+        foreach (var s in berrySprites) if (s != null && s.name == name) return s;
+        foreach (var s in grassSprites) if (s != null && s.name == name) return s;
+        foreach (var s in mushroomSprites) if (s != null && s.name == name) return s;
+        if (rockSprite != null && rockSprite.name == name) return rockSprite;
+        return null;
     }
 }
 
-/// <summary>
-/// Данные для сохранения параметров карты.
-/// </summary>
 [System.Serializable]
 public class MapSaveData
 {
     public float offsetX, offsetY;
     public float heightScale, temperatureScale, moistureScale;
     public int width, height, regionCount;
+}
+
+[System.Serializable]
+public class ObjectSaveData
+{
+    public List<SavedObject> objects;
+}
+
+[System.Serializable]
+public class SavedObject
+{
+    public string spriteName;
+    public float x, y;
+    public bool hasCollider;
+    public bool isTree;
 }

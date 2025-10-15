@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Work_Scenes/Viktor/Menu.unity
     guid: 6b2be45295b651740a1856e259c8c3e5
   - enabled: 1
+    path: Assets/Scenes/Work_Scenes/Viktor/SceneLoad.unity
+    guid: ce62b64531df98947abdeed07c95c916
+  - enabled: 1
     path: Assets/Scenes/Work_Scenes/Viktor/ViktorScene 1.unity
     guid: 1dccc887599d85c4db1ab5ce7f4eb4a0
   m_configObjects:
