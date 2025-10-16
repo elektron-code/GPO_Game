@@ -114,15 +114,16 @@ public class InventoryController : MonoBehaviour
     {
         for (int i = 0; i < InventorySize; i++)
         {
-            if (i < 10)
-            {
-                _hotbarSlots[i].UpdateImage();
-            }
             string itemId = Inventory.Slots[i].ItemId;
             int amount = Inventory.Slots[i].Amount;
 
             // Передаем ID предмета и количество
-            _slots[i].SetItem(itemId, amount); 
+            _slots[i].SetItem(itemId, amount);
+
+            if (i < 10)
+            {
+                _hotbarSlots[i].UpdateImage();
+            }
         }
     }
 
@@ -132,16 +133,17 @@ public class InventoryController : MonoBehaviour
     /// <param name="slotId">Id слота для обновления UI.</param>
     public void UpdateInventoryUI(int slotId)
     {
-        if (slotId < 10)
-        {
-            _hotbarSlots[slotId].UpdateImage();
-        }
         //Обновляем информацию в первом слоте
         string itemId = Inventory.Slots[slotId].ItemId;
         int amount = Inventory.Slots[slotId].Amount;
 
         // Передаем ID предмета и количество
         _slots[slotId].SetItem(itemId, amount);
+
+        if (slotId < 10)
+        {
+            _hotbarSlots[slotId].UpdateImage();
+        }
     }
 
     /// <summary>
