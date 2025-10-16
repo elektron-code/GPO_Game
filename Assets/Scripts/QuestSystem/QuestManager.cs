@@ -13,8 +13,10 @@ public class QuestManager : MonoBehaviour
     /// </summary>
     public static QuestManager Instance { get; private set; }
 
-    // Список активных квестов
-    private List<QuestBase> activeQuests = new List<QuestBase>();
+    /// <summary>
+    /// Список активных квестов
+    /// </summary>
+    public List<QuestBase> activeQuests = new List<QuestBase>();
 
     /// <summary>
     /// Инициализация Singleton при создании объекта
@@ -35,7 +37,7 @@ public class QuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Добавляет квест в список активных и меняет его статус
+    /// Добавляет квест в список активных.
     /// </summary>
     /// <param name="quest">Квест для принятия</param>
     public void AcceptQuest(QuestBase quest)

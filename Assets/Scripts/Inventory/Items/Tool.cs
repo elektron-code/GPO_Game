@@ -27,7 +27,7 @@ public class Tool : Item
     /// <param name="toolType">Тип инструмента.</param>
     /// <param name="power">Мощность инструмента.</param>
     public Tool(string id, string name, string description, string pathToIcon, 
-            bool isStackable, ToolType toolType, float power)
+            bool isStackable, ToolType toolType, int power)
         : base(id, name, description, pathToIcon, ItemType.Tool, isStackable)
     {
         this._toolType = toolType;
