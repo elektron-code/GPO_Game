@@ -3,10 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public void PlayGame(bool isNewGame)
+    public void PlayGame(int typeGame)
     {
         // Сохраняем выбор в статическую переменную или PlayerPrefs
-        PlayerPrefs.SetInt("IsNewGame", isNewGame ? 1 : 0);
+        PlayerPrefs.SetInt("typeGame", typeGame);
         PlayerPrefs.Save();
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);

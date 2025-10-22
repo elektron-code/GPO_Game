@@ -30,10 +30,9 @@ public class SceneLoader : MonoBehaviour
             UpdateUI(progress, Mathf.RoundToInt(progress * 100) + "%");
             yield return null;
         }
-
         // Этап 2: Готовы активировать
         UpdateUI(1f, "Инициализация...");
-        yield return new WaitForSeconds(0.2f);
+        //yield return new WaitForSeconds(0.2f);
         asyncLoad.allowSceneActivation = true;
 
         // Этап 3: Ждём полной активации сцены
@@ -45,10 +44,9 @@ public class SceneLoader : MonoBehaviour
         // Этап 4: Запускаем генерацию мира
         yield return new WaitForEndOfFrame();
 
-        BiomeGeneratorTilemap generator = FindObjectOfType<BiomeGeneratorTilemap>();
+        BiomeGeneratorTilemap generator = FindFirstObjectByType<BiomeGeneratorTilemap>();
         if (generator != null)
         {
-            Debug.Log("✅ Запуск генерации мира...");
             yield return StartCoroutine(generator.GenerateMapWithProgress(
                 onProgress: (p) =>
                 {
@@ -57,15 +55,13 @@ public class SceneLoader : MonoBehaviour
                 onComplete: () =>
                 {
                     UpdateUI(1f, "Готово!");
-                    Debug.Log("✅ Мир сгенерирован!");
-                    // Опционально: скрыть UI через 1 сек
+                    // скрыть UI через 1 сек
                      StartCoroutine(HideUI());
                 }
             ));
         }
         else
         {
-            Debug.LogError("❌ BiomeGeneratorTilemap не найден на сцене!");
             UpdateUI(1f, "Ошибка!");
         }
     }
@@ -76,10 +72,10 @@ public class SceneLoader : MonoBehaviour
         if (loadingText != null) loadingText.text = text;
     }
 
-    // Опционально: скрыть UI
+    // скрыть UI
     IEnumerator HideUI()
     {
         yield return new WaitForSeconds(1f);
-        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
 }

@@ -58,34 +58,42 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     /// </summary>
     public IEnumerator GenerateMapWithProgress(System.Action<float> onProgress = null, System.Action onComplete = null)
     {
-        bool isNewGame = PlayerPrefs.GetInt("IsNewGame", 1) == 1;
-        PlayerPrefs.DeleteKey("IsNewGame");
+        int typeGame = PlayerPrefs.GetInt("typeGame", 1);
+        PlayerPrefs.DeleteKey("typeGame");
 
-        if (isNewGame)
+        switch (typeGame)
         {
-            InitializeParameters();
-            yield return RunFullGenerationWithProgress(onProgress, generateObjects: true);
-            SaveMap();
-            SaveObjects();
-        }
-        else
-        {
-
-            if (LoadMap())
-            {
-                Debug.Log(true);
-                yield return RunFullGenerationWithProgress(onProgress, generateObjects: false);
-                LoadObjects();
-            }
-            else
-            {
-                
+            case 0:
                 InitializeParameters();
                 yield return RunFullGenerationWithProgress(onProgress, generateObjects: true);
                 SaveMap();
                 SaveObjects();
-            }
+                break;
+            case 1:
+                if (LoadMap())
+                {
+                    Debug.Log(true);
+                    yield return RunFullGenerationWithProgress(onProgress, generateObjects: false);
+                    LoadObjects();
+                    break;
+                }
+                else
+                {
+
+                    InitializeParameters();
+                    yield return RunFullGenerationWithProgress(onProgress, generateObjects: true);
+                    SaveMap();
+                    SaveObjects();
+                    break;
+                }
+            case 2:
+
+                int randomRegion = Random.Range(1, 5);
+                InitializeParameters();
+                yield return RunFullGenerationWithProgress(onProgress, generateObjects: true, randomRegion);
+                break;
         }
+        
 
         onComplete?.Invoke();
     }
@@ -99,7 +107,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         moistureScale = Random.Range(5f, 10f);
     }
 
-    IEnumerator RunFullGenerationWithProgress(System.Action<float> onProgress, bool generateObjects = true)
+    IEnumerator RunFullGenerationWithProgress(System.Action<float> onProgress, bool generateObjects = true, int typeRegionIndex = -1)
     {
         float totalSteps = generateObjects ? 5f : 4f;
         int step = 0;
@@ -109,10 +117,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         mapGen.GenerateMaps();
         ReportProgress(++step, totalSteps, onProgress);
         yield return null;
-
         // Шаг 2: Террейн
         terrainGen = new TerrainGeneration(this, mapGen);
-        terrainGen.GenerateTerrain();
+        terrainGen.GenerateTerrain(typeRegionIndex);
         terrainTilemap = terrainGen.getTerrainTilemap();
         heightMap = mapGen.heightMap;
         ReportProgress(++step, totalSteps, onProgress);

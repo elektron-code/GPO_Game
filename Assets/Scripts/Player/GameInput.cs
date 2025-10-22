@@ -45,4 +45,15 @@ public class GameInput : MonoBehaviour
     {
         return _inputSystemActions.asset.FindActionMap(actionMapName).FindAction(actionName);
     }
+
+    void OnDestroy()
+    {
+        if (_inputSystemActions != null)
+        {
+            _inputSystemActions.Disable(); // ← Explicitly disable first!
+            _inputSystemActions.Dispose();
+            _inputSystemActions = null;
+        }
+        Instance = null;
+    }
 }

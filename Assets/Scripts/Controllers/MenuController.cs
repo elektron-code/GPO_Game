@@ -62,6 +62,7 @@ public class MenuController : MonoBehaviour
         GameInput.Instance.GetAction(_actionMapName, _mapActionName).performed -= OnToggleMap;
     }
 
+
     private void OnToggleInventory(InputAction.CallbackContext context)
     {
         ToggleMenu(_inventoryTabIndex);

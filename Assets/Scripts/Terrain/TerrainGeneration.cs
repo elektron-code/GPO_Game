@@ -44,7 +44,7 @@ public class TerrainGeneration
     /// <summary>
     /// Генерирует ландшафт на основе карт высоты, температуры и влажности.
     /// </summary>
-    public void GenerateTerrain()
+    public void GenerateTerrain(int typeRegionIndex=-1)
     {
         for (int x = -20; x < width+20; x++)
         {
@@ -64,7 +64,7 @@ public class TerrainGeneration
                     float temperatureValue = mapGen.temperatureMap[x, y];
                     float moistureValue = mapGen.moistureMap[x, y];
                     int regionIndex = mapGen.regionMap[x, y];
-                    TileBase tile = GetTileForRegion(regionIndex, x, y, heightValue, temperatureValue, moistureValue);
+                    TileBase tile = GetTileForRegion(regionIndex, x, y, heightValue, temperatureValue, moistureValue, typeRegionIndex);
                     terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
                 }
      
@@ -96,16 +96,48 @@ public class TerrainGeneration
     /// <summary>
     /// Возвращает тайл для указанного региона.
     /// </summary>
-    private TileBase GetTileForRegion(int regionIndex, int x, int y, float heightValue, float temperatureValue, float moistureValue)
+    private TileBase GetTileForRegion(int regionIndex, int x, int y, float heightValue, float temperatureValue, float moistureValue, int typeRegionIndex)
     {
-        switch (regionIndex)
+        switch (typeRegionIndex)
         {
-            case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
-            case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
-            case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
-            case 3: return GetMountainousRegionTile(x, y, heightValue);
-            default: return waterTile;
+            case 0:
+                switch (regionIndex)
+                {
+                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
+                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
+                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 3: return GetMountainousRegionTile(x, y, heightValue);
+                    default: return waterTile;
+                }
+            case 1:
+                switch (regionIndex)
+                {
+                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
+                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
+                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 3: return GetMountainousRegionTile(x, y, heightValue);
+                    default: return waterTile;
+                }
+            case 2:
+                switch (regionIndex)
+                {
+                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
+                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
+                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 3: return GetMountainousRegionTile(x, y, heightValue);
+                    default: return waterTile;
+                }
+            default:
+                switch (regionIndex)
+                {
+                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
+                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
+                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 3: return GetMountainousRegionTile(x, y, heightValue);
+                    default: return waterTile;
+                }
         }
+
     }
 
     /// <summary>
