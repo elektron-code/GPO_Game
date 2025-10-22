@@ -56,7 +56,7 @@ public class SceneLoader : MonoBehaviour
                 {
                     UpdateUI(1f, "Готово!");
                     // скрыть UI через 1 сек
-                     StartCoroutine(HideUI());
+                    Destroy(gameObject);
                 }
             ));
         }
@@ -73,9 +73,9 @@ public class SceneLoader : MonoBehaviour
     }
 
     // скрыть UI
-    IEnumerator HideUI()
+  /*  IEnumerator HideUI()
     {
         yield return new WaitForSeconds(1f);
         Destroy(gameObject);
-    }
+    }*/
 }
