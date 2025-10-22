@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class InventoryController : MonoBehaviour
 {
@@ -61,7 +59,15 @@ public class InventoryController : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this; 
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            Instance = this;
+            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
+        }
     }
 
     private void Start()
@@ -104,6 +110,7 @@ public class InventoryController : MonoBehaviour
 
             _hotbarSlots.Add(slot);
         }
+        HotbarController.Instance.HotbarSlots = _hotbarSlots;
         UpdateInventoryUI();
     }
 
