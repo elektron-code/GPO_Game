@@ -6,16 +6,20 @@ using UnityEngine.UI;
 /// </summary>
 public class TabsController : MonoBehaviour
 {
+    /// <summary>
+    /// Массив с изображениями вкладок (верхняя часть, которая управляет переключением между вкладками).
+    /// </summary>
     public Image[] TabImages;
+
+    /// <summary>
+    /// Массив вкладок меню.
+    /// </summary>
     public GameObject[] Pages;
 
+    /// <summary>
+    /// Номер активной вкладки.
+    /// </summary>
     private int _activeTabNo = -1;
-
-    void Start()
-    {
-        ActivateTab(0);
-        _activeTabNo = 0;
-    }
 
     /// <summary>
     /// Делает вкладку активной.
