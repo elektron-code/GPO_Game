@@ -6,16 +6,12 @@ public class TabsController : MonoBehaviour
     public Image[] TabImages;
     public GameObject[] Pages;
 
-    void Start()
-    {
-        ActivateTab(0);
-    }
 
     /// <summary>
     /// Делает вкладку активной.
     /// </summary>
     /// <param name="tabNo"></param>
-    public void ActivateTab(int tabNo)
+    public void setActivateTab(int tabNo)
     {
         for(int i = 0; i < Pages.Length; i++)
         {
@@ -24,5 +20,14 @@ public class TabsController : MonoBehaviour
         }
         Pages[tabNo].SetActive(true);
         TabImages[tabNo].color = Color.white;
+    }
+
+    public int getActivateTab()
+    {
+        for (int i = 0; i < Pages.Length; i++)
+        {
+            if (Pages[i].activeSelf) return i;
+        }
+        return 0;
     }
 }

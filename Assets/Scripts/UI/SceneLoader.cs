@@ -32,7 +32,7 @@ public class SceneLoader : MonoBehaviour
         }
         // Этап 2: Готовы активировать
         UpdateUI(1f, "Инициализация...");
-        //yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.2f);
         asyncLoad.allowSceneActivation = true;
 
         // Этап 3: Ждём полной активации сцены
@@ -56,7 +56,7 @@ public class SceneLoader : MonoBehaviour
                 {
                     UpdateUI(1f, "Готово!");
                     // скрыть UI через 1 сек
-                    Destroy(gameObject);
+                    StartCoroutine(HideUI());
                 }
             ));
         }
@@ -73,9 +73,9 @@ public class SceneLoader : MonoBehaviour
     }
 
     // скрыть UI
-  /*  IEnumerator HideUI()
+    IEnumerator HideUI()
     {
         yield return new WaitForSeconds(1f);
         Destroy(gameObject);
-    }*/
+    }
 }

@@ -1,5 +1,6 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
@@ -8,32 +9,42 @@ public class MenuController : MonoBehaviour
     public TabsController TabsController;
 
     /// <summary>
-    /// Имя Action Map, где находится действие "ToggleMenu".
+    /// РРјСЏ Action Map, РіРґРµ РЅР°С…РѕРґРёС‚СЃСЏ РґРµР№СЃС‚РІРёРµ "ToggleMenu".
     /// </summary>
-    private string _actionMapName = "UI"; 
+    private string _actionMapName = "UI";
 
     /// <summary>
-    /// Имя действия для открытия инвентаря.
+    /// РРјСЏ РґРµР№СЃС‚РІРёСЏ РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ РёРЅРІРµРЅС‚Р°СЂСЏ.
     /// </summary> 
-    private string _inventoryActionName = "ToggleMenu";
+    private string _inventoryActionName = "ToggleInventory";
 
     /// <summary>
-    /// Имя действия для открытия карты.
+    /// РРјСЏ РґРµР№СЃС‚РІРёСЏ РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ РєР°СЂС‚С‹.
     /// </summary>
     private string _mapActionName = "ToggleMap";
 
     /// <summary>
-    /// Индекс вкладки инвентаря.
+    /// РРјСЏ РґРµР№СЃС‚РІРёСЏ РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ РјРµРЅСЋ.
+    /// </summary> 
+    private string _menuActionName = "ToggleMenu";
+
+    /// <summary>
+    /// РРЅРґРµРєСЃ РІРєР»Р°РґРєРё РёРЅРІРµРЅС‚Р°СЂСЏ.
     /// </summary>
     private int _inventoryTabIndex = 0;
 
     /// <summary>
-    /// Индекс вкладки карты.
+    /// РРЅРґРµРєСЃ РІРєР»Р°РґРєРё РєР°СЂС‚С‹.
     /// </summary>
     private int _mapTabIndex = 1;
 
     /// <summary>
-    /// Флаг, показывающий, открыто ли меню.
+    /// РРЅРґРµРєСЃ РІРєР»Р°РґРєРё РјРµРЅСЋ.
+    /// </summary>
+    private int _menuTabIndex = 3;
+
+    /// <summary>
+    /// Р¤Р»Р°Рі, РїРѕРєР°Р·С‹РІР°СЋС‰РёР№, РѕС‚РєСЂС‹С‚Рѕ Р»Рё РјРµРЅСЋ.
     /// </summary>
     private bool _isMenuOpen = false; 
 
@@ -43,23 +54,27 @@ public class MenuController : MonoBehaviour
     }
 
     /// <summary>
-    /// Подписывается на событие 'performed' действия, указанного в actionMapName и actionName,
-    /// для открытия/закрытия меню.
+    /// РџРѕРґРїРёСЃС‹РІР°РµС‚СЃСЏ РЅР° СЃРѕР±С‹С‚РёРµ 'performed' РґРµР№СЃС‚РІРёСЏ, СѓРєР°Р·Р°РЅРЅРѕРіРѕ РІ actionMapName Рё actionName,
+    /// РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ/Р·Р°РєСЂС‹С‚РёСЏ РјРµРЅСЋ.
     /// </summary>
     private void OnEnable()
     {
         GameInput.Instance.GetAction(_actionMapName, _inventoryActionName).performed += OnToggleInventory;
         GameInput.Instance.GetAction(_actionMapName, _mapActionName).performed += OnToggleMap;
+        GameInput.Instance.GetAction(_actionMapName, _menuActionName).performed += OnToggleMenu;
     }
 
     /// <summary>
-    /// Отписывается от события 'performed' действия, указанного в actionMapName и actionName,
-    /// чтобы избежать утечек памяти и нежелательного поведения при отключении объекта.
+    /// РћС‚РїРёСЃС‹РІР°РµС‚СЃСЏ РѕС‚ СЃРѕР±С‹С‚РёСЏ 'performed' РґРµР№СЃС‚РІРёСЏ, СѓРєР°Р·Р°РЅРЅРѕРіРѕ РІ actionMapName Рё actionName,
+    /// С‡С‚РѕР±С‹ РёР·Р±РµР¶Р°С‚СЊ СѓС‚РµС‡РµРє РїР°РјСЏС‚Рё Рё РЅРµР¶РµР»Р°С‚РµР»СЊРЅРѕРіРѕ РїРѕРІРµРґРµРЅРёСЏ РїСЂРё РѕС‚РєР»СЋС‡РµРЅРёРё РѕР±СЉРµРєС‚Р°.
     /// </summary>
     private void OnDisable()
     {
+        if (GameInput.Instance == null) return; 
+
         GameInput.Instance.GetAction(_actionMapName, _inventoryActionName).performed -= OnToggleInventory;
         GameInput.Instance.GetAction(_actionMapName, _mapActionName).performed -= OnToggleMap;
+        GameInput.Instance.GetAction(_actionMapName, _menuActionName).performed -= OnToggleMenu;
     }
 
 
@@ -73,18 +88,23 @@ public class MenuController : MonoBehaviour
         ToggleMenu(_mapTabIndex);
     }
 
+    private void OnToggleMenu(InputAction.CallbackContext context)
+    {
+        ToggleMenu(_menuTabIndex);
+    }
+
     /// <summary>
-    /// Переключает видимость меню (включает или выключает).
+    /// РџРµСЂРµРєР»СЋС‡Р°РµС‚ РІРёРґРёРјРѕСЃС‚СЊ РјРµРЅСЋ (РІРєР»СЋС‡Р°РµС‚ РёР»Рё РІС‹РєР»СЋС‡Р°РµС‚).
     /// </summary>
-    /// <param name="context">Контекст действия (не используется).</param>
+    /// <param name="context">РљРѕРЅС‚РµРєСЃС‚ РґРµР№СЃС‚РІРёСЏ (РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ).</param>
     private void ToggleMenu(int tabIndex)
     {
         _isMenuOpen = !_isMenuOpen; 
 
-        if (_isMenuOpen)
+        if (_isMenuOpen || TabsController.getActivateTab() != tabIndex)
         {
             MenuCanvas.SetActive(true);
-            TabsController.ActivateTab(tabIndex);
+            TabsController.setActivateTab(tabIndex);
             Time.timeScale = 0;
         }
         else
@@ -92,5 +112,17 @@ public class MenuController : MonoBehaviour
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
         }
+    }
+
+    public void ContinueGame()
+    {
+        _isMenuOpen = false;
+        MenuCanvas.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    public void ExitGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 2);
     }
 }
