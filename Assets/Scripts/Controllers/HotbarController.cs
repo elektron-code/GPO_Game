@@ -1,15 +1,31 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
+/// <summary>
+/// Управляет слотами хотбара.
+/// </summary>
 public class HotbarController : MonoBehaviour
 {
+    /// <summary>
+    /// Список слотов.
+    /// </summary>
     public List<HotbarSlot> HotbarSlots;
 
-    private int currentIndex = 0;
+    /// <summary>
+    /// Текущий выбранный слот.
+    /// </summary>
+    public int SelectedSlot = 0;
 
+    /// <summary>
+    /// Глобальная точка доступа к <see cref="HotbarController"/>.
+    /// </summary>
     public static HotbarController Instance { get; private set; }
+
+    /// <summary>
+    /// Ссылка на <see cref="MenuController"/>.
+    /// </summary>
+    [SerializeField] private MenuController _menuController;
 
     private void Awake()
     {
@@ -37,6 +53,10 @@ public class HotbarController : MonoBehaviour
         GameInput.Instance.GetAction("UI", "ScrollWheel").performed -= OnScrollHotbar;
     }
 
+    /// <summary>
+    /// Обрабатывает нажатие клавиш клавиатуры.
+    /// </summary>
+    /// <param name="context"></param>
     private void OnHotbarPressed(InputAction.CallbackContext context)
     {
         var control = context.control;
@@ -54,40 +74,59 @@ public class HotbarController : MonoBehaviour
             "8" => 7,
             "9" => 8,
             "0" => 9,
-            _ => currentIndex
+            _ => SelectedSlot
         };
+        SetSelectedIndex(newIndex);
+    }
+
+    /// <summary>
+    /// Обрабатывает скролл колёсика мыши.
+    /// </summary>
+    /// <param name="context"></param>
+    private void OnScrollHotbar(InputAction.CallbackContext context)
+    {
+        if (_menuController.IsMenuOpen) return;
+
+        float scroll = context.ReadValue<Vector2>().y;
+
+        // Игнорируем очень маленькие значения (шум)
+        if (Mathf.Abs(scroll) < 0.1f) return;
+
+        int direction = Mathf.RoundToInt(Mathf.Sign(scroll));
+        int newIndex = SelectedSlot - direction; // минус потому что скролл "вверх" обычно уменьшает индекс
+
+        // Зацикливаем
+        if (newIndex < 0)
+            newIndex = HotbarSlots.Count - 1;
+        else if (newIndex >= HotbarSlots.Count)
+            newIndex = 0;
 
         SetSelectedIndex(newIndex);
     }
 
-    private void SetSelectedIndex(int index)
+    /// <summary>
+    /// Управляет переключением активного слота.
+    /// </summary>
+    /// <param name="index"></param>
+    public void SetSelectedIndex(int index)
     {
-        if (currentIndex == index)
+        if (SelectedSlot == index || _menuController.IsMenuOpen)
         {
             return;
         }
-        currentIndex = index;
+        SelectedSlot = index;
         UpdateSelectionVisual();
-        Debug.Log($"Selected hotbar slot: {currentIndex + 1}");
+        Debug.Log($"Selected hotbar slot: {SelectedSlot + 1}");
     }
 
+    /// <summary>
+    /// Обновляет активный селектор.
+    /// </summary>
     private void UpdateSelectionVisual()
     {
         for (int i = 0; i < HotbarSlots.Count; i++)
         {
-            HotbarSlots[i].SelectorImage.enabled = currentIndex == i ? true : false;
+            HotbarSlots[i].SelectorImage.enabled = SelectedSlot == i ? true : false;
         }
-    }
-
-    private void OnScrollHotbar(InputAction.CallbackContext context)
-    {
-        float scroll = context.ReadValue<Vector2>().y;
-        int direction = scroll > 0 ? -1 : 1;
-
-        int newIndex = currentIndex + direction;
-        if (newIndex < 0) newIndex = HotbarSlots.Count - 1;
-        if (newIndex >= HotbarSlots.Count) newIndex = 0;
-
-        SetSelectedIndex(newIndex);
     }
 }

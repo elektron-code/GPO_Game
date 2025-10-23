@@ -10,6 +10,9 @@ public class InventoryController : MonoBehaviour
    /// </summary>
     private List<InventorySlot> _slots = new List<InventorySlot>();
 
+    /// <summary>
+    /// Список слотов хотбара.
+    /// </summary>
     private List<HotbarSlot> _hotbarSlots = new List<HotbarSlot>();
 
     /// <summary>
@@ -105,6 +108,7 @@ public class InventoryController : MonoBehaviour
             GameObject slotGO = Instantiate(HotbarSlotPrefab, HotBarPanel);
 
             HotbarSlot slot = slotGO.GetComponent<HotbarSlot>();
+            slot.SlotIndex = i;
             slot.InventorySlot = _slots[i];
             slot.UpdateImage();
 

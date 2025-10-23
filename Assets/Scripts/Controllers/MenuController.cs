@@ -42,6 +42,11 @@ public class MenuController : MonoBehaviour
     /// </summary>
     private bool _isMenuOpen = false; 
 
+    /// <summary>
+    /// Точка доступа к состоянию меню.
+    /// </summary>
+    public bool IsMenuOpen { get { return _isMenuOpen; } }
+
     private void Start()
     {
         MenuCanvas.SetActive(false);

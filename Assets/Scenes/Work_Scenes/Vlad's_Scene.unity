@@ -631,6 +631,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarController
   HotbarSlots: []
+  SelectedSlot: 0
+  _menuController: {fileID: 187699653}
 --- !u!1 &386920436
 GameObject:
   m_ObjectHideFlags: 0

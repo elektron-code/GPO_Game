@@ -3,12 +3,24 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>
+/// Отображет информацию о текущем предмете в слоте хотбара.
+/// </summary>
 public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 {
+    /// <summary>
+    /// Изображение предмета в слоте.
+    /// </summary>
     public Image ItemImage;
 
+    /// <summary>
+    /// Изображение селектора.
+    /// </summary>
     public Image SelectorImage; 
 
+    /// <summary>
+    /// Ссылка на связанный слот инвентаря.
+    /// </summary>
     public InventorySlot InventorySlot;
 
     /// <summary>
@@ -16,11 +28,19 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
     /// </summary>
     public TextMeshProUGUI ItemCountText;
 
+    /// <summary>
+    /// Индекс слота хотбара.
+    /// </summary>
+    public int SlotIndex;
+
     private void Start()
     {
         SelectorImage.enabled = false;
     }
     
+    /// <summary>
+    /// Обновляет отображение слота хотбара.
+    /// </summary>
     public void UpdateImage()
     {
         if (InventorySlot.ItemImage.sprite != null)
@@ -44,21 +64,15 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    /// <summary>
-    /// Очищает слот.
-    /// </summary>
-    public void ClearSlot()
-    {
-        ItemImage.sprite = null;
-        ItemImage.enabled = false;
-        ItemCountText.enabled = false; ;
-    }
-
+     /// <summary>
+     /// Управляет нажатием на слот (переключает выбранный).
+     /// </summary>
+     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left) // ЛКМ
         {
-            SelectorImage.enabled = !SelectorImage.enabled;
+            HotbarController.Instance.SetSelectedIndex(SlotIndex);
         }
     }
 }
