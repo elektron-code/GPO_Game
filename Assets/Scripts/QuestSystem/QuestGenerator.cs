@@ -39,7 +39,7 @@ public class QuestGenerator : MonoBehaviour
         // Генерация описания из шаблонов
         quest.QuestDescription = GetCollectDescription(quest.TargetItem, quest.RequiredAmount);
 
-        quest.Status = QuestStatus.Active;
+        quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
 

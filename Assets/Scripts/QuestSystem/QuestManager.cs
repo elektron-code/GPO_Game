@@ -45,7 +45,6 @@ public class QuestManager : MonoBehaviour
         // Проверяем что квест еще не был принят или завершен
         if (quest.Status != QuestStatus.Completed)
         {
-            //quest.status = QuestStatus.Active; // Меняем статус
             activeQuests.Add(quest); // Добавляем в активные
         }
     }

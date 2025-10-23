@@ -1665,7 +1665,7 @@ GameObject:
   - component: {fileID: 1043583044}
   - component: {fileID: 1043583043}
   m_Layer: 5
-  m_Name: ExitButton
+  m_Name: CloseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1734,7 +1734,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1043583044}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1870464088}
+        m_TargetAssemblyTypeName: QuestsBoardInteraction, Assembly-CSharp
+        m_MethodName: CloseBoard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1043583044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3166,19 +3178,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1595642156}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2021099002}
-        m_TargetAssemblyTypeName: QuestsInteractionUI, Assembly-CSharp
-        m_MethodName: AcceptClicked
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1595642156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3842,7 +3842,13 @@ MonoBehaviour:
   QuestDescription1: {fileID: 2012749753}
   QuestDescription2: {fileID: 1372833799}
   QuestDescription3: {fileID: 1809263252}
-  QuestsBoard: {fileID: 0}
+  QuestsBoard: {fileID: 2021098997}
+  QuestPanel1: {fileID: 0}
+  QuestPanel2: {fileID: 0}
+  QuestPanel3: {fileID: 0}
+  AcceptButton1: {fileID: 0}
+  AcceptButton2: {fileID: 0}
+  AcceptButton3: {fileID: 0}
 --- !u!1 &1934910342
 GameObject:
   m_ObjectHideFlags: 0
@@ -4322,10 +4328,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 2021098997}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e36648d58d34311499c1c2d649fd018c, type: 3}
+  m_Script: {fileID: 11500000, guid: 9d43dcfaa89dfd848a4d7336db720e09, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestsBoardInteraction
+  questGenerator: {fileID: 409600090}
   QuestDescription1: {fileID: 2012749753}
+  QuestDescription2: {fileID: 1372833799}
+  QuestDescription3: {fileID: 1809263252}
+  QuestsBoard: {fileID: 1870464084}
+  QuestPanel1: {fileID: 1413039829}
+  QuestPanel2: {fileID: 1732797768}
+  QuestPanel3: {fileID: 1587320872}
+  AcceptButton1: {fileID: 1595642155}
+  AcceptButton2: {fileID: 2035418526}
+  AcceptButton3: {fileID: 2091914628}
 --- !u!1 &2035418524
 GameObject:
   m_ObjectHideFlags: 0

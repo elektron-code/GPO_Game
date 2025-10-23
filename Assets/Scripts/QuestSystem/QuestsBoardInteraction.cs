@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEditor.PackageManager.Requests;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Обрабатывает взаимодействие с доской квестой.
@@ -43,10 +44,29 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// </summary>
     public GameObject QuestsBoard;
 
+    /// <summary>
+    /// Панели с описанием и кнопками для каждого квеста.
+    /// </summary>
+    public GameObject QuestTable1;
+    public GameObject QuestTable2;
+    public GameObject QuestTable3;
+
+    /// <summary>
+    /// Кнопки, принимащюе квест.
+    /// </summary>
+    public Button AcceptButton1;
+    public Button AcceptButton2;
+    public Button AcceptButton3;
+
     private void Start()
     {
         inventoryController = FindAnyObjectByType<InventoryController>();
 
+        AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
+        AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
+        AcceptButton3.onClick.AddListener(() => AcceptClicked(3));
+
+        /*
         if (QuestManager.Instance.IsListEmpty())
         {
             for (int i = 0; i < 3; i++)
@@ -63,6 +83,7 @@ public class QuestsBoardInteraction : MonoBehaviour
             List<QuestBase> activeQuests = QuestManager.Instance.activeQuests;
             AssignQuestTextToPanels(activeQuests);
         }
+        */
     }
 
     private void OnMouseDown()
@@ -120,5 +141,30 @@ public class QuestsBoardInteraction : MonoBehaviour
     public void CloseBoard()
     {
         QuestsBoard.SetActive(false);
+    }
+
+    /// <summary>
+    /// Обрабатывает нажатие кнопок "Принять".
+    /// </summary>
+    public void AcceptClicked(int questNumber)
+    {
+        currentQuest = questGenerator.GenerateCollectQuest();
+
+        QuestManager.Instance.AcceptQuest(currentQuest);
+
+        Debug.Log($"Создан квест: {currentQuest.QuestDescription}");
+
+        switch (questNumber)
+        {
+            case 1:
+                QuestTable1.SetActive(false);
+                break;
+            case 2:
+                QuestTable2.SetActive(false);
+                break;
+            case 3:
+                QuestTable3.SetActive(false);
+                break;
+        }
     }
 }
