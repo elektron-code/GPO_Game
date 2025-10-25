@@ -35,7 +35,8 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 
     private void Start()
     {
-        SelectorImage.enabled = false;
+        if (HotbarController.Instance.SelectedSlot != SlotIndex)
+            SelectorImage.enabled = false;
     }
     
     /// <summary>
