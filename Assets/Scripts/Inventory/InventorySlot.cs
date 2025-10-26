@@ -38,11 +38,6 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// </summary>
     public int SlotIndex; 
 
-    /// <summary>
-    /// Флаг, показывающий, перетаскивается ли сейчас предмет.
-    /// </summary>
-    public bool IsDragging = false;
-
     private void Awake()
     {
         //Поиск SpriteRenderer на том же GameObject'е
@@ -111,7 +106,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null )
         {
             ItemImage.transform.localScale = _originalScale * _scaleFactor; 
         }
@@ -124,7 +119,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null )
         {
             ItemImage.transform.localScale = _originalScale; 
         }
