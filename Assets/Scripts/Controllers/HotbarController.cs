@@ -59,24 +59,27 @@ public class HotbarController : MonoBehaviour
     /// <param name="context"></param>
     private void OnHotbarPressed(InputAction.CallbackContext context)
     {
-        var control = context.control;
-
-        // Определяем индекс по нажатой клавише
-        int newIndex = control.name switch
+        // Фильтруем только нажатия (значение > 0), игнорируем отпускания (значение = 0)
+        if (context.ReadValue<float>() > 0.1f)
         {
-            "1" => 0,
-            "2" => 1,
-            "3" => 2,
-            "4" => 3,
-            "5" => 4,
-            "6" => 5,
-            "7" => 6,
-            "8" => 7,
-            "9" => 8,
-            "0" => 9,
-            _ => SelectedSlot
-        };
-        SetSelectedIndex(newIndex);
+            var control = context.control;
+
+            int newIndex = control.name switch
+            {
+                "1" => 0,
+                "2" => 1,
+                "3" => 2,
+                "4" => 3,
+                "5" => 4,
+                "6" => 5,
+                "7" => 6,
+                "8" => 7,
+                "9" => 8,
+                "0" => 9,
+                _ => SelectedSlot
+            };
+            SetSelectedIndex(newIndex);
+        }
     }
 
     /// <summary>
@@ -116,7 +119,6 @@ public class HotbarController : MonoBehaviour
         }
         SelectedSlot = index;
         UpdateSelectionVisual();
-        Debug.Log($"Selected hotbar slot: {SelectedSlot + 1}");
     }
 
     /// <summary>
