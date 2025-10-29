@@ -108,7 +108,10 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         if(ItemImage.sprite != null )
         {
-            ItemImage.transform.localScale = _originalScale * _scaleFactor; 
+            ItemImage.transform.localScale = _originalScale * _scaleFactor;
+
+            string itemId = InventoryController.Instance.Inventory.Slots[SlotIndex].ItemId;
+            TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
         }
     }
 
@@ -121,7 +124,9 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         if(ItemImage.sprite != null )
         {
-            ItemImage.transform.localScale = _originalScale; 
+            ItemImage.transform.localScale = _originalScale;
+
+            TooltipController.Instance.HideTooltip();
         }
     }
 
