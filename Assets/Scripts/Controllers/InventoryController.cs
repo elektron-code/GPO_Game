@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class InventoryController : MonoBehaviour
 {
+    private static InventoryController _instance;
    /// <summary>
    /// Список слотов инвентаря (содержат именно UI часть).
    /// Вся логика в Inventory.
@@ -32,17 +33,31 @@ public class InventoryController : MonoBehaviour
     /// <summary>
     /// Размер инвентаря.
     /// </summary>
-    public int InventorySize; 
+    public int InventorySize;
 
-    void Start()
+    public static InventoryController Instance { get { return _instance; } }
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            _instance = this;
+            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
+        }
+    }
+        void Start()
     {
         Inventory = new Inventory(InventorySize);
         CreateInventoryUI();
 
         AddItemToInventory("0001", 2000);
         AddItemToInventory("0001", 500);
-        AddItemToInventory("0002", 3);
-        AddItemToInventory("0003", 4);
+        AddItemToInventory("0002", 100);
+        AddItemToInventory("0003", 100);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0005", 1);

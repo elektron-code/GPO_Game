@@ -3843,9 +3843,9 @@ MonoBehaviour:
   QuestDescription2: {fileID: 1372833799}
   QuestDescription3: {fileID: 1809263252}
   QuestsBoard: {fileID: 2021098997}
-  QuestPanel1: {fileID: 0}
-  QuestPanel2: {fileID: 0}
-  QuestPanel3: {fileID: 0}
+  QuestTable1: {fileID: 0}
+  QuestTable2: {fileID: 0}
+  QuestTable3: {fileID: 0}
   AcceptButton1: {fileID: 0}
   AcceptButton2: {fileID: 0}
   AcceptButton3: {fileID: 0}
@@ -4336,9 +4336,9 @@ MonoBehaviour:
   QuestDescription2: {fileID: 1372833799}
   QuestDescription3: {fileID: 1809263252}
   QuestsBoard: {fileID: 1870464084}
-  QuestPanel1: {fileID: 1413039829}
-  QuestPanel2: {fileID: 1732797768}
-  QuestPanel3: {fileID: 1587320872}
+  QuestTable1: {fileID: 1741929726}
+  QuestTable2: {fileID: 1006584753}
+  QuestTable3: {fileID: 157522705}
   AcceptButton1: {fileID: 1595642155}
   AcceptButton2: {fileID: 2035418526}
   AcceptButton3: {fileID: 2091914628}

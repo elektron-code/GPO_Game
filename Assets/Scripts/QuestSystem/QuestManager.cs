@@ -55,7 +55,7 @@ public class QuestManager : MonoBehaviour
     /// <param name="questID">ID квеста для завершения</param>
     public void DeleteActiveQuest()
     {
-        for (int i = 0; i < activeQuests.Count; i++)
+        for (int i = activeQuests.Count - 1; i >= 0; i--)
         {
             if (activeQuests[i].Status == QuestStatus.Completed)
             {
@@ -68,7 +68,6 @@ public class QuestManager : MonoBehaviour
     /// <summary>
     /// Завершает квест
     /// </summary>
-    /// <param name="questID">ID квеста для сдачи</param>
     public void CompleteQuest()
     {
         foreach (QuestBase quest in activeQuests)
@@ -77,7 +76,7 @@ public class QuestManager : MonoBehaviour
             {
                 quest.Status = QuestStatus.Completed;
 
-                Debug.Log(quest.Status);
+                Debug.Log($"{quest.Status}, {quest.QuestDescription}");
             }
         }
     }

@@ -33,7 +33,7 @@ public class QuestGenerator : MonoBehaviour
         quest.QuestType = QuestType.Collect;
         quest.QuestID = GenerateQuestID(); // Уникальный ID
         quest.TargetItem = GetRandomCollectibleItem(); // Случайный предмет
-
+        //quest.TargetItem = ItemController.Instance.GetItem("0001");
         quest.RequiredAmount = UnityEngine.Random.Range(5, 16); // Случайное количество
 
         // Генерация описания из шаблонов

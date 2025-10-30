@@ -17,12 +17,12 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// <summary>
     /// Объект InventoryController
     /// </summary>
-    private InventoryController inventoryController;
+    //[SerializeField] private InventoryController inventoryController;
 
     /// <summary>
     /// Текущий предлагаемый квест
     /// </summary>
-    private CollectQuest currentQuest;
+    private CollectQuest collectQuest;
 
     /// <summary>
     /// Описание для панели первого квеста
@@ -60,8 +60,6 @@ public class QuestsBoardInteraction : MonoBehaviour
 
     private void Start()
     {
-        inventoryController = FindAnyObjectByType<InventoryController>();
-
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
         AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
         AcceptButton3.onClick.AddListener(() => AcceptClicked(3));
@@ -88,39 +86,49 @@ public class QuestsBoardInteraction : MonoBehaviour
 
     private void OnMouseDown()
     {
-        /*
+        
         if (Input.GetMouseButtonDown(0))
         {
+            QuestsBoard.SetActive(true);
 
             if (QuestManager.Instance.IsListEmpty())
             {
-                currentQuest = questGenerator.GenerateCollectQuest();
-                
-                QuestManager.Instance.AcceptQuest(currentQuest);
-
-                Debug.Log($"Принят квест: {currentQuest.QuestDescription}");
+                return;
             }
 
             else
             {
-                QuestManager.Instance.CompleteQuest();
+                List<QuestBase> questsToCheck = QuestManager.Instance.activeQuests;
 
-                if (inventoryController.HasEnoughItems(currentQuest.TargetItem.ID, currentQuest.RequiredAmount))
+                for (int i = QuestManager.Instance.activeQuests.Count - 1; i >= 0; i--)
                 {
-                    inventoryController.RemoveItem(currentQuest.TargetItem.ID,
-                    currentQuest.RequiredAmount);
+                    QuestBase quest = QuestManager.Instance.activeQuests[i];
 
-                    QuestManager.Instance.DeleteActiveQuest();
+                    switch (quest)
+                    {
+                        case CollectQuest collectQuest:
+                            if (InventoryController.Instance.HasEnoughItems(collectQuest.TargetItem.ID, 
+                                collectQuest.RequiredAmount))
+                            {
+                                InventoryController.Instance.RemoveItem(collectQuest.TargetItem.ID,
+                                collectQuest.RequiredAmount);
+
+                                QuestManager.Instance.CompleteQuest();
+                            }
+                            break;
+                    }
+                }
+
+                QuestManager.Instance.DeleteActiveQuest();
+
+                for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
+                {
+                    Debug.Log($"Оставшиеся квесты после выполнения" +
+                        $"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription}");
                 }
             }
 
-        }
-        */
-
-        if (Input.GetMouseButtonDown(0))
-        {
-            QuestsBoard.SetActive(true);
-        }
+        }        
 
     }
 
@@ -148,11 +156,11 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// </summary>
     public void AcceptClicked(int questNumber)
     {
-        currentQuest = questGenerator.GenerateCollectQuest();
+        collectQuest = questGenerator.GenerateCollectQuest();
 
-        QuestManager.Instance.AcceptQuest(currentQuest);
+        QuestManager.Instance.AcceptQuest(collectQuest);
 
-        Debug.Log($"Создан квест: {currentQuest.QuestDescription}");
+        Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
 
         switch (questNumber)
         {
@@ -165,6 +173,11 @@ public class QuestsBoardInteraction : MonoBehaviour
             case 3:
                 QuestTable3.SetActive(false);
                 break;
+        }
+
+        for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
+        {
+            Debug.Log($"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription}");
         }
     }
 }

@@ -25,5 +25,4 @@ public abstract class QuestBase : ScriptableObject
     /// </summary>
     /// <returns>True если квест можно завершить, иначе False</returns>
     public abstract bool CheckCompletion();
-
 }
