@@ -227,6 +227,7 @@ public class InventoryController : MonoBehaviour
                                cursorAmount, slotItemId, slotAmount);
             }
         }
+        _slots[slotIndex].OnPointerEnter(eventData);
     }
 
     /// <summary>
@@ -506,10 +507,7 @@ public class InventoryController : MonoBehaviour
                     rb.AddForce(throwDirection * 5f, ForceMode2D.Impulse);
                 }
             }
-
-            Debug.Log($"Item {itemId} x{amount} dropped in world");
         }
-
         InventoryCursor.Instance.ClearCursor();
     }
 }

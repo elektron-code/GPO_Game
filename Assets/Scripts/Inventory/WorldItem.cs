@@ -62,7 +62,6 @@ public class WorldItem : MonoBehaviour
         if (item != null)
         {
             _spriteRenderer.sprite = Resources.Load<Sprite>(item.IconPath);
-            Debug.Log("Set Item.");
         }
         else
         {

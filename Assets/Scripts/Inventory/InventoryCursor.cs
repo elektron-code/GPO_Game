@@ -89,6 +89,8 @@ public class InventoryCursor : MonoBehaviour
             ItemCountText.text = amount > 1 ? amount.ToString() : "";
             _canvasGroup.alpha = 1f;
         }
+
+        TooltipController.Instance.HideTooltip();
     }
 
     /// <summary>

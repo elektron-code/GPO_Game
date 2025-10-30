@@ -14,7 +14,6 @@ public class DropZone : MonoBehaviour, IPointerClickHandler
         {
             // ЛКМ - бросаем все
             InventoryController.Instance.DropCursorItem();
-            Debug.Log("Item is dropped!");
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {

@@ -106,12 +106,14 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null )
+        if(ItemImage.sprite != null)
         {
+            if (!InventoryCursor.Instance.HasItem())
+            {
+                string itemId = InventoryController.Instance.Inventory.Slots[SlotIndex].ItemId;
+                TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
+            }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;
-
-            string itemId = InventoryController.Instance.Inventory.Slots[SlotIndex].ItemId;
-            TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
         }
     }
 
