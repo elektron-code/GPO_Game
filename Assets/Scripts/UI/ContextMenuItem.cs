@@ -1,44 +1,14 @@
 ﻿using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ContextMenuItem : MonoBehaviour
+public class ContextMenuItem : MonoBehaviour, IPointerClickHandler
 {
+    private string _localItemId;
     private Image ItemImage;
     [SerializeField] public TextMeshProUGUI itemText;
-
-
-
-
-    // public void OnPointerClick(PointerEventData eventData)
-    // {
-    //     // if (eventData.button == PointerEventData.InputButton.Left)
-    //     // {
-    //     //     Debug.Log("Родительский объект к контекстному меню: " 
-    //     //         + contextMenuPanel.transform.parent.name);
-
-    //     //     switch (contextMenuPanel.transform.parent.name)
-    //     //     {
-    //     //         case "BaseSlot":
-    //     //             potionCraftController.SetBaseIngredient(GetItemStatus());
-    //     //             break;
-    //     //         case "IngredientSlot":
-    //     //             potionCraftController.SetFirstIngredient(GetItemStatus());
-    //     //             break;
-    //     //         case "IngredientSlotAdd":
-    //     //             potionCraftController.SetSecondIngredient(GetItemStatus());
-    //     //             break;
-    //     //     }
-
-
-    //     //     Transform ingredientSlot = contextMenuPanel.transform.parent;
-    //     //     ingredientSlot.GetComponent<CraftSlotController>()?.SetImageActive(true);
-
-    //     //     potionCraftController.AllIngredientsCheck();
-    //     //     contextMenu.CloseMenu();
-    //     // }
-    // }
 
     public void Awake()
     {
@@ -58,5 +28,23 @@ public class ContextMenuItem : MonoBehaviour
     public void SetIcon(string iconPath)
     {
         ItemImage = Resources.Load<Image>(iconPath);
+    }
+
+    public void SetItemId(string itemId)
+    {
+        _localItemId = itemId;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        InventoryPotionSlot PSlot = GetComponentInParent<InventoryPotionSlot>();
+        if (PSlot.gameObject.activeInHierarchy)
+        {
+            PSlot.gameObject.SetActive(true);
+            PSlot.SetItem(_localItemId);
+        }
+
+        ContextMenuController contextMenu = GetComponentInParent<ContextMenuController>();
+        contextMenu.CloseMenu();
     }
 }

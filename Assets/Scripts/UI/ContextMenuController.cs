@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using UnityEditor;
 
 /// <summary>
 /// Контроллер контекстного меню.
@@ -8,10 +9,15 @@ using System.Collections.Generic;
 public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject _contextMenuPanel; // ItemsContextMenu
-    [SerializeField] public InventoryController inventoryController;
+    [SerializeField] public InventoryController inventoryController;  // доступ к инвентарю
     [SerializeField] private List<Item> ContextMenuContentList = new List<Item>();
     [SerializeField] private GameObject ContextMenuItemPrefab;
     [SerializeField] private Transform Content;
+
+    public void Start()
+    {
+        CloseMenu();
+    }
 
     /// <summary>
     /// Добавляет меню как дочерний объект.
@@ -19,8 +25,7 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        CloseMenu();
-        if (eventData.button == PointerEventData.InputButton.Right && _contextMenuPanel.activeSelf == false)
+        if (eventData.button == PointerEventData.InputButton.Left && _contextMenuPanel.activeSelf == false)
         {
             UpdateItemMenu();
 
@@ -29,6 +34,10 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
             _contextMenuPanel.SetActive(true);
             transform.SetAsLastSibling();
             _contextMenuPanel.transform.SetParent(transform);
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right && _contextMenuPanel.activeSelf == false)
+        {
+            ClearItemInSlot();
         }
     }
 
@@ -56,7 +65,7 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
         ContextMenuItem menuItemController = menuItem.GetComponent<ContextMenuItem>();
         menuItemController.SetName(item.Name);
         menuItemController.SetIcon(item.IconPath);
-
+        menuItemController.SetItemId(item.ID);
     }
     
     public void DeleteItemInMenu(GameObject gameObject)
@@ -71,14 +80,17 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
             DeleteItemInMenu(child.gameObject);
         }
 
-        ContextMenuContentList = inventoryController.CheckItemType(ItemType.Ingredient); // получаем список объектов типа предмет
+        // получаем список объектов типа ингредиент из инвентаря
+        ContextMenuContentList = inventoryController.CheckItemType(ItemType.Ingredient); 
         foreach (Item foundItem in ContextMenuContentList)
         {
             AddItemInMenu(foundItem);
         }
     }
 
-
-    
-    // TODO функуия чтобы обнулить список
+    public void ClearItemInSlot()
+    {
+        InventoryPotionSlot PotionSlot = GetComponent<InventoryPotionSlot>();
+        PotionSlot.ClearSlot();
+    }
 }

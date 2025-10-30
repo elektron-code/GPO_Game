@@ -1,70 +1,76 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PotionCraftController : MonoBehaviour
 {
-    // private Item _itemBase = ItemController.Instance.GetItem(itemId);
-    [SerializeField] private string _baseIngredientId = "";
-    [SerializeField] private string _firstIngredientId = "";
-    [SerializeField] private string _secondIngredientId = "";
-
-    public List<GameObject> contextMenuItemList = new List<GameObject>(); // TODO убрать потом
-
-    // Лист для тестов статусов (!!временно, потом сделать через код) 
-    // Данный список предполагает инициализацию статусов, которые будут присвоены объектам Item[n]
-    // Должны быть ингредиенты (вода, масло, трава, мох), но сделал напрямую передачу в получаемое зелье
-
-    // ]public List<string> contextMenuItemStatusList = new() { "Вода", "Масло", "Трава", "Мох", "Цветы" };  // TODO исправить что в эдиторе не ставятся в списке
-
-    [SerializeField] public GameObject PotionSlot;
-    [SerializeField] public PotionStat PotionStat;
-    [SerializeField] public InventoryController InventoryController; /////////////////////////
-
+    public List<string> ingredientIdSelected;
+    [SerializeField] private List<CraftRecipe> recipes = new List<CraftRecipe>();
+    [SerializeField] private Item[] itemResults;
+    [SerializeField] private Image ItemPreview;
 
     public void Start()
     {
-        // // Добавляет дочерние объекты в список предметов в контекстном меню
-        //     foreach (Transform child in transform)
-        //     {
-        //         if (child.gameObject.activeInHierarchy)
-        //         {
-        //             contextMenuItemList.Add(child.gameObject);
-        //         }
-        //     }
-
-        // // Добавляет к каждому объекту в контекстном меню соответствующий статус из списка выше (!!тоже временно)
-        // for (int i = 0; i < contextMenuItemList.Count; i++)
-        // {
-        //     GameObject child = contextMenuItemList[i];
-        //     ContextMenuItem contextMenuItem = child.GetComponent<ContextMenuItem>();
-
-        //     if (i < contextMenuItemStatusList.Count)
-        //     {
-        //         string status = contextMenuItemStatusList[i];
-        //         contextMenuItem.SetItemStatus(status);
-        //     }
-        // }
-
-        // // Проверка всех предметов в листе в ноде Context
-        // string debugMessage_CMItemList = "contextMenuItemList object names:\n";
-        // foreach (var obj in contextMenuItemList)
-        // {
-        //     debugMessage_CMItemList += obj.name + "\n";
-        // }
-        // Debug.Log(debugMessage_CMItemList);
+        ingredientIdSelected = new List<string>() { "None", "None", "None" };
     }
 
-    public void AllIngredientsCheck()
+    public void SelectIngredient(string itemId, int slotId)
     {
-        if ((_baseIngredientId != "") && (_firstIngredientId != "") || (_baseIngredientId != "") && (_secondIngredientId != ""))
+        string oldItem = ingredientIdSelected[slotId];
+        if (oldItem != itemId)
         {
-            PotionSlot.SetActive(true);
+            ingredientIdSelected[slotId] = itemId;
         }
         else
         {
-            PotionSlot.SetActive(false);
+            Debug.Log("Предмет тот же самый, замена не требуется");
         }
-        PotionStat.UpdateStatText();
+
+        UpdateCraft();
+    }
+    public void DeleteIngredient(int slotId)
+    {
+        ingredientIdSelected[slotId] = "None";
+    }
+
+    public void UpdateCraft()
+    {
+        ItemPreview.enabled = false;
+        ItemController itemController = GetComponent<ItemController>();
+
+        foreach (CraftRecipe recipe in recipes) // каждый рецепт
+        {
+            if (recipe.IfRecipeMatch(ingredientIdSelected))                 // TODO доделать, рабоатет странно
+            {
+                ShowPreview(itemController.GetItem(recipe.resultItemId));
+
+                Debug.Log("Рецепт найден:");
+            }
+            else
+            {
+                DeletePreview();
+            }
+        }    
+
+        // здесь или showpreview менять описание
+    }
+
+    public void ShowPreview(Item item)
+    {
+        ItemPreview.sprite = Resources.Load<Sprite>(item.IconPath);
+        ItemPreview.enabled = true;
+    }
+    public void DeletePreview()
+    {
+        ItemPreview.enabled = false;
+    }
+
+    public void CreatePotion()
+    {
+        // проверка на то, есть ли ресурсы в инвентаре
+        // убрать ресурсы
+        // добавить экземпляр зелья с определенным эффектом
+
     }
 
 

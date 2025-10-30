@@ -6,7 +6,7 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType" : 1
+    "ingredientType": 1
   },
   {
     "id": "0007",
@@ -15,6 +15,24 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType" : 1
+    "ingredientType": 1
+  },
+  {
+    "id": "0008",
+    "name": "Корень пламехода",
+    "description": "Корень",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "ingredientType": 1
+  },
+  {
+    "id": "0009",
+    "name": "Сердцевина шепчущего гриба ",
+    "description": "гриб",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "ingredientType": 1
   }
 ]

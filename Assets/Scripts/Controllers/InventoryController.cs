@@ -50,6 +50,8 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0005", 1);
         AddItemToInventory("0006", 20);
         AddItemToInventory("0007", 20);
+        AddItemToInventory("0008", 20);
+        AddItemToInventory("0009", 20);
     }
 
     /// <summary>
@@ -137,8 +139,6 @@ public class InventoryController : MonoBehaviour
                 Item item = ItemController.Instance.GetItem(itemId);
                 if (item.Type == itemType)             // если совпадает
                 {
-                    // Debug.Log("CheckItemType: " + itemId + " in");
-                    // Debug.Log("Sprite path: " + item.IconPath + " in");
                     foundItems.Add(item);
                 }
             }
