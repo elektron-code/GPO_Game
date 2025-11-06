@@ -1,5 +1,5 @@
+using System.Linq;
 using UnityEngine;
-using UnityEngine.Audio;
 
 /// <summary>
 /// Хранит механики игрока.
@@ -11,24 +11,60 @@ public class Player : MonoBehaviour
     /// </summary>
     [SerializeField] private float _movingSpeed = 18f;
 
-    private float _minMovingSpeed = 0.1f;
-
-    private bool _isWalking = false;
-
-    private AudioSource _stepsSound;
+    /// <summary>
+    /// Коллайдер меча.
+    /// </summary>
+    private BoxCollider2D _boxColider2D;
 
     /// <summary>
-    /// Возвращает флаг для передвижения персонажа.
+    /// Минимальное движение игрока.
     /// </summary>
-    public bool IsWalking
-    {
-        get
-        {
-            return _isWalking;
-        }
-    }
+    private float _minMovingSpeed = 0.1f;
 
+    /// <summary>
+    /// Флаг на движение.
+    /// </summary>
+    private bool _isWalking = false;
+
+    /// <summary>
+    /// Направление атаки по вертикали.
+    /// </summary>
+    private Vector2 _lastDirectionOffsetY;
+
+    /// <summary>
+    /// Направление атаки по горизонтали.
+    /// </summary>
+    private Vector2 _lastDirectionOffsetX;
+
+    /// <summary>
+    /// Флаг на атаку.
+    /// </summary>
+    //private bool _isAttacking = false;
+
+    /// <summary>
+    /// Звук шагов.
+    /// </summary>
+    [SerializeField] private AudioSource _stepsSound;
+
+    /// <summary>
+    /// Звук взмаха меча.
+    /// </summary>
+    [SerializeField] private AudioSource _swingSwordSound;
+
+    /// <summary>
+    /// Урон меча.
+    /// </summary>
+    [SerializeField] public int _damageAmount = 2;
+
+    /// <summary>
+    /// Вектор передвижения.
+    /// </summary>
     Vector2 inputVector;
+
+    /// <summary>
+    /// Флаг, указывающий что персонаж атакует.
+    /// </summary>
+    public bool IsAttacking { get; set; } = false;
 
     /// <summary>
     /// Компонент для передвижения.
@@ -43,13 +79,18 @@ public class Player : MonoBehaviour
 
         // Инициализация компонента Rigidbody.
         rb = GetComponent<Rigidbody2D>();
-        _stepsSound = GetComponent<AudioSource>();
+        _boxColider2D = GetComponent<BoxCollider2D>();
+        _lastDirectionOffsetX = new Vector2(Mathf.Abs(_boxColider2D.offset.y), 
+            Mathf.Abs(_boxColider2D.offset.x));
+        _lastDirectionOffsetY = new Vector2(Mathf.Abs(_boxColider2D.offset.x),
+            Mathf.Abs(_boxColider2D.offset.y));
     }
 
     private void Start()
     {
         // Атака игрока в зависимости какой оружие выбрано
         GameInput.Instance.OnPlayerAttack += Player_OnPlayerAttack;
+        AttackColiderTurnOff();
     }
 
     private void FixedUpdate()
@@ -60,6 +101,25 @@ public class Player : MonoBehaviour
         HandleFootsteps();
     }
 
+    /// <summary>
+    /// Отключает коллайдер.
+    /// </summary>
+    public void AttackColiderTurnOff()
+    {
+        _boxColider2D.enabled = false;
+    }
+
+    /// <summary>
+    /// Включает коллайдер.
+    /// </summary>
+    public void AttackColiderTurnOn()
+    {
+        _boxColider2D.enabled = true;
+    }
+
+    /// <summary>
+    /// Реализует движение игрока.
+    /// </summary>
     private void HandleMovement()
     {
         // Нормализация вектора
@@ -68,6 +128,7 @@ public class Player : MonoBehaviour
         // Реализация передвижения
         rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
 
+        // Проверяем движение
         if (Mathf.Abs(inputVector.x) > _minMovingSpeed ||
             Mathf.Abs(inputVector.y) > _minMovingSpeed)
         {
@@ -77,14 +138,50 @@ public class Player : MonoBehaviour
         {
             _isWalking = false;
         }
+
+        UpdateSwordColliderDirection();
     }
 
     private void Player_OnPlayerAttack(object sender, System.EventArgs e)
     {
-        // Берем текущее оружие и атакуем
-        ActivateWeapon.Instance.GetActivateWeapon.Attack();
+        if (!IsAttacking)
+        {
+            Attack();
+        }
     }
 
+    /// <summary>
+    /// Совершает атаку.
+    /// </summary>
+    public void Attack()
+    {
+        if (!_isWalking)
+        {
+            AttackColiderTurnOn();
+            IsAttacking = true;
+            if (!_stepsSound.isPlaying)
+            {
+                _swingSwordSound.Play();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Отключение коллайдера после анимации.
+    /// </summary>
+    /// <param name="isAttacking">Флаг для атаки.</param>
+    public void SetAttacking(bool isAttacking)
+    {
+        IsAttacking = isAttacking;
+        if (!isAttacking)
+        {
+            AttackColiderTurnOff(); 
+        }
+    }
+
+    /// <summary>
+    /// Воиспроизводит звуке шагов.
+    /// </summary>
     private void HandleFootsteps()
     {
         if (_isWalking)
@@ -100,6 +197,35 @@ public class Player : MonoBehaviour
             {
                 _stepsSound.Stop();
             }
+        }
+    }
+
+    /// <summary>
+    /// Изменение положения коллайдера.
+    /// </summary>
+    private void UpdateSwordColliderDirection()
+    {
+        Vector2 offset = _boxColider2D.offset;
+
+        if (Mathf.Abs(inputVector.y) > _minMovingSpeed)
+        {
+            offset = new Vector2(_lastDirectionOffsetY.x,
+                Mathf.Sign(inputVector.y) * _lastDirectionOffsetY.y);
+        }
+        else if (Mathf.Abs(inputVector.x) > _minMovingSpeed)
+        {
+            offset = new Vector2(Mathf.Sign(inputVector.x) * _lastDirectionOffsetX.x,
+                _lastDirectionOffsetX.y);
+        }
+
+        _boxColider2D.offset = offset;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.transform.TryGetComponent(out EnemyEntity enemyEntity))
+        {
+            enemyEntity.TakeDamage(_damageAmount);
         }
     }
 }
