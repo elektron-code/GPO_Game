@@ -1,12 +1,11 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Управляет открытием и закрытием меню.
+/// </summary>
 public class MenuController : MonoBehaviour
 {
-    public GameObject MenuCanvas;
-
-    public TabsController TabsController;
-
     /// <summary>
     /// Имя Action Map, где находится действие "ToggleMenu".
     /// </summary>
@@ -35,7 +34,27 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Флаг, показывающий, открыто ли меню.
     /// </summary>
-    private bool _isMenuOpen = false; 
+    private bool _isMenuOpen = false;
+
+    /// <summary>
+    /// Ссылка на GameObject меню.
+    /// </summary>
+    [SerializeField] private GameObject MenuCanvas;
+
+    /// <summary>
+    /// Ссылка на TabsCoontroller.
+    /// </summary>
+    [SerializeField] private TabsController TabsController;
+
+    /// <summary>
+    /// Ссылка на GameObject хотбара..
+    /// </summary>
+    [SerializeField] private GameObject HotbarPanel;
+
+    /// <summary>
+    /// Точка доступа к состоянию меню.
+    /// </summary>
+    public bool IsMenuOpen { get { return _isMenuOpen; } }
 
     private void Start()
     {
@@ -82,14 +101,19 @@ public class MenuController : MonoBehaviour
 
         if (_isMenuOpen)
         {
+            HotbarPanel.SetActive(false);
+
             MenuCanvas.SetActive(true);
             TabsController.ActivateTab(tabIndex);
             Time.timeScale = 0;
         }
         else
         {
+            HotbarPanel.SetActive(true);
+
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
         }
+        InventoryController.Instance.ReturnCursorItemToInventory();
     }
 }

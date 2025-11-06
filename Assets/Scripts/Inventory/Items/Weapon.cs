@@ -26,9 +26,9 @@ public class Weapon : Item
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
     /// <param name="weaponType">Тип оружия.</param>
     /// <param name="damage">Урон оружия.</param>
-    public Weapon(string id, string name, string description, string pathToIcon, bool isStackable,
-           WeaponType weaponType, int damage) : base(id, name, description, pathToIcon,
-           ItemType.Weapon, isStackable)
+    public Weapon(string id, string name, string description, string pathToIcon,
+        bool isStackable, WeaponType weaponType, int damage) 
+        : base(id, name, description, pathToIcon, ItemType.Weapon, isStackable)
     {
         this._weaponType = weaponType;
         _damage = damage;
