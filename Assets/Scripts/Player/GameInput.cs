@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Отслеживает ввод данных игрока.
@@ -45,5 +46,16 @@ public class GameInput : MonoBehaviour
         Vector2 inputVector = _inputSystemActions.Player.Move.ReadValue<Vector2>();
 
         return inputVector;
+    }
+
+    /// <summary>
+    /// Получает действие (InputAction) по имени Action Map и имени действия.
+    /// </summary>
+    /// <param name="actionMapName">Имя Action Map.</param>
+    /// <param name="actionName">Имя действия.</param>
+    /// <returns>Действие (InputAction) или null, если не найдено.</returns>
+    public InputAction GetAction(string actionMapName, string actionName)
+    {
+        return _inputSystemActions.asset.FindActionMap(actionMapName).FindAction(actionName);
     }
 }
