@@ -42,6 +42,4 @@ public class InventorySlotData
         ItemId = data.ItemId;
         Amount = data.Amount;
     }
-
-
 }

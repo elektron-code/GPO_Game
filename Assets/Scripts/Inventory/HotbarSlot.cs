@@ -1,35 +1,35 @@
-using TMPro;
+п»їusing TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Отображет информацию о текущем предмете в слоте хотбара.
+/// РћС‚РѕР±СЂР°Р¶РµС‚ РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ С‚РµРєСѓС‰РµРј РїСЂРµРґРјРµС‚Рµ РІ СЃР»РѕС‚Рµ С…РѕС‚Р±Р°СЂР°.
 /// </summary>
 public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 {
     /// <summary>
-    /// Изображение предмета в слоте.
+    /// РР·РѕР±СЂР°Р¶РµРЅРёРµ РїСЂРµРґРјРµС‚Р° РІ СЃР»РѕС‚Рµ.
     /// </summary>
     public Image ItemImage;
 
     /// <summary>
-    /// Изображение селектора.
+    /// РР·РѕР±СЂР°Р¶РµРЅРёРµ СЃРµР»РµРєС‚РѕСЂР°.
     /// </summary>
     public Image SelectorImage; 
 
     /// <summary>
-    /// Ссылка на связанный слот инвентаря.
+    /// РЎСЃС‹Р»РєР° РЅР° СЃРІСЏР·Р°РЅРЅС‹Р№ СЃР»РѕС‚ РёРЅРІРµРЅС‚Р°СЂСЏ.
     /// </summary>
     public InventorySlot InventorySlot;
 
     /// <summary>
-    /// Ссылка на текст количества предмета в слоте.
+    /// РЎСЃС‹Р»РєР° РЅР° С‚РµРєСЃС‚ РєРѕР»РёС‡РµСЃС‚РІР° РїСЂРµРґРјРµС‚Р° РІ СЃР»РѕС‚Рµ.
     /// </summary>
     public TextMeshProUGUI ItemCountText;
 
     /// <summary>
-    /// Индекс слота хотбара.
+    /// РРЅРґРµРєСЃ СЃР»РѕС‚Р° С…РѕС‚Р±Р°СЂР°.
     /// </summary>
     public int SlotIndex;
 
@@ -40,7 +40,7 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
     }
     
     /// <summary>
-    /// Обновляет отображение слота хотбара.
+    /// РћР±РЅРѕРІР»СЏРµС‚ РѕС‚РѕР±СЂР°Р¶РµРЅРёРµ СЃР»РѕС‚Р° С…РѕС‚Р±Р°СЂР°.
     /// </summary>
     public void UpdateImage()
     {
@@ -66,12 +66,12 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
     }
 
      /// <summary>
-     /// Управляет нажатием на слот (переключает выбранный).
+     /// РЈРїСЂР°РІР»СЏРµС‚ РЅР°Р¶Р°С‚РёРµРј РЅР° СЃР»РѕС‚ (РїРµСЂРµРєР»СЋС‡Р°РµС‚ РІС‹Р±СЂР°РЅРЅС‹Р№).
      /// </summary>
      /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left) // ЛКМ
+        if (eventData.button == PointerEventData.InputButton.Left) // Р›РљРњ
         {
             HotbarController.Instance.SetSelectedIndex(SlotIndex);
         }

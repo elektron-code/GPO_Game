@@ -6,12 +6,6 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class MenuController : MonoBehaviour
 {
-    public GameObject MenuCanvas;
-
-    public TabsController TabsController;
-
-    public GameObject HotbarPanel;
-
     /// <summary>
     /// Имя Action Map, где находится действие "ToggleMenu".
     /// </summary>
@@ -40,7 +34,22 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Флаг, показывающий, открыто ли меню.
     /// </summary>
-    private bool _isMenuOpen = false; 
+    private bool _isMenuOpen = false;
+
+    /// <summary>
+    /// Ссылка на GameObject меню.
+    /// </summary>
+    [SerializeField] private GameObject MenuCanvas;
+
+    /// <summary>
+    /// Ссылка на TabsCoontroller.
+    /// </summary>
+    [SerializeField] private TabsController TabsController;
+
+    /// <summary>
+    /// Ссылка на GameObject хотбара..
+    /// </summary>
+    [SerializeField] private GameObject HotbarPanel;
 
     /// <summary>
     /// Точка доступа к состоянию меню.
