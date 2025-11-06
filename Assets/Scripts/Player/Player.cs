@@ -37,11 +37,6 @@ public class Player : MonoBehaviour
     private Vector2 _lastDirectionOffsetX;
 
     /// <summary>
-    /// Флаг на атаку.
-    /// </summary>
-    //private bool _isAttacking = false;
-
-    /// <summary>
     /// Звук шагов.
     /// </summary>
     [SerializeField] private AudioSource _stepsSound;
