@@ -3837,18 +3837,18 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d43dcfaa89dfd848a4d7336db720e09, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestsBoardInteraction
   questGenerator: {fileID: 409600090}
   QuestDescription1: {fileID: 2012749753}
   QuestDescription2: {fileID: 1372833799}
   QuestDescription3: {fileID: 1809263252}
   QuestsBoard: {fileID: 2021098997}
-  QuestTable1: {fileID: 0}
-  QuestTable2: {fileID: 0}
-  QuestTable3: {fileID: 0}
-  AcceptButton1: {fileID: 0}
-  AcceptButton2: {fileID: 0}
-  AcceptButton3: {fileID: 0}
+  QuestTable1: {fileID: 1741929726}
+  QuestTable2: {fileID: 1006584753}
+  QuestTable3: {fileID: 157522705}
+  AcceptButton1: {fileID: 1595642155}
+  AcceptButton2: {fileID: 2035418526}
+  AcceptButton3: {fileID: 2091914628}
 --- !u!1 &1934910342
 GameObject:
   m_ObjectHideFlags: 0
@@ -4326,7 +4326,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021098997}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d43dcfaa89dfd848a4d7336db720e09, type: 3}
   m_Name: 

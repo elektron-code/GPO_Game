@@ -15,11 +15,6 @@ public class QuestsBoardInteraction : MonoBehaviour
     public QuestGenerator questGenerator; 
 
     /// <summary>
-    /// Объект InventoryController
-    /// </summary>
-    //[SerializeField] private InventoryController inventoryController;
-
-    /// <summary>
     /// Текущий предлагаемый квест
     /// </summary>
     private CollectQuest collectQuest;
@@ -63,30 +58,25 @@ public class QuestsBoardInteraction : MonoBehaviour
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
         AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
         AcceptButton3.onClick.AddListener(() => AcceptClicked(3));
+    }
 
-        /*
+    private void OnMouseDown()
+    {
         if (QuestManager.Instance.IsListEmpty())
         {
             for (int i = 0; i < 3; i++)
             {
-                currentQuest = questGenerator.GenerateCollectQuest();
+                collectQuest = questGenerator.GenerateCollectQuest();
 
-                currentQuest.Status = QuestStatus.NotAccepted;
+                QuestManager.Instance.AcceptQuest(collectQuest);
 
-                QuestManager.Instance.AcceptQuest(currentQuest);
-
-                Debug.Log($"Создан квест: {currentQuest.QuestDescription}");
+                Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
             }
 
             List<QuestBase> activeQuests = QuestManager.Instance.activeQuests;
             AssignQuestTextToPanels(activeQuests);
         }
-        */
-    }
 
-    private void OnMouseDown()
-    {
-        
         if (Input.GetMouseButtonDown(0))
         {
             QuestsBoard.SetActive(true);
@@ -104,18 +94,21 @@ public class QuestsBoardInteraction : MonoBehaviour
                 {
                     QuestBase quest = QuestManager.Instance.activeQuests[i];
 
-                    switch (quest)
+                    if (quest.Status == QuestStatus.Active)
                     {
-                        case CollectQuest collectQuest:
-                            if (InventoryController.Instance.HasEnoughItems(collectQuest.TargetItem.ID, 
-                                collectQuest.RequiredAmount))
-                            {
-                                InventoryController.Instance.RemoveItem(collectQuest.TargetItem.ID,
-                                collectQuest.RequiredAmount);
+                        switch (quest)
+                        {
+                            case CollectQuest collectQuest:
+                                if (InventoryController.Instance.HasEnoughItems(collectQuest.TargetItem.ID,
+                                 collectQuest.RequiredAmount))
+                                {
+                                    quest.Status = QuestStatus.Completed;
 
-                                QuestManager.Instance.CompleteQuest();
-                            }
-                            break;
+                                    InventoryController.Instance.RemoveItem(collectQuest.TargetItem.ID,
+                                    collectQuest.RequiredAmount);
+                                }
+                                break;
+                        }
                     }
                 }
 
@@ -156,22 +149,20 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// </summary>
     public void AcceptClicked(int questNumber)
     {
-        collectQuest = questGenerator.GenerateCollectQuest();
-
-        QuestManager.Instance.AcceptQuest(collectQuest);
-
-        Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
-
         switch (questNumber)
         {
+            
             case 1:
                 QuestTable1.SetActive(false);
+                QuestManager.Instance.activeQuests[0].Status = QuestStatus.Active;
                 break;
             case 2:
                 QuestTable2.SetActive(false);
+                QuestManager.Instance.activeQuests[1].Status = QuestStatus.Active;
                 break;
             case 3:
                 QuestTable3.SetActive(false);
+                QuestManager.Instance.activeQuests[2].Status = QuestStatus.Active;
                 break;
         }
 
