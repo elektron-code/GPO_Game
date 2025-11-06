@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,7 +41,7 @@ public class PotionCraftController : MonoBehaviour
 
         foreach (CraftRecipe recipe in recipes) // каждый рецепт
         {
-            if (recipe.IfRecipeMatch(ingredientIdSelected))                 // TODO доделать, рабоатет странно
+            if (recipe.IfRecipeMatch(ingredientIdSelected))
             {
                 ShowPreview(itemController.GetItem(recipe.resultItemId));
 
@@ -65,15 +66,45 @@ public class PotionCraftController : MonoBehaviour
         ItemPreview.enabled = false;
     }
 
-    public void CreatePotion()
+    public void CreatePotion()  // TODO нет подвязки под кнопку
     {
-        // проверка на то, есть ли ресурсы в инвентаре
-        // убрать ресурсы
-        // добавить экземпляр зелья с определенным эффектом
+        Debug.Log("Есть ли все выбранные ингредиенты в инвентаре?");
+        Debug.Log(ItemsInInventoryCheck());
+        if (ItemsInInventoryCheck())
+        {
+            // убрать ресурсы
+            // добавить экземпляр зелья с определенным эффектом
+        }
+        else
+        {
+            Debug.Log("Не все предметы присутствуют в инвентаре"); // TODO может в виде уведомления сделать позже?
+        }
+        
 
     }
 
+    public bool ItemsInInventoryCheck()
+    {
+        int counter = 0;
+        foreach (string selectedItem in ingredientIdSelected)
+        {
+            if (selectedItem == "None")
+            {
+                counter++;
+            }
+            else
+            {
+                InventoryController inventoryController = GetComponent<InventoryController>();
+                if (inventoryController.CheckItem(selectedItem))
+                {
+                    counter++;
+                }
+            }
+        }
 
+        if (counter == 3) return true;
+        else return false;
+    }
 
 
 

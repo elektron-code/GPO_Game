@@ -29,7 +29,6 @@ public class ContextMenuController : MonoBehaviour, IPointerClickHandler, IPoint
         {
             UpdateItemMenu();
 
-
             _contextMenuPanel.transform.position = eventData.position;
             _contextMenuPanel.SetActive(true);
             transform.SetAsLastSibling();

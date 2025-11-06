@@ -6,7 +6,9 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType": 1
+    "power": 1,
+    "ingredientType": 1,
+    "ingredientAttribute": 1
   },
   {
     "id": "0007",
@@ -15,7 +17,9 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType": 1
+    "power": 2,
+    "ingredientType": 1,
+    "ingredientAttribute": 2
   },
   {
     "id": "0008",
@@ -24,7 +28,9 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType": 1
+    "power": 2,
+    "ingredientType": 1,
+    "ingredientAttribute": 3
   },
   {
     "id": "0009",
@@ -33,6 +39,8 @@
     "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 4,
     "isStackable": true,
-    "ingredientType": 1
+    "power": 3,
+    "ingredientType": 1,
+    "ingredientAttribute": 5
   }
 ]

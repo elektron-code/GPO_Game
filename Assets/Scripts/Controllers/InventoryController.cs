@@ -125,7 +125,7 @@ public class InventoryController : MonoBehaviour
     }
 
     /// <summary>
-    /// Проверка предметов в инвентаре на определенный тип
+    /// Проверка предметов нужного типа в инвентаре
     /// </summary>
     /// <param name="itemType">Нужный тип</param>
     public List<Item> CheckItemType(ItemType itemType)
@@ -144,5 +144,25 @@ public class InventoryController : MonoBehaviour
             }
         }
         return foundItems;
+    }
+
+    /// <summary>
+    /// Проверка нужных предметов в инвентаре
+    /// </summary>
+    /// <param name="itemType">Нужный тип</param>
+    public bool CheckItem(string itemId)
+    {
+        for (int i = 0; i < InventorySize; i++)
+        {
+            
+            if (!string.IsNullOrEmpty(itemId))         // если не нуль
+            {
+                if (itemId == Inventory.Slots[i].ItemId)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
