@@ -31,7 +31,6 @@ public class GameInput : MonoBehaviour
 
         Instance = this;
         _inputSystemActions = new InputSystem_Actions();
-        // Включение происходит в OnEnable(), а не здесь.
     }
 
     /// <summary>
@@ -39,7 +38,7 @@ public class GameInput : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        _inputSystemActions.Enable(); // Включаем ВСЕ карты
+        _inputSystemActions.Enable();
     }
 
     /// <summary>
@@ -47,7 +46,7 @@ public class GameInput : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
-        _inputSystemActions.Disable(); // Отключаем ВСЕ карты
+        _inputSystemActions.Disable();
     }
 
     /// <summary>
