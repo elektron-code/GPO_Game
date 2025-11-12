@@ -88,7 +88,8 @@ public class BiomeGeneratorTilemap : MonoBehaviour
                 }
             case 2:
 
-                int randomRegion = Random.Range(1, 5);
+                //int randomRegion = Random.Range(1, 5);
+                int randomRegion = 0;
                 InitializeParameters();
                 yield return RunFullGenerationWithProgress(onProgress, generateObjects: true, randomRegion);
                 break;

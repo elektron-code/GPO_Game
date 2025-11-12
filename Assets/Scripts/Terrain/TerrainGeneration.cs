@@ -94,39 +94,33 @@ public class TerrainGeneration
     }
 
     /// <summary>
-    /// Возвращает тайл для указанного региона.
+    /// Возвращает тайл для указанного региона с учётом типа генерации ландшафта.
     /// </summary>
     private TileBase GetTileForRegion(int regionIndex, int x, int y, float heightValue, float temperatureValue, float moistureValue, int typeRegionIndex)
     {
         switch (typeRegionIndex)
         {
-            case 0:
+            case 0: // Джунгли-режим: везде, где возможно — джунгли
                 switch (regionIndex)
                 {
-                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
-                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
-                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 0: return GetJungleVersionOfRegion(x, y, heightValue, moistureValue, GetColdRegionTile);
+                    case 1: return GetJungleVersionOfRegion(x, y, heightValue, moistureValue, GetTemperateRegionTile);
+                    case 2: return GetJungleVersionOfRegion(x, y, heightValue, moistureValue, GetHotRegionTile);
                     case 3: return GetMountainousRegionTile(x, y, heightValue);
                     default: return waterTile;
                 }
-            case 1:
+
+            case 1: // Пустыня-режим: максимум пустыни
                 switch (regionIndex)
                 {
-                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
-                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
-                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
+                    case 0: return GetDesertVersionOfRegion(x, y, heightValue, moistureValue, GetColdRegionTile);
+                    case 1: return GetDesertVersionOfRegion(x, y, heightValue, moistureValue, GetTemperateRegionTile);
+                    case 2: return GetDesertVersionOfRegion(x, y, heightValue, moistureValue, GetHotRegionTile);
                     case 3: return GetMountainousRegionTile(x, y, heightValue);
                     default: return waterTile;
                 }
+
             case 2:
-                switch (regionIndex)
-                {
-                    case 0: return GetColdRegionTile(x, y, heightValue, moistureValue);
-                    case 1: return GetTemperateRegionTile(x, y, heightValue, moistureValue);
-                    case 2: return GetHotRegionTile(x, y, heightValue, moistureValue);
-                    case 3: return GetMountainousRegionTile(x, y, heightValue);
-                    default: return waterTile;
-                }
             default:
                 switch (regionIndex)
                 {
@@ -137,7 +131,6 @@ public class TerrainGeneration
                     default: return waterTile;
                 }
         }
-
     }
 
     /// <summary>
@@ -285,4 +278,38 @@ public class TerrainGeneration
     /// Проверяет, является ли клетка лесом.
     /// </summary>
     private bool IsForest(int x, int y) => mapGen.moistureMap[x, y] >= 0.3f && mapGen.moistureMap[x, y] < 0.7f && mapGen.heightMap[x, y] >= 0.3f && mapGen.heightMap[x, y] <= 0.6f;
+
+    private TileBase GetJungleVersionOfRegion(int x, int y, float heightValue, float moistureValue, System.Func<int, int, float, float, TileBase> fallback)
+    {
+        if (heightValue < 0.2f) return waterTile;
+        if (heightValue < 0.25f) return sandTile;
+
+        // Джунгли вместо леса/степи/болота при достаточной влажности
+        if (moistureValue >= 0.5f)
+            return jungleTile;
+
+        // Можно усилить: даже при средней влажности — джунгли
+        if (moistureValue >= 0.3f)
+            return jungleTile;
+
+        // Иначе — базовое поведение (на случай крайних случаев)
+        return fallback(x, y, heightValue, moistureValue);
+    }
+
+    private TileBase GetDesertVersionOfRegion(int x, int y, float heightValue, float moistureValue, System.Func<int, int, float, float, TileBase> fallback)
+    {
+        if (heightValue < 0.2f) return waterTile;
+        if (heightValue < 0.25f) return sandTile;
+
+        // Сухие зоны → пустыня
+        if (moistureValue < 0.3f)
+            return desertTile;
+
+        // Даже умеренно сухие зоны → пустыня с вероятностью или всегда
+        if (moistureValue < 0.45f)
+            return desertTile;
+
+        // Иначе — базовое поведение
+        return fallback(x, y, heightValue, moistureValue);
+    }
 }
