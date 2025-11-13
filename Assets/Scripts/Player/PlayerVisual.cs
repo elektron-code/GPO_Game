@@ -41,7 +41,7 @@ public class PlayerVisual : MonoBehaviour
     private float _comboMaxDelay = 2f;
 
     /// <summary>
-    /// Объект меча.
+    /// Объект <see cref="Player"/>.
     /// </summary>
     [SerializeField] private Player _player;
 

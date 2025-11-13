@@ -31,7 +31,7 @@ public class Player : MonoBehaviour
     private Vector2 _lastDirectionOffsetY;
 
     /// <summary>
-    ///Координаты коллайдера по горизонтали.
+    /// Координаты коллайдера по горизонтали.
     /// </summary>
     private Vector2 _lastDirectionOffsetX;
 
@@ -87,7 +87,6 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        // Атака игрока в зависимости какой оружие выбрано
         GameInput.Instance.OnPlayerAttack += Player_OnPlayerAttack;
         AttackColiderTurnOff();
     }
@@ -134,7 +133,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Воиспроизводит звук шагов.
+    /// Воспроизводит звук шагов.
     /// </summary>
     private void HandleFootsteps()
     {
