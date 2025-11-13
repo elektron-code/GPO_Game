@@ -264,7 +264,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98cb50f318c745348a0a11edeef86309, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sword: {fileID: 2009358251}
 --- !u!1 &148755668 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1584462469454131061, guid: f1269a169fa90b342869e4bf8d941140, type: 3}
@@ -513,6 +512,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -534,6 +535,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -617,6 +619,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _movingSpeed: 4
+  _stepsSound: {fileID: 340580937}
+  _swingSwordSound: {fileID: 340580938}
   _damageAmount: 2
 --- !u!50 &340580934
 Rigidbody2D:
@@ -673,7 +677,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: fc50222223ffaf34bb1a3623fe305262, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: fc50222223ffaf34bb1a3623fe305262, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -770,7 +774,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 9463a59590fb43845b0721fcbd451e4d, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9463a59590fb43845b0721fcbd451e4d, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -887,7 +891,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1113,7 +1117,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -1121,6 +1124,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &883653076
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,6 +1298,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1315,6 +1321,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -1326,7 +1333,7 @@ SpriteRenderer:
   m_Size: {x: 0.18, y: 0.1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1272937950
@@ -1341,7 +1348,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6841f0828e56c41ac27958d52aa5ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sword: {fileID: 2009358251}
 --- !u!1 &1309839652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1442,6 +1448,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1463,6 +1471,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -1811,8 +1820,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 141b62c9e3c4e80488cbabcb3d343a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _attackCooldown: 0.5
-  _damageAmount: 2
 --- !u!60 &2009358252
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1904,7 +1911,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 9463a59590fb43845b0721fcbd451e4d, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9463a59590fb43845b0721fcbd451e4d, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1

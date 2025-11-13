@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -27,12 +26,12 @@ public class Player : MonoBehaviour
     private bool _isWalking = false;
 
     /// <summary>
-    /// Направление атаки по вертикали.
+    /// Координаты коллайдера по вертикали.
     /// </summary>
     private Vector2 _lastDirectionOffsetY;
 
     /// <summary>
-    /// Направление атаки по горизонтали.
+    ///Координаты коллайдера по горизонтали.
     /// </summary>
     private Vector2 _lastDirectionOffsetX;
 
@@ -47,14 +46,14 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioSource _swingSwordSound;
 
     /// <summary>
-    /// Урон меча.
-    /// </summary>
-    [SerializeField] public int _damageAmount = 2;
-
-    /// <summary>
     /// Вектор передвижения.
     /// </summary>
-    Vector2 inputVector;
+    private Vector2 inputVector;
+
+    /// <summary>
+    /// Компонент для передвижения.
+    /// </summary> 
+    private Rigidbody2D rb;
 
     /// <summary>
     /// Флаг, указывающий что персонаж атакует.
@@ -62,11 +61,14 @@ public class Player : MonoBehaviour
     public bool IsAttacking { get; set; } = false;
 
     /// <summary>
-    /// Компонент для передвижения.
-    /// </summary> 
-    private Rigidbody2D rb;
-
+    /// Ссылка на экземпляр <see cref="Player"/>.
+    /// </summary>
     public static Player Instance { get; private set; }
+
+    /// <summary>
+    /// Урон меча.
+    /// </summary>
+    [SerializeField] public int _damageAmount = 2;
 
     private void Awake()
     {
@@ -75,8 +77,10 @@ public class Player : MonoBehaviour
         // Инициализация компонента Rigidbody.
         rb = GetComponent<Rigidbody2D>();
         _boxColider2D = GetComponent<BoxCollider2D>();
+        // Координаты коллайдера относительно игрока по горизонтали
         _lastDirectionOffsetX = new Vector2(Mathf.Abs(_boxColider2D.offset.y), 
             Mathf.Abs(_boxColider2D.offset.x));
+        // Координаты коллайдера относительно игрока по вертикали
         _lastDirectionOffsetY = new Vector2(Mathf.Abs(_boxColider2D.offset.x),
             Mathf.Abs(_boxColider2D.offset.y));
     }
@@ -94,22 +98,6 @@ public class Player : MonoBehaviour
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
         HandleFootsteps();
-    }
-
-    /// <summary>
-    /// Отключает коллайдер.
-    /// </summary>
-    public void AttackColiderTurnOff()
-    {
-        _boxColider2D.enabled = false;
-    }
-
-    /// <summary>
-    /// Включает коллайдер.
-    /// </summary>
-    public void AttackColiderTurnOn()
-    {
-        _boxColider2D.enabled = true;
     }
 
     /// <summary>
@@ -146,36 +134,7 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Совершает атаку.
-    /// </summary>
-    public void Attack()
-    {
-        if (!_isWalking)
-        {
-            AttackColiderTurnOn();
-            IsAttacking = true;
-            if (!_stepsSound.isPlaying)
-            {
-                _swingSwordSound.Play();
-            }
-        }
-    }
-
-    /// <summary>
-    /// Отключение коллайдера после анимации.
-    /// </summary>
-    /// <param name="isAttacking">Флаг для атаки.</param>
-    public void SetAttacking(bool isAttacking)
-    {
-        IsAttacking = isAttacking;
-        if (!isAttacking)
-        {
-            AttackColiderTurnOff(); 
-        }
-    }
-
-    /// <summary>
-    /// Воиспроизводит звуке шагов.
+    /// Воиспроизводит звук шагов.
     /// </summary>
     private void HandleFootsteps()
     {
@@ -222,5 +181,44 @@ public class Player : MonoBehaviour
         {
             enemyEntity.TakeDamage(_damageAmount);
         }
+    }
+
+    /// <summary>
+    /// Совершает атаку.
+    /// </summary>
+    public void Attack()
+    {
+        AttackColiderTurnOn();
+        IsAttacking = true;
+        _swingSwordSound.Play();
+    }
+
+    /// <summary>
+    /// Отключение коллайдера после анимации.
+    /// </summary>
+    /// <param name="isAttacking">Флаг для атаки.</param>
+    public void SetAttacking(bool isAttacking)
+    {
+        IsAttacking = isAttacking;
+        if (!isAttacking)
+        {
+            AttackColiderTurnOff();
+        }
+    }
+
+    /// <summary>
+    /// Отключает коллайдер.
+    /// </summary>
+    public void AttackColiderTurnOff()
+    {
+        _boxColider2D.enabled = false;
+    }
+
+    /// <summary>
+    /// Включает коллайдер.
+    /// </summary>
+    public void AttackColiderTurnOn()
+    {
+        _boxColider2D.enabled = true;
     }
 }

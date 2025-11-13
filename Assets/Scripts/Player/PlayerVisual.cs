@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -6,6 +5,9 @@ using UnityEngine;
 /// </summary>
 public class PlayerVisual : MonoBehaviour
 {
+    /// <summary>
+    /// Аниматор для <see cref="Player"/>.
+    /// </summary>
     private Animator _animator;
 
     /// <summary>
