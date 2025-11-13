@@ -129,11 +129,11 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// Присваивает описания квестов панелям с описанием квестов.
     /// </summary>
     /// <param name="activeQuests"></param>
-    public void AssignQuestTextToPanels(List <QuestBase> activeQuests)
+    public void AssignQuestTextToPanels(List <QuestBase> quests)
     {
-        QuestDescription1.text = activeQuests[0].QuestDescription;
-        QuestDescription2.text = activeQuests[1].QuestDescription;
-        QuestDescription3.text = activeQuests[2].QuestDescription;
+        QuestDescription1.text = quests[0].QuestDescription;
+        QuestDescription2.text = quests[1].QuestDescription;
+        QuestDescription3.text = quests[2].QuestDescription;
     }
 
     /// <summary>
@@ -155,14 +155,17 @@ public class QuestsBoardInteraction : MonoBehaviour
             case 1:
                 QuestTable1.SetActive(false);
                 QuestManager.Instance.activeQuests[0].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[0]);
                 break;
             case 2:
                 QuestTable2.SetActive(false);
                 QuestManager.Instance.activeQuests[1].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[1]);
                 break;
             case 3:
                 QuestTable3.SetActive(false);
                 QuestManager.Instance.activeQuests[2].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[2]);
                 break;
         }
 

@@ -18,6 +18,10 @@ public class QuestManager : MonoBehaviour
     /// </summary>
     public List<QuestBase> activeQuests = new List<QuestBase>();
 
+    public List<QuestBase> quests = new List<QuestBase>();
+
+    public System.Action<QuestBase> OnQuestAdded;
+
     /// <summary>
     /// Инициализация Singleton при создании объекта
     /// </summary>
