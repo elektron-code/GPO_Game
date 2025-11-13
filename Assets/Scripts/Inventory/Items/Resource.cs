@@ -5,7 +5,10 @@ public class Resource : Item
 {
     private ResourceType _resourceType;
 
-    public ResourceType ResourceType {  get { return _resourceType; } }
+    /// <summary>
+    /// Возвращает тип ресурса.
+    /// </summary>
+    public ResourceType GetResourceType => _resourceType;
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Resource"/>.

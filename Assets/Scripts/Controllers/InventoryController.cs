@@ -1,105 +1,513 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class InventoryController : MonoBehaviour
 {
-    private int _inventorySize;
-    public Inventory inventory; // Ссылка на инвентарь
-    public GameObject inventorySlotPrefab; // Префаб ячейки инвентаря
-    public Transform HotBarPanel; // Верхние ячейки инвентаря
-    public Transform InventoryPanel; // Нижние ячейки инвентаря
+   /// <summary>
+   /// Список слотов инвентаря (содержат именно UI часть).
+   /// Вся логика в Inventory.
+   /// </summary>
+    private List<InventorySlot> _slots = new List<InventorySlot>();
 
-    private List<InventorySlot> _inventorySlots; // Список ячеек инвентаря
+    /// <summary>
+    /// Список слотов хотбара.
+    /// </summary>
+    private List<HotbarSlot> _hotbarSlots = new List<HotbarSlot>();
+
+    /// <summary>
+    /// Ссылка на инвентарь.
+    /// </summary>
+    public Inventory Inventory; 
+
+    /// <summary>
+    /// Ссылка на UI хотабара в инвентаре для размещения в нём слотов.
+    /// </summary>
+    public Transform InventoryHotBarPanel; 
+    
+    /// <summary>
+    /// Ссылка на UI хотабара для размещения в нём слотов.
+    /// </summary>
+    public Transform HotBarPanel; 
+
+    /// <summary>
+    /// Ссылка на UI инвентаря для размещения в нём слотов.
+    /// </summary>
+    public Transform InventoryPanel;
+
+    /// <summary>
+    /// Префаб слота инвентаря.
+    /// </summary>
+    public GameObject InventorySlotPrefab; 
+    
+    /// <summary>
+    /// Префаб слота хотбара.
+    /// </summary>
+    public GameObject HotbarSlotPrefab; 
+
+    /// <summary>
+    /// Размер инвентаря.
+    /// </summary>
+    public int InventorySize; 
+
+    /// <summary>
+    /// Глобальная точка доступа к <see cref="InventoryController"/>.
+    /// </summary>
+    public static InventoryController Instance;
+
+    /// <summary>
+    /// Префаб для создания выброшенного из инвентаря объекта в мире.
+    /// </summary>
+    public GameObject ItemPrefab;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            Instance = this;
+            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
+        }
+    }
 
     private void Start()
     {
-        InitializeInventory();
+        Inventory = new Inventory(InventorySize);
+        CreateInventoryUI();
+
+        // Для тестов
+        AddItemToInventory("0001", 2000);
+        AddItemToInventory("0001", 500);
+        AddItemToInventory("0002", 3);
+        AddItemToInventory("0003", 4);
+        AddItemToInventory("0004", 1);
+        AddItemToInventory("0004", 1);
+        AddItemToInventory("0005", 1);
     }
 
-    private void InitializeInventory()
+    /// <summary>
+    /// Создает UI инвентаря, заполняя панели слотами.
+    /// </summary>
+    private void CreateInventoryUI()
     {
-        //Инициализируем слоты инвентаря.
-        _inventorySize = inventory.InventorySize;
-        _inventorySlots = new List<InventorySlot>(_inventorySize);
-        for (int i = 0; i < _inventorySize; i++)
+        for (int i = 0; i < InventorySize; i++)
         {
-            Transform panel = (i < 10) ? HotBarPanel : InventoryPanel; // Выбор панели
-            GameObject slotGO = Instantiate(inventorySlotPrefab, panel);
+            Transform panel = (i < 10) ? InventoryHotBarPanel : InventoryPanel;
+
+            GameObject slotGO = Instantiate(InventorySlotPrefab, panel);
+
             InventorySlot slot = slotGO.GetComponent<InventorySlot>();
+            slot.SlotIndex = i;
+            _slots.Add(slot);
+        }
+        for (int i = 0; i < 10 ; i++)
+        {
+            GameObject slotGO = Instantiate(HotbarSlotPrefab, HotBarPanel);
 
-            if (slot != null)
+            HotbarSlot slot = slotGO.GetComponent<HotbarSlot>();
+            slot.SlotIndex = i;
+            slot.InventorySlot = _slots[i];
+            slot.UpdateImage();
+
+            _hotbarSlots.Add(slot);
+        }
+        HotbarController.Instance.HotbarSlots = _hotbarSlots;
+        UpdateInventoryUI();
+    }
+
+    /// <summary>
+    /// Полностью обновляет UI инвентаря (информацию о предметах) на основе текущих значений.
+    /// </summary>
+    public void UpdateInventoryUI()
+    {
+        for (int i = 0; i < InventorySize; i++)
+        {
+            string itemId = Inventory.Slots[i].ItemId;
+            int amount = Inventory.Slots[i].Amount;
+
+            // Передаем ID предмета и количество
+            _slots[i].SetItem(itemId, amount);
+
+            if (i < 10)
             {
-                _inventorySlots.Add(slot);
-                slot.SlotIndex = i; 
-
-                slot.Icon = slot.transform.GetChild(0).GetComponent<Image>();
+                _hotbarSlots[i].UpdateImage();
             }
         }
-        LoadTestItems();
-        UpdateAllSlotsUI();
     }
 
     /// <summary>
-    /// Обновляет UI все слотов инвентаря
+    /// Обновляет UI инвентаря на основе текущих значений в выбранном слоте.
     /// </summary>
-    public void UpdateAllSlotsUI()
+    /// <param name="slotId">Id слота для обновления UI.</param>
+    public void UpdateInventoryUI(int slotId)
     {
-        for (int i = 0; i < _inventorySlots.Count; i++)
+        //Обновляем информацию в первом слоте
+        string itemId = Inventory.Slots[slotId].ItemId;
+        int amount = Inventory.Slots[slotId].Amount;
+
+        // Передаем ID предмета и количество
+        _slots[slotId].SetItem(itemId, amount);
+
+        if (slotId < 10)
         {
-            UpdateSlotUI(i);
+            _hotbarSlots[slotId].UpdateImage();
         }
     }
 
     /// <summary>
-    /// Обновляет UI конкретного слота инвентаря
+    /// Добавляет предмет в инвентарь в инвентарь.
     /// </summary>
-    /// <param name="index"></param>
-    private void UpdateSlotUI(int index)
+    /// <param name="itemId">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество добавляемого предмета.</param>
+    /// <returns>true если успешно, иначе false.</returns>
+    public bool AddItemToInventory(string itemId, int amount = 1)
     {
-        Item item = inventory.Items[index];
-        InventorySlot slot = _inventorySlots[index];
+        bool result = Inventory.AddItem(itemId, amount);
+        UpdateInventoryUI();
+        return result;
+    }
 
-        if (item != null)
+    /// <summary>
+    /// Удаляет предмет из определённого слота инвентаря.
+    /// </summary>
+    /// <param name="slotId">ID слота из которого удаляем предмет.</param>
+    /// <returns>true если успешно, иначе false.</returns>
+    public bool RemoveItemFromInventorySlot(int slotId)
+    {
+        bool result = Inventory.RemoveItemAtSlot(slotId);
+        UpdateInventoryUI(slotId);
+        return result;
+    }
+
+    /// <summary>
+    /// Обрабатывает нажатие на слот инвентаря.
+    /// </summary>
+    /// <param name="slotIndex">Id нажатого слота.</param>
+    /// <param name="eventData"></param>
+    public void HandleSlotClick(int slotIndex, PointerEventData eventData)
+    {
+        bool hasCursorItem = InventoryCursor.Instance.HasItem();
+        string cursorItemId = InventoryCursor.Instance.GetItemId();
+        int cursorAmount = InventoryCursor.Instance.GetAmount();
+
+        string slotItemId = Inventory.GetItemId(slotIndex);
+        int slotAmount = Inventory.GetItemCount(slotIndex);
+
+        if (eventData.button == PointerEventData.InputButton.Left) // ЛКМ
         {
-            if (slot.Icon != null)
+            if (Input.GetKey(KeyCode.LeftShift)) // Shift + ЛКМ
             {
-                slot.SetItem(item); 
+                HandleShiftLeftClick(slotIndex, hasCursorItem, cursorItemId,
+                                   cursorAmount, slotItemId, slotAmount);
+            }
+            else // Обычный ЛКМ
+            {
+                HandleLeftClick(slotIndex, hasCursorItem, cursorItemId,
+                              cursorAmount, slotItemId, slotAmount);
+            }
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right) // ПКМ
+        {
+            if (Input.GetKey(KeyCode.LeftShift)) // Shift + ПКМ
+            {
+                HandleShiftRightClick(slotIndex, hasCursorItem, cursorItemId,
+                                    cursorAmount, slotItemId, slotAmount);
+            }
+            else if (Input.GetKey(KeyCode.LeftControl)) // Ctrl + ПКМ
+            {
+                HandleControlRightClick(slotIndex, hasCursorItem, cursorItemId,
+                                      cursorAmount, slotItemId, slotAmount);
+            }
+            else // Обычный ПКМ
+            {
+                HandleRightClick(slotIndex, hasCursorItem, cursorItemId,
+                               cursorAmount, slotItemId, slotAmount);
+            }
+        }
+        _slots[slotIndex].OnPointerEnter(eventData);
+    }
+
+    /// <summary>
+    /// Обрабатывает нажатие лкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
+    private void HandleLeftClick(int slotIndex, bool hasCursorItem,
+                               string cursorItemId, int cursorAmount,
+                               string slotItemId, int slotAmount)
+    {
+        if (hasCursorItem)
+        {
+            // Есть предмет на курсоре
+            if (string.IsNullOrEmpty(slotItemId))
+            {
+                // Слот пустой - кладем всю стопку
+                Inventory.Slots[slotIndex].ItemId = cursorItemId;
+                Inventory.Slots[slotIndex].Amount = cursorAmount;
+                InventoryCursor.Instance.ClearCursor();
+            }
+            else if (slotItemId == cursorItemId)
+            {
+                // Тот же предмет - пытаемся добавить к существующей стопке
+                Item item = ItemController.Instance.GetItem(slotItemId);
+                if (item != null && item.IsStackable)
+                {
+                    int spaceLeft = Inventory.MaxStackSize - slotAmount;
+                    int amountToAdd = Mathf.Min(cursorAmount, spaceLeft);
+
+                    Inventory.Slots[slotIndex].Amount += amountToAdd;
+
+                    if (cursorAmount - amountToAdd > 0)
+                    {
+                        // Остаток остается на курсоре
+                        InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount - amountToAdd);
+                    }
+                    else
+                    {
+                        InventoryCursor.Instance.ClearCursor();
+                    }
+                }
             }
             else
             {
-                Debug.LogError("Could not load sprite at path: " + item.IconPath);
-                slot.ClearSlot();
+                // Разные предметы - меняем местами
+                string tempItemId = slotItemId;
+                int tempAmount = slotAmount;
+
+                Inventory.Slots[slotIndex].ItemId = cursorItemId;
+                Inventory.Slots[slotIndex].Amount = cursorAmount;
+
+                InventoryCursor.Instance.SetCursorItem(tempItemId, tempAmount);
             }
         }
         else
         {
-            slot.ClearSlot(); // Очищаем иконку, если ячейка пуста
+            // Нет предмета на курсоре - берем всю стопку
+            if (!string.IsNullOrEmpty(slotItemId))
+            {
+                InventoryCursor.Instance.SetCursorItem(slotItemId, slotAmount);
+                Inventory.Slots[slotIndex].ItemId = null;
+                Inventory.Slots[slotIndex].Amount = 0;
+            }
         }
+
+        UpdateInventoryUI(slotIndex);
     }
 
     /// <summary>
-    /// Adds a specific item into inventory
+    /// Обрабатывает нажатие пкм.
     /// </summary>
-    /// <param name="item"></param>
-    public bool AddItem(Item item)
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
+    private void HandleRightClick(int slotIndex, bool hasCursorItem,
+                            string cursorItemId, int cursorAmount,
+                            string slotItemId, int slotAmount)
     {
-        if (inventory != null)
+        if (hasCursorItem)
         {
-            return inventory.AddItem(item);
+            // Есть предмет на курсоре
+            if (string.IsNullOrEmpty(slotItemId))
+            {
+                // Слот пустой - кладем один предмет
+                Inventory.Slots[slotIndex].ItemId = cursorItemId;
+                Inventory.Slots[slotIndex].Amount = 1;
+
+                if (cursorAmount - 1 > 0)
+                {
+                    InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount - 1);
+                }
+                else
+                {
+                    InventoryCursor.Instance.ClearCursor();
+                }
+            }
+            else if (slotItemId == cursorItemId)
+            {
+                // Тот же предмет - добавляем один к стопке
+                Item item = ItemController.Instance.GetItem(slotItemId);
+                if (item != null && item.IsStackable && slotAmount < Inventory.MaxStackSize)
+                {
+                    Inventory.Slots[slotIndex].Amount += 1;
+
+                    if (cursorAmount - 1 > 0)
+                    {
+                        InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount - 1);
+                    }
+                    else
+                    {
+                        InventoryCursor.Instance.ClearCursor();
+                    }
+                }
+            }
+            // Если разные предметы - ничего не делаем
         }
-        return false;
+        else
+        {
+            // Нет предмета на курсоре - берем ОДИН предмет из стопки
+            if (!string.IsNullOrEmpty(slotItemId))
+            {
+                if (slotAmount > 1)
+                {
+                    // Если в стопке больше одного предмета - берем один, остальное оставляем
+                    InventoryCursor.Instance.SetCursorItem(slotItemId, 1);
+                    Inventory.Slots[slotIndex].Amount = slotAmount - 1;
+                }
+                else
+                {
+                    // Если в стопке только один предмет - берем весь
+                    InventoryCursor.Instance.SetCursorItem(slotItemId, 1);
+                    Inventory.Slots[slotIndex].ItemId = null;
+                    Inventory.Slots[slotIndex].Amount = 0;
+                }
+            }
+        }
+
+        UpdateInventoryUI(slotIndex);
     }
 
     /// <summary>
-    /// Loads test items into inventory for testing purposes
+    /// Обрабатывает нажатие shift + лкм.
     /// </summary>
-    private void LoadTestItems()
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
+    private void HandleShiftLeftClick(int slotIndex, bool hasCursorItem,
+                                    string cursorItemId, int cursorAmount,
+                                    string slotItemId, int slotAmount)
     {
-        Resource wood = new Resource("wood_001", "Wood", "A basic resource.", "Sprites/Icons/Items/Resources/Wood", true, ResourceType.Wood);
-        Resource stone = new Resource("stone_001", "Stone", "Another basic resource.", "Sprites/Icons/Items/Resources/Kapusta", true, ResourceType.Stone);
+        // Shift+ЛКМ - быстрая переброска между инвентарем и хотбаром
+        // Реализовать по необходимости
+    }
 
-        inventory.AddItem(wood);
-        inventory.AddItem(stone);
+    /// <summary>
+    /// Обрабатывает нажатие shift + пкм.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
+    private void HandleShiftRightClick(int slotIndex, bool hasCursorItem,
+                                 string cursorItemId, int cursorAmount,
+                                 string slotItemId, int slotAmount)
+    {
+        if (hasCursorItem && !string.IsNullOrEmpty(slotItemId) &&
+            cursorItemId == slotItemId)
+        {
+            // Добавляем один предмет к курсору из стопки
+            if (slotAmount >= 1) 
+            {
+                Inventory.Slots[slotIndex].Amount -= 1;
+                InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount + 1);
+
+                // Если в слоте не осталось предметов - очищаем его
+                if (Inventory.Slots[slotIndex].Amount <= 0)
+                {
+                    Inventory.Slots[slotIndex].ItemId = null;
+                    Inventory.Slots[slotIndex].Amount = 0;
+                }
+
+                UpdateInventoryUI(slotIndex);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Обрабатывает разделение стопки надвое путём нажатия пкм + ctrl.
+    /// </summary>
+    /// <param name="slotIndex">Id слота из которого берём предмет.</param>
+    /// <param name="hasCursorItem">Флаг о наличии перетаскиваемого предмета.</param>
+    /// <param name="cursorItemId">Id перетаскиваемого предмета.</param>
+    /// <param name="cursorAmount">Количество перетаскиваемого предмета.</param>
+    /// <param name="slotItemId">Id предмета в слоте.</param>
+    /// <param name="slotAmount">Количество предметов в слоте.</param>
+    private void HandleControlRightClick(int slotIndex, bool hasCursorItem,
+                                       string cursorItemId, int cursorAmount,
+                                       string slotItemId, int slotAmount)
+    {
+        if (!hasCursorItem && !string.IsNullOrEmpty(slotItemId))
+        {
+            // Берем половину стопки
+            int amountToTake = Mathf.CeilToInt(slotAmount / 2f);
+            int remainingAmount = slotAmount - amountToTake;
+
+            InventoryCursor.Instance.SetCursorItem(slotItemId, amountToTake);
+            Inventory.Slots[slotIndex].Amount = remainingAmount;
+            UpdateInventoryUI(slotIndex);
+        }
+    }
+
+    /// <summary>
+    /// Возвращает предмет с курсора обратно в инвентарь.
+    /// Вызывается при переключении вкладок и закрытии инфентаря.
+    /// </summary>
+    public void ReturnCursorItemToInventory()
+    {
+        if (!InventoryCursor.Instance.HasItem()) return;
+
+        string itemId = InventoryCursor.Instance.GetItemId();
+        int amount = InventoryCursor.Instance.GetAmount();
+
+        // Пытаемся добавить предмет обратно в инвентарь
+        bool success = Inventory.AddItem(itemId, amount);
+
+        if (success)
+        {
+            Debug.Log($"Item {itemId} x{amount} returned to inventory");
+            InventoryCursor.Instance.ClearCursor();
+        }
+        else
+        {
+            // Если не удалось добавить обратно - создаем предмет в мире
+            DropCursorItem();
+        }
+
+        UpdateInventoryUI();
+    }
+
+    /// <summary>
+    /// Выбрасывает предмет с курсора в мир.
+    /// </summary>
+    public void DropCursorItem()
+    {
+        if (!InventoryCursor.Instance.HasItem()) return;
+
+        string itemId = InventoryCursor.Instance.GetItemId();
+        int amount = InventoryCursor.Instance.GetAmount();
+
+        Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
+        if (playerTransform != null && ItemPrefab != null)
+        {
+            GameObject droppedItemGO = Instantiate(ItemPrefab, playerTransform.position, Quaternion.identity);
+            WorldItem worldItem = droppedItemGO.GetComponent<WorldItem>();
+
+            if (worldItem != null)
+            {
+                worldItem.SetItem(itemId, amount);
+
+                Rigidbody2D rb = droppedItemGO.GetComponent<Rigidbody2D>();
+                if (rb != null)
+                {
+                    Vector3 throwDirection = (playerTransform.forward + Vector3.right * 0.5f).normalized;
+                    rb.AddForce(throwDirection * 5f, ForceMode2D.Impulse);
+                }
+            }
+        }
+        InventoryCursor.Instance.ClearCursor();
     }
 }

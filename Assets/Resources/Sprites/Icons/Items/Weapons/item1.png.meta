@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 61c33d7bc43947b43a8814b4322822a6
+guid: 1c13faa107febee49bf5b4477c920b22
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4097346274602319374
-    second: Kapusta_0
+      213: -5636343253877202797
+    second: item1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Kapusta_0
+      name: item1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f10f8c954d4327c0800000000000000
-      internalID: -4097346274602319374
+      spriteID: 390ea785cafa7c1b0800000000000000
+      internalID: -5636343253877202797
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Kapusta_0: -4097346274602319374
+      item1_0: -5636343253877202797
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

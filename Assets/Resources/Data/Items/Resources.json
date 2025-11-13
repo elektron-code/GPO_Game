@@ -3,7 +3,7 @@
     "id": "0001",
     "name": "Древесина",
     "description": "Срубленная часть дерева",
-    "pathToIcon": "Assets/Resources/Sprites/Icons/Items/Resources/Wood.png",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
     "type": 2,
     "isStackable": true,
     "resourceType": 0
@@ -12,7 +12,7 @@
     "id": "0002",
     "name": "Руда",
     "description": "Отколотый кусок руды",
-    "pathToIcon": "",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Ore",
     "type": 2,
     "isStackable": true,
     "resourceType": 2
@@ -20,30 +20,10 @@
   {
     "id": "0003",
     "name": "Камень",
-    "description": "",
-    "pathToIcon": "",
+    "description": "Отколотый кусок камня",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Stone",
     "type": 2,
     "isStackable": true,
     "resourceType": 1
-  },
-  {
-    "id": "0004",
-    "name": "Ржавый меч",
-    "description": "Старое, надолго забытое кем-то оружие",
-    "pathToIcon": "/",
-    "type": 0,
-    "isStackable": false,
-    "weaponType": 0,
-    "damage": 5
-  },
-  {
-    "id": "0005",
-    "name": "Медная кирка",
-    "description": "Малоэффективный, но рабочий инструмент.",
-    "pathToIcon": "/",
-    "type": 1,
-    "isStackable": false,
-    "toolType": 1,
-    "power": 2.0
   }
 ]
