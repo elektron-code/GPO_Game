@@ -4,9 +4,20 @@ using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
-    public GameObject MenuCanvas;
+    /// <summary>
+    /// Ссылка на GameObject меню.
+    /// </summary>
+    [SerializeField] private GameObject MenuCanvas;
 
-    public TabsController TabsController;
+    /// <summary>
+    /// Ссылка на TabsCoontroller.
+    /// </summary>
+    [SerializeField] private TabsController TabsController;
+
+    /// <summary>
+    /// Ссылка на GameObject хотбара..
+    /// </summary>
+    [SerializeField] private GameObject HotbarPanel;
 
     /// <summary>
     /// Имя Action Map, где находится действие "ToggleMenu".
@@ -103,16 +114,23 @@ public class MenuController : MonoBehaviour
 
         if (_isMenuOpen || TabsController.getActivateTab() != tabIndex)
         {
+            HotbarPanel.SetActive(false);
+
             MenuCanvas.SetActive(true);
             TabsController.setActivateTab(tabIndex);
             Time.timeScale = 0;
         }
         else
         {
+            HotbarPanel.SetActive(true);
+
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
         }
+        InventoryController.Instance.ReturnCursorItemToInventory();
     }
+
+    public bool IsMenuOpen { get { return _isMenuOpen; } }
 
     public void ContinueGame()
     {
