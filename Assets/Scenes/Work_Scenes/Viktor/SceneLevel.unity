@@ -747,7 +747,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 739816961}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -1019,7 +1019,6 @@ GameObject:
   - component: {fileID: 543670948}
   - component: {fileID: 543670947}
   - component: {fileID: 543670946}
-  - component: {fileID: 543670951}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -1124,19 +1123,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &543670951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 543670945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9392aee23a9cb1547bda78f7b52a0e98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MenuCanvas: {fileID: 948407743}
 --- !u!1 &606554448
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,7 +2028,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 739816961}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2147,7 +2133,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7482667652216324306, guid: da0b1d8d934f02447a847f9d797adf65, type: 3}
+  m_Sprite: {fileID: 645411862609229670, guid: da0b1d8d934f02447a847f9d797adf65, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2495,7 +2481,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 739816961}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2903,6 +2889,9 @@ MonoBehaviour:
   - {fileID: 2383185621388321068, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
   mushroomSprites:
   - {fileID: -6528892960639380785, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
+  jungleSprites:
+  - {fileID: -105224480767090594, guid: b6d4330e4137d98498f423d87e193264, type: 3}
+  - {fileID: 2309364288378210160, guid: b6d4330e4137d98498f423d87e193264, type: 3}
   terrainTilemap: {fileID: 1540973941}
   waterTile: {fileID: 11400000, guid: 410254d3a97499248938b6989888bda8, type: 2}
   sandTile: {fileID: 11400000, guid: 9e4e9c2244667d04591b9a42d8d03b79, type: 2}
@@ -2913,7 +2902,7 @@ MonoBehaviour:
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
   jungleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
   testTitle: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
-  spriteRenderer: {fileID: 7482667652216324306, guid: da0b1d8d934f02447a847f9d797adf65, type: 3}
+  spriteRenderer: {fileID: 950911433}
   width: 256
   height: 256
   offsetX: 0
@@ -3598,7 +3587,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 739816961}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

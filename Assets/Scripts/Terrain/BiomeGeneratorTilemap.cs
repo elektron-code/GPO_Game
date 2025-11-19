@@ -16,6 +16,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public List<Sprite> berrySprites;
     public List<Sprite> grassSprites;
     public List<Sprite> mushroomSprites;
+    public List<Sprite> jungleSprites;
 
     [Header("Tilemap")]
     public Tilemap terrainTilemap;

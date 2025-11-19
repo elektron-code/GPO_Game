@@ -112,8 +112,6 @@ public class MapGlobal
         // Сохраняем изображение на диск
         System.IO.File.WriteAllBytes(path, bytes);
 
-        Debug.Log("Карта успешно сохранена: " + path);
-
         // Обновляем базу активов Unity, чтобы она увидела новый файл
         AssetDatabase.Refresh();
 

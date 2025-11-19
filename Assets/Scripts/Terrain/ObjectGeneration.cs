@@ -18,11 +18,13 @@ public class ObjectGeneration
     private TileBase rockTile;
     private TileBase grassTile;
     private TileBase waterTile;
+    private TileBase jungleTile;
 
     public List<Sprite> treeSprites = new List<Sprite>();
     public List<Sprite> berrySprites = new List<Sprite>();
     public List<Sprite> grassSprites = new List<Sprite>();
     public List<Sprite> mushroomSprites = new List<Sprite>();
+    public List<Sprite> jungleSprites = new List<Sprite>();
 
     public List<SavedObject> generatedObjects = new List<SavedObject>(); // ← для сохранения
     public int posTree = 32767;
@@ -38,12 +40,15 @@ public class ObjectGeneration
         this.rockTile = biomeGenerator.rockTile;
         this.grassTile = biomeGenerator.grassTile;
         this.waterTile = biomeGenerator.waterTile;
+        this.jungleTile = biomeGenerator.jungleTile;
 
         this.rockSprite = biomeGenerator.rockSprite;
         this.treeSprites = biomeGenerator.treeSprites;
         this.berrySprites = biomeGenerator.berrySprites;
         this.grassSprites = biomeGenerator.grassSprites;
         this.mushroomSprites = biomeGenerator.mushroomSprites;
+        this.jungleSprites = biomeGenerator.jungleSprites;
+        
     }
 
     public void MapGeneration()
@@ -73,6 +78,10 @@ public class ObjectGeneration
                         else if (currentTile == grassTile)
                         {
                             Steppe(objectPosition);
+                        }
+                        else if (currentTile == jungleTile)
+                        {
+                            Jungle(objectPosition);
                         }
                     }
                 }
@@ -105,6 +114,14 @@ public class ObjectGeneration
         else if (r < 30) GenerateObject(rockSprite, objectPosition, true);
         else if (r < 95) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
     }
+
+    private void Jungle(Vector3 objectPosition)
+    {
+        float r = Random.Range(0f, 100f);
+        if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true);
+        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
+    }
+    
 
     private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider, bool itTree = false)
     {
