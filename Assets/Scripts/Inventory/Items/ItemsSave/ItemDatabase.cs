@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 using System;
 using Newtonsoft.Json;
@@ -43,7 +43,7 @@ public class ItemData
     public bool ShouldSerializetoolType() { return type == ItemType.Tool; }
 
     [JsonProperty("power")]
-    public float power;
+    public int power;
     public bool ShouldSerializepower() { return type == ItemType.Tool; }
 
     [JsonProperty("resourceType")]

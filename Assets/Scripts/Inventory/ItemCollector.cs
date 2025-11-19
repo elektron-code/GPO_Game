@@ -1,27 +1,34 @@
-﻿using Unity.VisualScripting;
-using UnityEngine;
+﻿using UnityEngine;
 
+/// <summary>
+/// Управляет подбором предметов в мире.
+/// </summary>
 public class ItemCollector : MonoBehaviour
 {
-    private InventoryController _inventoryController;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    /// <summary>
+    /// Добавляет предмет в инвентарь при коллизии. 
+    /// </summary>
+    /// <param name="other"></param>
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        _inventoryController = FindFirstObjectByType<InventoryController>();
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Item"))
+        if (other.gameObject.CompareTag("Item"))
         {
-            Item item = collision.GetComponent<Item>();
-            if (item != null)
-            {
-                bool itemAdded = _inventoryController.AddItem(collision.GetComponent<Item>());
+            // Получаем компонент WorldItem
+            WorldItem worldItem = other.GetComponent<WorldItem>();
 
-                if (itemAdded)
+            // Проверяем, прошло ли время задержки
+            if (Time.time > worldItem.GetComponent<WorldItem>().SpawnTime + worldItem.PickupDelay)
+            {
+                // Пытаемся добавить предмет в инвентарь
+                if (InventoryController.Instance.AddItemToInventory(worldItem.ItemId, worldItem.Amount))
                 {
-                    Destroy(collision.gameObject);
+                    // Если предмет добавлен в инвентарь, уничтожаем объект в мире
+                    Destroy(other.gameObject);
+                }
+                else
+                {
+                    // Если нет места в инвентаре, можно показать сообщение или сделать что-то еще
+                    Debug.Log("Inventory is full!");
                 }
             }
         }
