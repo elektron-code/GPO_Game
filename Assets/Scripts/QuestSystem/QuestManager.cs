@@ -21,6 +21,7 @@ public class QuestManager : MonoBehaviour
     public List<QuestBase> quests = new List<QuestBase>();
 
     public System.Action<QuestBase> OnQuestAdded;
+    public System.Action<QuestBase> OnQuestCompleted;
 
     /// <summary>
     /// Инициализация Singleton при создании объекта
@@ -47,7 +48,7 @@ public class QuestManager : MonoBehaviour
     public void AcceptQuest(QuestBase quest)
     {
         // Проверяем что квест еще не был принят или завершен
-        if (quest.Status != QuestStatus.Completed)
+        if (quest.Status != QuestStatus.Completed && !activeQuests.Contains(quest))
         {
             activeQuests.Add(quest); // Добавляем в активные
         }
@@ -63,8 +64,7 @@ public class QuestManager : MonoBehaviour
         {
             if (activeQuests[i].Status == QuestStatus.Completed)
             {
-                activeQuests.RemoveAt(i);
-                
+                activeQuests.RemoveAt(i); 
             }
         }
     }

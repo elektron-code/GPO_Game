@@ -12,7 +12,7 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// <summary>
     /// Ссылка на генератор
     /// </summary>
-    public QuestGenerator questGenerator; 
+    public QuestGenerator questGenerator;
 
     /// <summary>
     /// Текущий предлагаемый квест
@@ -53,6 +53,8 @@ public class QuestsBoardInteraction : MonoBehaviour
     public Button AcceptButton2;
     public Button AcceptButton3;
 
+    private List<QuestBase> currentBoardQuests = new List<QuestBase>();
+
     private void Start()
     {
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
@@ -64,17 +66,19 @@ public class QuestsBoardInteraction : MonoBehaviour
     {
         if (QuestManager.Instance.IsListEmpty())
         {
+            currentBoardQuests.Clear(); // Очищаем старые квесты
             for (int i = 0; i < 3; i++)
             {
                 collectQuest = questGenerator.GenerateCollectQuest();
 
                 QuestManager.Instance.AcceptQuest(collectQuest);
 
+                currentBoardQuests.Add(collectQuest); // Сохраняем ссылку
+
                 Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
             }
 
-            List<QuestBase> activeQuests = QuestManager.Instance.activeQuests;
-            AssignQuestTextToPanels(activeQuests);
+            SetActiveForQuestTables();
         }
 
         if (Input.GetMouseButtonDown(0))
@@ -106,6 +110,9 @@ public class QuestsBoardInteraction : MonoBehaviour
 
                                     InventoryController.Instance.RemoveItem(collectQuest.TargetItem.ID,
                                     collectQuest.RequiredAmount);
+
+                                    QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+
                                 }
                                 break;
                         }
@@ -114,6 +121,25 @@ public class QuestsBoardInteraction : MonoBehaviour
 
                 QuestManager.Instance.DeleteActiveQuest();
 
+                if (QuestManager.Instance.IsListEmpty())
+                {
+                    currentBoardQuests.Clear(); // Очищаем старые квесты
+                    for (int i = 0; i < 3; i++)
+                    {
+                        collectQuest = questGenerator.GenerateCollectQuest();
+
+                        QuestManager.Instance.AcceptQuest(collectQuest);
+
+                        currentBoardQuests.Add(collectQuest); // Сохраняем ссылку
+
+                        Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
+                    }
+
+                    SetActiveForQuestTables();
+                }
+
+                AssignQuestTextToPanels(currentBoardQuests);
+
                 for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
                 {
                     Debug.Log($"Оставшиеся квесты после выполнения" +
@@ -121,19 +147,29 @@ public class QuestsBoardInteraction : MonoBehaviour
                 }
             }
 
-        }        
+        }
 
+    }
+
+    /// <summary>
+    /// Устанавливает SetActive на true для всех QuestTables.
+    /// </summary>
+    private void SetActiveForQuestTables()
+    {
+        QuestTable1.SetActive(true);
+        QuestTable2.SetActive(true);
+        QuestTable3.SetActive(true);
     }
 
     /// <summary>
     /// Присваивает описания квестов панелям с описанием квестов.
     /// </summary>
     /// <param name="activeQuests"></param>
-    public void AssignQuestTextToPanels(List <QuestBase> quests)
+    public void AssignQuestTextToPanels(List<QuestBase> quests)
     {
-        QuestDescription1.text = quests[0].QuestDescription;
-        QuestDescription2.text = quests[1].QuestDescription;
-        QuestDescription3.text = quests[2].QuestDescription;
+        if (quests.Count > 0) QuestDescription1.text = quests[0].QuestDescription;
+        if (quests.Count > 1) QuestDescription2.text = quests[1].QuestDescription;
+        if (quests.Count > 2) QuestDescription3.text = quests[2].QuestDescription;
     }
 
     /// <summary>
@@ -149,23 +185,29 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// </summary>
     public void AcceptClicked(int questNumber)
     {
+        // Проверяем что индекс существует
+        if (questNumber < 1 || questNumber > currentBoardQuests.Count)
+            return;
+
+        int questIndex = questNumber - 1; // Переводим в 0-based индекс
+
         switch (questNumber)
         {
-            
+
             case 1:
                 QuestTable1.SetActive(false);
-                QuestManager.Instance.activeQuests[0].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[0]);
+                currentBoardQuests[0].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[0]);
                 break;
             case 2:
                 QuestTable2.SetActive(false);
-                QuestManager.Instance.activeQuests[1].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[1]);
+                currentBoardQuests[1].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[1]);
                 break;
             case 3:
                 QuestTable3.SetActive(false);
-                QuestManager.Instance.activeQuests[2].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(QuestManager.Instance.activeQuests[2]);
+                currentBoardQuests[2].Status = QuestStatus.Active;
+                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[2]);
                 break;
         }
 
@@ -174,4 +216,5 @@ public class QuestsBoardInteraction : MonoBehaviour
             Debug.Log($"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription}");
         }
     }
+
 }

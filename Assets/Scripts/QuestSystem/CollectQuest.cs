@@ -14,7 +14,12 @@ public class CollectQuest : QuestBase
     public int RequiredAmount { get; set; }
 
     // Текущее количество собранных предметов
-    public int CurrentAmount { get; set; }    
+    public int CurrentAmount { get; set; }
+    
+    public CollectQuest()
+    {
+        QuestName = "Сбор предметов";
+    }
 
     /// <summary>
     /// Проверяет достаточно ли предметов в инвентаре для завершения квеста
