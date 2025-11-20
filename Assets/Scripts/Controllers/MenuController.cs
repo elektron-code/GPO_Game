@@ -141,6 +141,8 @@ public class MenuController : MonoBehaviour
 
     public void ExitGame()
     {
+        _isMenuOpen = false;
+        Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 2);
     }
 }

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -76,6 +77,10 @@ public class GameInput : MonoBehaviour
     /// <returns>Экземпляр <see cref="InputAction"/>, если найден; иначе <c>null</c>.</returns>
     public InputAction GetAction(string actionMapName, string actionName)
     {
-        return _inputSystemActions.asset.FindActionMap(actionMapName)?.FindAction(actionName);
+        if (_inputSystemActions != null)
+        {
+            return _inputSystemActions.asset.FindActionMap(actionMapName)?.FindAction(actionName);
+        }
+        return null;
     }
 }

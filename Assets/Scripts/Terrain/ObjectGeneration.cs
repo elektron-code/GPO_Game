@@ -121,7 +121,7 @@ public class ObjectGeneration
         if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true);
         else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
     }
-    
+
 
     private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider, bool itTree = false)
     {
@@ -139,21 +139,61 @@ public class ObjectGeneration
 
         // Создаём объект
         GameObject newObject = new GameObject(sprite.name);
+        newObject.layer = LayerMask.NameToLayer("Default"); // или ваш кастомный слой
         newObject.tag = "GeneratedObject";
         newObject.transform.position = position;
+
         SpriteRenderer sr = newObject.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
         sr.color = Color.white;
 
+        // === Обязательный Rigidbody2D для работы триггеров ===
+        Rigidbody2D rb = newObject.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Static; // не двигается, но участвует в физике
+        rb.simulated = true; // важно!
+
+        // === 1. ВСЕГДА: триггер для взаимодействия ===
+        BoxCollider2D trigger = newObject.AddComponent<BoxCollider2D>();
+        trigger.isTrigger = true;
+
+        // Настройка триггера под спрайт (примерно)
+        if (sprite != null)
+        {
+            // Можно использовать bounds спрайта, но учтите pivot
+            
+            if (itTree)
+            {
+                trigger.size = new Vector2(1.7f, 1.7f);
+                trigger.offset = new Vector2(0, -1f);
+            }
+            else
+            {
+                trigger.size = new Vector2(1f, 1f);
+                trigger.offset = Vector2.zero;
+            }
+        }
+
+        //  физический коллайдер
         if (setCollider)
         {
-            BoxCollider2D col = newObject.AddComponent<BoxCollider2D>();
+            BoxCollider2D physical = newObject.AddComponent<BoxCollider2D>();
+            physical.isTrigger = false; // явно указываем
+
             if (itTree)
             {
                 sr.sortingOrder = posTree--;
                 newObject.transform.position += Vector3.up * 1f;
-                col.size = new Vector2(1, 1);
-                col.offset = new Vector2(0, -1);
+
+                // Физический коллайдер — только у основания
+                physical.size = new Vector2(1f, 1f);
+                physical.offset = new Vector2(0f, -1f);
+
+            }
+            else
+            {
+                // Для камней и др. — делаем физ. коллайдер как триггер
+                physical.size = trigger.size;
+                physical.offset = trigger.offset;
             }
         }
     }

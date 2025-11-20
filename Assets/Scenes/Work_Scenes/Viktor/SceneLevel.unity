@@ -2485,8 +2485,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7482667652216324306, guid: da0b1d8d934f02447a847f9d797adf65, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 645411862609229670, guid: da0b1d8d934f02447a847f9d797adf65, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3354,6 +3354,7 @@ MonoBehaviour:
   - {fileID: 2383185621388321068, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
   mushroomSprites:
   - {fileID: -6528892960639380785, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
+  jungleSprites: []
   terrainTilemap: {fileID: 1540973941}
   waterTile: {fileID: 11400000, guid: 410254d3a97499248938b6989888bda8, type: 2}
   sandTile: {fileID: 11400000, guid: 9e4e9c2244667d04591b9a42d8d03b79, type: 2}
@@ -3364,7 +3365,7 @@ MonoBehaviour:
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
   jungleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
   testTitle: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 950911433}
   width: 256
   height: 256
   offsetX: 0

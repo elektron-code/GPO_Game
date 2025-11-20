@@ -13,6 +13,15 @@ public class MapGlobal
     private int mapWidth = 2048;
     private int mapHeight = 2048;
 
+    public TileBase waterTile;
+    public TileBase sandTile;
+    public TileBase grassTile;
+    public TileBase forestTile;
+    public TileBase swampTile;
+    public TileBase rockTile;
+    public TileBase desertTile;
+    public TileBase jungleTile;
+    public TileBase testTitle;
     // Текстура, которая будет содержать изображение всей карты
     private Texture2D mapTexture;
 
@@ -25,6 +34,16 @@ public class MapGlobal
         this.tilemap = biomeGenerator.terrainTilemap; // Получаем ссылку на Tilemap
         this.mapWidth = biomeGenerator.width * 4;     // Увеличиваем ширину в 4 раза
         this.mapHeight = biomeGenerator.height * 4;   // Увеличиваем высоту в 4 раза
+
+        this.testTitle = biomeGenerator.testTitle;
+        this.forestTile = biomeGenerator.forestTile;
+        this.swampTile = biomeGenerator.swampTile;
+        this.rockTile = biomeGenerator.rockTile;
+        this.grassTile = biomeGenerator.grassTile;
+        this.waterTile = biomeGenerator.waterTile;
+        this.jungleTile = biomeGenerator.jungleTile;
+        this.desertTile = biomeGenerator.desertTile;
+        this.sandTile = biomeGenerator.sandTile;
 
         // Получаем SpriteRenderer у объекта, чтобы потом отобразить карту
         this.spriteRenderer = biomeGenerator.spriteRenderer;
@@ -72,17 +91,20 @@ public class MapGlobal
         CreateSpriteFromTexture();
     }
 
+
     // Метод возвращает цвет, соответствующий типу тайла
     private Color GetTileColor(TileBase tile)
     {
         if (tile == null) return Color.black; // Пустые места — черные
-        if (tile.name.Contains("1 sand")) return new Color(1f, 0.92f, 0.6f); // Песок
-        if (tile.name.Contains("2 grass")) return new Color(0.2f, 0.8f, 0.2f); // Трава
-        if (tile.name.Contains("3 forest")) return new Color(0f, 0.5f, 0f); // Лес
-        if (tile.name.Contains("4 swamp")) return new Color(0.5f, 0.5f, 0.5f); // Болото
-        if (tile.name.Contains("5 rock")) return new Color(0.3f, 0.3f, 0.3f); // Горы
-        if (tile.name.Contains("8 testriver")) return new Color(0f, 0.7f, 1f); // Река
-        if (tile.name.Contains("waterAnim")) return new Color(0f, 0.7f, 1f); // Вода
+        if (tile == sandTile) return new Color(1f, 0.92f, 0.6f); // Песок
+        if (tile == desertTile) return new Color(1f, 0.92f, 0.6f); // Пустыня
+        if (tile == grassTile) return new Color(0.2f, 0.8f, 0.2f); // Трава
+        if (tile == forestTile) return new Color(0f, 0.5f, 0f); // Лес
+        if (tile == jungleTile) return new Color(0f, 0.5f, 0f); // Джунгли
+        if (tile == swampTile) return new Color(0.5f, 0.5f, 0.5f); // Болото
+        if (tile == rockTile) return new Color(0.3f, 0.3f, 0.3f); // Горы
+        if (tile == testTitle) return new Color(0f, 0.7f, 1f); // Река
+        if (tile == waterTile) return new Color(0f, 0.7f, 1f); // Вода
         return Color.white; // Все остальные типы — белый
     }
 

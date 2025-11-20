@@ -49,6 +49,13 @@ public class Player : MonoBehaviour
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
     }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("GeneratedObject"))
+        {
+            ObjectInteractionHandler.DestroyInteractableObject(other.gameObject);
+        }
+    }
 
     private void HandleMovement()
     {
