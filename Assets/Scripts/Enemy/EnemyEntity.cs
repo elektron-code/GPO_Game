@@ -6,7 +6,6 @@ using UnityEngine;
 /// </summary>
 [RequireComponent (typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
-[RequireComponent(typeof(EnemyAI))]
 
 public class EnemyEntity : MonoBehaviour
 {
