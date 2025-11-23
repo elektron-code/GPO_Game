@@ -15,11 +15,6 @@ public class QuestsBoardInteraction : MonoBehaviour
     public QuestGenerator questGenerator;
 
     /// <summary>
-    /// Текущий предлагаемый квест
-    /// </summary>
-    private CollectQuest collectQuest;
-
-    /// <summary>
     /// Описание для панели первого квеста
     /// </summary>
     public TMP_Text QuestDescription1;
@@ -53,7 +48,10 @@ public class QuestsBoardInteraction : MonoBehaviour
     public Button AcceptButton2;
     public Button AcceptButton3;
 
-    private List<QuestBase> currentBoardQuests = new List<QuestBase>();
+    /// <summary>
+    /// Список квестов, предлагаемых на доске
+    /// </summary>
+    private List<QuestBase> availableQuests = new List<QuestBase>();
 
     private void Start()
     {
@@ -64,97 +62,118 @@ public class QuestsBoardInteraction : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (QuestManager.Instance.IsListEmpty())
-        {
-            currentBoardQuests.Clear(); // Очищаем старые квесты
-            for (int i = 0; i < 3; i++)
-            {
-                collectQuest = questGenerator.GenerateCollectQuest();
-
-                QuestManager.Instance.AcceptQuest(collectQuest);
-
-                currentBoardQuests.Add(collectQuest); // Сохраняем ссылку
-
-                Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
-            }
-
-            SetActiveForQuestTables();
-        }
-
         if (Input.GetMouseButtonDown(0))
         {
-            QuestsBoard.SetActive(true);
-
-            if (QuestManager.Instance.IsListEmpty())
-            {
-                return;
-            }
-
-            else
-            {
-                List<QuestBase> questsToCheck = QuestManager.Instance.activeQuests;
-
-                for (int i = QuestManager.Instance.activeQuests.Count - 1; i >= 0; i--)
-                {
-                    QuestBase quest = QuestManager.Instance.activeQuests[i];
-
-                    if (quest.Status == QuestStatus.Active)
-                    {
-                        switch (quest)
-                        {
-                            case CollectQuest collectQuest:
-                                if (InventoryController.Instance.HasEnoughItems(collectQuest.TargetItem.ID,
-                                 collectQuest.RequiredAmount))
-                                {
-                                    quest.Status = QuestStatus.Completed;
-
-                                    InventoryController.Instance.RemoveItem(collectQuest.TargetItem.ID,
-                                    collectQuest.RequiredAmount);
-
-                                    QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
-
-                                }
-                                break;
-                        }
-                    }
-                }
-
-                QuestManager.Instance.DeleteActiveQuest();
-
-                if (QuestManager.Instance.IsListEmpty())
-                {
-                    currentBoardQuests.Clear(); // Очищаем старые квесты
-                    for (int i = 0; i < 3; i++)
-                    {
-                        collectQuest = questGenerator.GenerateCollectQuest();
-
-                        QuestManager.Instance.AcceptQuest(collectQuest);
-
-                        currentBoardQuests.Add(collectQuest); // Сохраняем ссылку
-
-                        Debug.Log($"Создан квест: {collectQuest.QuestDescription}");
-                    }
-
-                    SetActiveForQuestTables();
-                }
-
-                AssignQuestTextToPanels(currentBoardQuests);
-
-                for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
-                {
-                    Debug.Log($"Оставшиеся квесты после выполнения" +
-                        $"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription}");
-                }
-            }
-
+            OpenQuestBoard();
         }
-
     }
 
     /// <summary>
-    /// Устанавливает SetActive на true для всех QuestTables.
+    /// Открывает доску квестов и управляет всей логикой
     /// </summary>
-    private void SetActiveForQuestTables()
+    private void OpenQuestBoard()
+    {
+        QuestsBoard.SetActive(true);
+        ResetQuestTables();
+
+        // Проверяем выполнение активных квестов
+        CheckActiveQuestsCompletion();
+
+        // Генерируем новые квесты если нужно
+        if (ShouldGenerateNewQuests())
+        {
+            GenerateNewQuests();
+        }
+
+        // Обновляем UI доски
+        UpdateQuestBoardUI();
+
+        // Проверяем выполнение активных квестов
+        CheckActiveQuestsCompletion();
+    }
+
+    /// <summary>
+    /// Определяет нужно ли генерировать новые квесты
+    /// </summary>
+    private bool ShouldGenerateNewQuests()
+    {
+        // Генерируем если нет квестов на доске или все квесты завершены
+        return availableQuests.Count == 0 || AreAllQuestsCompleted();
+    }
+
+    /// <summary>
+    /// Проверяет все ли квесты на доске завершены
+    /// </summary>
+    private bool AreAllQuestsCompleted()
+    {
+        foreach (var quest in availableQuests)
+        {
+            if (quest != null && quest.Status != QuestStatus.Completed)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Генерирует новые квесты для доски
+    /// </summary>
+    private void GenerateNewQuests()
+    {
+        availableQuests.Clear();
+
+        for (int i = 0; i < 3; i++)
+        {
+            CollectQuest newQuest = questGenerator.GenerateCollectQuest();
+            availableQuests.Add(newQuest);
+            Debug.Log($"Создан квест для доски: {newQuest.QuestDescription}");
+        }
+    }
+
+    /// <summary>
+    /// Проверяет выполнение активных квестов
+    /// </summary>
+    private void CheckActiveQuestsCompletion()
+    {
+        bool anyQuestCompleted = false;
+
+        for (int i = QuestManager.Instance.activeQuests.Count - 1; i >= 0; i--)
+        {
+            QuestBase quest = QuestManager.Instance.activeQuests[i];
+
+            if (quest.Status == QuestStatus.Active)
+            {
+                switch (quest)
+                {
+                    case CollectQuest collectQuest:
+                        if (InventoryController.Instance.HasEnoughItems(
+                            collectQuest.TargetItem.ID, collectQuest.RequiredAmount))
+                        {
+                            quest.Status = QuestStatus.Completed;
+                            InventoryController.Instance.RemoveItem(
+                                collectQuest.TargetItem.ID, collectQuest.RequiredAmount);
+
+                            QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+                            anyQuestCompleted = true;
+
+                            Debug.Log($"Квест выполнен: {quest.QuestDescription}");
+                        }
+                        break;
+                }
+            }
+        }
+
+        if (anyQuestCompleted)
+        {
+            QuestManager.Instance.DeleteActiveQuest();
+        }
+    }
+
+    /// <summary>
+    /// Сбрасывает видимость всех таблиц квестов
+    /// </summary>
+    private void ResetQuestTables()
     {
         QuestTable1.SetActive(true);
         QuestTable2.SetActive(true);
@@ -164,12 +183,51 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// <summary>
     /// Присваивает описания квестов панелям с описанием квестов.
     /// </summary>
-    /// <param name="activeQuests"></param>
     public void AssignQuestTextToPanels(List<QuestBase> quests)
     {
-        if (quests.Count > 0) QuestDescription1.text = quests[0].QuestDescription;
-        if (quests.Count > 1) QuestDescription2.text = quests[1].QuestDescription;
-        if (quests.Count > 2) QuestDescription3.text = quests[2].QuestDescription;
+        // Панель 1
+        if (quests.Count > 0 && quests[0] != null)
+        {
+            QuestDescription1.text = quests[0].QuestDescription;
+            QuestTable1.SetActive(quests[0].Status == QuestStatus.NotAccepted);
+        }
+        else
+        {
+            QuestDescription1.text = "Нет квеста";
+            QuestTable1.SetActive(false);
+        }
+
+        // Панель 2
+        if (quests.Count > 1 && quests[1] != null)
+        {
+            QuestDescription2.text = quests[1].QuestDescription;
+            QuestTable2.SetActive(quests[1].Status == QuestStatus.NotAccepted);
+        }
+        else
+        {
+            QuestDescription2.text = "Нет квеста";
+            QuestTable2.SetActive(false);
+        }
+
+        // Панель 3
+        if (quests.Count > 2 && quests[2] != null)
+        {
+            QuestDescription3.text = quests[2].QuestDescription;
+            QuestTable3.SetActive(quests[2].Status == QuestStatus.NotAccepted);
+        }
+        else
+        {
+            QuestDescription3.text = "Нет квеста";
+            QuestTable3.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Обновляет UI доски квестов
+    /// </summary>
+    private void UpdateQuestBoardUI()
+    {
+        AssignQuestTextToPanels(availableQuests);
     }
 
     /// <summary>
@@ -186,34 +244,33 @@ public class QuestsBoardInteraction : MonoBehaviour
     public void AcceptClicked(int questNumber)
     {
         // Проверяем что индекс существует
-        if (questNumber < 1 || questNumber > currentBoardQuests.Count)
+        if (questNumber < 1 || questNumber > availableQuests.Count)
             return;
 
-        int questIndex = questNumber - 1; // Переводим в 0-based индекс
+        int questIndex = questNumber - 1;
+        QuestBase selectedQuest = availableQuests[questIndex];
 
-        switch (questNumber)
+        // Проверяем что квест еще не принят
+        if (selectedQuest.Status != QuestStatus.NotAccepted)
         {
-
-            case 1:
-                QuestTable1.SetActive(false);
-                currentBoardQuests[0].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[0]);
-                break;
-            case 2:
-                QuestTable2.SetActive(false);
-                currentBoardQuests[1].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[1]);
-                break;
-            case 3:
-                QuestTable3.SetActive(false);
-                currentBoardQuests[2].Status = QuestStatus.Active;
-                QuestManager.Instance.OnQuestAdded?.Invoke(currentBoardQuests[2]);
-                break;
+            Debug.LogWarning("Этот квест уже принят!");
+            return;
         }
 
+        // добавялем в список активных
+        QuestManager.Instance.AcceptQuest(selectedQuest);
+        selectedQuest.Status = QuestStatus.Active;
+        QuestManager.Instance.OnQuestAdded?.Invoke(selectedQuest);
+
+        // Обновляем UI
+        UpdateQuestBoardUI();
+
+        Debug.Log($"Принят квест: {selectedQuest.QuestDescription}");
+
+        Debug.Log("Активные квесты после принятия:");
         for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
         {
-            Debug.Log($"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription}");
+            Debug.Log($"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription} (Status: {QuestManager.Instance.activeQuests[i].Status})");
         }
     }
 

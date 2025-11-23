@@ -42,7 +42,7 @@ public class QuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Добавляет квест в список активных.
+    /// Добавляет квест в список доступных квестов.
     /// </summary>
     /// <param name="quest">Квест для принятия</param>
     public void AcceptQuest(QuestBase quest)
