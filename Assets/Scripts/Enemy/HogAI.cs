@@ -403,7 +403,7 @@ public class HogAI : MonoBehaviour
         // Смотрим на игрока во время подготовки
         ChangeFacingDirection(transform.position, Player.Instance.transform.position);
 
-        // Запоминаем позицию игрока в начале подготовки
+        // Запоминаем позицию игрока в конце подготовки
         if (_chargeTimer <= 0.1f && _chargeTimer > 0)
         {
             _chargeTargetPosition = Player.Instance.transform.position;
