@@ -18,7 +18,7 @@ public class PlayerHungerSystem : MonoBehaviour
     public PlayerHealthSystem PlayerHealthSystem;
 
     /// <summary>
-    /// Текущий голод.
+    /// Возвращает и задаёт текущее значение голода.
     /// </summary>
     public int CurrentHunger
     {
@@ -42,13 +42,10 @@ public class PlayerHungerSystem : MonoBehaviour
         HungerTimer = _hungerCooldown;
     }
 
-    private void FixedUpdate()
-    {
-        HungerCountdown();
-    }
-
     private void Update()
     {
+        HungerCountdown();
+        // Для тестов
         // Отнятие 20 голода на T
         if (Input.GetKeyDown(KeyCode.T))
         {
@@ -75,7 +72,7 @@ public class PlayerHungerSystem : MonoBehaviour
             }
             else
             {
-                _currentHunger -= 1;
+                CurrentHunger -= 1;
                 HungerBar.UpdateHunger(_currentHunger);
                 HungerTimer = _hungerCooldown;
             }

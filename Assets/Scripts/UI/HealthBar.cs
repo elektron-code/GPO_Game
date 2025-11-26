@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
@@ -6,13 +7,8 @@ using UnityEngine.UI;
 /// </summary>
 public class HealthBar : MonoBehaviour
 {
-    public Slider HealthSlider;
-    public Text HealthText;
-
-    private void Update()
-    {
-        HealthText.text = "HP: " + HealthSlider.value.ToString("");
-    }
+    [SerializeField] private Slider HealthSlider;
+    [SerializeField] private TextMeshProUGUI HealthText;
 
     /// <summary>
     /// Фиксирование здоровья.
@@ -22,6 +18,7 @@ public class HealthBar : MonoBehaviour
     {
         HealthSlider.maxValue = health;
         HealthSlider.value = health;
+        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
     }
 
     /// <summary>
@@ -31,5 +28,6 @@ public class HealthBar : MonoBehaviour
     public void UpdateHealth(int health)
     {
         HealthSlider.value = health;
+        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
     }
 }

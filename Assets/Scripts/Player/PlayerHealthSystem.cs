@@ -5,47 +5,79 @@
 /// </summary>
 public class PlayerHealthSystem : MonoBehaviour
 {
-    [SerializeField] private int _maxHealth = 100;
-    [SerializeField] private int _currentHealth; 
-
-    private float _invincibleCooldown = 1f;
-
-    public float InvincibleTimer = 0f;
-    public bool IsInvincible = false;
-
-    public HealthBar HealthBar;
+    /// <summary>
+    /// Значение максимального здоровья.
+    /// </summary>
+    [SerializeField] private float _maxHealth = 100;
 
     /// <summary>
-    /// Возвращает и задает текущее здоровье.
+    /// Значение текущего здоровья.
     /// </summary>
-    public int CurrentHealth
-    {
-        get
-        {
-            return _currentHealth;
-        }
-        private set
-        {
-            if (_currentHealth != value)
-            {
-                _currentHealth = value;
-            }
-        }
-    }
+    [SerializeField] private float _currentHealth;
+
+    /// <summary>
+    /// Объём восстанавливаемого здоровья с течением времени.
+    /// </summary>
+    [SerializeField] private float _healthRegeneration = 1;
+
+    /// <summary>
+    /// Задержка перед началом регенерации после получения урона.
+    /// </summary>
+    [SerializeField] private float _regenDelay = 3f;
+
+    /// <summary>
+    /// Скорость восстановления здоровья.
+    /// </summary>
+    /// <returns></returns>
+    private float _regenRate = 2f;
+
+    /// <summary>
+    /// Таймер для регенерации здоровья.
+    /// </summary>
+    private float _regenTimer = 0f;
+
+    /// <summary>
+    /// Таймер задержки регенерации после урона.
+    /// </summary>
+    private float _regenDelayTimer = 0f;
+
+    /// <summary>
+    /// Период неуязвимости после получения урона.
+    /// </summary>
+    private float _invincibleCooldown = 0.1f;
+
+    /// <summary>
+    /// Таймер для отсчёта неуязвимости.
+    /// </summary>
+    public float InvincibleTimer = 0f;
+
+    /// <summary>
+    /// Флаг, показывающий есть ли сейчас неуязвимость к получению урона.
+    /// </summary>
+    public bool IsInvincible = false;
+
+    /// <summary>
+    /// Флаг, указывающий что регенерация активна.
+    /// </summary>
+    private bool _isRegenerating = false;
+
+
+
+    /// <summary>
+    /// Ссылка на скрипт для управления UI здоровья.
+    /// </summary>
+    public HealthBar HealthBar;
 
     private void Start()
     {
-        CurrentHealth = _maxHealth;
-        HealthBar.SetMaxHealth(_maxHealth);
-    }
-
-    private void FixedUpdate()
-    {
-        CooldownDamage();
+        _currentHealth = _maxHealth;
+        HealthBar.SetMaxHealth((int)_maxHealth);
     }
 
     private void Update()
     {
+        CooldownDamage();
+        RegenerateHealth();
         // Получение 20 ед. урона на пробел
         if (Input.GetKeyDown(KeyCode.Space) && !IsInvincible)
         {
@@ -54,8 +86,8 @@ public class PlayerHealthSystem : MonoBehaviour
         // Восстановление фулл хп на R
         if (Input.GetKeyDown(KeyCode.R))
         {
-            CurrentHealth = _maxHealth;
-            HealthBar.UpdateHealth(CurrentHealth);
+            _currentHealth = _maxHealth;
+            HealthBar.UpdateHealth((int)_currentHealth);
         }
     }
 
@@ -76,6 +108,53 @@ public class PlayerHealthSystem : MonoBehaviour
     }
 
     /// <summary>
+    /// Пассивно восстанавливает здорровье.
+    /// </summary>
+    private void RegenerateHealth()
+    {
+        // Если здоровье уже максимальное, не восстанавливаем
+        if (_currentHealth >= _maxHealth)
+        {
+            _isRegenerating = false;
+            _regenTimer = 0f;
+            _regenDelayTimer = 0f;
+
+            return;
+        }
+
+        // Если недавно получили урон, ждем задержку
+        if (_regenDelayTimer > 0f)
+        {
+            _regenDelayTimer -= Time.deltaTime;
+            _isRegenerating = false;
+            return;
+        }
+
+        _isRegenerating = true;
+
+        // Обновляем таймер регенерации
+        _regenTimer += Time.deltaTime;
+
+        // Если прошло _regenRate секунды, восстанавливаем здоровье
+        if (_regenTimer >= _regenRate)
+        {
+            float healAmount = _healthRegeneration;
+
+            // Не даем здоровью превысить максимум
+            if (_currentHealth + healAmount > _maxHealth)
+            {
+                healAmount = _maxHealth - _currentHealth;
+            }
+
+            _currentHealth += healAmount;
+            HealthBar.UpdateHealth((int)_currentHealth);
+
+            // Сбрасываем таймер (остаток времени переносим на следующий цикл)
+            _regenTimer -= _regenRate;
+        }
+    }
+
+    /// <summary>
     /// Функция, вызываемая при смерти.
     /// </summary>
     private void Die()
@@ -87,17 +166,52 @@ public class PlayerHealthSystem : MonoBehaviour
     /// Получение урона.
     /// </summary>
     /// <param name="damage"></param>
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
-        CurrentHealth -= damage;
-        HealthBar.UpdateHealth(CurrentHealth);
+        _currentHealth -= damage;
+        HealthBar.UpdateHealth((int)_currentHealth);
 
-        if (CurrentHealth <= 0)
+        if (_currentHealth <= 0)
         {
             Die();
         }
 
         IsInvincible = true;
         InvincibleTimer = _invincibleCooldown;
+
+        // Сбрасываем регенерацию при получении урона
+        _regenDelayTimer = _regenDelay;
+        _regenTimer = 0f;
+        _isRegenerating = false;
+    }
+
+    /// <summary>
+    /// Изменяет значение пассивного восстановления здоровья.
+    /// Добавляет к текущему значению восстановления здоровья переданное.
+    /// </summary>
+    /// <param name="regeration"></param>
+    public void ModifyRegerationValue(float regeration)
+    {
+        _healthRegeneration += regeration;
+    }
+
+    /// <summary>
+    /// Изменяет скорость пассивного восстановления здоровья.
+    /// Добавляет к текущему значению скорости восстановления здоровья переданное.
+    /// </summary>
+    /// <param name="regeration"></param>
+    public void ModifyRegerationRate(float regeration)
+    {
+        _regenRate += regeration;
+    }
+
+    public void StopRegeneration()
+    {
+
+    }
+
+    public void ActivateRegeneration()
+    {
+
     }
 }
