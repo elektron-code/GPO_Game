@@ -57,13 +57,6 @@ public class PlayerHealthSystem : MonoBehaviour
     public bool IsInvincible = false;
 
     /// <summary>
-    /// Флаг, указывающий что регенерация активна.
-    /// </summary>
-    private bool _isRegenerating = false;
-
-
-
-    /// <summary>
     /// Ссылка на скрипт для управления UI здоровья.
     /// </summary>
     public HealthBar HealthBar;
@@ -115,7 +108,6 @@ public class PlayerHealthSystem : MonoBehaviour
         // Если здоровье уже максимальное, не восстанавливаем
         if (_currentHealth >= _maxHealth)
         {
-            _isRegenerating = false;
             _regenTimer = 0f;
             _regenDelayTimer = 0f;
 
@@ -126,11 +118,9 @@ public class PlayerHealthSystem : MonoBehaviour
         if (_regenDelayTimer > 0f)
         {
             _regenDelayTimer -= Time.deltaTime;
-            _isRegenerating = false;
             return;
         }
 
-        _isRegenerating = true;
 
         // Обновляем таймер регенерации
         _regenTimer += Time.deltaTime;
@@ -182,7 +172,6 @@ public class PlayerHealthSystem : MonoBehaviour
         // Сбрасываем регенерацию при получении урона
         _regenDelayTimer = _regenDelay;
         _regenTimer = 0f;
-        _isRegenerating = false;
     }
 
     /// <summary>
@@ -203,15 +192,5 @@ public class PlayerHealthSystem : MonoBehaviour
     public void ModifyRegerationRate(float regeration)
     {
         _regenRate += regeration;
-    }
-
-    public void StopRegeneration()
-    {
-
-    }
-
-    public void ActivateRegeneration()
-    {
-
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Функции для инициализации здоровья.
+/// UI часть системы здоровья.
 /// </summary>
 public class HealthBar : MonoBehaviour
 {

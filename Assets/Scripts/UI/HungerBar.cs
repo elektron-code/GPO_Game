@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Функции для инициализации голода.
+/// UI часть системы голода.
 /// </summary>
 public class HungerBar : MonoBehaviour
 {
