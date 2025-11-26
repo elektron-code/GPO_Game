@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -6,9 +5,10 @@ using UnityEngine;
 /// </summary>
 public class PlayerVisual : MonoBehaviour
 {
+    /// <summary>
+    /// Аниматор для <see cref="Player"/>.
+    /// </summary>
     private Animator _animator;
-
-    private SpriteRenderer _spriteRenderer;
 
     /// <summary>
     /// Направление движения главного героя.
@@ -16,71 +16,108 @@ public class PlayerVisual : MonoBehaviour
     private Vector2 _movementDirection;
 
     /// <summary>
-    /// Последнее направление движения.
-    /// По умолчанию начальное направление - вправо.
+    /// Триггер для атаки.
     /// </summary>
-    private Vector2 _lastMovementDirection = Vector2.right;
+    private const string _attackTrigger = "Attack";
+
+    /// <summary>
+    /// Шаг атаки.
+    /// </summary>
+    private int _attackStep = 0;
+
+    /// <summary>
+    /// Последнее направление движения.
+    /// </summary>
+    private Vector2 _lastMovementDirection;
+
+    /// <summary>
+    /// Время с последней атаки.
+    /// </summary>
+    private float _timeSinceLastAttack;
+
+    /// <summary>
+    /// Максимальное время для комбо.
+    /// </summary>
+    private float _comboMaxDelay = 2f;
+
+    /// <summary>
+    /// Объект <see cref="Player"/>.
+    /// </summary>
+    [SerializeField] private Player _player;
 
     private void Start()
     {
         _animator = GetComponent<Animator>();
-        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Update()
     {
-        // Получаем движение по осям
-        _movementDirection.x = Input.GetAxisRaw("Horizontal");
-        _movementDirection.y = Input.GetAxisRaw("Vertical");
+        // Проверяем ввод для атаки
+        HandleAttackInput();
 
-        // Обновляем анимацию
-        UpdateAnimation();
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+
+        // Обновляем текущее направление движения
+        _movementDirection = new Vector2(horizontal, vertical);
+
+        // Проверяем, движется ли персонаж
+        bool isWalking = _movementDirection != Vector2.zero;
+
+        // Сохраняем последнее направление движения
+        if (isWalking)
+        {
+            _lastMovementDirection = _movementDirection.normalized;
+            _animator.SetFloat("Horizontal", _lastMovementDirection.x);
+            _animator.SetFloat("Vertical", _lastMovementDirection.y);
+        }
+
+        // Устанавливаем параметры для аниматора
+        _animator.SetBool("IsWalking", isWalking);
     }
 
     /// <summary>
-    /// Отображает анимацию персонажа при движении.
+    /// Обрабатывает ввод для атаки.
     /// </summary>
-    private void UpdateAnimation()
+    private void HandleAttackInput()
     {
-        if (_movementDirection != Vector2.zero)
-        {
-            _lastMovementDirection = _movementDirection;
+        _timeSinceLastAttack += Time.deltaTime;
 
-            // Если есть движение по X — всегда приоритет на горизонтальное движение
-            if (_movementDirection.x != 0)
-            {
-                // Горизонтальная анимация
-                _animator.Play("Walking");
-
-                // Отражаем спрайт, если идём влево
-                _spriteRenderer.flipX = _movementDirection.x < 0;
-            }
-            // Если движение только по Y (нет X)
-            else if (_movementDirection.y > 0)
-            {
-                _animator.Play("WalkingUp");
-            }
-            else if (_movementDirection.y < 0)
-            {
-                _animator.Play("WalkingDown");
-            }
-        }
-        else
+        if (Input.GetKeyDown(KeyCode.Mouse0))
         {
-            // Персонаж стоит — играем idle в ту сторону, куда шёл последний раз
-            if (_lastMovementDirection.x != 0)
-            {
-                _animator.Play("Idle");
-                _spriteRenderer.flipX = _lastMovementDirection.x < 0;
-            }
-            else if (_lastMovementDirection.y > 0)
-            {
-                _animator.Play("IdleUp");
-            }
-            else if (_lastMovementDirection.y < 0)
-            {
-                _animator.Play("IdleDown");
-            }
+            StartAttack();
         }
+    }
+
+    /// <summary>
+    /// Запускает анимацию атаки.
+    /// </summary>
+    private void StartAttack()
+    {
+        _animator.SetInteger("AttackStep", _attackStep);
+        _player.IsAttacking = true;
+        _animator.SetTrigger(_attackTrigger);
+        if (_timeSinceLastAttack > _comboMaxDelay)
+        {
+            _animator.SetInteger("AttackStep", 0);
+        }
+        // Останавливаем движение во время атаки
+        _animator.SetBool("IsWalking", false);
+    }
+
+    /// <summary>
+    /// Событие, вызываемое в конце анимации атаки.
+    /// </summary>
+    public void OnAttackAnimationEnd()
+    {
+        _player.SetAttacking(false);
+    }
+
+    /// <summary>
+    /// Событие, вызываемое в начале анимации атаки.
+    /// </summary>
+    public void OnAttackAnimationStart()
+    {
+        _player.AttackColiderTurnOn();
     }
 }
