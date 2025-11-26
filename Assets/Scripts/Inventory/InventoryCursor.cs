@@ -57,6 +57,11 @@ public class InventoryCursor : MonoBehaviour
         _canvasGroup.blocksRaycasts = false; // Важно! Курсор не должен блокировать клики
     }
 
+    private void Start()
+    {
+        gameObject.SetActive(true);
+    }
+
     private void Update()
     {
         // Следим за позицией курсора
