@@ -18,8 +18,23 @@ public class DungeonGenerator : MonoBehaviour
 
     [Header("Отображение")]
     public Tilemap tilemap;
-    public TileBase floorTile;
-    public TileBase wallTile;
+
+    // Основные тайлы
+    public TileBase floorTile; 
+    public TileBase wallTile; 
+
+    // Рёбра пола (пол рядом со стеной в одном направлении)
+    public TileBase wallFloorTile;           
+    public TileBase wallFloorTopTile;        
+    public TileBase wallFloorRightTile;      
+    public TileBase wallFloorLeftTile;    
+
+    // Угловые тайлы (пол рядом со стенами в двух направлениях)
+    public TileBase wallFloorTopLeftTile;    
+    public TileBase wallFloorTopRightTile;  
+    public TileBase wallFloorBottomLeftTile; 
+    public TileBase wallFloorBottomRightTile;
+
 
     private int[,] grid; // 0 = стена, 1 = пол
     private List<Room> rooms = new List<Room>();
@@ -281,7 +296,43 @@ public class DungeonGenerator : MonoBehaviour
             for (int x = 0; x < width; x++)
             {
                 Vector3Int pos = new Vector3Int(x, -y, 0);
-                tilemap.SetTile(pos, grid[y, x] == 1 ? floorTile : wallTile);
+                TileBase tileToPlace;
+
+                if (grid[y, x] == 1)
+                {
+                    // Проверяем соседей: за пределами карты = стена
+                    bool wallAbove = (y - 1 < 0) || (grid[y - 1, x] == 0);
+                    bool wallBelow = (y + 1 >= height) || (grid[y + 1, x] == 0);
+                    bool wallLeft = (x - 1 < 0) || (grid[y, x - 1] == 0);
+                    bool wallRight = (x + 1 >= width) || (grid[y, x + 1] == 0);
+
+                    // === УГЛЫ ===
+                    if (wallAbove && wallLeft)
+                        tileToPlace = wallFloorTopLeftTile;
+                    else if (wallAbove && wallRight)
+                        tileToPlace = wallFloorTopRightTile;
+                    else if (wallBelow && wallLeft)
+                        tileToPlace = wallFloorBottomLeftTile;
+                    else if (wallBelow && wallRight)
+                        tileToPlace = wallFloorBottomRightTile;
+                    // === РЁБРА ===
+                    else if (wallAbove)
+                        tileToPlace = wallFloorTile;           // стена сверху
+                    else if (wallBelow)
+                        tileToPlace = wallFloorTopTile;        // ← стена СНИЗУ → тайл "top" (как ты просил)
+                    else if (wallLeft)
+                        tileToPlace = wallFloorRightTile;      // стена слева
+                    else if (wallRight)
+                        tileToPlace = wallFloorLeftTile;       // стена справа
+                    else
+                        tileToPlace = floorTile;
+                }
+                else
+                {
+                    tileToPlace = wallTile; // обычная стена
+                }
+
+                tilemap.SetTile(pos, tileToPlace);
             }
         }
     }

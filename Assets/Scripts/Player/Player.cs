@@ -14,6 +14,8 @@ public class Player : MonoBehaviour
 
     private bool _isWalking = false;
 
+    private GameObject _currentInteractable = null;
+
     /// <summary>
     /// Возвращает флаг для передвижения персонажа.
     /// </summary>
@@ -48,13 +50,38 @@ public class Player : MonoBehaviour
         // Инициализация вектора передвижения
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
+
+        if (IsInteractPressed() && _currentInteractable != null)
+        {
+            ObjectInteractionHandler.DestroyInteractableObject(_currentInteractable);
+            _currentInteractable = null; // сбрасываем, чтобы не удалять дважды
+        }
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("GeneratedObject"))
         {
-            ObjectInteractionHandler.DestroyInteractableObject(other.gameObject);
+            _currentInteractable = other.gameObject;
+            // Можно включить подсказку: "Нажмите E"
         }
+    }
+
+    // Когда игрок выходит из триггера
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject == _currentInteractable)
+        {
+            _currentInteractable = null;
+            // Можно выключить подсказку
+        }
+    }
+
+
+    private bool IsInteractPressed()
+    {
+        var interactAction = GameInput.Instance?.GetAction("Player", "Attack");
+        return interactAction?.WasPressedThisFrame() == true;
+
     }
 
     private void HandleMovement()

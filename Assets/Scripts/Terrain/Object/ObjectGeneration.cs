@@ -92,38 +92,38 @@ public class ObjectGeneration
     private void Forest(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
-        if (r < 40) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
-        else if (r < 60) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false);
-        else if (r < 80) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
-        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false);
+        if (r < 40) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
+        else if (r < 60) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0001");
+        else if (r < 80) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
+        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0001");
     }
 
     private void Swamp(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
-        if (r < 30) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
-        else if (r < 50) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false);
-        else if (r < 70) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
-        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false);
+        if (r < 30) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
+        else if (r < 50) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0001");
+        else if (r < 70) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
+        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0001");
     }
 
     private void Steppe(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
-        if (r < 10) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, true);
-        else if (r < 30) GenerateObject(rockSprite, objectPosition, true);
-        else if (r < 95) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
+        if (r < 10) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
+        else if (r < 30) GenerateObject(rockSprite, objectPosition, true, "0001");
+        else if (r < 95) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
     }
 
     private void Jungle(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
-        if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true);
-        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false);
+        if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true, "0001");
+        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
     }
 
 
-    private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider, bool itTree = false)
+    private void GenerateObject(Sprite sprite, Vector3 position, bool setCollider, string resourceId, bool itTree = false)
     {
         if (sprite == null) return;
 
@@ -134,12 +134,13 @@ public class ObjectGeneration
             x = position.x,
             y = position.y,
             hasCollider = setCollider,
-            isTree = itTree
+            isTree = itTree,
+            resourceId = resourceId
         });
 
         // Создаём объект
         GameObject newObject = new GameObject(sprite.name);
-        newObject.layer = LayerMask.NameToLayer("Default"); // или ваш кастомный слой
+        newObject.layer = LayerMask.NameToLayer("Default");
         newObject.tag = "GeneratedObject";
         newObject.transform.position = position;
 
@@ -149,17 +150,14 @@ public class ObjectGeneration
 
         // === Обязательный Rigidbody2D для работы триггеров ===
         Rigidbody2D rb = newObject.AddComponent<Rigidbody2D>();
-        rb.bodyType = RigidbodyType2D.Static; // не двигается, но участвует в физике
-        rb.simulated = true; // важно!
+        rb.bodyType = RigidbodyType2D.Static; 
+        rb.simulated = true; 
 
-        // === 1. ВСЕГДА: триггер для взаимодействия ===
         BoxCollider2D trigger = newObject.AddComponent<BoxCollider2D>();
         trigger.isTrigger = true;
 
-        // Настройка триггера под спрайт (примерно)
         if (sprite != null)
         {
-            // Можно использовать bounds спрайта, но учтите pivot
             
             if (itTree)
             {
@@ -196,6 +194,9 @@ public class ObjectGeneration
                 physical.offset = trigger.offset;
             }
         }
+        ResourceDataHolder holder = newObject.AddComponent<ResourceDataHolder>();
+        holder.resourceId = resourceId;
+        holder.hp = Random.Range(5, 100);
     }
 
     private Sprite GetRandomSprite(List<Sprite> sprites)

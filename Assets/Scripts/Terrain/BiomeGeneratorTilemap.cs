@@ -212,41 +212,88 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         string path = Path.Combine(Application.persistentDataPath, fileName);
         if (!File.Exists(path)) return false;
 
+        // Удаляем старые объекты
         GameObject[] existing = GameObject.FindGameObjectsWithTag("GeneratedObject");
-        foreach (var obj in existing) Destroy(obj);
+        foreach (var obj in existing)
+            Object.Destroy(obj);
 
+        // Загружаем данные
         string json = File.ReadAllText(path);
         var data = JsonUtility.FromJson<ObjectSaveData>(json);
 
+        // Воссоздаём объекты
         foreach (var saved in data.objects)
         {
-            Sprite sprite = FindSpriteByName(saved.spriteName);
-            if (sprite == null) continue;
+            CreateGameObjectFromSaved(saved);
+        }
 
-            Vector3 pos = new Vector3(saved.x, saved.y, -0.1f);
-            GameObject go = new GameObject(saved.spriteName);
-            go.tag = "GeneratedObject";
-            go.transform.position = pos;
+        return true;
+    }
 
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sprite;
-            sr.color = Color.white;
+    private GameObject CreateGameObjectFromSaved(SavedObject saved)
+    {
+        Sprite sprite = FindSpriteByName(saved.spriteName);
+        if (sprite == null) return null;
 
-            if (saved.hasCollider)
+        Vector3 position = new Vector3(saved.x, saved.y, -0.1f);
+
+        GameObject newObject = new GameObject(saved.spriteName);
+        newObject.layer = LayerMask.NameToLayer("Default");
+        newObject.tag = "GeneratedObject";
+        newObject.transform.position = position;
+
+        SpriteRenderer sr = newObject.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.color = Color.white;
+
+        // Rigidbody2D обязателен для триггеров
+        Rigidbody2D rb = newObject.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Static;
+        rb.simulated = true;
+
+        // Триггер для взаимодействия
+        BoxCollider2D trigger = newObject.AddComponent<BoxCollider2D>();
+        trigger.isTrigger = true;
+
+        if (saved.isTree)
+        {
+            trigger.size = new Vector2(1.7f, 1.7f);
+            trigger.offset = new Vector2(0f, -1f);
+        }
+        else
+        {
+            trigger.size = new Vector2(1f, 1f);
+            trigger.offset = Vector2.zero;
+        }
+
+        // Физический коллайдер (если был)
+        if (saved.hasCollider)
+        {
+            BoxCollider2D physical = newObject.AddComponent<BoxCollider2D>();
+            physical.isTrigger = false;
+
+            if (saved.isTree)
             {
-                BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                if (saved.isTree)
-                {
-                    // Убедимся, что posTree инициализирован
-                    if (ObjectGen == null) ObjectGen = new ObjectGeneration(this);
-                    sr.sortingOrder = ObjectGen.posTree--;
-                    go.transform.position += Vector3.up * 1f;
-                    col.size = new Vector2(1, 1);
-                    col.offset = new Vector2(0, -1);
-                }
+                // Убедимся, что posTree доступен
+                if (ObjectGen == null) ObjectGen = new ObjectGeneration(this);
+                sr.sortingOrder = ObjectGen.posTree--;
+                newObject.transform.position += Vector3.up * 1f;
+
+                physical.size = new Vector2(1f, 1f);
+                physical.offset = new Vector2(0f, -1f);
+            }
+            else
+            {
+                physical.size = trigger.size;
+                physical.offset = trigger.offset;
             }
         }
-        return true;
+
+        // Восстанавливаем resourceId
+        ResourceDataHolder holder = newObject.AddComponent<ResourceDataHolder>();
+        holder.resourceId = saved.resourceId;
+
+        return newObject;
     }
 
     private Sprite FindSpriteByName(string name)
@@ -281,4 +328,5 @@ public class SavedObject
     public float x, y;
     public bool hasCollider;
     public bool isTree;
+    public string resourceId;
 }
