@@ -58,7 +58,6 @@ public class ItemController : MonoBehaviour
                 else
                 {
                     _itemData.Add(id, item);
-                    Counter++; 
                 }
             }
         }
