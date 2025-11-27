@@ -22,12 +22,14 @@ public class Inventory
     /// <summary>
     /// Возвращает список с данными в слотах инвентаря.
     /// </summary>
-    public List<InventorySlotData> Slots { get { return _slots; } }
+    public List<InventorySlotData> Slots => _slots;
 
     /// <summary>
     /// Возвращает размер инвентаря. 
     /// </summary>
-    public int InventorySize { get { return _inventorySize; } }
+    public int InventorySize => _inventorySize;
+
+    public int MaxStackSize => _maxStackSize;
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Inventory"/>.
@@ -172,7 +174,7 @@ public class Inventory
     }
 
     /// <summary>
-    /// Перемещает предмет из одного слота в другой.
+    /// Полностью перемещает стопку предметов из одного слота в другой.
     /// </summary>
     /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
     /// <param name="destinationSlotIndex">Индекс нового слота.</param>
@@ -199,6 +201,7 @@ public class Inventory
             // Destination пустой, просто перемещаем
             _slots[destinationSlotIndex] = sourceSlot;
             _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
+            return true;
         }
         else if (sourceSlot.ItemId == destinationSlot.ItemId)
         {
@@ -215,7 +218,9 @@ public class Inventory
                 if (sourceSlot.Amount <= 0)
                 {
                     _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
+                    return true;
                 }
+                return false;
             }
             else
             {
@@ -236,6 +241,66 @@ public class Inventory
         return true;
     }
 
+    /// <summary>
+    /// Перемещает часть стопки предметов из одного слота в другой.
+    /// Фактически разделяет исходную стопку на две.
+    /// </summary>
+    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
+    /// <param name="destinationSlotIndex">Индекс нового слота.</param>
+    /// <param name="amount">Перемещаемое количество.</param>
+    /// <returns></returns>
+    public bool MoveItem(int sourceSlotIndex, int destinationSlotIndex, int amount)
+    {
+        if (sourceSlotIndex < 0 || sourceSlotIndex >= _inventorySize ||
+            destinationSlotIndex < 0 || destinationSlotIndex >= _inventorySize)
+        {
+            Debug.LogError("Invalid slot index!");
+            return false;
+        }
+
+        InventorySlotData sourceSlot = _slots[sourceSlotIndex];
+        InventorySlotData destinationSlot = _slots[destinationSlotIndex];
+
+        // destination пустой, просто перемещаем
+        if (string.IsNullOrEmpty(destinationSlot.ItemId))
+        {
+            _slots[sourceSlotIndex].Amount -= amount;
+            _slots[destinationSlotIndex] = new InventorySlotData(_slots[sourceSlotIndex].ItemId, amount); 
+            return true;
+        }
+        // Destination содержит такой же предмет
+        else if (sourceSlot.ItemId == destinationSlot.ItemId)
+        {
+            Item item = ItemController.Instance.GetItem(sourceSlot.ItemId);
+            // если стакается
+            if (item != null && item.IsStackable)
+            {
+                int spaceInStack = _maxStackSize - destinationSlot.Amount;
+                int amountToMove = Mathf.Min(amount, spaceInStack);
+
+                destinationSlot.Amount += amountToMove;
+                sourceSlot.Amount -= amountToMove;
+
+                if (sourceSlot.Amount <= 0)
+                {
+                    _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
+                    return true;
+                }
+                return false;
+            }
+            // если не стакается
+            else
+            {
+                return false;
+            }
+        }
+        // если в слоте другой предмет
+        else
+        {
+            return false;
+        }
+
+    }
 
     /// <summary>
     /// Возвращает ID предмета из слота.

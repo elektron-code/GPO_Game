@@ -104,7 +104,6 @@ GameObject:
   - component: {fileID: 2583647917392568563}
   - component: {fileID: 1602023292487097985}
   - component: {fileID: 2451770243248064384}
-  - component: {fileID: 1828615726313289131}
   m_Layer: 5
   m_Name: ItemImage
   m_TagString: Untagged
@@ -170,20 +169,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1828615726313289131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 747879607606532300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4560b1b757335ad4a9f5eedbdf569964, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OriginalParent: {fileID: 0}
-  itemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
 --- !u!1 &2057874806130876077
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,7 +204,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -47.476, y: 12.5}
-  m_SizeDelta: {x: 94.9518, y: 25}
+  m_SizeDelta: {x: 94.952, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1905260293417001137
 CanvasRenderer:

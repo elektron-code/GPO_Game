@@ -1,35 +1,47 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
-using System.IO;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq; // Для более гибкой работы с JSON
+using Newtonsoft.Json.Linq; 
 
+/// <summary>
+///  Управляет предметами в игре (десереализация, хранение, предоставление)
+/// </summary>
 public class ItemController : MonoBehaviour
 {
-    private static ItemController _instance;
-    public static ItemController Instance { get { return _instance; } }
-
+    /// <summary>
+    /// Хранит в себе список предметов в формате "id, JObject".
+    /// </summary>
     private Dictionary<string, JObject> _itemData = new Dictionary<string, JObject>();
 
+    /// <summary>
+    /// Хранит в себе список предметов в формате "id, Item".
+    /// </summary>
     private Dictionary<string, Item> _itemCache = new Dictionary<string, Item>();
 
-    public int Counter { get; set; }
+    /// <summary>
+    /// Глобальная точка доступа к <see cref="ItemController"/>.
+    /// </summary>
+    public static ItemController Instance { get; private set; }
 
     private void Awake()
     {
-        if (_instance != null && _instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(this.gameObject);
         }
         else
         {
-            _instance = this;
+            Instance = this;
             DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
         }
 
         LoadItemsFromJson();
     
     }
+
+    /// <summary>
+    /// Выполняет десереализацию объектов <see cref="Item"/> из JSON файлов.
+    /// </summary>
     private void LoadItemsFromJson()
     {
         TextAsset[] itemFiles = Resources.LoadAll<TextAsset>("Data/Items"); // Папка Resources/Data/Items
@@ -52,7 +64,11 @@ public class ItemController : MonoBehaviour
         }
     }
 
-    // Метод для получения данных предмета 
+    /// <summary>
+    /// Возвращает готовый объект клааса <see cref="Item"/> по Id.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>Объект <see cref="Item"/>.</returns>
     public Item GetItem(string id)
     {
         if (_itemCache.ContainsKey(id))
@@ -84,7 +100,11 @@ public class ItemController : MonoBehaviour
         }
     }
 
-    // Метод для создания экземпляра Resource
+    /// <summary>
+    /// Создаёт объект класса <see cref="Resource"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
     private Resource CreateResourceItem(JObject itemData)
     {
         return new Resource(
@@ -96,7 +116,12 @@ public class ItemController : MonoBehaviour
             (ResourceType)itemData["resourceType"].ToObject<int>()
         );
     }
-    
+
+    /// <summary>
+    /// Создаёт объект класса <see cref="Weapon"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
     private Weapon CreateWeaponItem(JObject itemData)
     {
         return new Weapon(
@@ -109,7 +134,12 @@ public class ItemController : MonoBehaviour
             itemData["damage"].ToObject<int>()
         );
     }
-    
+
+    /// <summary>
+    /// Создаёт объект класса <see cref="Tool"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
     private Tool CreateToolItem(JObject itemData)
     {
         return new Tool(

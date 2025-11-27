@@ -3,7 +3,10 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
 
-public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+/// <summary>
+/// Управляет отображением слотов инвентаря.
+/// </summary>
+public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     /// <summary>
     /// Исходный размер спрайта предмета в слоте.
@@ -34,11 +37,6 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// Индекс слота в инвентаре.
     /// </summary>
     public int SlotIndex; 
-
-    /// <summary>
-    /// Флаг, показывающий, перетаскивается ли сейчас предмет.
-    /// </summary>
-    public bool IsDragging = false;
 
     private void Awake()
     {
@@ -108,9 +106,14 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null)
         {
-            ItemImage.transform.localScale = _originalScale * _scaleFactor; 
+            if (!InventoryCursor.Instance.HasItem())
+            {
+                string itemId = InventoryController.Instance.Inventory.Slots[SlotIndex].ItemId;
+                TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
+            }
+            ItemImage.transform.localScale = _originalScale * _scaleFactor;
         }
     }
 
@@ -121,9 +124,21 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null && !IsDragging)
+        if(ItemImage.sprite != null )
         {
-            ItemImage.transform.localScale = _originalScale; 
+            ItemImage.transform.localScale = _originalScale;
+
+            TooltipController.Instance.HideTooltip();
         }
+    }
+
+    /// <summary>
+    /// Обрабатывает клики по слоту.
+    /// </summary>
+    /// <param name="eventData"></param>
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        
+        InventoryController.Instance.HandleSlotClick(SlotIndex, eventData);
     }
 }
