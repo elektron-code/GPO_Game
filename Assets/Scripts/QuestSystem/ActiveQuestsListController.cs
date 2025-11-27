@@ -4,32 +4,32 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Управляет открытием и закрытием списка.
+/// РЈРїСЂР°РІР»СЏРµС‚ РѕС‚РєСЂС‹С‚РёРµРј Рё Р·Р°РєСЂС‹С‚РёРµРј СЃРїРёСЃРєР°.
 /// </summary>
 public class ActiveQuestsListController : MonoBehaviour
 {
     /// <summary>
-    /// Имя Action Map, где находится действие "ToggleActiveQuestsList".
+    /// РРјСЏ Action Map, РіРґРµ РЅР°С…РѕРґРёС‚СЃСЏ РґРµР№СЃС‚РІРёРµ "ToggleActiveQuestsList".
     /// </summary>
     private string _actionMapName = "UI";
 
     /// <summary>
-    /// Имя действия для открытия списка.
+    /// РРјСЏ РґРµР№СЃС‚РІРёСЏ РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ СЃРїРёСЃРєР°.
     /// </summary>
     private string _activeQuestsListActionName = "ToggleActiveQuestsList";
 
     /// <summary>
-    /// Флаг для открытия списка.
+    /// Р¤Р»Р°Рі РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ СЃРїРёСЃРєР°.
     /// </summary>
     private bool _isListOpen = false;
 
     /// <summary>
-    /// Ссылка на gameObject списка.
+    /// РЎСЃС‹Р»РєР° РЅР° gameObject СЃРїРёСЃРєР°.
     /// </summary>
     [SerializeField] private GameObject ListCanvas;
 
     /// <summary>
-    /// Точка доступа к состоянию списка.
+    /// РўРѕС‡РєР° РґРѕСЃС‚СѓРїР° Рє СЃРѕСЃС‚РѕСЏРЅРёСЋ СЃРїРёСЃРєР°.
     /// </summary>
     public bool IsListOpen { get { return _isListOpen; } }
 
@@ -39,8 +39,8 @@ public class ActiveQuestsListController : MonoBehaviour
     }
 
     /// <summary>
-    /// Подписывается на событие 'performed' действия, указанного в actionMapName и actionName,
-    /// для открытия/закрытия меню.
+    /// РџРѕРґРїРёСЃС‹РІР°РµС‚СЃСЏ РЅР° СЃРѕР±С‹С‚РёРµ 'performed' РґРµР№СЃС‚РІРёСЏ, СѓРєР°Р·Р°РЅРЅРѕРіРѕ РІ actionMapName Рё actionName,
+    /// РґР»СЏ РѕС‚РєСЂС‹С‚РёСЏ/Р·Р°РєСЂС‹С‚РёСЏ РјРµРЅСЋ.
     /// </summary>
     private void OnEnable()
     {
@@ -48,8 +48,8 @@ public class ActiveQuestsListController : MonoBehaviour
     }
 
     /// <summary>
-    /// Отписывается от события 'performed' действия, указанного в actionMapName и actionName,
-    /// чтобы избежать утечек памяти и нежелательного поведения при отключении объекта.
+    /// РћС‚РїРёСЃС‹РІР°РµС‚СЃСЏ РѕС‚ СЃРѕР±С‹С‚РёСЏ 'performed' РґРµР№СЃС‚РІРёСЏ, СѓРєР°Р·Р°РЅРЅРѕРіРѕ РІ actionMapName Рё actionName,
+    /// С‡С‚РѕР±С‹ РёР·Р±РµР¶Р°С‚СЊ СѓС‚РµС‡РµРє РїР°РјСЏС‚Рё Рё РЅРµР¶РµР»Р°С‚РµР»СЊРЅРѕРіРѕ РїРѕРІРµРґРµРЅРёСЏ РїСЂРё РѕС‚РєР»СЋС‡РµРЅРёРё РѕР±СЉРµРєС‚Р°.
     /// </summary>
     private void OnDisable()
     {
@@ -62,7 +62,7 @@ public class ActiveQuestsListController : MonoBehaviour
     }
 
     /// <summary>
-    /// Переключает видимость списка.
+    /// РџРµСЂРµРєР»СЋС‡Р°РµС‚ РІРёРґРёРјРѕСЃС‚СЊ СЃРїРёСЃРєР°.
     /// </summary>
     private void ToggleList()
     {
