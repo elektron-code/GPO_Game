@@ -40,13 +40,15 @@ public static class ObjectInteractionHandler
         {
             if (ItemPrefab != null)
             {
-                GameObject droppedItemGO = Object.Instantiate(ItemPrefab, playerTransform.position, Quaternion.identity);
+                Vector3 dropOffset = playerTransform.right * 0.8f + Vector3.up * 0.5f;
+                Vector3 dropPosition = playerTransform.position + dropOffset;
+
+                GameObject droppedItemGO = Object.Instantiate(ItemPrefab, dropPosition, Quaternion.identity);
                 WorldItem worldItem = droppedItemGO.GetComponent<WorldItem>();
 
                 if (worldItem != null)
                 {
                     worldItem.SetItem(resourceId, Random.Range(1, 3));
-
                     Rigidbody2D rb = droppedItemGO.GetComponent<Rigidbody2D>();
                     if (rb != null)
                     {

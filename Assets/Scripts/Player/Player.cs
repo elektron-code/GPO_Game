@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>
 /// Хранит механики игрока.
@@ -11,23 +12,19 @@ public class Player : MonoBehaviour
     [SerializeField] private float _movingSpeed = 18f;
 
     private float _minMovingSpeed = 0.1f;
-
     private bool _isWalking = false;
 
-    private GameObject _currentInteractable = null;
+    /// <summary>
+    /// Список всех объектов, с которыми игрок сейчас пересекается.
+    /// </summary>
+    private List<GameObject> _interactableObjects = new List<GameObject>();
 
     /// <summary>
     /// Возвращает флаг для передвижения персонажа.
     /// </summary>
-    public bool IsWalking
-    {
-        get
-        {
-            return _isWalking;
-        }
-    }
+    public bool IsWalking => _isWalking;
 
-    Vector2 inputVector;
+    private Vector2 inputVector;
 
     /// <summary>
     /// Компонент для передвижения.
@@ -39,67 +36,76 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-
-        // Инициализация компонента Rigidbody.
         rb = GetComponent<Rigidbody2D>();
     }
 
-
     private void FixedUpdate()
     {
-        // Инициализация вектора передвижения
+        // Очистка от уничтоженных объектов (защита от null-ссылок)
+        _interactableObjects.RemoveAll(obj => obj == null);
+
+        // Получение и обработка движения
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
 
-        if (IsInteractPressed() && _currentInteractable != null)
+        // Обработка взаимодействия
+        if (IsInteractPressed() && _interactableObjects.Count > 0)
         {
-            ObjectInteractionHandler.DestroyInteractableObject(_currentInteractable);
-            _currentInteractable = null; // сбрасываем, чтобы не удалять дважды
+            GameObject nearest = null;
+            float minDistance = float.MaxValue;
+            Vector2 playerPos = rb.position;
+
+            foreach (GameObject obj in _interactableObjects)
+            {
+                if (obj == null) continue;
+
+                float dist = Vector2.Distance(playerPos, obj.transform.position);
+                if (dist < minDistance)
+                {
+                    minDistance = dist;
+                    nearest = obj;
+                }
+            }
+
+            if (nearest != null)
+            {
+                ObjectInteractionHandler.DestroyInteractableObject(nearest);
+                _interactableObjects.Remove(nearest);
+            }
         }
     }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("GeneratedObject"))
         {
-            _currentInteractable = other.gameObject;
-            // Можно включить подсказку: "Нажмите E"
+            if (!_interactableObjects.Contains(other.gameObject))
+            {
+                _interactableObjects.Add(other.gameObject);
+            }
         }
     }
 
-    // Когда игрок выходит из триггера
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.gameObject == _currentInteractable)
+        if (other.CompareTag("GeneratedObject"))
         {
-            _currentInteractable = null;
-            // Можно выключить подсказку
+            _interactableObjects.Remove(other.gameObject);
         }
     }
-
 
     private bool IsInteractPressed()
     {
         var interactAction = GameInput.Instance?.GetAction("Player", "Attack");
         return interactAction?.WasPressedThisFrame() == true;
-
     }
 
     private void HandleMovement()
     {
-        // Нормализация вектора
         inputVector = inputVector.normalized;
+        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.fixedDeltaTime));
 
-        // Реализация передвижения
-        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
-
-        if (Mathf.Abs(inputVector.x) > _minMovingSpeed ||
-            Mathf.Abs(inputVector.y) > _minMovingSpeed)
-        {
-            _isWalking = true;
-        }
-        else
-        {
-            _isWalking = false;
-        }
+        _isWalking = Mathf.Abs(inputVector.x) > _minMovingSpeed ||
+                     Mathf.Abs(inputVector.y) > _minMovingSpeed;
     }
 }

@@ -73,7 +73,6 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             case 1:
                 if (LoadMap())
                 {
-                    Debug.Log(true);
                     yield return RunFullGenerationWithProgress(onProgress, generateObjects: false);
                     LoadObjects();
                     break;
