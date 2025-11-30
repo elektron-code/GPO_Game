@@ -268,8 +268,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u041F\u0440\u0438\u043D\u044F\u0442\u044C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -776,8 +776,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: X
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -912,8 +912,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1048,8 +1048,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: X
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1804,8 +1804,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u041F\u0440\u0438\u043D\u044F\u0442\u044C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2044,8 +2044,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u041F\u0440\u0438\u043D\u044F\u0442\u044C"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2365,8 +2365,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Quest Log
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3460,6 +3460,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _movingSpeed: 4
+  _stepsSound: {fileID: 0}
+  _swingSwordSound: {fileID: 0}
+  _damageAmount: 2
 --- !u!212 &1127709295
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3948,8 +3951,8 @@ MonoBehaviour:
     \u041F\u0440\u0438\u043D\u0435\u0441\u0438 \u043C\u043D\u0435 \u0445\u043B\u0435\u0431,
     \u043F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5152,8 +5155,8 @@ MonoBehaviour:
     \u041F\u0440\u0438\u043D\u0435\u0441\u0438 \u043C\u043D\u0435 \u0445\u043B\u0435\u0431,
     \u043F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5902,8 +5905,8 @@ MonoBehaviour:
     \u041F\u0440\u0438\u043D\u0435\u0441\u0438 \u043C\u043D\u0435 \u0445\u043B\u0435\u0431
     \u043F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
+  m_sharedMaterial: {fileID: 3284292173259407896, guid: 53f8035597a107e43a670cf29b3cb197, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5998,7 +6001,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2021098998
 MonoBehaviour:
   m_ObjectHideFlags: 0

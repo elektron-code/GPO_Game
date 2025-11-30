@@ -70,6 +70,8 @@ public class Player : MonoBehaviour
     /// </summary>
     [SerializeField] public int _damageAmount = 2;
 
+    
+
     private void Awake()
     {
         Instance = this;
@@ -93,10 +95,29 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Time.timeScale == 0) return;
         // Инициализация вектора передвижения
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
         HandleFootsteps();
+    }
+
+    private void Update()
+    {
+        // Управление состоянием игрового ввода
+        if (Time.timeScale == 0)
+        {
+            GameInput.Instance.SetPlayerGameplayInputEnabled(false);
+            // Останавливаем звук шагов при паузе
+            if (_stepsSound.isPlaying)
+            {
+                _stepsSound.Stop();
+            }
+        }
+        else
+        {
+            GameInput.Instance.SetPlayerGameplayInputEnabled(true);
+        }
     }
 
     /// <summary>
@@ -123,6 +144,7 @@ public class Player : MonoBehaviour
 
         UpdateSwordColliderDirection();
     }
+
 
     private void Player_OnPlayerAttack(object sender, System.EventArgs e)
     {
@@ -189,6 +211,9 @@ public class Player : MonoBehaviour
     {
         AttackColiderTurnOn();
         IsAttacking = true;
+
+        // Останавливаем текущее воспроизведение и запускаем заново
+        _swingSwordSound.Stop();
         _swingSwordSound.Play();
     }
 

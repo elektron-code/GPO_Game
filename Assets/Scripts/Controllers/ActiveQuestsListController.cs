@@ -69,12 +69,14 @@ public class ActiveQuestsListController : MonoBehaviour
         _isListOpen = !_isListOpen;
         if (_isListOpen)
         {
-            ListCanvas.SetActive(false);
+            ListCanvas.SetActive(true);
+            Time.timeScale = 0f;
         }
         else
         {
-            ListCanvas.SetActive(true);
+            ListCanvas.SetActive(false);
+            Time.timeScale = 1f;
+
         }
-        
     }
 }

@@ -31,9 +31,13 @@ public class GameInput : MonoBehaviour
         _inputSystemActions.Player.Attack.started += Player_Attack_started;
     }
 
-    private void Player_Attack_started(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    private bool _isGameplayInputEnabled = true;
+
+    private void Player_Attack_started(InputAction.CallbackContext obj)
     {
-        // Начало атаки игрока
+        // Двойная проверка: и на паузу, и на флаг ввода
+        if (Time.timeScale == 0 || !_isGameplayInputEnabled) return;
+
         OnPlayerAttack?.Invoke(this, EventArgs.Empty);
     }
 
@@ -44,7 +48,6 @@ public class GameInput : MonoBehaviour
     public Vector2 GetMovementVector()
     {
         Vector2 inputVector = _inputSystemActions.Player.Move.ReadValue<Vector2>();
-
         return inputVector;
     }
 
@@ -57,5 +60,26 @@ public class GameInput : MonoBehaviour
     public InputAction GetAction(string actionMapName, string actionName)
     {
         return _inputSystemActions.asset.FindActionMap(actionMapName).FindAction(actionName);
+    }
+
+    /// <summary>
+    /// Включает или отключает ввод для игрока (движение и атака)
+    /// </summary>
+    public void SetPlayerGameplayInputEnabled(bool enabled)
+    {
+        _isGameplayInputEnabled = enabled;
+
+        if (enabled)
+        {
+            _inputSystemActions.Player.Enable();
+        }
+        else
+        {
+            _inputSystemActions.Player.Disable();
+
+            // Сбрасываем состояние всех действий
+            _inputSystemActions.Player.Attack.Reset();
+            _inputSystemActions.Player.Move.Reset();
+        }
     }
 }

@@ -90,6 +90,7 @@ public class QuestsBoardInteraction : MonoBehaviour
 
         // Проверяем выполнение активных квестов
         CheckActiveQuestsCompletion();
+        Time.timeScale = 0;
     }
 
     /// <summary>
@@ -236,6 +237,7 @@ public class QuestsBoardInteraction : MonoBehaviour
     public void CloseBoard()
     {
         QuestsBoard.SetActive(false);
+        Time.timeScale = 1;
     }
 
     /// <summary>

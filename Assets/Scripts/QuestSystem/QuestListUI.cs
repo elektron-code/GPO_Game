@@ -228,6 +228,7 @@ public class QuestListUI : MonoBehaviour
     {
         QuestsList.SetActive(false);
         ClearQuestDescription();
+        Time.timeScale = 1;
     }
 
 }
