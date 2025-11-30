@@ -36,6 +36,7 @@ public class ItemController : MonoBehaviour
         }
 
         LoadItemsFromJson();
+    
     }
 
     /// <summary>

@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 
 public class InventoryController : MonoBehaviour
 {
+    private static InventoryController _instance;
    /// <summary>
    /// Список слотов инвентаря (содержат именно UI часть).
    /// Вся логика в Inventory.
@@ -48,7 +49,7 @@ public class InventoryController : MonoBehaviour
     /// <summary>
     /// Размер инвентаря.
     /// </summary>
-    public int InventorySize; 
+    public int InventorySize;
 
     /// <summary>
     /// Глобальная точка доступа к <see cref="InventoryController"/>.
@@ -81,8 +82,8 @@ public class InventoryController : MonoBehaviour
         // Для тестов
         AddItemToInventory("0001", 2000);
         AddItemToInventory("0001", 500);
-        AddItemToInventory("0002", 3);
-        AddItemToInventory("0003", 4);
+        AddItemToInventory("0002", 100);
+        AddItemToInventory("0003", 100);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0005", 1);
@@ -510,4 +511,28 @@ public class InventoryController : MonoBehaviour
         }
         InventoryCursor.Instance.ClearCursor();
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemId"></param>
+    /// <param name="amount"></param>
+    /// <returns></returns>
+    public bool RemoveItem(string itemId, int amount)
+    {
+        bool result = Inventory.RemoveItem(itemId, amount);
+        UpdateInventoryUI();
+        return result;
+    }
+
+    public bool HasEnoughItems(string itemId, int amount)
+    {
+        return Inventory.HasEnoughItems(itemId, amount);
+    }
+
+    public int GetItemCount(string itemID)
+    {
+        return Inventory.GetItemCount(itemID);
+    }
 }
+

@@ -585,6 +585,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "ToggleActiveQuestsList",
+                    "type": "Button",
+                    "id": "2da740d8-a356-4f8b-b1ad-00b4a54a7380",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1135,6 +1144,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ToggleHotbar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9100616a-a0bc-443d-9c4c-9dd1fb45d748",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ToggleActiveQuestsList",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
