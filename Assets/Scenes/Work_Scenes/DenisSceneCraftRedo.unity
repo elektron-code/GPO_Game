@@ -488,6 +488,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MenuCanvas: {fileID: 83113469}
   TabsController: {fileID: 1096543859}
+  HotbarPanel: {fileID: 320577060}
 --- !u!1 &207373249
 GameObject:
   m_ObjectHideFlags: 0
@@ -720,10 +721,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1264185255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -290, y: 305}
-  m_SizeDelta: {x: 1140, y: 150}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &320577062
 MonoBehaviour:
@@ -833,10 +834,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aad923f386a3e7419c2676de0027c2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InventoryHotBarPanel: {fileID: 320577061}
   HotBarPanel: {fileID: 320577061}
   InventoryPanel: {fileID: 1082085805}
   InventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
+  HotbarSlotPrefab: {fileID: 490814434372439926, guid: bbd506bbb68c6af439c583be735665da, type: 3}
   InventorySize: 60
+  ItemPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
 --- !u!114 &333319420
 MonoBehaviour:
   m_ObjectHideFlags: 0

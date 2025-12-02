@@ -12,10 +12,6 @@ public class CraftRecipe
     [SerializeField] public string resultItemId;
     [SerializeField] public int resultAmount;
 
-
-
-
-
     // ручка для будущего обновления из бд (TODO)
     public bool CreateRecipe(string itemId1, string itemId2, string itemId3, string result, int amount)
     {

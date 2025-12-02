@@ -2,8 +2,9 @@
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using System;
 
-public class InventoryPotionSlot : MonoBehaviour
+public class InventoryPotionSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     /// <summary>
     /// Исходный размер спрайта предмета в слоте.
@@ -30,7 +31,6 @@ public class InventoryPotionSlot : MonoBehaviour
         }
 
         potionCraftController.SelectIngredient(itemId, slotId);
-        
 
         Item item = ItemController.Instance.GetItem(itemId);
         if (item != null)
@@ -51,8 +51,44 @@ public class InventoryPotionSlot : MonoBehaviour
     public void ClearSlot()
     {
         potionCraftController.DeleteIngredient(slotId);
-        potionCraftController.UpdateCraft();
         ItemImage.sprite = null;
         ItemImage.enabled = false;
+    }
+
+    /// <summary>
+    /// Показывает подсказку.
+    /// </summary>
+    /// <param name="eventData"></param>
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (ItemImage.sprite != null)
+        {
+            string itemId = potionCraftController.GetItemId(slotId);
+            Item item = ItemController.Instance.GetItem(itemId);
+
+            string attribute = potionCraftController.GetAttribute(slotId);
+
+            TooltipController.Instance.ShowExtendedTooltip(item, attribute);
+        }
+    }
+
+    /// <summary>
+    /// Скрывает подсказку.
+    /// </summary>
+    /// <param name="eventData"></param>
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (ItemImage.sprite != null)
+        {
+            TooltipController.Instance.HideTooltip();
+        }
+    }
+    
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (ItemImage.sprite != null)
+        {
+            TooltipController.Instance.HideTooltip();
+        }
     }
 }

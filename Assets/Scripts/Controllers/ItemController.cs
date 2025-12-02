@@ -4,6 +4,8 @@ using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq; // Для более гибкой работы с JSON
 
+using System;
+
 /// <summary>
 ///  Управляет предметами в игре (десереализация, хранение, предоставление)
 /// </summary>
@@ -18,6 +20,11 @@ public class ItemController : MonoBehaviour
     /// Хранит в себе список предметов в формате "id, Item".
     /// </summary>
     private Dictionary<string, Item> _itemCache = new Dictionary<string, Item>();
+
+    /// <summary>
+    /// Хранит в себе список зелий в формате "id, Potion".
+    /// </summary>
+    private Dictionary<string, Potion> _potionDictionary = new Dictionary<string, Potion>();
 
     /// <summary>
     /// Глобальная точка доступа к <see cref="ItemController"/>.
@@ -60,6 +67,35 @@ public class ItemController : MonoBehaviour
                     _itemData.Add(id, item);
                 }
             }
+        }
+    }
+
+    public int GetLastPotionId()
+    {
+        string filePath = "Data/Items";
+        string json = File.ReadAllText(filePath);
+        JArray jsonArray = JArray.Parse(json);
+        
+        if (jsonArray.Count == 0)
+            return 0;
+            
+        return (int)jsonArray.Last["id"];
+    }
+    
+    public void SavePotionToJson(Potion potion)
+    {
+        string filePath = "Data/Items";
+        
+        try
+        {
+            string jsonOutput = JsonConvert.SerializeObject(potion);
+            
+            File.WriteAllText(filePath + "potion.json", jsonOutput);
+            Debug.Log("Item database saved to JSON: " + filePath);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error saving JSON: {e.Message}");
         }
     }
 
