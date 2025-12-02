@@ -94,7 +94,7 @@ public class ItemDatabaseEditor : Editor
                 break;
             case ItemType.Tool:
                 itemData.toolType = (ToolType)EditorGUILayout.EnumPopup("Tool Type", itemData.toolType);
-                itemData.power = EditorGUILayout.IntField("Power", itemData.power);
+                itemData.power = EditorGUILayout.FloatField("Power", itemData.power);
                 break;
             case ItemType.Resource:
                 itemData.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource Type", itemData.resourceType);

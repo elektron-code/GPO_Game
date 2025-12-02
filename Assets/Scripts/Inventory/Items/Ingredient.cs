@@ -18,7 +18,7 @@ public class Ingredient : Item
     public IngredientAttribute Attribute { get { return _attribute; } }
 
     /// <summary>
-    /// Возвращает мощность ингредиента.
+    /// Возвращает силу ингредиента.
     /// </summary>
     public int Power { get { return _power; } }
 
