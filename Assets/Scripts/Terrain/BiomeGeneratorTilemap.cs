@@ -45,6 +45,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     [HideInInspector] public float[,] moistureMap;
     [HideInInspector] public int[,] regionMap;
 
+    [Header("NavMesh")]
+    public TilemapToNavMesh navMeshGenerator;
+
     private MapGeneration mapGen;
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
@@ -143,6 +146,13 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         {
             ObjectGen = new ObjectGeneration(this);
             ObjectGen.MapGeneration();
+            ReportProgress(++step, totalSteps, onProgress);
+            yield return null;
+        }
+
+        if (navMeshGenerator != null)
+        {
+            navMeshGenerator.UpdateNavMesh();
             ReportProgress(++step, totalSteps, onProgress);
             yield return null;
         }

@@ -9,24 +9,9 @@ public class TilemapToNavMesh : MonoBehaviour
     public TileBase walkableTile;  // Тайл, по которому можно ходить (например, grassTile)
     public GameObject navMeshObject; // Объект, куда будет помещен сгенерированный mesh
 
-    private MeshFilter meshFilter;
     private MeshCollider meshCollider;
     private Mesh mesh;
 
-    void Start()
-    {
-        if (navMeshObject == null)
-        {
-            navMeshObject = new GameObject("GeneratedNavMesh");
-            navMeshObject.layer = LayerMask.NameToLayer("Default"); // Убедитесь, что слой "Default" включен в NavMesh
-            meshFilter = navMeshObject.AddComponent<MeshFilter>();
-            meshCollider = navMeshObject.AddComponent<MeshCollider>();
-            mesh = new Mesh();
-            meshFilter.mesh = mesh;
-        }
-
-        GenerateNavMesh();
-    }
 
     void GenerateNavMesh()
     {
