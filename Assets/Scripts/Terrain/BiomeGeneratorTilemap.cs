@@ -46,7 +46,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     [HideInInspector] public int[,] regionMap;
 
     [Header("NavMesh")]
-    public TilemapToNavMesh navMeshGenerator;
+    //public TilemapToNavMesh navMeshGenerator;
 
     private MapGeneration mapGen;
     private TerrainGeneration terrainGen;
@@ -150,12 +150,12 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             yield return null;
         }
 
-        if (navMeshGenerator != null)
+       /* if (navMeshGenerator != null)
         {
             navMeshGenerator.UpdateNavMesh();
             ReportProgress(++step, totalSteps, onProgress);
             yield return null;
-        }
+        }*/
     }
 
     void ReportProgress(int current, float total, System.Action<float> onProgress)

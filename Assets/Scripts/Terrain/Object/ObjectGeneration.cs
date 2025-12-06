@@ -93,33 +93,33 @@ public class ObjectGeneration
     {
         float r = Random.Range(0f, 100f);
         if (r < 40) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
-        else if (r < 60) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0001");
-        else if (r < 80) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
-        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0001");
+        else if (r < 60) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0007");
+        else if (r < 80) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0008");
+        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0009");
     }
 
     private void Swamp(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
         if (r < 30) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
-        else if (r < 50) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0001");
-        else if (r < 70) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
-        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0001");
+        else if (r < 50) GenerateObject(GetRandomSprite(berrySprites), objectPosition, false, "0007");
+        else if (r < 70) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0008");
+        else if (r < 95) GenerateObject(GetRandomSprite(mushroomSprites), objectPosition, false, "0009");
     }
 
     private void Steppe(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
         if (r < 10) GenerateObject(GetRandomSprite(treeSprites), objectPosition, true, "0001", true);
-        else if (r < 30) GenerateObject(rockSprite, objectPosition, true, "0001");
-        else if (r < 95) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
+        else if (r < 30) GenerateObject(rockSprite, objectPosition, true, "0003");
+        else if (r < 95) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0008");
     }
 
     private void Jungle(Vector3 objectPosition)
     {
         float r = Random.Range(0f, 100f);
         if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true, "0001");
-        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0001");
+        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0008");
     }
 
 

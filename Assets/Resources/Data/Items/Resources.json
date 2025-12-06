@@ -25,5 +25,32 @@
     "type": 2,
     "isStackable": true,
     "resourceType": 1
+  },
+  {
+    "id": "0007",
+    "name": "Морковь",
+    "description": "Собранная морковь",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Carrot",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 0
+  },
+  {
+    "id": "0008",
+    "name": "Трава",
+    "description": "Собранная трава",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Grass",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 1
+  },
+  {
+    "id": "0009",
+    "name": "Гриб",
+    "description": "Собраннай гриб",
+    "pathToIcon": "Sprites/Icons/Items/Resources/mushroom",
+    "type": 2,
+    "isStackable": true,
+    "resourceType": 0
   }
 ]
