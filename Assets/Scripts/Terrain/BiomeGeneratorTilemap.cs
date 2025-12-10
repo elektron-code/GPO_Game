@@ -17,6 +17,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public List<Sprite> grassSprites;
     public List<Sprite> mushroomSprites;
     public List<Sprite> jungleSprites;
+    public List<Sprite> desertSprites;
+    public List<Sprite> jungleGrassSprites;
+    
 
     [Header("Tilemap")]
     public Tilemap terrainTilemap;
@@ -130,10 +133,14 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         yield return null;
 
         // Шаг 3: Реки
-        riverGen = new RiverGeneration(this, waterTile);
-        riverGen.GenerateRivers();
-        ReportProgress(++step, totalSteps, onProgress);
-        yield return null;
+        if (typeRegionIndex != 1)
+        {
+            riverGen = new RiverGeneration(this, waterTile);
+            riverGen.GenerateRivers();
+            ReportProgress(++step, totalSteps, onProgress);
+            yield return null;
+        }
+        
 
         // Шаг 4: Глобальная карта
         mapGlobal = new MapGlobal(this);

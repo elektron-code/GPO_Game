@@ -3496,7 +3496,12 @@ MonoBehaviour:
   - {fileID: 2383185621388321068, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
   mushroomSprites:
   - {fileID: -6528892960639380785, guid: 2b7779b2961b8dd4b9a969dfaf187766, type: 3}
-  jungleSprites: []
+  jungleSprites:
+  - {fileID: -319116757310392011, guid: e0f433bd97bf6ee4a8b94f701a5c38ca, type: 3}
+  desertSprites:
+  - {fileID: 603645287242772497, guid: d1c9dc42e87fbde4f81e1f200993add3, type: 3}
+  jungleGrassSprites:
+  - {fileID: -395372245731049757, guid: 24e0dbb81cc5c7f4e87ec3c8c469d413, type: 3}
   terrainTilemap: {fileID: 1540973941}
   waterTile: {fileID: 11400000, guid: 410254d3a97499248938b6989888bda8, type: 2}
   sandTile: {fileID: 11400000, guid: 9e4e9c2244667d04591b9a42d8d03b79, type: 2}
@@ -3516,7 +3521,6 @@ MonoBehaviour:
   temperatureScale: 0
   moistureScale: 0
   regionCount: 4
-  navMeshGenerator: {fileID: 1530687533}
 --- !u!483693784 &1540973940
 TilemapRenderer:
   m_ObjectHideFlags: 0

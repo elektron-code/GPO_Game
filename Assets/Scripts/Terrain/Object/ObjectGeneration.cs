@@ -19,12 +19,16 @@ public class ObjectGeneration
     private TileBase grassTile;
     private TileBase waterTile;
     private TileBase jungleTile;
+    private TileBase desertTile;
 
     public List<Sprite> treeSprites = new List<Sprite>();
     public List<Sprite> berrySprites = new List<Sprite>();
     public List<Sprite> grassSprites = new List<Sprite>();
     public List<Sprite> mushroomSprites = new List<Sprite>();
     public List<Sprite> jungleSprites = new List<Sprite>();
+    public List<Sprite> desertSprites = new List<Sprite>();
+    public List<Sprite> jungleGrassSprites = new List<Sprite>();
+    
 
     public List<SavedObject> generatedObjects = new List<SavedObject>(); // ← для сохранения
     public int posTree = 32767;
@@ -41,6 +45,7 @@ public class ObjectGeneration
         this.grassTile = biomeGenerator.grassTile;
         this.waterTile = biomeGenerator.waterTile;
         this.jungleTile = biomeGenerator.jungleTile;
+        this.desertTile = biomeGenerator.desertTile;
 
         this.rockSprite = biomeGenerator.rockSprite;
         this.treeSprites = biomeGenerator.treeSprites;
@@ -48,7 +53,9 @@ public class ObjectGeneration
         this.grassSprites = biomeGenerator.grassSprites;
         this.mushroomSprites = biomeGenerator.mushroomSprites;
         this.jungleSprites = biomeGenerator.jungleSprites;
-        
+        this.jungleGrassSprites = biomeGenerator.jungleGrassSprites;
+        this.desertSprites = biomeGenerator.desertSprites;
+
     }
 
     public void MapGeneration()
@@ -82,6 +89,10 @@ public class ObjectGeneration
                         else if (currentTile == jungleTile)
                         {
                             Jungle(objectPosition);
+                        }
+                        else if (currentTile == desertTile)
+                        {
+                            Desert(objectPosition);
                         }
                     }
                 }
@@ -119,7 +130,14 @@ public class ObjectGeneration
     {
         float r = Random.Range(0f, 100f);
         if (r < 70) GenerateObject(GetRandomSprite(jungleSprites), objectPosition, true, "0001");
-        else if (r < 100) GenerateObject(GetRandomSprite(grassSprites), objectPosition, false, "0008");
+        else if (r < 100) GenerateObject(GetRandomSprite(jungleGrassSprites), objectPosition, false, "0008");
+    }
+
+    private void Desert(Vector3 objectPosition)
+    {
+        float r = Random.Range(0f, 200f);
+        if (r < 2) GenerateObject(rockSprite, objectPosition, true, "0003");
+        else if (r < 10) GenerateObject(GetRandomSprite(desertSprites), objectPosition, false, "0008");
     }
 
 
