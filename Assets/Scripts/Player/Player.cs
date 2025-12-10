@@ -134,7 +134,7 @@ public class Player : MonoBehaviour
 
             if (nearest != null)
             {
-                //ObjectInteractionHandler.DestroyInteractableObject(nearest);
+                ObjectInteractionHandler.DestroyInteractableObject(nearest);
                 _interactableObjects.Remove(nearest);
             }
         }
