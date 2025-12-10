@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PotionStat : MonoBehaviour
 {
-    [SerializeField] private string _potionName = "Зелье Здоровья";  // Заглушка (должен зависеть от базового ингр.)
+    [SerializeField] private string _potionName = "Древесина";  // Заглушка (должен зависеть от базового ингр.)
     [SerializeField] private string _status = "";                    // Зависит от первого ингр.
     [SerializeField] private string _statusAdditional = "";          // Зависит от второго ингр., необязательный
     [SerializeField] private string _potionType = "";                // !!TODO: переделать под енумератор
@@ -18,11 +18,7 @@ public class PotionStat : MonoBehaviour
     public void UpdateStatText()
     {
         TMP_Text tmpText = GetComponentInChildren<TMP_Text>();
-        tmpText.text = $"Potion name: {_potionName}\n" +  // TODO брать потом из таблицы мб 
-            $"Potion type: {_potionType}\n" +
-            $"Status: {_status}\n" +
-            $"Additional status {_statusAdditional} \n" +
-            $"Is potion showed: {_isPotionShowed} \n"; // TODO сделать обновление
+        tmpText.text = $"Item name: {_potionName}\n" ; // TODO сделать обновление
     }
 
     public void SetStats(string potionName, string status, string statusAdd, string potionType, bool PotionShow)

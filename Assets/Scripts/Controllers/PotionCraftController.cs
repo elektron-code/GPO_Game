@@ -1,10 +1,5 @@
 ﻿using System.Collections.Generic;
-using System.IO;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class PotionCraftController : MonoBehaviour
