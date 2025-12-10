@@ -319,7 +319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MenuCanvas: {fileID: 83113469}
   TabsController: {fileID: 1096543859}
-  HotbarPanel: {fileID: 906807538}
+  HotbarPanel: {fileID: 0}
 --- !u!1 &207373249
 GameObject:
   m_ObjectHideFlags: 0
@@ -2852,7 +2852,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -3274,7 +3274,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -3380,7 +3380,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

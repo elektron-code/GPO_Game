@@ -9,6 +9,7 @@ TagManager:
   - MenuTab
   - MenuPage
   - PlayerWeapon
+  - GeneratedObject
   layers:
   - Default
   - TransparentFX

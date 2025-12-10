@@ -49,8 +49,17 @@ public class HotbarController : MonoBehaviour
 
     private void OnDisable()
     {
-        GameInput.Instance.GetAction("UI", "ToggleHotbar").performed -= OnHotbarPressed;
-        GameInput.Instance.GetAction("UI", "ScrollWheel").performed -= OnScrollHotbar;
+        var toggleAction = GameInput.Instance?.GetAction("UI", "ToggleHotbar");
+        if (toggleAction != null)
+        {
+            toggleAction.performed -= OnHotbarPressed;
+        }
+
+        var scrollAction = GameInput.Instance?.GetAction("UI", "ScrollWheel");
+        if (scrollAction != null)
+        {
+            scrollAction.performed -= OnScrollHotbar;
+        }
     }
 
     /// <summary>

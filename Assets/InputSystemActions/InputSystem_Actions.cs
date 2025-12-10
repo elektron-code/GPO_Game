@@ -673,6 +673,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""ToggleInventory"",
+                    ""type"": ""Button"",
+                    ""id"": ""b11979c2-f28f-4b07-81ce-8d516107ff56"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""ToggleActiveQuestsList"",
                     ""type"": ""Button"",
                     ""id"": ""2da740d8-a356-4f8b-b1ad-00b4a54a7380"",
@@ -1104,7 +1113,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""4e848f69-f121-4ca1-b307-6f4651e549b0"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -1235,6 +1244,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""fed04695-55c7-460a-a8a1-2817fea72082"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleInventory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""9100616a-a0bc-443d-9c4c-9dd1fb45d748"",
                     ""path"": ""<Keyboard>/g"",
                     ""interactions"": """",
@@ -1336,6 +1356,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_UI_ToggleMenu = m_UI.FindAction("ToggleMenu", throwIfNotFound: true);
         m_UI_ToggleMap = m_UI.FindAction("ToggleMap", throwIfNotFound: true);
         m_UI_ToggleHotbar = m_UI.FindAction("ToggleHotbar", throwIfNotFound: true);
+        m_UI_ToggleInventory = m_UI.FindAction("ToggleInventory", throwIfNotFound: true);
         m_UI_ToggleActiveQuestsList = m_UI.FindAction("ToggleActiveQuestsList", throwIfNotFound: true);
     }
 
@@ -1615,6 +1636,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_ToggleMenu;
     private readonly InputAction m_UI_ToggleMap;
     private readonly InputAction m_UI_ToggleHotbar;
+    private readonly InputAction m_UI_ToggleInventory;
     private readonly InputAction m_UI_ToggleActiveQuestsList;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
@@ -1679,6 +1701,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UI/ToggleHotbar".
         /// </summary>
         public InputAction @ToggleHotbar => m_Wrapper.m_UI_ToggleHotbar;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/ToggleInventory".
+        /// </summary>
+        public InputAction @ToggleInventory => m_Wrapper.m_UI_ToggleInventory;
         /// <summary>
         /// Provides access to the underlying input action "UI/ToggleActiveQuestsList".
         /// </summary>
@@ -1748,6 +1774,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToggleHotbar.started += instance.OnToggleHotbar;
             @ToggleHotbar.performed += instance.OnToggleHotbar;
             @ToggleHotbar.canceled += instance.OnToggleHotbar;
+            @ToggleInventory.started += instance.OnToggleInventory;
+            @ToggleInventory.performed += instance.OnToggleInventory;
+            @ToggleInventory.canceled += instance.OnToggleInventory;
             @ToggleActiveQuestsList.started += instance.OnToggleActiveQuestsList;
             @ToggleActiveQuestsList.performed += instance.OnToggleActiveQuestsList;
             @ToggleActiveQuestsList.canceled += instance.OnToggleActiveQuestsList;
@@ -1801,6 +1830,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToggleHotbar.started -= instance.OnToggleHotbar;
             @ToggleHotbar.performed -= instance.OnToggleHotbar;
             @ToggleHotbar.canceled -= instance.OnToggleHotbar;
+            @ToggleInventory.started -= instance.OnToggleInventory;
+            @ToggleInventory.performed -= instance.OnToggleInventory;
+            @ToggleInventory.canceled -= instance.OnToggleInventory;
             @ToggleActiveQuestsList.started -= instance.OnToggleActiveQuestsList;
             @ToggleActiveQuestsList.performed -= instance.OnToggleActiveQuestsList;
             @ToggleActiveQuestsList.canceled -= instance.OnToggleActiveQuestsList;
@@ -2071,6 +2103,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleHotbar(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleInventory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleInventory(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "ToggleActiveQuestsList" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

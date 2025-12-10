@@ -3,17 +3,18 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Отслеживает ввод данных игрока.
+/// Отслеживает и предоставляет доступ к вводу игрока через систему Input System.
+/// Реализует паттерн синглтон для глобального доступа.
 /// </summary>
 public class GameInput : MonoBehaviour
 {
     /// <summary>
-    /// Компонент для отслеживания ввода.
+    /// Экземпляр сгенерированного класса действий ввода.
     /// </summary>
     private InputSystem_Actions _inputSystemActions;
 
     /// <summary>
-    /// Возвращает и задает объект GameInput.
+    /// Глобальный статический экземпляр класса <see cref="GameInput"/> (синглтон).
     /// </summary>
     public static GameInput Instance { get; private set; }
 
@@ -32,8 +33,6 @@ public class GameInput : MonoBehaviour
         // Инициализация компонентов
         Instance = this;
         _inputSystemActions = new InputSystem_Actions();
-        _inputSystemActions.Enable();
-        _inputSystemActions.Player.Attack.started += Player_Attack_started;
     }
 
     /// <summary>
@@ -42,15 +41,9 @@ public class GameInput : MonoBehaviour
     private void OnEnable()
     {
         _inputSystemActions.Enable();
+        _inputSystemActions.Player.Attack.started += Player_Attack_started;
     }
 
-    /// <summary>
-    /// Отключает все карты действий ввода при деактивации объекта.
-    /// </summary>
-    private void OnDisable()
-    {
-        _inputSystemActions.Disable();
-    }
 
     /// <summary>
     /// Освобождает ресурсы системы ввода при уничтожении объекта,
@@ -73,9 +66,18 @@ public class GameInput : MonoBehaviour
     }
 
     /// <summary>
-    /// Создает и возвращает вектор для передвижения.
+    /// Отключает все карты действий ввода при деактивации объекта.
     /// </summary>
-    /// <returns>Входной вектор.</returns>
+    private void OnDisable()
+    {
+        _inputSystemActions.Disable();
+    }
+
+
+    /// <summary>
+    /// Возвращает нормализованный вектор перемещения, полученный из действия "Move" в карте "Player".
+    /// </summary>
+    /// <returns>Вектор двумерного ввода (x, y) в диапазоне [-1, 1].</returns>
     public Vector2 GetMovementVector()
     {
         Vector2 inputVector = _inputSystemActions.Player.Move.ReadValue<Vector2>();
@@ -83,14 +85,18 @@ public class GameInput : MonoBehaviour
     }
 
     /// <summary>
-    /// Получает действие (InputAction) по имени Action Map и имени действия.
+    /// Возвращает действие ввода по имени карты и имени действия.
     /// </summary>
-    /// <param name="actionMapName">Имя Action Map.</param>
-    /// <param name="actionName">Имя действия.</param>
-    /// <returns>Действие (InputAction) или null, если не найдено.</returns>
+    /// <param name="actionMapName">Имя карты действий (например, "Player").</param>
+    /// <param name="actionName">Имя действия (например, "Move").</param>
+    /// <returns>Экземпляр <see cref="InputAction"/>, если найден; иначе <c>null</c>.</returns>
     public InputAction GetAction(string actionMapName, string actionName)
     {
-        return _inputSystemActions.asset.FindActionMap(actionMapName).FindAction(actionName);
+        if (_inputSystemActions != null)
+        {
+            return _inputSystemActions.asset.FindActionMap(actionMapName)?.FindAction(actionName);
+        }
+        return null;
     }
 
     /// <summary>

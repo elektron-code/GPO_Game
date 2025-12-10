@@ -1,9 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Управляет переключением вкладок.
-/// </summary>
 public class TabsController : MonoBehaviour
 {
     /// <summary>
@@ -21,11 +18,12 @@ public class TabsController : MonoBehaviour
     /// </summary>
     private int _activeTabNo = -1;
 
+
     /// <summary>
     /// Делает вкладку активной.
     /// </summary>
     /// <param name="tabNo"></param>
-    public void ActivateTab(int tabNo)
+    public void setActivateTab(int tabNo)
     {
         if (_activeTabNo == tabNo)
         {
@@ -42,5 +40,10 @@ public class TabsController : MonoBehaviour
         TabImages[tabNo].color = Color.white;
 
         InventoryController.Instance.ReturnCursorItemToInventory();
+    }
+
+    public int getActivateTab()
+    {
+        return _activeTabNo;
     }
 }
