@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ingr_001",
+    "name": "Мох",
+    "description": "Болотный мох",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "power": 1,
+    "ingredientType": 1,
+    "ingredientAttribute": 1
+  },
+  {
+    "id": "ingr_002",
+    "name": "Ромашка",
+    "description": "Ромашка обыкновенная",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "power": 2,
+    "ingredientType": 1,
+    "ingredientAttribute": 2
+  },
+  {
+    "id": "ingr_003",
+    "name": "Корень пламехода",
+    "description": "Корень",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "power": 2,
+    "ingredientType": 1,
+    "ingredientAttribute": 3
+  },
+  {
+    "id": "ingr_004",
+    "name": "Сердцевина шепчущего гриба ",
+    "description": "гриб",
+    "pathToIcon": "Sprites/Icons/Items/Resources/Wood",
+    "type": 4,
+    "isStackable": true,
+    "power": 3,
+    "ingredientType": 1,
+    "ingredientAttribute": 5
+  }
+]

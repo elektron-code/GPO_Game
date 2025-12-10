@@ -1,4 +1,6 @@
-﻿using TMPro;
+﻿using Newtonsoft.Json.Serialization;
+using TMPro;
+using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 /// <summary>
@@ -61,6 +63,25 @@ public class TooltipController : MonoBehaviour
         if (item == null) return;
 
         _itemNameText.text = item.Name;
+
+        _tooltip.SetActive(true);
+
+        // Запускаем корутину для следования за курсором
+        if (_followCursorCoroutine != null)
+            StopCoroutine(_followCursorCoroutine);
+        _followCursorCoroutine = StartCoroutine(FollowCursor());
+    }
+
+    public void ShowExtendedTooltip(Item item, string line)
+    {
+        if (item == null) return;
+
+        _itemNameText.text = item.Name + "\n";
+
+        if (item.Type == ItemType.Ingredient)
+        {
+            _itemNameText.text += "Attributes:\n" + line;
+        }
 
         _tooltip.SetActive(true);
 

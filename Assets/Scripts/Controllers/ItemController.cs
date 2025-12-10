@@ -1,7 +1,10 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using System.IO;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq; 
+using Newtonsoft.Json.Linq; // Для более гибкой работы с JSON
+
+using System;
 
 /// <summary>
 ///  Управляет предметами в игре (десереализация, хранение, предоставление)
@@ -17,6 +20,11 @@ public class ItemController : MonoBehaviour
     /// Хранит в себе список предметов в формате "id, Item".
     /// </summary>
     private Dictionary<string, Item> _itemCache = new Dictionary<string, Item>();
+
+    /// <summary>
+    /// Хранит в себе список зелий в формате "id, Potion".
+    /// </summary>
+    private Dictionary<string, Potion> _potionDictionary = new Dictionary<string, Potion>();
 
     /// <summary>
     /// Глобальная точка доступа к <see cref="ItemController"/>.
@@ -63,6 +71,35 @@ public class ItemController : MonoBehaviour
         }
     }
 
+    public int GetLastPotionId()
+    {
+        string filePath = "Data/Items";
+        string json = File.ReadAllText(filePath);
+        JArray jsonArray = JArray.Parse(json);
+        
+        if (jsonArray.Count == 0)
+            return 0;
+            
+        return (int)jsonArray.Last["id"];
+    }
+    
+    public void SavePotionToJson(Potion potion)
+    {
+        string filePath = "Data/Items";
+        
+        try
+        {
+            string jsonOutput = JsonConvert.SerializeObject(potion);
+            
+            File.WriteAllText(filePath + "potion.json", jsonOutput);
+            Debug.Log("Item database saved to JSON: " + filePath);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error saving JSON: {e.Message}");
+        }
+    }
+
     /// <summary>
     /// Возвращает готовый объект клааса <see cref="Item"/> по Id.
     /// </summary>
@@ -87,6 +124,8 @@ public class ItemController : MonoBehaviour
                     return CreateWeaponItem(itemData);
                 case ItemType.Tool:
                     return CreateToolItem(itemData);
+                case ItemType.Ingredient:
+                    return CreateIngredientItem(itemData);
                 default:
                     Debug.LogError($"Unknown item type: {type} for item ID: {id}");
                     return null;
@@ -148,6 +187,20 @@ public class ItemController : MonoBehaviour
             itemData["pathToIcon"].ToString(),
             (bool)itemData["isStackable"],
             (ToolType)itemData["toolType"].ToObject<int>(),
+            itemData["power"].ToObject<int>()
+        );
+    }
+
+    private Ingredient CreateIngredientItem(JObject itemData)
+    {
+        return new Ingredient(
+            itemData["id"].ToString(),
+            itemData["name"].ToString(),
+            itemData["description"].ToString(),
+            itemData["pathToIcon"].ToString(),
+            (bool)itemData["isStackable"],
+            (IngredientType)itemData["ingredientType"].ToObject<int>(),
+            (IngredientAttribute)itemData["ingredientAttribute"].ToObject<int>(),
             itemData["power"].ToObject<int>()
         );
     }

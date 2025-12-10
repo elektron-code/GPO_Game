@@ -102,11 +102,12 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     /// <summary>
     /// Увеличивает размер изображения предмета при наведении курсора мыши на него.
+    /// Показывает подсказку.
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null)
+        if (ItemImage.sprite != null)
         {
             if (!InventoryCursor.Instance.HasItem())
             {
@@ -120,6 +121,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <summary>
     /// Возвращает размер изображения предмета к исходному значению 
     /// при покидании курсором мыши области предмета.
+    /// Скрывает подсказку.
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
@@ -138,7 +140,6 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        
         InventoryController.Instance.HandleSlotClick(SlotIndex, eventData);
     }
 }

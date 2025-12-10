@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using System.Linq;
+using UnityEngine.InputSystem.Processors;
 
 public class InventoryController : MonoBehaviour
 {
@@ -87,6 +89,10 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0005", 1);
+        AddItemToInventory("ingr_001", 20);
+        AddItemToInventory("ingr_002", 20);
+        AddItemToInventory("ingr_003", 20);
+        AddItemToInventory("ingr_004", 20);
     }
 
     /// <summary>
@@ -168,6 +174,7 @@ public class InventoryController : MonoBehaviour
     {
         bool result = Inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
+        Debug.Log("Добавлен "+ itemId);
         return result;
     }
 
@@ -534,5 +541,47 @@ public class InventoryController : MonoBehaviour
     {
         return Inventory.GetItemCount(itemID);
     }
-}
 
+
+    /// <summary>
+    /// Проверка предметов нужного типа в инвентаре
+    /// </summary>
+    /// <param name="itemType">Нужный тип</param>
+    public List<Item> CheckItemType(ItemType itemType)
+    {
+        List<Item> foundItems = new List<Item>();
+        for (int i = 0; i < InventorySize; i++)
+        {
+            string itemId = Inventory.Slots[i].ItemId; // берем ид от слота в инвентаре
+            if (!string.IsNullOrEmpty(itemId))         // если не нуль
+            {
+                Item item = ItemController.Instance.GetItem(itemId);
+                if (item.Type == itemType)             // если совпадает
+                {
+                    foundItems.Add(item);
+                }
+            }
+        }
+        return foundItems;
+    }
+
+    /// <summary>
+    /// Проверка нужных предметов в инвентаре
+    /// </summary>
+    /// <param name="itemType">Нужный тип</param>
+    public bool CheckItem(string itemId)
+    {
+        for (int i = 0; i < InventorySize; i++)
+        {
+            
+            if (!string.IsNullOrEmpty(itemId))         // если не нуль
+            {
+                if (itemId == Inventory.Slots[i].ItemId)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
