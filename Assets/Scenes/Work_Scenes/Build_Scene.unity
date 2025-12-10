@@ -6079,7 +6079,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -7089,7 +7089,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -7609,7 +7609,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1096543859}
           m_TargetAssemblyTypeName: TabsController, Assembly-CSharp
-          m_MethodName: ActivateTab
+          m_MethodName: setActivateTab
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -7729,7 +7729,7 @@ MonoBehaviour:
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
   jungleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
   testTitle: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 629693582}
   width: 256
   height: 256
   offsetX: 0
