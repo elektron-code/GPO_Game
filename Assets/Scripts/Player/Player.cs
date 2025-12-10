@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -70,7 +71,11 @@ public class Player : MonoBehaviour
     /// </summary>
     [SerializeField] public int _damageAmount = 2;
 
-    
+    /// <summary>
+    /// Список всех объектов, с которыми игрок сейчас пересекается.
+    /// </summary>
+    private List<GameObject> _interactableObjects = new List<GameObject>();
+
 
     private void Awake()
     {
@@ -100,6 +105,39 @@ public class Player : MonoBehaviour
         inputVector = GameInput.Instance.GetMovementVector();
         HandleMovement();
         HandleFootsteps();
+
+        // Очистка от уничтоженных объектов (защита от null-ссылок)
+        _interactableObjects.RemoveAll(obj => obj == null);
+
+        // Получение и обработка движения
+        inputVector = GameInput.Instance.GetMovementVector();
+        HandleMovement();
+
+        // Обработка взаимодействия
+        if (IsInteractPressed() && _interactableObjects.Count > 0)
+        {
+            GameObject nearest = null;
+            float minDistance = float.MaxValue;
+            Vector2 playerPos = rb.position;
+
+            foreach (GameObject obj in _interactableObjects)
+            {
+                if (obj == null) continue;
+
+                float dist = Vector2.Distance(playerPos, obj.transform.position);
+                if (dist < minDistance)
+                {
+                    minDistance = dist;
+                    nearest = obj;
+                }
+            }
+
+            if (nearest != null)
+            {
+                //ObjectInteractionHandler.DestroyInteractableObject(nearest);
+                _interactableObjects.Remove(nearest);
+            }
+        }
     }
 
     private void Update()
@@ -196,12 +234,33 @@ public class Player : MonoBehaviour
         _boxColider2D.offset = offset;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.transform.TryGetComponent(out EnemyEntity enemyEntity))
+        if (other.transform.TryGetComponent(out EnemyEntity enemyEntity))
         {
             enemyEntity.TakeDamage(_damageAmount);
         }
+        if (other.CompareTag("GeneratedObject"))
+        {
+            if (!_interactableObjects.Contains(other.gameObject))
+            {
+                _interactableObjects.Add(other.gameObject);
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("GeneratedObject"))
+        {
+            _interactableObjects.Remove(other.gameObject);
+        }
+    }
+
+    private bool IsInteractPressed()
+    {
+        var interactAction = GameInput.Instance?.GetAction("Player", "Attack");
+        return interactAction?.WasPressedThisFrame() == true;
     }
 
     /// <summary>

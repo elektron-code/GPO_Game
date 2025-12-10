@@ -24,11 +24,42 @@ public class GameInput : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         // Инициализация компонентов
         Instance = this;
         _inputSystemActions = new InputSystem_Actions();
         _inputSystemActions.Enable();
         _inputSystemActions.Player.Attack.started += Player_Attack_started;
+    }
+
+    /// <summary>
+    /// Включает все карты действий ввода при активации объекта.
+    /// </summary>
+    private void OnEnable()
+    {
+        _inputSystemActions.Enable();
+    }
+
+    /// <summary>
+    /// Отключает все карты действий ввода при деактивации объекта.
+    /// </summary>
+    private void OnDisable()
+    {
+        _inputSystemActions.Disable();
+    }
+
+    /// <summary>
+    /// Освобождает ресурсы системы ввода при уничтожении объекта,
+    /// предотвращая утечки памяти.
+    /// </summary>
+    private void OnDestroy()
+    {
+        _inputSystemActions?.Dispose();
+        _inputSystemActions = null;
     }
 
     private bool _isGameplayInputEnabled = true;
