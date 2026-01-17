@@ -12,12 +12,17 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Ссылка на TabsCoontroller.
     /// </summary>
-    [SerializeField] private TabsController TabsController;
+    [SerializeField] private TabsController _tabsController;
 
+    /// <summary>
+    /// Ссылка на GameObject хотбара.
+    /// </summary>
+    [SerializeField] private GameObject _hotbarPanel;
+    
     /// <summary>
     /// Ссылка на GameObject хотбара..
     /// </summary>
-    [SerializeField] private GameObject HotbarPanel;
+    [SerializeField] private InventoryPagesController _inventoryPagesController;
 
     /// <summary>
     /// Имя Action Map, где находится действие "ToggleMenu".
@@ -92,6 +97,10 @@ public class MenuController : MonoBehaviour
     private void OnToggleInventory(InputAction.CallbackContext context)
     {
         ToggleMenu(_inventoryTabIndex);
+        if (_inventoryPagesController.ActiveTabNo != 0)
+        {
+            _inventoryPagesController.SetActiveTab(0);
+        }
     }
 
     private void OnToggleMap(InputAction.CallbackContext context)
@@ -112,17 +121,17 @@ public class MenuController : MonoBehaviour
     {
         _isMenuOpen = !_isMenuOpen; 
 
-        if (_isMenuOpen || TabsController.getActivateTab() != tabIndex)
+        if (_isMenuOpen || _tabsController.getActivateTab() != tabIndex)
         {
-            HotbarPanel.SetActive(false);
+            _hotbarPanel.SetActive(false);
 
             MenuCanvas.SetActive(true);
-            TabsController.setActivateTab(tabIndex);
+            _tabsController.SetActiveTab(tabIndex);
             Time.timeScale = 0;
         }
         else
         {
-            HotbarPanel.SetActive(true);
+            _hotbarPanel.SetActive(true);
 
             MenuCanvas.SetActive(false);
             Time.timeScale = 1;
