@@ -565,6 +565,7 @@ GameObject:
   - component: {fileID: 123250359}
   - component: {fileID: 123250355}
   - component: {fileID: 123250358}
+  - component: {fileID: 123250366}
   - component: {fileID: 123250362}
   - component: {fileID: 123250361}
   - component: {fileID: 123250363}
@@ -635,7 +636,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b07acf9d37db75a439f82e2be9a8a48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _movingSpeed: 4
   _stepsSound: {fileID: 856520636}
   _swingSwordSound: {fileID: 1581391272}
   _damageAmount: 2
@@ -806,6 +806,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0.05, y: -0.4}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
+--- !u!114 &123250366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123250354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e76e689a8eef76446aa49f30c085aa88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  _movingSpeed: 4
 --- !u!1 &147910636
 GameObject:
   m_ObjectHideFlags: 0
@@ -4222,7 +4235,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

@@ -7,24 +7,9 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     /// <summary>
-    /// Скорость игрока.
-    /// </summary>
-    [SerializeField] private float _movingSpeed = 18f;
-
-    /// <summary>
     /// Коллайдер меча.
     /// </summary>
     private BoxCollider2D _boxColider2D;
-
-    /// <summary>
-    /// Минимальное движение игрока.
-    /// </summary>
-    private float _minMovingSpeed = 0.1f;
-
-    /// <summary>
-    /// Флаг на движение.
-    /// </summary>
-    private bool _isWalking = false;
 
     /// <summary>
     /// Координаты коллайдера по вертикали.
@@ -47,14 +32,9 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioSource _swingSwordSound;
 
     /// <summary>
-    /// Вектор передвижения.
+    /// Компонент для передвижения персонажа.
     /// </summary>
-    private Vector2 inputVector;
-
-    /// <summary>
-    /// Компонент для передвижения.
-    /// </summary> 
-    private Rigidbody2D rb;
+    private PlayerMovement _playerMovement;
 
     /// <summary>
     /// Флаг, указывающий что персонаж атакует.
@@ -81,9 +61,9 @@ public class Player : MonoBehaviour
     {
         Instance = this;
 
-        // Инициализация компонента Rigidbody.
-        rb = GetComponent<Rigidbody2D>();
+        _playerMovement = GetComponent<PlayerMovement>();
         _boxColider2D = GetComponent<BoxCollider2D>();
+
         // Координаты коллайдера относительно игрока по горизонтали
         _lastDirectionOffsetX = new Vector2(Mathf.Abs(_boxColider2D.offset.y), 
             Mathf.Abs(_boxColider2D.offset.x));
@@ -96,29 +76,28 @@ public class Player : MonoBehaviour
     {
         GameInput.Instance.OnPlayerAttack += Player_OnPlayerAttack;
         AttackColiderTurnOff();
+
+        // Подписываемся на события движения
+        if (_playerMovement != null)
+        {
+            _playerMovement.OnWalkingStateChanged += HandleFootsteps;
+            _playerMovement.OnMovementDirectionChanged += UpdateSwordColliderDirection;
+        }
     }
 
     private void FixedUpdate()
     {
         if (Time.timeScale == 0) return;
-        // Инициализация вектора передвижения
-        inputVector = GameInput.Instance.GetMovementVector();
-        HandleMovement();
-        HandleFootsteps();
 
         // Очистка от уничтоженных объектов (защита от null-ссылок)
         _interactableObjects.RemoveAll(obj => obj == null);
-
-        // Получение и обработка движения
-        inputVector = GameInput.Instance.GetMovementVector();
-        HandleMovement();
 
         // Обработка взаимодействия
         if (IsInteractPressed() && _interactableObjects.Count > 0)
         {
             GameObject nearest = null;
             float minDistance = float.MaxValue;
-            Vector2 playerPos = rb.position;
+            Vector2 playerPos = transform.position;
 
             foreach (GameObject obj in _interactableObjects)
             {
@@ -158,32 +137,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Реализует движение игрока.
-    /// </summary>
-    private void HandleMovement()
-    {
-        // Нормализация вектора
-        inputVector = inputVector.normalized;
-
-        // Реализация передвижения
-        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
-
-        // Проверяем движение
-        if (Mathf.Abs(inputVector.x) > _minMovingSpeed ||
-            Mathf.Abs(inputVector.y) > _minMovingSpeed)
-        {
-            _isWalking = true;
-        }
-        else
-        {
-            _isWalking = false;
-        }
-
-        UpdateSwordColliderDirection();
-    }
-
-
     private void Player_OnPlayerAttack(object sender, System.EventArgs e)
     {
         if (!IsAttacking)
@@ -195,9 +148,9 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Воспроизводит звук шагов.
     /// </summary>
-    private void HandleFootsteps()
+    private void HandleFootsteps(bool isWalking)
     {
-        if (_isWalking)
+        if (isWalking)
         {
             if (!_stepsSound.isPlaying)
             {
@@ -216,18 +169,19 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Изменение положения коллайдера.
     /// </summary>
-    private void UpdateSwordColliderDirection()
+    private void UpdateSwordColliderDirection(Vector2 direction)
     {
         Vector2 offset = _boxColider2D.offset;
+        float minMovingSpeed = 0.1f;
 
-        if (Mathf.Abs(inputVector.y) > _minMovingSpeed)
+        if (Mathf.Abs(direction.y) > minMovingSpeed)
         {
             offset = new Vector2(_lastDirectionOffsetY.x,
-                Mathf.Sign(inputVector.y) * _lastDirectionOffsetY.y);
+                Mathf.Sign(direction.y) * _lastDirectionOffsetY.y);
         }
-        else if (Mathf.Abs(inputVector.x) > _minMovingSpeed)
+        else if (Mathf.Abs(direction.x) > minMovingSpeed)
         {
-            offset = new Vector2(Mathf.Sign(inputVector.x) * _lastDirectionOffsetX.x,
+            offset = new Vector2(Mathf.Sign(direction.x) * _lastDirectionOffsetX.x,
                 _lastDirectionOffsetX.y);
         }
 
