@@ -57,7 +57,7 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Индекс вкладки меню.
     /// </summary>
-    private int _menuTabIndex = 3;
+    private int _menuTabIndex = 2;
 
     /// <summary>
     /// Флаг, показывающий, открыто ли меню.
