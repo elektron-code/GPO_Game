@@ -38,7 +38,7 @@ public class PlayerHungerSystem : MonoBehaviour
     /// <summary>
     /// Ссылка на систему здоровья игрока.
     /// </summary>
-    public PlayerHealthSystem PlayerHealthSystem;
+    public Health PlayerHealthSystem;
 
     private void Start()
     {

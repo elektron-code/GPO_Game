@@ -3,7 +3,7 @@
 /// <summary>
 /// Система здоровья игрока.
 /// </summary>
-public class PlayerHealthSystem : MonoBehaviour
+public class Health : MonoBehaviour
 {
     /// <summary>
     /// Значение максимального здоровья.
@@ -192,5 +192,27 @@ public class PlayerHealthSystem : MonoBehaviour
     public void ModifyRegerationRate(float regeration)
     {
         _regenRate += regeration;
+    }
+
+    /// <summary>
+    /// Восстанавливает здоровье в размере <see cref="healAmount"/>.
+    /// </summary>
+    /// <param name="healAmount">Объём восстанавливаемого здоровья.</param>
+    /// <returns></returns>
+    public bool Heal(float healAmount)
+    {
+        //Если здоровье максимальное - не восстанавливаем
+        if(_currentHealth == _maxHealth) return false;
+        //В ином случае - восстанавливаем здоровье
+        else
+        {
+            _currentHealth += healAmount;
+        }
+        //Если перехилили - сбрасываем хп до максимума
+        if(_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
+        return true;
     }
 }

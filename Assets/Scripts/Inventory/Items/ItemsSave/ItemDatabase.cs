@@ -50,8 +50,6 @@ public class ItemData
     public ResourceType resourceType;
     public bool ShouldSerializeresourceType() { return type == ItemType.Resource; }
 
-    [JsonProperty("ingredientType")]
-    public IngredientType ingredientType;
     public bool ShouldSerializeingredientType() { return type == ItemType.Ingredient; }
 
     [JsonProperty("ingredientAttribute")]

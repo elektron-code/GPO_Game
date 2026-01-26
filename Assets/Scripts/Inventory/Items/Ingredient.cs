@@ -3,14 +3,8 @@
 /// </summary>
 public class Ingredient : Item
 {
-    private IngredientType _ingredientType;
     private IngredientAttribute _attribute;
     private int _power;
-
-    /// <summary>
-    /// Возращает тип ингредиента.
-    /// </summary>
-    public IngredientType IngredientType { get { return _ingredientType; } }
 
     /// <summary>
     /// Возвращает атрибут ингредиента.
@@ -33,11 +27,10 @@ public class Ingredient : Item
     /// <param name="ingredientType">Тип ингредиента.</param>
     /// <param name="attribute">Атрибут ингредиента.</param>
     /// <param name="power">Мощность инструмента.</param>
-    public Ingredient(string id, string name, string description, string pathToIcon, bool isStackable,
-           IngredientType ingredientType, IngredientAttribute attribute, int power) : base(id, name, description, pathToIcon,
+    public Ingredient(string id, string name, string description, string pathToIcon, bool isStackable, 
+        IngredientAttribute attribute, int power) : base(id, name, description, pathToIcon,
            ItemType.Ingredient, isStackable)
     {
-        this._ingredientType = ingredientType;
         this._attribute = attribute;
         _power = power;
     }

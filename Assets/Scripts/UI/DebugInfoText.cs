@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// </summary>
 public class DebugInfoText : MonoBehaviour
 {
-    public PlayerHealthSystem HealthSystem;
+    public Health HealthSystem;
     public PlayerHungerSystem HungerSystem;
     public Text debugText;
 

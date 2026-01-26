@@ -1,19 +1,23 @@
-﻿/// <summary>
+﻿using UnityEngine;
+
+/// <summary>
 /// Описывает эффекты зелий.
 /// </summary>
-public class PotionEffect
+public abstract class PotionEffect
 {
     private protected string _name;
     private protected string _description;
-    private protected int _duration;
+    private protected float _power;
     public string GetName => _name;
     public string GetDescription => _description;
-    public int GetDuration => _duration;
+    public float GetDuration => _power;
 
     public PotionEffect(string name, string description, int duration)
     {
         _name = name;
         _description = description;
-        _duration = duration;
+        _power = duration;
     }
+
+    public abstract void Use(GameObject target);
 }

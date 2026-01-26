@@ -199,7 +199,6 @@ public class ItemController : MonoBehaviour
             itemData["description"].ToString(),
             itemData["pathToIcon"].ToString(),
             (bool)itemData["isStackable"],
-            (IngredientType)itemData["ingredientType"].ToObject<int>(),
             (IngredientAttribute)itemData["ingredientAttribute"].ToObject<int>(),
             itemData["power"].ToObject<int>()
         );

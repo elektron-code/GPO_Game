@@ -100,7 +100,6 @@ public class ItemDatabaseEditor : Editor
                 itemData.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource Type", itemData.resourceType);
                 break;
             case ItemType.Ingredient:
-                itemData.ingredientType = (IngredientType)EditorGUILayout.EnumPopup("Ingredient Type", itemData.ingredientType);
                 itemData.ingredientAttribute = (IngredientAttribute)EditorGUILayout.EnumPopup("Ingredient Attribute", itemData.ingredientAttribute);
                 itemData.power = EditorGUILayout.IntField("Power", itemData.power);
                 break;
