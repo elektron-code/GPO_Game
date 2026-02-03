@@ -1,5 +1,3 @@
-using System;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,16 +6,6 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class ActiveQuestsListController : MonoBehaviour
 {
-    /// <summary>
-    /// Имя Action Map, где находится действие "ToggleActiveQuestsList".
-    /// </summary>
-    private string _actionMapName = "UI";
-
-    /// <summary>
-    /// Имя действия для открытия списка.
-    /// </summary>
-    private string _activeQuestsListActionName = "ToggleActiveQuestsList";
-
     /// <summary>
     /// Флаг для открытия списка.
     /// </summary>
@@ -44,7 +32,8 @@ public class ActiveQuestsListController : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        GameInput.Instance.GetAction(_actionMapName, _activeQuestsListActionName).performed += OnToggleQuestsList;
+        GameInput.Instance.GetAction("Player", "ToggleActiveQuestsList").performed += OnToggleQuestsList;
+        GameInput.Instance.GetAction("QuestBoard", "CloseQuestBoard").performed += OnToggleQuestsList;
     }
 
     /// <summary>
@@ -53,12 +42,14 @@ public class ActiveQuestsListController : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
-        GameInput.Instance.GetAction(_actionMapName, _activeQuestsListActionName).performed -= OnToggleQuestsList;
+        GameInput.Instance.GetAction("Player", "ToggleActiveQuestsList").performed -= OnToggleQuestsList;
+        GameInput.Instance.GetAction("QuestBoard", "CloseQuestBoard").performed -= OnToggleQuestsList;
     }
 
     private void OnToggleQuestsList(InputAction.CallbackContext context)
     {
         ToggleList();
+
     }
 
     /// <summary>
@@ -70,13 +61,12 @@ public class ActiveQuestsListController : MonoBehaviour
         if (_isListOpen)
         {
             ListCanvas.SetActive(true);
-            Time.timeScale = 0f;
+            GameStateController.Instance.SwitchState(GameState.QuestBoard);
         }
         else
         {
             ListCanvas.SetActive(false);
-            Time.timeScale = 1f;
-
+            GameStateController.Instance.SwitchState(GameState.Exploring);
         }
     }
 }

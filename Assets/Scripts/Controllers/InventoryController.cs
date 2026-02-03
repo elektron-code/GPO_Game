@@ -6,7 +6,6 @@ using UnityEngine.InputSystem.Processors;
 
 public class InventoryController : MonoBehaviour
 {
-    private static InventoryController _instance;
    /// <summary>
    /// Список слотов инвентаря (содержат именно UI часть).
    /// Вся логика в Inventory.
@@ -21,7 +20,7 @@ public class InventoryController : MonoBehaviour
     /// <summary>
     /// Ссылка на инвентарь.
     /// </summary>
-    public Inventory Inventory; 
+    private Inventory _inventory; 
 
     /// <summary>
     /// Ссылка на UI хотабара в инвентаре для размещения в нём слотов.
@@ -78,7 +77,7 @@ public class InventoryController : MonoBehaviour
 
     private void Start()
     {
-        Inventory = new Inventory(InventorySize);
+        _inventory = new Inventory(InventorySize);
         CreateInventoryUI();
 
         // Для тестов
@@ -129,8 +128,8 @@ public class InventoryController : MonoBehaviour
     {
         for (int i = 0; i < InventorySize; i++)
         {
-            string itemId = Inventory.Slots[i].ItemId;
-            int amount = Inventory.Slots[i].Amount;
+            string itemId = _inventory.Slots[i].ItemId;
+            int amount = _inventory.Slots[i].Amount;
 
             // Передаем ID предмета и количество
             _slots[i].SetItem(itemId, amount);
@@ -149,8 +148,8 @@ public class InventoryController : MonoBehaviour
     public void UpdateInventoryUI(int slotId)
     {
         //Обновляем информацию в первом слоте
-        string itemId = Inventory.Slots[slotId].ItemId;
-        int amount = Inventory.Slots[slotId].Amount;
+        string itemId = _inventory.Slots[slotId].ItemId;
+        int amount = _inventory.Slots[slotId].Amount;
 
         // Передаем ID предмета и количество
         _slots[slotId].SetItem(itemId, amount);
@@ -169,9 +168,8 @@ public class InventoryController : MonoBehaviour
     /// <returns>true если успешно, иначе false.</returns>
     public bool AddItemToInventory(string itemId, int amount = 1)
     {
-        bool result = Inventory.AddItem(itemId, amount);
+        bool result = _inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
-        Debug.Log("Добавлен "+ itemId);
         return result;
     }
 
@@ -182,9 +180,19 @@ public class InventoryController : MonoBehaviour
     /// <returns>true если успешно, иначе false.</returns>
     public bool RemoveItemFromInventorySlot(int slotId)
     {
-        bool result = Inventory.RemoveItemAtSlot(slotId);
+        bool result = _inventory.RemoveItemAtSlot(slotId);
         UpdateInventoryUI(slotId);
         return result;
+    }
+
+    /// <summary>
+    /// Возвращает Id предмета из из заданного слота инвентаря.
+    /// </summary>
+    /// <param name="slotNumber"></param>
+    /// <returns></returns>
+    public string GetItemIdFromSlot(int slotNumber)
+    {
+        return _inventory.GetItemId(slotNumber);
     }
 
     /// <summary>
@@ -198,8 +206,8 @@ public class InventoryController : MonoBehaviour
         string cursorItemId = InventoryCursor.Instance.GetItemId();
         int cursorAmount = InventoryCursor.Instance.GetAmount();
 
-        string slotItemId = Inventory.GetItemId(slotIndex);
-        int slotAmount = Inventory.GetItemCount(slotIndex);
+        string slotItemId = _inventory.GetItemId(slotIndex);
+        int slotAmount = _inventory.GetItemCount(slotIndex);
 
         if (eventData.button == PointerEventData.InputButton.Left) // ЛКМ
         {
@@ -254,8 +262,8 @@ public class InventoryController : MonoBehaviour
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем всю стопку
-                Inventory.Slots[slotIndex].ItemId = cursorItemId;
-                Inventory.Slots[slotIndex].Amount = cursorAmount;
+                _inventory.Slots[slotIndex].ItemId = cursorItemId;
+                _inventory.Slots[slotIndex].Amount = cursorAmount;
                 InventoryCursor.Instance.ClearCursor();
             }
             else if (slotItemId == cursorItemId)
@@ -264,10 +272,10 @@ public class InventoryController : MonoBehaviour
                 Item item = ItemController.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable)
                 {
-                    int spaceLeft = Inventory.MaxStackSize - slotAmount;
+                    int spaceLeft = _inventory.MaxStackSize - slotAmount;
                     int amountToAdd = Mathf.Min(cursorAmount, spaceLeft);
 
-                    Inventory.Slots[slotIndex].Amount += amountToAdd;
+                    _inventory.Slots[slotIndex].Amount += amountToAdd;
 
                     if (cursorAmount - amountToAdd > 0)
                     {
@@ -286,8 +294,8 @@ public class InventoryController : MonoBehaviour
                 string tempItemId = slotItemId;
                 int tempAmount = slotAmount;
 
-                Inventory.Slots[slotIndex].ItemId = cursorItemId;
-                Inventory.Slots[slotIndex].Amount = cursorAmount;
+                _inventory.Slots[slotIndex].ItemId = cursorItemId;
+                _inventory.Slots[slotIndex].Amount = cursorAmount;
 
                 InventoryCursor.Instance.SetCursorItem(tempItemId, tempAmount);
             }
@@ -298,8 +306,8 @@ public class InventoryController : MonoBehaviour
             if (!string.IsNullOrEmpty(slotItemId))
             {
                 InventoryCursor.Instance.SetCursorItem(slotItemId, slotAmount);
-                Inventory.Slots[slotIndex].ItemId = null;
-                Inventory.Slots[slotIndex].Amount = 0;
+                _inventory.Slots[slotIndex].ItemId = null;
+                _inventory.Slots[slotIndex].Amount = 0;
             }
         }
 
@@ -325,8 +333,8 @@ public class InventoryController : MonoBehaviour
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем один предмет
-                Inventory.Slots[slotIndex].ItemId = cursorItemId;
-                Inventory.Slots[slotIndex].Amount = 1;
+                _inventory.Slots[slotIndex].ItemId = cursorItemId;
+                _inventory.Slots[slotIndex].Amount = 1;
 
                 if (cursorAmount - 1 > 0)
                 {
@@ -341,9 +349,9 @@ public class InventoryController : MonoBehaviour
             {
                 // Тот же предмет - добавляем один к стопке
                 Item item = ItemController.Instance.GetItem(slotItemId);
-                if (item != null && item.IsStackable && slotAmount < Inventory.MaxStackSize)
+                if (item != null && item.IsStackable && slotAmount < _inventory.MaxStackSize)
                 {
-                    Inventory.Slots[slotIndex].Amount += 1;
+                    _inventory.Slots[slotIndex].Amount += 1;
 
                     if (cursorAmount - 1 > 0)
                     {
@@ -366,14 +374,14 @@ public class InventoryController : MonoBehaviour
                 {
                     // Если в стопке больше одного предмета - берем один, остальное оставляем
                     InventoryCursor.Instance.SetCursorItem(slotItemId, 1);
-                    Inventory.Slots[slotIndex].Amount = slotAmount - 1;
+                    _inventory.Slots[slotIndex].Amount = slotAmount - 1;
                 }
                 else
                 {
                     // Если в стопке только один предмет - берем весь
                     InventoryCursor.Instance.SetCursorItem(slotItemId, 1);
-                    Inventory.Slots[slotIndex].ItemId = null;
-                    Inventory.Slots[slotIndex].Amount = 0;
+                    _inventory.Slots[slotIndex].ItemId = null;
+                    _inventory.Slots[slotIndex].Amount = 0;
                 }
             }
         }
@@ -394,7 +402,7 @@ public class InventoryController : MonoBehaviour
                                     string cursorItemId, int cursorAmount,
                                     string slotItemId, int slotAmount)
     {
-        // Shift+ЛКМ - быстрая переброска между инвентарем и хотбаром
+        // Shift+ЛКМ - быстрая переброска между инвентарем и хотбаром (первые 10 слотов)
         // Реализовать по необходимости
     }
 
@@ -417,14 +425,14 @@ public class InventoryController : MonoBehaviour
             // Добавляем один предмет к курсору из стопки
             if (slotAmount >= 1) 
             {
-                Inventory.Slots[slotIndex].Amount -= 1;
+                _inventory.Slots[slotIndex].Amount -= 1;
                 InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount + 1);
 
                 // Если в слоте не осталось предметов - очищаем его
-                if (Inventory.Slots[slotIndex].Amount <= 0)
+                if (_inventory.Slots[slotIndex].Amount <= 0)
                 {
-                    Inventory.Slots[slotIndex].ItemId = null;
-                    Inventory.Slots[slotIndex].Amount = 0;
+                    _inventory.Slots[slotIndex].ItemId = null;
+                    _inventory.Slots[slotIndex].Amount = 0;
                 }
 
                 UpdateInventoryUI(slotIndex);
@@ -452,7 +460,7 @@ public class InventoryController : MonoBehaviour
             int remainingAmount = slotAmount - amountToTake;
 
             InventoryCursor.Instance.SetCursorItem(slotItemId, amountToTake);
-            Inventory.Slots[slotIndex].Amount = remainingAmount;
+            _inventory.Slots[slotIndex].Amount = remainingAmount;
             UpdateInventoryUI(slotIndex);
         }
     }
@@ -469,7 +477,7 @@ public class InventoryController : MonoBehaviour
         int amount = InventoryCursor.Instance.GetAmount();
 
         // Пытаемся добавить предмет обратно в инвентарь
-        bool success = Inventory.AddItem(itemId, amount);
+        bool success = _inventory.AddItem(itemId, amount);
 
         if (success)
         {
@@ -524,24 +532,24 @@ public class InventoryController : MonoBehaviour
     /// <returns></returns>
     public bool RemoveItem(string itemId, int amount)
     {
-        bool result = Inventory.RemoveItem(itemId, amount);
+        bool result = _inventory.RemoveItem(itemId, amount);
         UpdateInventoryUI();
         return result;
     }
 
     public bool HasEnoughItems(string itemId, int amount)
     {
-        return Inventory.HasEnoughItems(itemId, amount);
+        return _inventory.HasEnoughItems(itemId, amount);
     }
 
     public int GetItemCount(string itemID)
     {
-        return Inventory.GetItemCount(itemID);
+        return _inventory.GetItemCount(itemID);
     }
 
 
     /// <summary>
-    /// Проверка предметов нужного типа в инвентаре
+    /// Проверка предметов нужного типа в инвентаре.
     /// </summary>
     /// <param name="itemType">Нужный тип</param>
     public List<Item> CheckItemType(ItemType itemType)
@@ -549,7 +557,7 @@ public class InventoryController : MonoBehaviour
         List<Item> foundItems = new List<Item>();
         for (int i = 0; i < InventorySize; i++)
         {
-            string itemId = Inventory.Slots[i].ItemId; // берем ид от слота в инвентаре
+            string itemId = _inventory.Slots[i].ItemId; // берем ид от слота в инвентаре
             if (!string.IsNullOrEmpty(itemId))         // если не нуль
             {
                 Item item = ItemController.Instance.GetItem(itemId);
@@ -563,7 +571,7 @@ public class InventoryController : MonoBehaviour
     }
 
     /// <summary>
-    /// Проверка нужных предметов в инвентаре
+    /// Проверка нужных предметов в инвентаре.
     /// </summary>
     /// <param name="itemType">Нужный тип</param>
     public bool CheckItem(string itemId)
@@ -573,7 +581,7 @@ public class InventoryController : MonoBehaviour
             
             if (!string.IsNullOrEmpty(itemId))         // если не нуль
             {
-                if (itemId == Inventory.Slots[i].ItemId)
+                if (itemId == _inventory.Slots[i].ItemId)
                 {
                     return true;
                 }

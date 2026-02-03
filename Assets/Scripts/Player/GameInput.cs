@@ -11,17 +11,12 @@ public class GameInput : MonoBehaviour
     /// <summary>
     /// Экземпляр сгенерированного класса действий ввода.
     /// </summary>
-    private InputSystem_Actions _inputSystemActions;
+    private PlayerInput _inputSystemActions;
 
     /// <summary>
     /// Глобальный статический экземпляр класса <see cref="GameInput"/> (синглтон).
     /// </summary>
     public static GameInput Instance { get; private set; }
-
-    /// <summary>
-    /// Событие при атаке игрока.
-    /// </summary>
-    public event EventHandler OnPlayerAttack;
 
     private void Awake()
     {
@@ -32,47 +27,8 @@ public class GameInput : MonoBehaviour
         }
         // Инициализация компонентов
         Instance = this;
-        _inputSystemActions = new InputSystem_Actions();
+        _inputSystemActions = GetComponent<PlayerInput>();
     }
-
-    /// <summary>
-    /// Включает все карты действий ввода при активации объекта.
-    /// </summary>
-    private void OnEnable()
-    {
-        _inputSystemActions.Enable();
-        _inputSystemActions.Player.Attack.started += Player_Attack_started;
-    }
-
-
-    /// <summary>
-    /// Освобождает ресурсы системы ввода при уничтожении объекта,
-    /// предотвращая утечки памяти.
-    /// </summary>
-    private void OnDestroy()
-    {
-        _inputSystemActions?.Dispose();
-        _inputSystemActions = null;
-    }
-
-    private bool _isGameplayInputEnabled = true;
-
-    private void Player_Attack_started(InputAction.CallbackContext obj)
-    {
-        // Двойная проверка: и на паузу, и на флаг ввода
-        if (Time.timeScale == 0 || !_isGameplayInputEnabled) return;
-
-        OnPlayerAttack?.Invoke(this, EventArgs.Empty);
-    }
-
-    /// <summary>
-    /// Отключает все карты действий ввода при деактивации объекта.
-    /// </summary>
-    private void OnDisable()
-    {
-        _inputSystemActions.Disable();
-    }
-
 
     /// <summary>
     /// Возвращает нормализованный вектор перемещения, полученный из действия "Move" в карте "Player".
@@ -80,7 +36,7 @@ public class GameInput : MonoBehaviour
     /// <returns>Вектор двумерного ввода (x, y) в диапазоне [-1, 1].</returns>
     public Vector2 GetMovementVector()
     {
-        Vector2 inputVector = _inputSystemActions.Player.Move.ReadValue<Vector2>();
+        Vector2 inputVector = _inputSystemActions.actions.FindAction("Move").ReadValue<Vector2>();
         return inputVector;
     }
 
@@ -92,31 +48,24 @@ public class GameInput : MonoBehaviour
     /// <returns>Экземпляр <see cref="InputAction"/>, если найден; иначе <c>null</c>.</returns>
     public InputAction GetAction(string actionMapName, string actionName)
     {
-        if (_inputSystemActions != null)
-        {
-            return _inputSystemActions.asset.FindActionMap(actionMapName)?.FindAction(actionName);
-        }
-        return null;
+        return _inputSystemActions.actions.FindActionMap(actionMapName).FindAction(actionName);
     }
 
     /// <summary>
-    /// Включает или отключает ввод для игрока (движение и атака)
+    /// Переключает активную ActionMap, за исключением Global_Input. Global_Input всегда активен.
     /// </summary>
-    public void SetPlayerGameplayInputEnabled(bool enabled)
+    public void SwitchActionMap(string name)
     {
-        _isGameplayInputEnabled = enabled;
-
-        if (enabled)
+        foreach (var map in _inputSystemActions.actions.actionMaps)
         {
-            _inputSystemActions.Player.Enable();
-        }
-        else
-        {
-            _inputSystemActions.Player.Disable();
-
-            // Сбрасываем состояние всех действий
-            _inputSystemActions.Player.Attack.Reset();
-            _inputSystemActions.Player.Move.Reset();
+            if (map.name == name || map.name == "Global_Input")
+            {
+                map.Enable();
+            }
+            else
+            {
+                map.Disable();
+            }
         }
     }
 }

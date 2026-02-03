@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 
 public class TabsController : MonoBehaviour
 {
@@ -35,7 +34,7 @@ public class TabsController : MonoBehaviour
         InventoryController.Instance.ReturnCursorItemToInventory();
     }
 
-    public int getActivateTab()
+    public int getActiveTab()
     {
         return _activeTabNo;
     }

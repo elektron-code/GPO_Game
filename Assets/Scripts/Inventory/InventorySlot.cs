@@ -111,7 +111,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         {
             if (!InventoryCursor.Instance.HasItem())
             {
-                string itemId = InventoryController.Instance.Inventory.Slots[SlotIndex].ItemId;
+                string itemId = InventoryController.Instance.GetItemIdFromSlot(SlotIndex);
                 TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
             }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;
