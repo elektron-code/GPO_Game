@@ -14,11 +14,13 @@ public class HotbarItemUseController : MonoBehaviour
     private void InicializeInput()
     {
         GameInput.Instance.GetAction("Global_Input", "LeftClick").performed += OnLeftClickPerformed;
+        GameInput.Instance.GetAction("Global_Input", "RightClick").performed += OnRightClickPerformed;
     }
 
     private void OnDestroy()
     {
         GameInput.Instance.GetAction("Global_Input", "LeftClick").performed -= OnLeftClickPerformed;
+        GameInput.Instance.GetAction("Global_Input", "RightClick").performed -= OnRightClickPerformed;
     }
 
     /// <summary>
@@ -27,20 +29,26 @@ public class HotbarItemUseController : MonoBehaviour
     /// <param name="context"></param>
     private void OnLeftClickPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("Left Click!");
+        //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
+        if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
+
         Item activeItem = GetActiveItem();
         if (activeItem != null)
         {
             switch (activeItem.Type)
             {
                 case ItemType.Resource:
+                    Debug.Log("Это не может атаковать.");
                     return;
                 case ItemType.Weapon:
-                    return ;
+                    Debug.Log("Атака!");
+                    return;
                 case ItemType.Tool:
+                    Debug.Log("Слабая атака!");
                     return;
                 case ItemType.Ingredient:
-                    return ;
+                    Debug.Log("Это не может атаковать!");
+                    return;
                 default:
                     return;
             }
@@ -53,24 +61,30 @@ public class HotbarItemUseController : MonoBehaviour
     /// <param name="context"></param>
     private void OnRightClickPerformed(InputAction.CallbackContext context)
     {
+        //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
+        if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
+
         Item activeItem = GetActiveItem();
         if (activeItem != null)
         {
             switch (activeItem.Type)
             {
                 case ItemType.Resource:
+                    Debug.Log("Это не может быть исспользовано.");
                     return;
                 case ItemType.Weapon:
+                    Debug.Log("Спецприём!");
                     return;
                 case ItemType.Tool:
+                    Debug.Log("Это так не может!");
                     return;
                 case ItemType.Ingredient:
+                    Debug.Log("Это тоже так не может");
                     return;
                 default:
                     return;
             }
         }
-        Debug.Log("Right Click!");
     }
 
     /// <summary>

@@ -1,27 +1,27 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.UI;
 
 public class InventoryPagesController : MonoBehaviour
 {
     /// <summary>
-    /// Массив с изображениями вкладок (верхняя часть, которая управляет переключением между вкладками).
+    /// РњР°СЃСЃРёРІ СЃ РёР·РѕР±СЂР°Р¶РµРЅРёСЏРјРё РІРєР»Р°РґРѕРє (РІРµСЂС…РЅСЏСЏ С‡Р°СЃС‚СЊ, РєРѕС‚РѕСЂР°СЏ СѓРїСЂР°РІР»СЏРµС‚ РїРµСЂРµРєР»СЋС‡РµРЅРёРµРј РјРµР¶РґСѓ РІРєР»Р°РґРєР°РјРё).
     /// </summary>
     public Image[] TabImages;
 
     /// <summary>
-    /// Массив вкладок меню.
+    /// РњР°СЃСЃРёРІ РІРєР»Р°РґРѕРє РјРµРЅСЋ.
     /// </summary>
     public GameObject[] Pages;
 
     /// <summary>
-    /// Номер активной вкладки.
+    /// РќРѕРјРµСЂ Р°РєС‚РёРІРЅРѕР№ РІРєР»Р°РґРєРё.
     /// </summary>
     private int _activeTabNo = -1;
 
     public int ActiveTabNo {  get { return _activeTabNo; } }
 
     /// <summary>
-    /// Делает вкладку активной.
+    /// Р”РµР»Р°РµС‚ РІРєР»Р°РґРєСѓ Р°РєС‚РёРІРЅРѕР№.
     /// </summary>
     /// <param name="tabNo"></param>
     public void SetActiveTab(int tabNo)
