@@ -18,8 +18,6 @@ public class QuestManager : MonoBehaviour
     /// </summary>
     public List<QuestBase> activeQuests = new List<QuestBase>();
 
-    public List<QuestBase> quests = new List<QuestBase>();
-
     public System.Action<QuestBase> OnQuestAdded;
     public System.Action<QuestBase> OnQuestCompleted;
 
