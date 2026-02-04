@@ -160,6 +160,20 @@ public class QuestsBoardInteraction : MonoBehaviour
                             Debug.Log($"Квест выполнен: {quest.QuestDescription}");
                         }
                         break;
+
+                    case KillQuest killQuest:
+                        if (killQuest.CheckCompletion())
+                        {
+                            quest.Status= QuestStatus.Completed;
+
+                            QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+
+                            anyQuestCompleted = true;
+
+                            Debug.Log($"Квест выполнен: {quest.QuestDescription}");
+                        }
+                        break;
+
                 }
             }
         }
