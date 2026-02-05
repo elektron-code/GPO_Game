@@ -125,7 +125,7 @@ public class QuestsBoardInteraction : MonoBehaviour
 
         for (int i = 0; i < 3; i++)
         {
-            CollectQuest newQuest = questGenerator.GenerateCollectQuest();
+            QuestBase newQuest = questGenerator.GenerateQuest();
             availableQuests.Add(newQuest);
             Debug.Log($"Создан квест для доски: {newQuest.QuestDescription}");
         }
@@ -164,7 +164,7 @@ public class QuestsBoardInteraction : MonoBehaviour
                     case KillQuest killQuest:
                         if (killQuest.CheckCompletion())
                         {
-                            quest.Status= QuestStatus.Completed;
+                            quest.Status = QuestStatus.Completed;
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 

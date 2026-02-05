@@ -1,6 +1,6 @@
 public enum QuestType
 {
     Collect,
-    // Kill,
+    Kill,
     // Find 
 }

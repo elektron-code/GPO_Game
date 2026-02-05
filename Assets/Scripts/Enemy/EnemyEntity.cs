@@ -15,6 +15,10 @@ public class EnemyEntity : MonoBehaviour
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
 
+    [SerializeField] private int _enemyID = 1;
+
+    public string Name { get; set; } = "Слайм";
+
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>
@@ -60,6 +64,18 @@ public class EnemyEntity : MonoBehaviour
         DetectDeath();
     }
 
+    public void CheckKills(int enemyID)
+    {
+        foreach (KillQuest quest in QuestManager.Instance.activeQuests)
+        {
+            if (quest.EnemyID == enemyID)
+            {
+                quest.CurrentKills++;
+                break;
+            }
+        }
+    }
+
     /// <summary>
     /// Отслеживает момент смерти врага.
     /// </summary>
@@ -67,6 +83,7 @@ public class EnemyEntity : MonoBehaviour
     {
         if (_currentHealth <= 0)
         {
+            CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }
@@ -85,5 +102,15 @@ public class EnemyEntity : MonoBehaviour
     public void PolygonColliderTurnOn()
     {
         _polygonCollider2D.enabled = true;
+    }
+
+    private void OnMouseDown()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            Debug.Log("Нажатие на слайма");
+            CheckKills(_enemyID);
+            Destroy(gameObject);
+        }
     }
 }

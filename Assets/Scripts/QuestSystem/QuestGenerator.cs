@@ -43,7 +43,7 @@ public class QuestGenerator : MonoBehaviour
         return quest;
     }
 
-    /*
+    
     /// <summary>
     /// Создает новый квест на убийство монстров со случайными параметрами
     /// </summary>
@@ -52,22 +52,27 @@ public class QuestGenerator : MonoBehaviour
         KillQuest quest = ScriptableObject.CreateInstance<KillQuest>();
 
         // Базовая настройка квеста
-        quest.questType = QuestType.Kill;
-        quest.questID = GenerateQuestID();
-        quest.targetEnemyType = GetRandomEnemyType(); // Случайный тип монстра
-        quest.requiredKills = UnityEngine.Random.Range(3, 11); // Случайное количество убийств
-
-        // Баланс наград
-        quest.experienceReward = quest.requiredKills * 15;
-        quest.goldReward = quest.requiredKills * 8;
+        quest.QuestType = QuestType.Kill;
+        quest.EnemyID = GetRandomEnemyID(); // Случайный тип монстра
+        quest.RequiredKills = UnityEngine.Random.Range(1, 3); // Случайное количество убийств
 
         // Генерация описания
-        quest.questDescription = GetKillDescription(quest.targetEnemyType, quest.requiredKills);
-
+        quest.QuestDescription = GetKillDescription(quest.EnemyID, quest.RequiredKills);
+        quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
-    */
-
+    
+    public QuestBase GenerateQuest()
+    {
+        if(UnityEngine.Random.value < 0.1f)
+        {
+            return GenerateCollectQuest();
+        }
+        else
+        {
+            return GenerateKillQuest();
+        }
+    }
     /// <summary>
     /// Генерирует уникальный ID для квеста на основе времени
     /// </summary>
@@ -97,15 +102,15 @@ public class QuestGenerator : MonoBehaviour
 
     }
 
-    /*
+    
     /// <summary>
     /// Выбирает случайный тип монстра из доступных
     /// </summary>
-    private EnemyType GetRandomEnemyType()
+    private int GetRandomEnemyID()
     {
-        return enemyTypes[UnityEngine.Random.Range(0, enemyTypes.Length)];
+        return 1;
     }
-    */
+    
 
     /// <summary>
     /// Генерирует описание для квеста на сбор из шаблонов
@@ -119,15 +124,15 @@ public class QuestGenerator : MonoBehaviour
                       .Replace("[объект]", item.Name);
     }
 
-    /*
+    
     /// <summary>
     /// Генерирует описание для квеста на убийство из шаблонов
     /// </summary>
-    private string GetKillDescription(EnemyType enemyType, int amount)
+    private string GetKillDescription(int enemyID, int amount)
     {
         string template = killQuestTemplates[UnityEngine.Random.Range(0, killQuestTemplates.Count)];
         return template.Replace("[количество]", amount.ToString())
-                      .Replace("[тип]", enemyType.displayName);
+                      .Replace("[тип]", "Слайм");
     }
-    */
+    
 }
