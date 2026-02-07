@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class HotbarItemUseController : MonoBehaviour
 {
+    [SerializeField] public Animator Animator;
     void Start()
     {
         InicializeInput();
@@ -31,7 +32,10 @@ public class HotbarItemUseController : MonoBehaviour
     {
         //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
         if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
-
+        
+        //Обрабатываем только при нажатии клавиши. 
+        //Если не делать эту проверку, то код отработает дважды - при нажатии и отжатии клавиши.
+        
         Item activeItem = GetActiveItem();
         if (activeItem != null)
         {
@@ -42,6 +46,7 @@ public class HotbarItemUseController : MonoBehaviour
                     return;
                 case ItemType.Weapon:
                     Debug.Log("Атака!");
+                    Animator.SetTrigger("Attack");
                     return;
                 case ItemType.Tool:
                     Debug.Log("Слабая атака!");
@@ -53,6 +58,7 @@ public class HotbarItemUseController : MonoBehaviour
                     return;
             }
         }
+        
     }
 
     /// <summary>
@@ -63,6 +69,9 @@ public class HotbarItemUseController : MonoBehaviour
     {
         //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
         if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
+        
+        //Обрабатываем только при нажатии клавиши. 
+        //Если не делать эту проверку, то код отработает дважды - при нажатии и отжатии клавиши.
 
         Item activeItem = GetActiveItem();
         if (activeItem != null)

@@ -1,20 +1,20 @@
-using Unity.VisualScripting;
+п»їusing Unity.VisualScripting;
 using UnityEngine;
 
 public class SwordAttackAction : IItemAction
 {
     /// <summary>
-    /// Оружие, которое атакует.
+    /// РћСЂСѓР¶РёРµ, РєРѕС‚РѕСЂРѕРµ Р°С‚Р°РєСѓРµС‚.
     /// </summary>
     private readonly Weapon _weapon;
 
     /// <summary>
-    /// Время последней атаки.
+    /// Р’СЂРµРјСЏ РїРѕСЃР»РµРґРЅРµР№ Р°С‚Р°РєРё.
     /// </summary>
     private float _lastAttackTime;
 
     /// <summary>
-    /// Время между атаками.
+    /// Р’СЂРµРјСЏ РјРµР¶РґСѓ Р°С‚Р°РєР°РјРё.
     /// </summary>
     public float Cooldown => _weapon.AttackSpeed;
 
@@ -25,7 +25,7 @@ public class SwordAttackAction : IItemAction
     /// <returns></returns>
     public bool CanPerform(GameObject user)
     {
-        // Проверяем: не на перезарядке
+        // РџСЂРѕРІРµСЂСЏРµРј: РЅРµ РЅР° РїРµСЂРµР·Р°СЂСЏРґРєРµ
         return Time.time - _lastAttackTime >= Cooldown;
     }
 
@@ -37,11 +37,11 @@ public class SwordAttackAction : IItemAction
     {
         _lastAttackTime = Time.time;
 
-        //реализация ниже
+        //СЂРµР°Р»РёР·Р°С†РёСЏ РЅРёР¶Рµ
     }
 
     /// <summary>
-    /// Создаёт экземпляр класса <see cref="SwordAttackAction"/>.
+    /// РЎРѕР·РґР°С‘С‚ СЌРєР·РµРјРїР»СЏСЂ РєР»Р°СЃСЃР° <see cref="SwordAttackAction"/>.
     /// </summary>
     /// <param name="weapon"></param>
     public SwordAttackAction(Weapon weapon)

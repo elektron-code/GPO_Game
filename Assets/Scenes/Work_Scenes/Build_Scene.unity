@@ -784,6 +784,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 489cd7f79e1ceea46946f64527703586, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarItemUseController
+  Animator: {fileID: 629693583}
 --- !u!1 &147910636
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,7 +32,7 @@ public class PlayerVisual : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0) return; // ДОБАВИТЬ ЭТУ ПРОВЕРКУ
+        if (GameStateController.Instance.CurrentState != GameState.Exploring) return; 
 
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
