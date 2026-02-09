@@ -5,8 +5,8 @@
 /// </summary>
 public class HealEffect : PotionEffect
 {
-    public HealEffect(string name, string description, int duration) 
-        : base(name, description, duration)
+    public HealEffect(string name, string description, float duration, float power) 
+        : base(name, description, duration, power)
     {
         
     }
