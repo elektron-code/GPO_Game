@@ -5,10 +5,11 @@
 /// </summary>
 public class HealEffect : PotionEffect
 {
-    public HealEffect(string name, string description, float duration, float power) 
-        : base(name, description, duration, power)
+    public HealEffect(float duration, float power) 
+        : base(duration, power)
     {
-        
+        _name = "Исцеление";
+        _description = "Восстанавливает здоровье";
     }
 
     public override void Use(GameObject target)

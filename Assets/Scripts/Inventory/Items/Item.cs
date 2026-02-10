@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 public abstract class Item
 {
     private protected readonly string _id;

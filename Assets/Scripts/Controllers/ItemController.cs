@@ -9,9 +9,19 @@ using Newtonsoft.Json.Linq;
 public class ItemController : MonoBehaviour
 {
     /// <summary>
+    /// Путь до папки с файлами, где хранятся данны о предметах.
+    /// </summary>
+    private const string _pathToJsonFiles = "Data/Items";
+
+    /// <summary>
     /// Хранит в себе список предметов в формате "id, Item".
     /// </summary>
     private Dictionary<string, Item> _itemData = new Dictionary<string, Item>();
+
+    /// <summary>
+    /// Список впервые созданных зелий для их последующего сохранения в JSON файл.
+    /// </summary>
+    private List<Potion> _newPotions = new List<Potion>();
 
     /// <summary>
     /// Глобальная точка доступа к <see cref="ItemController"/>.
@@ -32,12 +42,18 @@ public class ItemController : MonoBehaviour
         LoadItemsFromJson();
     }
 
+    private void OnDestroy()
+    {
+        PotionSerializer.SavePotionsList(_newPotions);
+        Destroy(this.gameObject);
+    }
+
     /// <summary>
     /// Выполняет десереализацию объектов <see cref="Item"/> из JSON файлов.
     /// </summary>
     private void LoadItemsFromJson()
     {
-        TextAsset[] itemFiles = Resources.LoadAll<TextAsset>("Data/Items"); // Папка Resources/Data/Items
+        TextAsset[] itemFiles = Resources.LoadAll<TextAsset>(_pathToJsonFiles); // Папка Resources/Data/Items
         foreach (TextAsset file in itemFiles)
         {
             JArray items = JsonConvert.DeserializeObject<JArray>(file.text);
@@ -71,8 +87,22 @@ public class ItemController : MonoBehaviour
             ItemType.Weapon => CreateWeaponItem(item),
             ItemType.Tool => CreateToolItem(item),
             ItemType.Ingredient => CreateIngredientItem(item),
+            ItemType.Potion => CreatePotion(item),
             _ => null
         };
+    }
+
+    /// <summary>
+    /// Добаляет впервые созданное зелье в общую базу предметов.
+    /// </summary>
+    /// <param name="potion"></param>
+    public void AddNewPotion(Potion potion)
+    {
+        if (_itemData.ContainsKey(potion.ID)) return;
+
+        _itemData.Add(potion.ID, potion);
+
+        _newPotions.Add(potion);
     }
 
     /// <summary>
@@ -148,6 +178,11 @@ public class ItemController : MonoBehaviour
         );
     }
 
+    /// <summary>
+    /// Создаёт объект класса <see cref="Ingredient"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
     private Ingredient CreateIngredientItem(JObject itemData)
     {
         return new Ingredient(
@@ -161,9 +196,47 @@ public class ItemController : MonoBehaviour
         );
     }
 
+    /// <summary>
+    /// Создаёт объект класса <see cref="Potion"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
+    private Potion CreatePotion(JObject item)
+    {
+        string id = item["id"].ToString();
+        string name = item["name"].ToString();
+        string description = item["description"].ToString();
+        string pathToIcon = item["pathToIcon"].ToString();
+        bool isStackable = (bool)item["isStackable"];
+
+        JObject effectData = item["potionEffect"] as JObject;
+
+        PotionEffect effect = CreatePotionEffectFromJObject(effectData);
+
+        if (effect == null)
+        {
+            Debug.LogError($"Failed to create PotionEffect for item ID: {id}. Item creation aborted.");
+            return null;
+        }
+
+        return new Potion(id, name, description, pathToIcon, isStackable, effect);
+    }
+
+    private PotionEffect CreatePotionEffectFromJObject(JObject effectJObject)
+    {
+        if (effectJObject == null) return null;
+
+        string effectTypeName = effectJObject["effectType"]?.ToString();
+
+        float duration = (float)effectJObject["duration"];
+        float power = (float)effectJObject["power"];
+
+        return PotionEffectFactory.CreateEffect(effectTypeName, duration, power);
+    }
+
     // Придобавлении нового типа предмета нужно:
     // Добавить новый метод Create<ТипПредмета>Item
-    // Добавить новый case в switch в LoadItemsFromJson()
+    // Добавить новый case в switch в CreateItemFromJObject()
 
     // Готово!
 }

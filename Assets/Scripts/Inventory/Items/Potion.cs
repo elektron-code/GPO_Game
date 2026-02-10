@@ -1,18 +1,14 @@
-﻿using System.Collections.Generic;
-
-/// <summary>
+﻿/// <summary>
 /// Хранит информацию о зельях.
 /// </summary>
 public class Potion  : Item
 {
-    private List<PotionEffect> _potionEffects = new List<PotionEffect>();
-
-    private float _duration;
+    private PotionEffect _potionEffect;
 
     /// <summary>
     /// Возвращает эффект зелья.
     /// </summary>
-    public List<PotionEffect>  GetPotionEffects => _potionEffects;
+    public PotionEffect  GetPotionEffect => _potionEffect;
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Potion"/>.
@@ -23,10 +19,10 @@ public class Potion  : Item
     /// <param name="pathToIcon">Путь к иконке предмета.</param>
     /// <param name="isStackable">Определяет возможность складывать предмет в стопки.</param>
     public Potion(string id, string name, string description, string pathToIcon, 
-            bool isStackable, List<PotionEffect> potionEffects)
+            bool isStackable, PotionEffect potionEffect)
         : base(id, name, description, pathToIcon, ItemType.Potion, isStackable)
     {
-        _potionEffects = potionEffects;
+        _potionEffect = potionEffect;
     }
 }
 
