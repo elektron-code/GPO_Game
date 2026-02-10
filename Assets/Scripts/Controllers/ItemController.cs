@@ -1,10 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
-using System.IO;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq; // Для более гибкой работы с JSON
-
-using System;
+using Newtonsoft.Json.Linq; 
 
 /// <summary>
 ///  Управляет предметами в игре (десереализация, хранение, предоставление)
@@ -12,19 +9,9 @@ using System;
 public class ItemController : MonoBehaviour
 {
     /// <summary>
-    /// Хранит в себе список предметов в формате "id, JObject".
-    /// </summary>
-    private Dictionary<string, JObject> _itemData = new Dictionary<string, JObject>();
-
-    /// <summary>
     /// Хранит в себе список предметов в формате "id, Item".
     /// </summary>
-    private Dictionary<string, Item> _itemCache = new Dictionary<string, Item>();
-
-    /// <summary>
-    /// Хранит в себе список зелий в формате "id, Potion".
-    /// </summary>
-    private Dictionary<string, Potion> _potionDictionary = new Dictionary<string, Potion>();
+    private Dictionary<string, Item> _itemData = new Dictionary<string, Item>();
 
     /// <summary>
     /// Глобальная точка доступа к <see cref="ItemController"/>.
@@ -42,9 +29,7 @@ public class ItemController : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
         }
-
         LoadItemsFromJson();
-    
     }
 
     /// <summary>
@@ -58,46 +43,36 @@ public class ItemController : MonoBehaviour
             JArray items = JsonConvert.DeserializeObject<JArray>(file.text);
             foreach (JObject item in items)
             {
-                string id = item["id"].ToString();
-                if (_itemData.ContainsKey(id))
+                Item resultItem = CreateItemFromJObject(item);
+                if (_itemData.ContainsKey(resultItem.ID))
                 {
-                    Debug.LogError($"Duplicate item ID found: {id} in file: {file.name}");
+                    Debug.LogError($"Duplicate item ID found: {resultItem.ID} in file: {file.name}");
                 }
                 else
                 {
-                    _itemData.Add(id, item);
+                    _itemData.Add(resultItem.ID, resultItem);
                 }
             }
         }
     }
 
-    public int GetLastPotionId()
+    /// <summary>
+    /// Создаёт объект типа <see cref="Item"/> во время десериализации.
+    /// </summary>
+    /// <param name="item"></param>
+    /// <returns>Объект <see cref="Item"/>.</returns>
+    private Item CreateItemFromJObject(JObject item)
     {
-        string filePath = "Data/Items";
-        string json = File.ReadAllText(filePath);
-        JArray jsonArray = JArray.Parse(json);
-        
-        if (jsonArray.Count == 0)
-            return 0;
-            
-        return (int)jsonArray.Last["id"];
-    }
-    
-    public void SavePotionToJson(Potion potion)
-    {
-        string filePath = "Data/Items";
-        
-        try
+        string id = item["id"].ToString();
+        ItemType type = (ItemType)item["type"].ToObject<int>();
+        return type switch
         {
-            string jsonOutput = JsonConvert.SerializeObject(potion);
-            
-            File.WriteAllText(filePath + "potion.json", jsonOutput);
-            Debug.Log("Item database saved to JSON: " + filePath);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Error saving JSON: {e.Message}");
-        }
+            ItemType.Resource => CreateResourceItem(item),
+            ItemType.Weapon => CreateWeaponItem(item),
+            ItemType.Tool => CreateToolItem(item),
+            ItemType.Ingredient => CreateIngredientItem(item),
+            _ => null
+        };
     }
 
     /// <summary>
@@ -107,29 +82,9 @@ public class ItemController : MonoBehaviour
     /// <returns>Объект <see cref="Item"/>.</returns>
     public Item GetItem(string id)
     {
-        if (_itemCache.ContainsKey(id))
-        {
-            return _itemCache[id];
-        }
         if (_itemData.ContainsKey(id))
         {
-            JObject itemData = _itemData[id];
-            ItemType type = (ItemType)itemData["type"].ToObject<int>();
-
-            switch (type)
-            {
-                case ItemType.Resource:
-                    return CreateResourceItem(itemData);
-                case ItemType.Weapon:
-                    return CreateWeaponItem(itemData);
-                case ItemType.Tool:
-                    return CreateToolItem(itemData);
-                case ItemType.Ingredient:
-                    return CreateIngredientItem(itemData);
-                default:
-                    Debug.LogError($"Unknown item type: {type} for item ID: {id}");
-                    return null;
-            }
+            return _itemData[id];
         }
         else
         {
@@ -208,7 +163,7 @@ public class ItemController : MonoBehaviour
 
     // Придобавлении нового типа предмета нужно:
     // Добавить новый метод Create<ТипПредмета>Item
-    // Добавить новый case в switch в GetItem()
+    // Добавить новый case в switch в LoadItemsFromJson()
 
     // Готово!
 }
