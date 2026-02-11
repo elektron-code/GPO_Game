@@ -44,7 +44,7 @@ public class ItemController : MonoBehaviour
 
     private void OnDestroy()
     {
-        PotionSerializer.SavePotionsList(_newPotions);
+        PotionSerializer.AppendPotionsList(_newPotions);
         Destroy(this.gameObject);
     }
 
@@ -107,6 +107,7 @@ public class ItemController : MonoBehaviour
 
     /// <summary>
     /// Возвращает готовый объект клааса <see cref="Item"/> по Id.
+    /// null если объекта с таким id нету.
     /// </summary>
     /// <param name="id"></param>
     /// <returns>Объект <see cref="Item"/>.</returns>
@@ -208,6 +209,7 @@ public class ItemController : MonoBehaviour
         string description = item["description"].ToString();
         string pathToIcon = item["pathToIcon"].ToString();
         bool isStackable = (bool)item["isStackable"];
+        Color color = item["color"].ToObject<Color>();
 
         JObject effectData = item["potionEffect"] as JObject;
 
@@ -219,7 +221,7 @@ public class ItemController : MonoBehaviour
             return null;
         }
 
-        return new Potion(id, name, description, pathToIcon, isStackable, effect);
+        return new Potion(id, name, description, pathToIcon, isStackable, effect, color);
     }
 
     private PotionEffect CreatePotionEffectFromJObject(JObject effectJObject)

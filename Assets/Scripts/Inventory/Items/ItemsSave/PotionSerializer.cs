@@ -1,18 +1,22 @@
-using System.IO;
+п»їusing System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
+
+/// <summary>
+/// Р’С‹РїРѕР»РЅСЏРµС‚ СЃРµСЂРёР°Р»РёР·Р°С†РёСЋ РѕР±СЉРµРєС‚РѕРІ РєР»Р°СЃСЃР° Potion.
+/// </summary>
 public static class PotionSerializer
 {
     private const string _filePath = "Data/Items/Potions.json";
 
     /// <summary>
-    /// Добавляет список зелий в существующий JSON файл. 
-    /// Если файл не существует, он будет создан.
+    /// Р”РѕР±Р°РІР»СЏРµС‚ СЃРїРёСЃРѕРє Р·РµР»РёР№ РІ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ JSON С„Р°Р№Р». 
+    /// Р•СЃР»Рё С„Р°Р№Р» РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚, РѕРЅ Р±СѓРґРµС‚ СЃРѕР·РґР°РЅ.
     /// </summary>
-    /// <param name="potionsToAppend">Список зелий для добавления.</param>
+    /// <param name="potionsToAppend">РЎРїРёСЃРѕРє Р·РµР»РёР№ РґР»СЏ РґРѕР±Р°РІР»РµРЅРёСЏ.</param>
     public static void AppendPotionsList(List<Potion> potionsToAppend)
     {
         if (potionsToAppend == null || potionsToAppend.Count == 0)
@@ -23,14 +27,14 @@ public static class PotionSerializer
 
         JArray existingArray = new JArray();
 
-        // Считываем существующий файл, если он есть
+        // РЎС‡РёС‚С‹РІР°РµРј СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ С„Р°Р№Р», РµСЃР»Рё РѕРЅ РµСЃС‚СЊ
         if (File.Exists(_filePath))
         {
             try
             {
                 string existingJson = File.ReadAllText(_filePath);
 
-                // Пытаемся десериализовать содержимое как JArray
+                // РџС‹С‚Р°РµРјСЃСЏ РґРµСЃРµСЂРёР°Р»РёР·РѕРІР°С‚СЊ СЃРѕРґРµСЂР¶РёРјРѕРµ РєР°Рє JArray
                 JToken token = JToken.Parse(existingJson);
 
                 if (token is JArray array)
@@ -39,7 +43,7 @@ public static class PotionSerializer
                 }
                 else if (token is JObject)
                 {
-                    // Если файл содержит только один объект (не массив), обрабатываем это как ошибку или оборачиваем
+                    // Р•СЃР»Рё С„Р°Р№Р» СЃРѕРґРµСЂР¶РёС‚ С‚РѕР»СЊРєРѕ РѕРґРёРЅ РѕР±СЉРµРєС‚ (РЅРµ РјР°СЃСЃРёРІ), РѕР±СЂР°Р±Р°С‚С‹РІР°РµРј СЌС‚Рѕ РєР°Рє РѕС€РёР±РєСѓ РёР»Рё РѕР±РѕСЂР°С‡РёРІР°РµРј
                     Debug.LogError($"Existing file at {_filePath} contains a single JObject, not a JArray. Skipping append.");
                     return;
                 }
@@ -47,7 +51,7 @@ public static class PotionSerializer
             catch (JsonReaderException)
             {
                 Debug.LogError($"Could not parse existing JSON file at {_filePath}. File will be overwritten with new data.");
-                // Если файл поврежден, existingArray останется пустым, и мы просто перезапишем его.
+                // Р•СЃР»Рё С„Р°Р№Р» РїРѕРІСЂРµР¶РґРµРЅ, existingArray РѕСЃС‚Р°РЅРµС‚СЃСЏ РїСѓСЃС‚С‹Рј, Рё РјС‹ РїСЂРѕСЃС‚Рѕ РїРµСЂРµР·Р°РїРёС€РµРј РµРіРѕ.
             }
             catch (System.Exception ex)
             {
@@ -55,13 +59,13 @@ public static class PotionSerializer
             }
         }
 
-        // Преобразуем новые зелья в JObject
+        // РџСЂРµРѕР±СЂР°Р·СѓРµРј РЅРѕРІС‹Рµ Р·РµР»СЊСЏ РІ JObject
         foreach (Potion potion in potionsToAppend)
         {
             existingArray.Add(PotionToJObject(potion));
         }
 
-        // Записываем объединенный массив обратно
+        // Р—Р°РїРёСЃС‹РІР°РµРј РѕР±СЉРµРґРёРЅРµРЅРЅС‹Р№ РјР°СЃСЃРёРІ РѕР±СЂР°С‚РЅРѕ
         var settings = new JsonSerializerSettings
         {
             Formatting = Formatting.Indented
@@ -81,9 +85,9 @@ public static class PotionSerializer
     }
 
     /// <summary>
-    /// Сохраняет список зелий в JSON файл. Перезаписывает файл целиком.
+    /// РЎРѕС…СЂР°РЅСЏРµС‚ СЃРїРёСЃРѕРє Р·РµР»РёР№ РІ JSON С„Р°Р№Р». РџРµСЂРµР·Р°РїРёСЃС‹РІР°РµС‚ С„Р°Р№Р» С†РµР»РёРєРѕРј.
     /// </summary>
-    /// <param name="potionsToSave">Список зелий для сохранения.</param>
+    /// <param name="potionsToSave">РЎРїРёСЃРѕРє Р·РµР»РёР№ РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ.</param>
     public static void SavePotionsList(List<Potion> potionsToSave)
     {
         List<JObject> potionDataList = new List<JObject>();
@@ -114,7 +118,7 @@ public static class PotionSerializer
     }
 
     /// <summary>
-    /// Создает JObject, готовый к сохранению в формате, который читает ItemController.
+    /// РЎРѕР·РґР°РµС‚ JObject, РіРѕС‚РѕРІС‹Р№ Рє СЃРѕС…СЂР°РЅРµРЅРёСЋ РІ С„РѕСЂРјР°С‚Рµ, РєРѕС‚РѕСЂС‹Р№ С‡РёС‚Р°РµС‚ ItemController.
     /// </summary>
     public static JObject PotionToJObject(Potion potion)
     {
@@ -125,16 +129,17 @@ public static class PotionSerializer
             {"description", potion.Description},
             {"pathToIcon", potion.IconPath},
             {"isStackable", potion.IsStackable},
-            // Важно: Преобразуем ItemType в int, как это делает ваш загрузчик
+            // Р’Р°Р¶РЅРѕ: РџСЂРµРѕР±СЂР°Р·СѓРµРј ItemType РІ int
             {"type", (int)ItemType.Potion},
+            {"potionColor", ColorUtility.ToHtmlStringRGB(potion.GetPotionColor) }
         };
 
-        // Сериализация эффекта
+        // РЎРµСЂРёР°Р»РёР·Р°С†РёСЏ СЌС„С„РµРєС‚Р°
         if (potion.GetPotionEffect != null)
         {
             JObject effectJObject = new JObject
             {
-                // Название конкретного типа эффекта для CreatePotionEffectFromJObject в ItemController
+                // РќР°Р·РІР°РЅРёРµ РєРѕРЅРєСЂРµС‚РЅРѕРіРѕ С‚РёРїР° СЌС„С„РµРєС‚Р° РґР»СЏ CreatePotionEffectFromJObject РІ ItemController
                 {"effectType", potion.GetPotionEffect.GetType().Name},
                 {"duration", potion.GetPotionEffect.GetDuration},
                 {"power", potion.GetPotionEffect.GetPower}
