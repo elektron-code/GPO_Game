@@ -13,8 +13,8 @@ public abstract class PotionEffect
 
     public string GetName => _name;
     public string GetDescription => _description;
-    public float GetDuration => _duration;
     public float GetPower => _power;
+    public float GetDuration => _duration;
 
     public PotionEffect(float duration, float power)
     {

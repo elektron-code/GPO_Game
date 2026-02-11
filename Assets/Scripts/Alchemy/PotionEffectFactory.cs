@@ -22,6 +22,7 @@ public static class PotionEffectFactory
 
     /// <summary>
     /// Создаёт объект типа <see cref="HealEffect"/>.
+    /// На тот случай если будет нужна более сложная логика создания.
     /// </summary>
     /// <param name="power">Параметр силы эффекта.</param>
     /// <param name="duration">Параметр длительности эффекта.</param>

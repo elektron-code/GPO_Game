@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a699be332e539264c84582bfdb0ea754, type: 3}
   m_Name: AlchemyRules
   m_EditorClassIdentifier: Assembly-CSharp::AlchemyRules
-  primaryInteractions: []
-  modificationRules: []
-  baseEffects: []
+  PrimaryInteractions: []
+  ModificationRules: []
+  BaseEffects: []

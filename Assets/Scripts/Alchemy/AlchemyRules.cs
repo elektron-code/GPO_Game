@@ -22,9 +22,7 @@ public class PrimaryInteraction
     [Header("Формулы вычисления")]
     public EffectFormula PowerFormula;
     public EffectFormula DurationFormula;
-
-    [TextArea(2, 4)]
-    public string Description;
+    public bool IsCalculateDuration;
 }
 
 [System.Serializable]
@@ -39,11 +37,9 @@ public class ModificationRule
     [Header("Формулы вычисления")]
     public EffectFormula PowerFormula;
     public EffectFormula DurationFormula;
+    public bool IsCalculateDuration;
 
-    [Tooltip("Если true, меняет тип эффекта")]
-    public bool IsNewEffect = false;
-
-    [Tooltip("Новый тип эффекта (если IsNewEffect = true)")]
+    [Tooltip("Новый эффект")]
     public string NewEffectClassName;
 }
 
