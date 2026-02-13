@@ -49,7 +49,7 @@ public class BaseEffectDefinition
     public IngredientAttribute Attribute;
 
     [Tooltip("Имя класса эффекта для одиночного атрибута")]
-    public string EffectClassName;
+    public string ResultEffectClassName;
 
     [Header("Формулы вычисления")]
     public EffectFormula PowerFormula;
