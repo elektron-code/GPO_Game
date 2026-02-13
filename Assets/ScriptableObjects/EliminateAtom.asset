@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5e6e8f0709220a4e87c36b94ade6ada, type: 3}
   m_Name: EliminateAtom
   m_EditorClassIdentifier: Assembly-CSharp::RuleBasedAtom
-  atomType: 0
-  displayName: 
-  descriptionTemplate: "\xD1\xEE\xE1\xE5\xF0\xE8 {0} {1}"
-  allowedNextAtoms: 
+  atomType: 1
+  displayName: "\u041E\u0445\u043E\u0442\u0430"
+  descriptionTemplate: "\u0423\u043D\u0438\u0447\u0442\u043E\u0436\u044C  {0} {1}"
+  allowedNextAtoms: 00000000
   allowedPreviousAtoms: 

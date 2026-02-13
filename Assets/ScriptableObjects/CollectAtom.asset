@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CollectAtom
   m_EditorClassIdentifier: Assembly-CSharp::RuleBasedAtom
   atomType: 0
-  displayName: 
-  descriptionTemplate: "\xD1\xEE\xE1\xE5\xF0\xE8 {0} {1}"
-  allowedNextAtoms: 
+  displayName: "\u0421\u0431\u043E\u0440 \u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432"
+  descriptionTemplate: "\u0421\u043E\u0431\u0435\u0440\u0438  {0} {1}"
+  allowedNextAtoms: 01000000
   allowedPreviousAtoms: 

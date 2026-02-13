@@ -3,37 +3,37 @@ using UnityEngine;
 
 public static class AtomRules
 {
-    // Ìàòðèöà ñîâìåñòèìîñòè: [èç êàêîãî àòîìà] -> [â êàêîé àòîì ìîæíî ïåðåéòè]
+    // Матрица совместимости: [из какого атома] -> [в какой атом можно перейти]
     private static Dictionary<AtomType, List<AtomType>> transitionRules =
         new Dictionary<AtomType, List<AtomType>>
     {
-        // COLLECT: ïîñëå ñáîðà ìîæíî îõîòèòüñÿ èëè äîñòèãàòü ÷åãî-òî
+        // COLLECT: после сбора можно охотиться или достигать чего-то
         { AtomType.COLLECT, new List<AtomType> {
             AtomType.ELIMINATE
         }},
         
-        // ELIMINATE: ïîñëå óáèéñòâà ìîæíî ñîáèðàòü èëè äîñòàâëÿòü
+        // ELIMINATE: после убийства можно собирать или доставлять
         { AtomType.ELIMINATE, new List<AtomType> {
             AtomType.COLLECT
         }},
         
-        // REACH: ïîñëå äîñòèæåíèÿ ìîæíî äåëàòü ÷òî óãîäíî
+        // REACH: после достижения можно делать что угодно
         
-        // CRAFT: ïîñëå êðàôòà îáû÷íî äîñòàâëÿþò
+        // CRAFT: после крафта обычно доставляют
         
-        // DELIVER: äîñòàâêà îáû÷íî çàâåðøàåò öåïî÷êó
+        // DELIVER: доставка обычно завершает цепочку
     };
 
-    // Ïðîâåðêà, ìîæåò ëè àòîì B ñëåäîâàòü çà àòîìîì A
+    // Проверка, может ли атом B следовать за атомом A
     public static bool CanFollow(AtomType atomA, AtomType atomB)
     {
         if (!transitionRules.ContainsKey(atomA))
-            return true; // Åñëè ïðàâèë íåò - ðàçðåøàåì âñ¸
+            return true; // Если правил нет - разрешаем всё
 
         return transitionRules[atomA].Contains(atomB);
     }
 
-    // Ïîëó÷èòü âñå âîçìîæíûå ñëåäóþùèå àòîìû
+    // Получить все возможные следующие атомы
     public static List<AtomType> GetPossibleNextAtoms(AtomType currentAtom)
     {
         if (transitionRules.ContainsKey(currentAtom))
@@ -42,7 +42,7 @@ public static class AtomRules
         return new List<AtomType>();
     }
 
-    // Ñîçäàíèå öåïî÷êè ñ ó÷åòîì ïðàâèë
+    // Создание цепочки с учетом правил
     public static List<AtomType> GenerateAtomChain(int length, AtomType startAtom = AtomType.COLLECT)
     {
         var chain = new List<AtomType> { startAtom };
@@ -53,9 +53,9 @@ public static class AtomRules
             var possibleNext = GetPossibleNextAtoms(currentAtom);
 
             if (possibleNext.Count == 0)
-                break; // Íå ìîæåì ïðîäîëæàòü
+                break; // Не можем продолжать
 
-            // Âûáèðàåì ñëó÷àéíûé ñëåäóþùèé àòîì èç ðàçðåøåííûõ
+            // Выбираем случайный следующий атом из разрешенных
             var nextAtom = possibleNext[Random.Range(0, possibleNext.Count)];
             chain.Add(nextAtom);
             currentAtom = nextAtom;

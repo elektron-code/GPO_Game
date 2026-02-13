@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Описывает сущность врага.
 /// </summary>
-[RequireComponent (typeof(PolygonCollider2D))]
+[RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
@@ -14,6 +14,10 @@ public class EnemyEntity : MonoBehaviour
     /// Объект scriptable object.
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
+
+    [SerializeField] private string _enemyID = "0001";
+
+    public string Name { get; set; } = "Слайм";
 
     /// <summary>
     /// Текущее здоровье врага.
@@ -46,7 +50,7 @@ public class EnemyEntity : MonoBehaviour
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Attack");    
+        Debug.Log("Attack");
     }
 
     /// <summary>
@@ -60,6 +64,33 @@ public class EnemyEntity : MonoBehaviour
         DetectDeath();
     }
 
+    public void CheckKills(string enemyID)
+    {
+        foreach (QuestBase quest in QuestManager.Instance.activeQuests)
+        {
+            if (quest is KillQuest killQuest)
+            {
+                if (killQuest.EnemyID == enemyID)
+                {
+                    killQuest.CurrentKills++;
+                }
+            }
+
+            else if (quest is MultiStepQuest multiStepQuest)
+            {
+                foreach (var step in multiStepQuest.steps)
+                {
+                    if (step.atom.atomType == AtomType.ELIMINATE &&
+                        step.targetName == enemyID && !step.IsCompleted)
+                    {
+                        step.currentCount++;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Отслеживает момент смерти врага.
     /// </summary>
@@ -67,6 +98,7 @@ public class EnemyEntity : MonoBehaviour
     {
         if (_currentHealth <= 0)
         {
+            CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }
@@ -85,5 +117,15 @@ public class EnemyEntity : MonoBehaviour
     public void PolygonColliderTurnOn()
     {
         _polygonCollider2D.enabled = true;
+    }
+
+    private void OnMouseDown()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            Debug.Log("Нажатие на слайма");
+            CheckKills(_enemyID);
+            Destroy(gameObject);
+        }
     }
 }

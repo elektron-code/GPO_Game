@@ -9,7 +9,7 @@ public class KillQuest : QuestBase
 
     public KillQuest()
     {
-        QuestName = "Óñòðàíåíèå âðàãîâ";
+        QuestName = "Устранение врагов";
     }
 
     public override bool CheckCompletion()

@@ -3,10 +3,10 @@
 public class AtomStep
 {
     public RuleBasedAtom atom;
-    public string targetName;      // "ãðèáû", "âîëêè", "ëåñíàÿ_ïîëÿíà"
-    public int requiredCount;      // 5 ãðèáîâ, 3 âîëêà, 1 ëîêàöèÿ
-    public int currentCount;       // ïðîãðåññ
-    public string description;     // ãîòîâîå îïèñàíèå
+    public string targetName;      // "грибы", "волки", "лесная_поляна"
+    public int requiredCount;      // 5 грибов, 3 волка, 1 локация
+    public int currentCount;       // прогресс
+    public string description;     // готовое описание
     public Item targetItem;
 
     public AtomStep() { }

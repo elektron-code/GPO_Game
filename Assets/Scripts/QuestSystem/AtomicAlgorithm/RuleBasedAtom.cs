@@ -10,13 +10,13 @@ public class RuleBasedAtom : ScriptableObject
     [TextArea(2, 4)]
     public string descriptionTemplate = "Ñîáåðè {0} {1}";
 
-    // Ïðàâèëà: êàêèå àòîìû ìîãóò ñëåäîâàòü ÏÎÑËÅ ýòîãî
+    // Правила: какие атомы могут следовать ПОСЛЕ этого
     public List<AtomType> allowedNextAtoms = new List<AtomType>();
 
-    // Ïðàâèëà: êàêèå àòîìû ìîãóò áûòü ÄÎ ýòîãî (îïöèîíàëüíî)
+    // Правила: какие атомы могут быть ДО этого (опционально)
     public List<AtomType> allowedPreviousAtoms = new List<AtomType>();
 
-    // Ñîçäàòü ýêçåìïëÿð øàãà ñ êîíêðåòíûìè ïàðàìåòðàìè
+    // Создать экземпляр шага с конкретными параметрами
     public AtomStep CreateStep(string target, int count)
     {
         Debug.Log($"RuleBasedAtom.CreateStep({target}, {count}) âûçâàí");

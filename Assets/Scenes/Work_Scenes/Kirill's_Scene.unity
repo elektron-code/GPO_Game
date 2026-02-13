@@ -4011,7 +4011,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   activeQuests: []
-  quests: []
 --- !u!4 &926461051
 Transform:
   m_ObjectHideFlags: 0
@@ -7872,6 +7871,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59bee79b07c83974499bce57b970e128, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  minSteps: 2
+  maxSteps: 4
+  useRules: 1
+  allAtoms:
+  - {fileID: 11400000, guid: 92596bbc92649ba4ca4a2aef725a2b9b, type: 2}
+  - {fileID: 11400000, guid: 8963cbf56d814854e8b8f22bed58662f, type: 2}
   collectQuestTemplates:
   - "\u041C\u043D\u0435 \u043D\u0443\u0436\u043D\u043E [\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E]
     [\u043E\u0431\u044A\u0435\u043A\u0442]. \u041D\u0435 \u043C\u043E\u0433 \u0431\u044B
