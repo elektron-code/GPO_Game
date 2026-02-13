@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,8 +18,6 @@ public class QuestManager : MonoBehaviour
     /// Список активных квестов
     /// </summary>
     public List<QuestBase> activeQuests = new List<QuestBase>();
-
-    public List<QuestBase> quests = new List<QuestBase>();
 
     public System.Action<QuestBase> OnQuestAdded;
     public System.Action<QuestBase> OnQuestCompleted;
@@ -64,23 +63,7 @@ public class QuestManager : MonoBehaviour
         {
             if (activeQuests[i].Status == QuestStatus.Completed)
             {
-                activeQuests.RemoveAt(i); 
-            }
-        }
-    }
-
-    /// <summary>
-    /// Завершает квест
-    /// </summary>
-    public void CompleteQuest()
-    {
-        foreach (QuestBase quest in activeQuests)
-        {
-            if (quest.CheckCompletion())
-            {
-                quest.Status = QuestStatus.Completed;
-
-                Debug.Log($"{quest.Status}, {quest.QuestDescription}");
+                activeQuests.RemoveAt(i);
             }
         }
     }
