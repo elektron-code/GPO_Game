@@ -3,37 +3,37 @@ using UnityEngine;
 
 public static class AtomRules
 {
-    // Матрица совместимости: [из какого атома] -> [в какой атом можно перейти]
+    // РњР°С‚СЂРёС†Р° СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё: [РёР· РєР°РєРѕРіРѕ Р°С‚РѕРјР°] -> [РІ РєР°РєРѕР№ Р°С‚РѕРј РјРѕР¶РЅРѕ РїРµСЂРµР№С‚Рё]
     private static Dictionary<AtomType, List<AtomType>> transitionRules =
         new Dictionary<AtomType, List<AtomType>>
     {
-        // COLLECT: после сбора можно охотиться или достигать чего-то
+        // COLLECT: РїРѕСЃР»Рµ СЃР±РѕСЂР° РјРѕР¶РЅРѕ РѕС…РѕС‚РёС‚СЊСЃСЏ РёР»Рё РґРѕСЃС‚РёРіР°С‚СЊ С‡РµРіРѕ-С‚Рѕ
         { AtomType.COLLECT, new List<AtomType> {
             AtomType.ELIMINATE
         }},
         
-        // ELIMINATE: после убийства можно собирать или доставлять
+        // ELIMINATE: РїРѕСЃР»Рµ СѓР±РёР№СЃС‚РІР° РјРѕР¶РЅРѕ СЃРѕР±РёСЂР°С‚СЊ РёР»Рё РґРѕСЃС‚Р°РІР»СЏС‚СЊ
         { AtomType.ELIMINATE, new List<AtomType> {
             AtomType.COLLECT
         }},
         
-        // REACH: после достижения можно делать что угодно
+        // REACH: РїРѕСЃР»Рµ РґРѕСЃС‚РёР¶РµРЅРёСЏ РјРѕР¶РЅРѕ РґРµР»Р°С‚СЊ С‡С‚Рѕ СѓРіРѕРґРЅРѕ
         
-        // CRAFT: после крафта обычно доставляют
+        // CRAFT: РїРѕСЃР»Рµ РєСЂР°С„С‚Р° РѕР±С‹С‡РЅРѕ РґРѕСЃС‚Р°РІР»СЏСЋС‚
         
-        // DELIVER: доставка обычно завершает цепочку
+        // DELIVER: РґРѕСЃС‚Р°РІРєР° РѕР±С‹С‡РЅРѕ Р·Р°РІРµСЂС€Р°РµС‚ С†РµРїРѕС‡РєСѓ
     };
 
-    // Проверка, может ли атом B следовать за атомом A
+    // РџСЂРѕРІРµСЂРєР°, РјРѕР¶РµС‚ Р»Рё Р°С‚РѕРј B СЃР»РµРґРѕРІР°С‚СЊ Р·Р° Р°С‚РѕРјРѕРј A
     public static bool CanFollow(AtomType atomA, AtomType atomB)
     {
         if (!transitionRules.ContainsKey(atomA))
-            return true; // Если правил нет - разрешаем всё
+            return true; // Р•СЃР»Рё РїСЂР°РІРёР» РЅРµС‚ - СЂР°Р·СЂРµС€Р°РµРј РІСЃС‘
 
         return transitionRules[atomA].Contains(atomB);
     }
 
-    // Получить все возможные следующие атомы
+    // РџРѕР»СѓС‡РёС‚СЊ РІСЃРµ РІРѕР·РјРѕР¶РЅС‹Рµ СЃР»РµРґСѓСЋС‰РёРµ Р°С‚РѕРјС‹
     public static List<AtomType> GetPossibleNextAtoms(AtomType currentAtom)
     {
         if (transitionRules.ContainsKey(currentAtom))
@@ -42,7 +42,7 @@ public static class AtomRules
         return new List<AtomType>();
     }
 
-    // Создание цепочки с учетом правил
+    // РЎРѕР·РґР°РЅРёРµ С†РµРїРѕС‡РєРё СЃ СѓС‡РµС‚РѕРј РїСЂР°РІРёР»
     public static List<AtomType> GenerateAtomChain(int length, AtomType startAtom = AtomType.COLLECT)
     {
         var chain = new List<AtomType> { startAtom };
@@ -53,9 +53,9 @@ public static class AtomRules
             var possibleNext = GetPossibleNextAtoms(currentAtom);
 
             if (possibleNext.Count == 0)
-                break; // Не можем продолжать
+                break; // РќРµ РјРѕР¶РµРј РїСЂРѕРґРѕР»Р¶Р°С‚СЊ
 
-            // Выбираем случайный следующий атом из разрешенных
+            // Р’С‹Р±РёСЂР°РµРј СЃР»СѓС‡Р°Р№РЅС‹Р№ СЃР»РµРґСѓСЋС‰РёР№ Р°С‚РѕРј РёР· СЂР°Р·СЂРµС€РµРЅРЅС‹С…
             var nextAtom = possibleNext[Random.Range(0, possibleNext.Count)];
             chain.Add(nextAtom);
             currentAtom = nextAtom;

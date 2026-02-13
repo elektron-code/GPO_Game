@@ -3,10 +3,10 @@ using UnityEngine;
 public class AtomStep
 {
     public RuleBasedAtom atom;
-    public string targetName;      // "грибы", "волки", "лесная_поляна"
-    public int requiredCount;      // 5 грибов, 3 волка, 1 локация
-    public int currentCount;       // прогресс
-    public string description;     // готовое описание
+    public string targetName;      // "РіСЂРёР±С‹", "РІРѕР»РєРё", "Р»РµСЃРЅР°СЏ_РїРѕР»СЏРЅР°"
+    public int requiredCount;      // 5 РіСЂРёР±РѕРІ, 3 РІРѕР»РєР°, 1 Р»РѕРєР°С†РёСЏ
+    public int currentCount;       // РїСЂРѕРіСЂРµСЃСЃ
+    public string description;     // РіРѕС‚РѕРІРѕРµ РѕРїРёСЃР°РЅРёРµ
     public Item targetItem;
 
     public AtomStep() { }

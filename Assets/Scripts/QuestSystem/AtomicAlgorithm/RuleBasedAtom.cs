@@ -8,18 +8,18 @@ public class RuleBasedAtom : ScriptableObject
     public string displayName;
 
     [TextArea(2, 4)]
-    public string descriptionTemplate = "Собери {0} {1}";
+    public string descriptionTemplate = "РЎРѕР±РµСЂРё {0} {1}";
 
-    // Правила: какие атомы могут следовать ПОСЛЕ этого
+    // РџСЂР°РІРёР»Р°: РєР°РєРёРµ Р°С‚РѕРјС‹ РјРѕРіСѓС‚ СЃР»РµРґРѕРІР°С‚СЊ РџРћРЎР›Р• СЌС‚РѕРіРѕ
     public List<AtomType> allowedNextAtoms = new List<AtomType>();
 
-    // Правила: какие атомы могут быть ДО этого (опционально)
+    // РџСЂР°РІРёР»Р°: РєР°РєРёРµ Р°С‚РѕРјС‹ РјРѕРіСѓС‚ Р±С‹С‚СЊ Р”Рћ СЌС‚РѕРіРѕ (РѕРїС†РёРѕРЅР°Р»СЊРЅРѕ)
     public List<AtomType> allowedPreviousAtoms = new List<AtomType>();
 
-    // Создать экземпляр шага с конкретными параметрами
+    // РЎРѕР·РґР°С‚СЊ СЌРєР·РµРјРїР»СЏСЂ С€Р°РіР° СЃ РєРѕРЅРєСЂРµС‚РЅС‹РјРё РїР°СЂР°РјРµС‚СЂР°РјРё
     public AtomStep CreateStep(string target, int count)
     {
-        Debug.Log($"RuleBasedAtom.CreateStep({target}, {count}) вызван");
+        Debug.Log($"RuleBasedAtom.CreateStep({target}, {count}) РІС‹Р·РІР°РЅ");
         Debug.Log($"descriptionTemplate: {descriptionTemplate}");
 
         try
@@ -38,13 +38,13 @@ public class RuleBasedAtom : ScriptableObject
                 step.targetItem = ItemController.Instance.GetItem(target);
             }
 
-            Debug.Log($"Создан шаг: {step.description}");
+            Debug.Log($"РЎРѕР·РґР°РЅ С€Р°Рі: {step.description}");
             return step;
         }
 
         catch (System.Exception e)
         {
-            Debug.LogError($"Ошибка при создании шага: {e.Message}");
+            Debug.LogError($"РћС€РёР±РєР° РїСЂРё СЃРѕР·РґР°РЅРёРё С€Р°РіР°: {e.Message}");
             return null;
         }
     }
