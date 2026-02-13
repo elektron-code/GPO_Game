@@ -87,9 +87,6 @@ public class QuestsBoardInteraction : MonoBehaviour
 
         // Обновляем UI доски
         UpdateQuestBoardUI();
-
-        // Проверяем выполнение активных квестов
-        CheckActiveQuestsCompletion();
     }
 
     /// <summary>
@@ -123,11 +120,11 @@ public class QuestsBoardInteraction : MonoBehaviour
     {
         availableQuests.Clear();
 
-        for (int i = 0; i < 3; i++)
+        availableQuests = questGenerator.GenerateQuests();
+
+        foreach (var quest in availableQuests)
         {
-            QuestBase newQuest = questGenerator.GenerateQuest();
-            availableQuests.Add(newQuest);
-            Debug.Log($"Создан квест для доски: {newQuest.QuestDescription}");
+            Debug.Log($"Создан квест для доски: {quest.QuestDescription}");
         }
     }
 
@@ -173,7 +170,9 @@ public class QuestsBoardInteraction : MonoBehaviour
                             Debug.Log($"Квест выполнен: {quest.QuestDescription}");
                         }
                         break;
-
+                    case MultiStepQuest multiStepQuest:
+                        HandleMultiStepQuestCompletion(quest, ref anyQuestCompleted);
+                        break;
                 }
             }
         }
@@ -181,6 +180,104 @@ public class QuestsBoardInteraction : MonoBehaviour
         if (anyQuestCompleted)
         {
             QuestManager.Instance.DeleteActiveQuest();
+        }
+    }
+
+    private bool CheckStepCompletion(AtomStep step)
+    {
+        switch (step.atom.atomType)
+        {
+            case AtomType.COLLECT:
+                if (InventoryController.Instance.HasEnoughItems
+                    (step.targetName, step.requiredCount))
+                {
+                    InventoryController.Instance.RemoveItem(
+                        step.targetName,
+                        step.requiredCount);
+
+                    Debug.Log($"Шаг выполнен: " + $"{step.description}");
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            case AtomType.ELIMINATE:
+                if (step.CheckCompletion())
+                {
+                    Debug.Log($"Шаг выполнен: " +
+                        $"{step.description}");
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            default:
+                Debug.LogWarning($"Неизвестный тип атома: {step.atom.atomType}");
+                return false;
+        }
+    }
+
+    private void HandleMultiStepQuestCompletion(QuestBase quest, ref bool anyQuestCompleted)
+    {
+        if (quest is MultiStepQuest multiStepQuest)
+        {
+            // Флаг для продолжения проверки
+            bool continueChecking = true;
+
+            // Цикл будет проверять шаги ПОКА они выполняются
+            while (continueChecking && multiStepQuest.Status != QuestStatus.Completed)
+            {
+                var currentStep = multiStepQuest.GetCurrentStep();
+
+                if (currentStep == null)
+                {
+                    Debug.LogWarning($"У квеста " +
+                        $"{multiStepQuest.QuestDescription} нет активных шагов");
+                    return;
+                }
+
+                // Проверяем выполнение в зависимости от типа атома
+                bool stepCompleted = CheckStepCompletion(currentStep);
+
+                if (stepCompleted)
+                {
+                    // Шаг выполнен - переходим к следующему
+                    bool hasMoreSteps = multiStepQuest.MoveToNextStep();
+
+                    if (!hasMoreSteps)
+                    {
+                        quest.Status = QuestStatus.Completed;
+
+                        QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+
+                        anyQuestCompleted = true;
+
+                        Debug.Log($"Квест выполнен: {quest.QuestDescription}");
+
+                        continueChecking = false; // Выходим из цикла
+                    }
+                    else
+                    {
+                        // ЕСТЬ ЕЩЕ ШАГИ - продолжаем проверять
+                        Debug.Log($"Перешли к следующему шагу");
+                    }
+                }
+                else
+                {
+                    // Текущий шаг НЕ выполнен - выходим из цикла
+                    continueChecking = false;
+
+                    // Можем показать прогресс
+                    if (currentStep.currentCount > 0)
+                    {
+                        Debug.Log($"Прогресс шага: {currentStep.currentCount}" +
+                            $"/{currentStep.requiredCount}");
+                    }
+                }
+            }
         }
     }
 

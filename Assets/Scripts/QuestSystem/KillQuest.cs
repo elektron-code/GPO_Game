@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class KillQuest : QuestBase
 {
-    public int EnemyID { get; set; }
+    public string EnemyID { get; set; }
     public int RequiredKills { get; set; }
 
     public int CurrentKills { get; set; }

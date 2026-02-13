@@ -15,7 +15,7 @@ public class EnemyEntity : MonoBehaviour
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
 
-    [SerializeField] private int _enemyID = 1;
+    [SerializeField] private string _enemyID = "0001";
 
     public string Name { get; set; } = "Слайм";
 
@@ -64,14 +64,29 @@ public class EnemyEntity : MonoBehaviour
         DetectDeath();
     }
 
-    public void CheckKills(int enemyID)
+    public void CheckKills(string enemyID)
     {
-        foreach (KillQuest quest in QuestManager.Instance.activeQuests)
+        foreach (QuestBase quest in QuestManager.Instance.activeQuests)
         {
-            if (quest.EnemyID == enemyID)
+            if (quest is KillQuest killQuest)
             {
-                quest.CurrentKills++;
-                break;
+                if (killQuest.EnemyID == enemyID)
+                {
+                    killQuest.CurrentKills++;
+                }
+            }
+
+            else if (quest is MultiStepQuest multiStepQuest)
+            {
+                foreach (var step in multiStepQuest.steps)
+                {
+                    if (step.atom.atomType == AtomType.ELIMINATE &&
+                        step.targetName == enemyID && !step.IsCompleted)
+                    {
+                        step.currentCount++;
+                        break;
+                    }
+                }
             }
         }
     }
