@@ -30,8 +30,17 @@ public class AlchemySystem
         {
             return null;
         }
-        return null;
 
+        // Объявляем переменные для создания эффекта
+        // duration = 0 для эффектов не имеющих длительности
+        float power = ingredient.Power;
+        float duration = 0f;
+
+        // Собираем эффект 
+        PotionEffect resultEffect = PotionEffectFactory.CreateEffect
+            (rule.ResultEffectClassName, power, duration);
+
+        return CreatePotion(resultEffect);
     }
 
     /// <summary>
