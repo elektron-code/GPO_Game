@@ -18,7 +18,10 @@ public static class AtomRules
         }},
         
         // REACH: после достижения можно делать что угодно
-        
+        { AtomType.REACH, new List<AtomType> {
+            AtomType.COLLECT,
+            AtomType.ELIMINATE
+        }},
         // CRAFT: после крафта обычно доставляют
         
         // DELIVER: доставка обычно завершает цепочку

@@ -21,12 +21,15 @@ public class QuestManager : MonoBehaviour
 
     public System.Action<QuestBase> OnQuestAdded;
     public System.Action<QuestBase> OnQuestCompleted;
+    public System.Action OnReached;
 
     /// <summary>
     /// Инициализация Singleton при создании объекта
     /// </summary>
     private void Awake()
     {
+        OnReached += MarkTargetReached;
+
         // Реализация паттерна Singleton
         if (Instance == null)
         {
@@ -38,6 +41,27 @@ public class QuestManager : MonoBehaviour
             Destroy(gameObject); // Уничтожаем дубликаты
         }
         Debug.Log("QuestManager initialized!");
+    }
+
+    private void MarkTargetReached()
+    {
+        for (int i = activeQuests.Count - 1; i >= 0; i--)
+        {
+            if (activeQuests[i] is ReachQuest reachQuest)
+            {
+                reachQuest.IsReachedTrue();
+            }
+            else if (activeQuests[i] is MultiStepQuest multiStepQuest)
+            {
+                foreach (var step in multiStepQuest.steps)
+                {
+                    if (step.atom.atomType == AtomType.REACH)
+                    {
+                        step.IsReachedTrue();
+                    }
+                }
+            }
+        }
     }
 
     /// <summary>

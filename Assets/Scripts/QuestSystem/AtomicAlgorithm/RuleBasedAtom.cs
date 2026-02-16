@@ -8,7 +8,7 @@ public class RuleBasedAtom : ScriptableObject
     public string displayName;
 
     [TextArea(2, 4)]
-    public string descriptionTemplate = "Ñîáåðè {0} {1}";
+    public string descriptionTemplate = "Собери {0} {1}";
 
     // Правила: какие атомы могут следовать ПОСЛЕ этого
     public List<AtomType> allowedNextAtoms = new List<AtomType>();
@@ -33,12 +33,15 @@ public class RuleBasedAtom : ScriptableObject
                 description = string.Format(descriptionTemplate, count, target)
             };
 
-            if (step.atom.atomType == AtomType.COLLECT)
+            /*if (step.atom.atomType == AtomType.COLLECT)
             {
                 step.targetItem = ItemController.Instance.GetItem(target);
             }
-
-            Debug.Log($"Ñîçäàí øàã: {step.description}");
+            else if (step.atom.atomType == AtomType.REACH)
+            {
+                step.targetPosition = 
+            }*/
+                Debug.Log($"Шаг создан: {step.description}");
             return step;
         }
 

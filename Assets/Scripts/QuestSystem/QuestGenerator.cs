@@ -12,6 +12,13 @@ public class QuestGenerator : MonoBehaviour
     [SerializeField] private int maxSteps = 4;
     [SerializeField] private bool useRules = true; // Включить/выключить правила для A/B теста
 
+    [Header("Настройки ReachQuest")]
+    public float reachMinDistance = 3f;
+    public float reachMaxDistance = 4f;
+
+    [Header("Префаб точки (опционально)")]
+    public GameObject reachPointPrefab;
+
     public RuleBasedAtom[] allAtoms;
 
     public List<string> collectQuestTemplates = new List<string>()
@@ -81,7 +88,26 @@ public class QuestGenerator : MonoBehaviour
     }
 
     /// <summary>
-    /// Создает атомарный квест с правилами.
+    /// Создает квест на достижение точки.
+    /// </summary>
+    /// <returns></returns>
+    public ReachQuest GenerateReachQuest()
+    {
+        ReachQuest quest = ScriptableObject.CreateInstance<ReachQuest>();
+
+        // Базовая настройка квеста
+        quest.QuestType = QuestType.Reach;
+
+        // Генерация описания
+        quest.QuestDescription = "Посмотри что там такое";
+
+        quest.targetPosition = CreateReachPointInWorld();
+        quest.Status = QuestStatus.NotAccepted;
+        return quest;
+    }
+
+    /// <summary>
+    /// Создает многошаговый квест.
     /// </summary>
     /// <returns></returns>
     public MultiStepQuest GenerateAtomicQuest()
@@ -129,6 +155,9 @@ public class QuestGenerator : MonoBehaviour
                         step.description = GetKillDescription(step.targetName,
                             step.requiredCount);
                         break;
+                    case AtomType.REACH:
+                        step.description = "Сходи туда, пж";
+                        break;
                 }
 
                 quest.steps.Add(step);
@@ -157,15 +186,16 @@ public class QuestGenerator : MonoBehaviour
     public List<QuestBase> GenerateQuests()
     {
         var types = new List<QuestType> { QuestType.Collect, QuestType.Kill,
-            QuestType.MultiStep };
+             QuestType.Reach, QuestType.MultiStep };
 
         // Перемешиваем
         types = types.OrderBy(x => UnityEngine.Random.value).ToList();
 
         var result = new List<QuestBase>();
-        foreach (var type in types)
+
+        for (int i = 0; i < 3; i++)
         {
-            result.Add(GenerateQuestOfType(type));
+            result.Add(GenerateQuestOfType(types[i]));
         }
         return result;
     }
@@ -178,17 +208,25 @@ public class QuestGenerator : MonoBehaviour
     private QuestBase GenerateQuestOfType(QuestType type)
     {
         // Реализация генерации конкретного типа
-        if (type == QuestType.Collect)
+        /*if (type == QuestType.Collect)
             return GenerateCollectQuest();
         if (type == QuestType.Kill)
             return GenerateKillQuest();
+        if (type == QuestType.MultiStep)
+            return GenerateAtomicQuest();
+        if (type == QuestType.Reach)
+            return GenerateReachQuest();
+        else
+        {
+            return GenerateAtomicQuest();
+        }
+        */
         if (type == QuestType.MultiStep)
             return GenerateAtomicQuest();
         else
         {
             return GenerateAtomicQuest();
         }
-
     }
 
     /// <summary>
@@ -252,7 +290,7 @@ public class QuestGenerator : MonoBehaviour
     /// <returns></returns>
     private AtomType GetRandomStartAtom()
     {
-        AtomType[] goodStarts = { AtomType.COLLECT, AtomType.ELIMINATE };
+        AtomType[] goodStarts = { AtomType.COLLECT, AtomType.ELIMINATE, AtomType.REACH };
         return goodStarts[UnityEngine.Random.Range(0, goodStarts.Length)];
     }
 
@@ -275,7 +313,17 @@ public class QuestGenerator : MonoBehaviour
         int count = UnityEngine.Random.Range(1, 3);
 
         // Создаем шаг
-        return atom.CreateStep(target, count);
+        var atomStep = atom.CreateStep(target, count);
+
+        if (atomStep.atom.atomType == AtomType.COLLECT)
+            {
+                atomStep.targetItem = ItemController.Instance.GetItem(target);
+            }
+        else if (atomStep.atom.atomType == AtomType.REACH)
+            {
+            atomStep.targetPosition = CreateReachPointInWorld();
+            }
+        return atomStep;
     }
 
     /// <summary>
@@ -289,5 +337,45 @@ public class QuestGenerator : MonoBehaviour
             return targetDatabase[atomType][UnityEngine.Random.Range(0, targetDatabase[atomType].Length)];
 
         return "цель";
+    }
+    private Vector2 GetPlayerPosition()
+    {
+        // Запасной вариант - ищем объект с тегом Player
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            return player.transform.position;
+        }
+        else
+        {
+            Debug.LogError("player равен null");
+            return Vector2.zero;
+        }
+    }
+
+    private ReachPoint CreateReachPointInWorld()
+    {
+        Vector2 playerPos = GetPlayerPosition();
+
+        // Генерируем случайное направление
+        float angle = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
+        float distance = UnityEngine.Random.Range(reachMinDistance, reachMaxDistance);
+
+        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        Vector2 targetPos = playerPos + direction * distance;
+
+        // Если есть префаб - используем его
+        if (reachPointPrefab != null)
+        {
+            GameObject pointObj = Instantiate(reachPointPrefab, targetPos, Quaternion.identity);
+            var point = pointObj.GetComponent<ReachPoint>();
+            point.pointName = "Пункт назначения";
+            return point;
+        }
+        else
+        {
+            Debug.LogError("reachPointPrefab равен null");
+            return null;
+        }
     }
 }

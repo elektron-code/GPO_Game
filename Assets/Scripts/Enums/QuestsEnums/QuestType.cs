@@ -2,5 +2,6 @@ public enum QuestType
 {
     Collect,
     Kill,
-    MultiStep 
+    Reach,
+    MultiStep
 }

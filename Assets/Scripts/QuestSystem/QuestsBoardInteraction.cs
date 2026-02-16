@@ -170,6 +170,22 @@ public class QuestsBoardInteraction : MonoBehaviour
                             Debug.Log($"Квест выполнен: {quest.QuestDescription}");
                         }
                         break;
+                    case ReachQuest reachQuest:
+                        if (reachQuest.CheckCompletion())
+                        {
+                            quest.Status = QuestStatus.Completed;
+
+                            QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+
+                            anyQuestCompleted = true;
+
+                            Debug.Log($"Квест выполнен: {quest.QuestDescription}");
+                        }
+                        else
+                        {
+                            Debug.Log("CheckCompletion у reachQuest не сработал");
+                        }
+                            break;
                     case MultiStepQuest multiStepQuest:
                         HandleMultiStepQuestCompletion(quest, ref anyQuestCompleted);
                         break;
@@ -214,7 +230,18 @@ public class QuestsBoardInteraction : MonoBehaviour
                 {
                     return false;
                 }
-            default:
+            case AtomType.REACH:
+                if (step.CheckReached())
+                {
+                    Debug.Log($"Шаг выполнен: " +
+                        $"{step.description}");
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+                    default:
                 Debug.LogWarning($"Неизвестный тип атома: {step.atom.atomType}");
                 return false;
         }

@@ -1,5 +1,6 @@
 public enum AtomType
 {
     COLLECT,
-    ELIMINATE
+    ELIMINATE,
+    REACH
 }
