@@ -1,20 +1,13 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class SpeedBoostEffect : PotionEffect
+public class HasteEffect : PotionEffect
 {
-    public SpeedBoostEffect(float duration, float power)
+    public HasteEffect(float duration, float power)
         : base(duration, power)
     {
-        if (power <= 0)
-        {
-            _name = "Замедление";
-        }
-        else
-        {
-            _name = "Ускорение";
-        }
-        _description = "Изменяет скорость передвижения";
+        _name = "Ускорение";
+        _description = "Увеличивает скорость передвижения";
     }
 
     public override void Use(GameObject target)

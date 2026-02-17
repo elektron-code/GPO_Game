@@ -209,7 +209,8 @@ public class ItemController : MonoBehaviour
         string description = item["description"].ToString();
         string pathToIcon = item["pathToIcon"].ToString();
         bool isStackable = (bool)item["isStackable"];
-        Color color = item["color"].ToObject<Color>();
+        string colorHex = item["potionColor"].ToString();
+        ColorUtility.TryParseHtmlString("#" + colorHex, out Color color);
 
         JObject effectData = item["potionEffect"] as JObject;
 
@@ -224,16 +225,48 @@ public class ItemController : MonoBehaviour
         return new Potion(id, name, description, pathToIcon, isStackable, effect, color);
     }
 
+
     private PotionEffect CreatePotionEffectFromJObject(JObject effectJObject)
     {
         if (effectJObject == null) return null;
 
         string effectTypeName = effectJObject["effectType"]?.ToString();
-
         float duration = (float)effectJObject["duration"];
         float power = (float)effectJObject["power"];
 
-        return PotionEffectFactory.CreateEffect(effectTypeName, duration, power);
+        // Создаем эффект через фабрику
+        PotionEffect baseEffect = PotionEffectFactory.CreateEffect(effectTypeName, duration, power);
+
+        if (baseEffect == null)
+        {
+            Debug.LogError($"Failed to create effect instance for type: {effectTypeName}");
+            return null;
+        }
+
+        // Если это композит, заполняем его вложенными эффектами
+        if (baseEffect is CompositeEffect compositeEffect)
+        {
+            JArray nestedArray = effectJObject["subEffects"] as JArray;
+            if (nestedArray != null)
+            {
+                List<PotionEffect> loadedEffects = new List<PotionEffect>();
+
+                foreach (JToken nestedToken in nestedArray)
+                {
+                    // Рекурсивный вызов для восстановления вложенного эффекта
+                    JObject nestedJObject = nestedToken.ToObject<JObject>();
+                    PotionEffect nestedEffect = CreatePotionEffectFromJObject(nestedJObject);
+
+                    if (nestedEffect != null)
+                    {
+                        loadedEffects.Add(nestedEffect);
+                    }
+                }
+                return PotionEffectFactory.CreateCompositeEffect(duration, power, loadedEffects);
+            }
+        }
+
+        return baseEffect;
     }
 
     // Придобавлении нового типа предмета нужно:
