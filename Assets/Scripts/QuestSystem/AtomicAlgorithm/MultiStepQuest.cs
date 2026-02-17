@@ -17,20 +17,6 @@ public class MultiStepQuest : QuestBase
         return null;
     }
 
-    public bool IsStepCompleted(int stepIndex)
-    {
-        if (stepIndex < 0 || stepIndex >= steps.Count) return false;
-        return steps[stepIndex].IsCompleted;
-    }
-
-    // Проверка завершения текущего шага
-    public bool CheckCurrentStepCompletion()
-    {
-        var step = GetCurrentStep();
-        if (step == null) return false;
-        return step.IsCompleted;
-    }
-
     // Переход к следующему шагу
     public bool MoveToNextStep()
     {

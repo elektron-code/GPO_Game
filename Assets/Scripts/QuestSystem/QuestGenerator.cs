@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static QuestDataStorage;
 
 /// <summary>
 /// Создает квесты
@@ -13,27 +14,13 @@ public class QuestGenerator : MonoBehaviour
     [SerializeField] private bool useRules = true; // Включить/выключить правила для A/B теста
 
     [Header("Настройки ReachQuest")]
-    public float reachMinDistance = 3f;
-    public float reachMaxDistance = 4f;
+    public float reachMinDistance = 1f;
+    public float reachMaxDistance = 1.6f;
 
-    [Header("Префаб точки (опционально)")]
+    [Header("Префаб точки")]
     public GameObject reachPointPrefab;
 
     public RuleBasedAtom[] allAtoms;
-
-    public List<string> collectQuestTemplates = new List<string>()
-    {
-        "Мне нужно [количество] [объект]. Не мог бы ты помочь?",
-        "Я ищу [количество] [объект]. Мне нужно для дома.",
-        "Мне срочно нужно [количество] [объект]. Доставить как можно быстрее!"
-    };
-
-    public List<string> killQuestTemplates = new List<string>()
-    {
-        "Монстры [тип] атакуют нашу деревню! Убей [количество] из них.",
-        "Нам нужно очистить территорию от [тип]. Уничтожь [количество].",
-        "Охотник ищет помощь против [тип]. Принеси доказательства убийства [количество]."
-    };
 
     // Базы данных целей
     private Dictionary<AtomType, string[]> targetDatabase = new Dictionary<AtomType, string[]>
@@ -99,7 +86,7 @@ public class QuestGenerator : MonoBehaviour
         quest.QuestType = QuestType.Reach;
 
         // Генерация описания
-        quest.QuestDescription = "Посмотри что там такое";
+        quest.QuestDescription = GetReachDescription();
 
         quest.targetPosition = CreateReachPointInWorld();
         quest.Status = QuestStatus.NotAccepted;
@@ -156,7 +143,7 @@ public class QuestGenerator : MonoBehaviour
                             step.requiredCount);
                         break;
                     case AtomType.REACH:
-                        step.description = "Сходи туда, пж";
+                        step.description = GetReachDescription();
                         break;
                 }
 
@@ -208,7 +195,7 @@ public class QuestGenerator : MonoBehaviour
     private QuestBase GenerateQuestOfType(QuestType type)
     {
         // Реализация генерации конкретного типа
-        /*if (type == QuestType.Collect)
+        if (type == QuestType.Collect)
             return GenerateCollectQuest();
         if (type == QuestType.Kill)
             return GenerateKillQuest();
@@ -220,13 +207,7 @@ public class QuestGenerator : MonoBehaviour
         {
             return GenerateAtomicQuest();
         }
-        */
-        if (type == QuestType.MultiStep)
-            return GenerateAtomicQuest();
-        else
-        {
-            return GenerateAtomicQuest();
-        }
+        
     }
 
     /// <summary>
@@ -260,28 +241,6 @@ public class QuestGenerator : MonoBehaviour
     private string GetRandomEnemyID()
     {
         return "0001";
-    }
-
-    /// <summary>
-    /// Генерирует описание для квеста на сбор из шаблонов
-    /// </summary>
-    private string GetCollectDescription(Item item, int amount)
-    {
-        // Выбор случайного шаблона
-        string template = collectQuestTemplates[UnityEngine.Random.Range(0, collectQuestTemplates.Count)];
-        // Замена плейсхолдеров на реальные значения
-        return template.Replace("[количество]", amount.ToString())
-                      .Replace("[объект]", item.Name);
-    }
-
-    /// <summary>
-    /// Генерирует описание для квеста на убийство из шаблонов
-    /// </summary>
-    private string GetKillDescription(string enemyID, int amount)
-    {
-        string template = killQuestTemplates[UnityEngine.Random.Range(0, killQuestTemplates.Count)];
-        return template.Replace("[количество]", amount.ToString())
-                      .Replace("[тип]", "Слайм");
     }
 
     /// <summary>
