@@ -12,8 +12,12 @@ public class HealEffect : PotionEffect
         _description = "Восстанавливает здоровье";
     }
 
+    /// <summary>
+    /// Восстанавливает здоровье цели.
+    /// </summary>
+    /// <param name="target"></param>
     public override void Use(GameObject target)
     {
-        //Здесь будет описана логика применения данного эффекта.
+        target.GetComponent<Health>().Heal(_power);
     }
 }

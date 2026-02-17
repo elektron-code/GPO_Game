@@ -10,7 +10,6 @@ public abstract class PotionEffect
     private protected float _power;
     private protected float _duration;
 
-
     public string GetName => _name;
     public string GetDescription => _description;
     public float GetPower => _power;

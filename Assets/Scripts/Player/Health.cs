@@ -32,7 +32,7 @@ public class Health : MonoBehaviour
     private float _regenRate = 2f;
 
     /// <summary>
-    /// Таймер для регенерации здоровья.
+    /// Отсчёт времени между восстановлением здоровья.
     /// </summary>
     private float _regenTimer = 0f;
 
@@ -44,12 +44,12 @@ public class Health : MonoBehaviour
     /// <summary>
     /// Период неуязвимости после получения урона.
     /// </summary>
-    private float _invincibleCooldown = 0.1f;
+    private float _invincibleCooldown = 0.5f;
 
     /// <summary>
     /// Таймер для отсчёта неуязвимости.
     /// </summary>
-    public float InvincibleTimer = 0f;
+    private float _invincibleTimer = 0f;
 
     /// <summary>
     /// Флаг, показывающий есть ли сейчас неуязвимость к получению урона.
@@ -71,6 +71,8 @@ public class Health : MonoBehaviour
     {
         CooldownDamage();
         RegenerateHealth();
+
+        // Для отладки
         // Получение 20 ед. урона на пробел
         if (Input.GetKeyDown(KeyCode.Space) && !IsInvincible)
         {
@@ -91,9 +93,9 @@ public class Health : MonoBehaviour
     {
         if (IsInvincible)
         {
-            InvincibleTimer -= Time.deltaTime;
+            _invincibleTimer -= Time.deltaTime;
 
-            if (InvincibleTimer <= 0)
+            if (_invincibleTimer <= 0)
             {
                 IsInvincible = false;
             }
@@ -167,7 +169,32 @@ public class Health : MonoBehaviour
         }
 
         IsInvincible = true;
-        InvincibleTimer = _invincibleCooldown;
+        _invincibleTimer = _invincibleCooldown;
+
+        // Сбрасываем регенерацию при получении урона
+        _regenDelayTimer = _regenDelay;
+        _regenTimer = 0f;
+    }
+    
+    /// <summary>
+    /// Получение урона.
+    /// Реализовать логику расчёта получаемого урона в зависимости от его типа.
+    /// </summary>
+    /// <param name="damage"></param>
+    public void TakeDamage(float damage, DamageType type)
+    {
+        // Реализовать логику расчёта получаемого урона в зависимости от его типа.
+
+        _currentHealth -= damage;
+        HealthBar.UpdateHealth((int)_currentHealth);
+
+        if (_currentHealth <= 0)
+        {
+            Die();
+        }
+
+        IsInvincible = true;
+        _invincibleTimer = _invincibleCooldown;
 
         // Сбрасываем регенерацию при получении урона
         _regenDelayTimer = _regenDelay;

@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>
     /// Скорость игрока.
     /// </summary>
-    [SerializeField] private float _movingSpeed = 4f;
+    [SerializeField] private float _movementSpeed = 1f;
 
     /// <summary>
     /// Минимальное движение игрока.
@@ -75,7 +75,7 @@ public class PlayerMovement : MonoBehaviour
         inputVector = inputVector.normalized;
 
         // Реализация передвижения
-        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
+        rb.MovePosition(rb.position + inputVector * (_movementSpeed * Time.deltaTime));
 
         // Проверяем движение
         bool wasWalking = _isWalking;
@@ -96,10 +96,11 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// Блокирует/разблокирует движение.
+    /// Добвляет к скорости передвижения переданное значение.
     /// </summary>
-    public void SetMovementLocked(bool isLocked)
+    /// <param name="speed"></param>
+    public void ModifyMovementSpeed(float speed)
     {
-        enabled = !isLocked;
+        _movementSpeed += speed;
     }
 }
