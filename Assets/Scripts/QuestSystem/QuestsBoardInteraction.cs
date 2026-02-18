@@ -205,10 +205,10 @@ public class QuestsBoardInteraction : MonoBehaviour
         {
             case AtomType.COLLECT:
                 if (InventoryController.Instance.HasEnoughItems
-                    (step.targetName, step.requiredCount))
+                    (step.targetItem.ID, step.requiredCount))
                 {
                     InventoryController.Instance.RemoveItem(
-                        step.targetName,
+                        step.targetItem.ID,
                         step.requiredCount);
 
                     Debug.Log($"Шаг выполнен: " + $"{step.description}");

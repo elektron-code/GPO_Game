@@ -3,10 +3,12 @@
 public class AtomStep
 {
     public RuleBasedAtom atom;
-    public string targetName;      // "грибы", "волки", "лесная_поляна"
     public int requiredCount;      // 5 грибов, 3 волка
     public int currentCount;       // прогресс
     public string description;     // готовое описание
+
+    // Для KILL квеста
+    public EnemySO enemyTarget;
 
     // Для COLLECT квеста
     public Item targetItem;

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: SlimeSO
   m_EditorClassIdentifier: 
   enemyName: Slime
+  enemyID: 0001
   enemyHealth: 20
   enemyDamageAmount: 2

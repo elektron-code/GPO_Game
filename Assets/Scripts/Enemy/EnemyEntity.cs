@@ -70,7 +70,7 @@ public class EnemyEntity : MonoBehaviour
         {
             if (quest is KillQuest killQuest)
             {
-                if (killQuest.EnemyID == enemyID)
+                if (killQuest.Enemy.enemyID == enemyID)
                 {
                     killQuest.CurrentKills++;
                 }
@@ -81,7 +81,7 @@ public class EnemyEntity : MonoBehaviour
                 foreach (var step in multiStepQuest.steps)
                 {
                     if (step.atom.atomType == AtomType.ELIMINATE &&
-                        step.targetName == enemyID && !step.IsCompleted)
+                        step.enemyTarget.enemyID== enemyID && !step.IsCompleted)
                     {
                         step.currentCount++;
                         break;

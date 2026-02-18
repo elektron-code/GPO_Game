@@ -12,6 +12,11 @@ public class EnemySO : ScriptableObject
     public string enemyName;
 
     /// <summary>
+    /// ID врага.
+    /// </summary>
+    public string enemyID;
+
+    /// <summary>
     /// Здоровье врага.
     /// </summary>
     public int enemyHealth;

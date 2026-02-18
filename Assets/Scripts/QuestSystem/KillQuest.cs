@@ -3,6 +3,8 @@
 public class KillQuest : QuestBase
 {
     public string EnemyID { get; set; }
+
+    public EnemySO Enemy { get; set; }
     public int RequiredKills { get; set; }
 
     public int CurrentKills { get; set; }

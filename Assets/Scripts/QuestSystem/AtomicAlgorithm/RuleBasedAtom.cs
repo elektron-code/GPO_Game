@@ -8,16 +8,16 @@ public class RuleBasedAtom : ScriptableObject
     public string displayName;
 
     // Создать экземпляр шага с конкретными параметрами
-    public AtomStep CreateStep(string target, int count)
+    public AtomStep CreateStep(int count)
     {
-        Debug.Log($"RuleBasedAtom.CreateStep({target}, {count}) âûçâàí");
+        Debug.Log($"RuleBasedAtom.CreateStep( {count}) âûçâàí");
 
         try
         {
             var step = new AtomStep
             {
                 atom = this,
-                targetName = target,
+                //targetName = target,
                 requiredCount = count,
                 currentCount = 0,
             };

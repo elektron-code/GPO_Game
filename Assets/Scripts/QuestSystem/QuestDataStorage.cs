@@ -23,7 +23,7 @@ public static class QuestDataStorage
         targetDatabase = new Dictionary<AtomType, string[]>
         {
             { AtomType.COLLECT, new string[] { "0001", "0002", "0003", "0004", "0005" } },
-            { AtomType.ELIMINATE, new string[] { "0001" } },
+            { AtomType.ELIMINATE, new string[] { "0001", "0002"} },
         };
     }
 
@@ -75,12 +75,15 @@ public static class QuestDataStorage
     /// <summary>
     /// Генерирует описание для квеста на убийство из шаблонов
     /// </summary>
-    public static string GetKillDescription(string enemyID, int amount)
+    public static string GetKillDescription(EnemySO enemy, int amount)
     {
         string template = killQuestTemplates[UnityEngine.Random.Range(0,
-            killQuestTemplates.Count)];
+        killQuestTemplates.Count)];
+
+        string enemyName = enemy.enemyName;
+
         return template.Replace("[количество]", amount.ToString())
-                      .Replace("[тип]", "Слайм");
+                      .Replace("[тип]", enemyName);
     }
 
     /// <summary>

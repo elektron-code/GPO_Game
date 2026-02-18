@@ -15,7 +15,7 @@ public class QuestGenerator : MonoBehaviour
 
     [Header("Настройки ReachQuest")]
     public float reachMinDistance = 1f;
-    public float reachMaxDistance = 1.6f;
+    public float reachMaxDistance = 1.05f;
 
     [Header("Префаб точки")]
     public GameObject reachPointPrefab;
@@ -26,8 +26,10 @@ public class QuestGenerator : MonoBehaviour
     private Dictionary<AtomType, string[]> targetDatabase = new Dictionary<AtomType, string[]>
     {
         { AtomType.COLLECT, new string[] { "0001", "0002", "0003", "0004", "0005" } },
-        { AtomType.ELIMINATE, new string[] { "0001" } },
+        { AtomType.ELIMINATE, new string[] { "0001", "0002"} },
     };
+
+    public List<EnemySO> enemies;
 
     private void Start()
     {
@@ -65,11 +67,12 @@ public class QuestGenerator : MonoBehaviour
 
         // Базовая настройка квеста
         quest.QuestType = QuestType.Kill;
-        quest.EnemyID = GetRandomEnemyID(); // Случайный тип монстра
+        //quest.EnemyID = GetRandomEnemyID(); // Случайный тип монстра
+        quest.Enemy = enemies[UnityEngine.Random.Range(0, 2)];
         quest.RequiredKills = UnityEngine.Random.Range(1, 3); // Случайное количество убийств
 
         // Генерация описания
-        quest.QuestDescription = GetKillDescription(quest.EnemyID, quest.RequiredKills);
+        quest.QuestDescription = GetKillDescription(quest.Enemy, quest.RequiredKills);
         quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
@@ -139,7 +142,7 @@ public class QuestGenerator : MonoBehaviour
                             step.requiredCount);
                         break;
                     case AtomType.ELIMINATE:
-                        step.description = GetKillDescription(step.targetName,
+                        step.description = GetKillDescription(step.enemyTarget,
                             step.requiredCount);
                         break;
                     case AtomType.REACH:
@@ -266,21 +269,25 @@ public class QuestGenerator : MonoBehaviour
         if (atom == null) return null;
 
         // Выбираем цель
-        string target = GetRandomTarget(atomType);
+        //string target = GetRandomTarget(atomType);
 
         // Определяем количество
         int count = UnityEngine.Random.Range(1, 3);
 
         // Создаем шаг
-        var atomStep = atom.CreateStep(target, count);
+        var atomStep = atom.CreateStep(count);
 
         if (atomStep.atom.atomType == AtomType.COLLECT)
             {
-                atomStep.targetItem = ItemController.Instance.GetItem(target);
+                atomStep.targetItem = GetRandomCollectibleItem();
             }
         else if (atomStep.atom.atomType == AtomType.REACH)
             {
             atomStep.targetPosition = CreateReachPointInWorld();
+            }
+        else if (atomStep.atom.atomType == AtomType.ELIMINATE)
+            {
+            atomStep.enemyTarget = enemies[UnityEngine.Random.Range(0,2)];
             }
         return atomStep;
     }
