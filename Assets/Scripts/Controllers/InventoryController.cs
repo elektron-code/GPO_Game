@@ -422,6 +422,7 @@ public class InventoryController : MonoBehaviour
         if (hasCursorItem && !string.IsNullOrEmpty(slotItemId) &&
             cursorItemId == slotItemId)
         {
+            if (!ItemController.Instance.GetItem(slotItemId).IsStackable) return;
             // Добавляем один предмет к курсору из стопки
             if (slotAmount >= 1) 
             {
