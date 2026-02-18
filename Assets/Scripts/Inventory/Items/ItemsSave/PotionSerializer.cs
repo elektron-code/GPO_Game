@@ -86,6 +86,7 @@ public static class PotionSerializer
 
     /// <summary>
     /// Сохраняет список зелий в JSON файл. Перезаписывает файл целиком.
+    /// Не используется.
     /// </summary>
     /// <param name="potionsToSave">Список зелий для сохранения.</param>
     public static void SavePotionsList(List<Potion> potionsToSave)
@@ -134,18 +135,10 @@ public static class PotionSerializer
             {"potionColor", ColorUtility.ToHtmlStringRGB(potion.GetPotionColor) }
         };
 
-        // Сериализация эффекта
+        // Сериализация эффекта 
         if (potion.GetPotionEffect != null)
         {
-            JObject effectJObject = new JObject
-            {
-                // Название конкретного типа эффекта для CreatePotionEffectFromJObject в ItemController
-                {"effectType", potion.GetPotionEffect.GetType().Name},
-                {"duration", potion.GetPotionEffect.GetDuration},
-                {"power", potion.GetPotionEffect.GetPower}
-
-            };
-            potionJObject.Add("potionEffect", effectJObject);
+            potionJObject.Add("potionEffect", SerializeEffect(potion.GetPotionEffect));
         }
         else
         {
@@ -153,5 +146,33 @@ public static class PotionSerializer
         }
 
         return potionJObject;
+    }
+
+    /// <summary>
+    /// Рекурсивная сериализация любого PotionEffect.
+    /// </summary>
+    private static JObject SerializeEffect(PotionEffect effect)
+    {
+        if (effect == null) return null;
+
+        JObject effectJObject = new JObject
+        {
+            {"effectType", effect.GetType().Name},
+            {"duration", effect.GetDuration},
+            {"power", effect.GetPower}
+        };
+
+        // Если это композитный эффект - добавляем вложенные эффекты
+        if (effect is CompositeEffect composite)
+        {
+            JArray subEffectsArray = new JArray();
+            foreach (var subEffect in composite.GetEffects()) 
+            {
+                subEffectsArray.Add(SerializeEffect(subEffect));
+            }
+            effectJObject.Add("subEffects", subEffectsArray);
+        }
+
+        return effectJObject;
     }
 }

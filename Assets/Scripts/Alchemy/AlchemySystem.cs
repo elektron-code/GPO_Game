@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>
 /// Реализует логику создания объекта <see cref="Potion"/>.
@@ -6,7 +7,7 @@
 public class AlchemySystem
 {
     private readonly AlchemyRules _rules;
-    private readonly string _pathToPotionIcon;
+    private readonly string _pathToPotionIcon; //нужно задать путь
 
     public AlchemySystem(AlchemyRules rules)
     {
@@ -14,12 +15,12 @@ public class AlchemySystem
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="Potion"/> из переданного ингредиента.
+    /// Создаёт объект <see cref="PotionEffect"/> из переданного ингредиента.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Id созданного <see cref="Potion"/>.</returns>
-    public string BrewPotion(Ingredient ingredient)
+    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
+    public PotionEffect BrewPotion(Ingredient ingredient)
     {
         // Ищем правило для одиночного атрибута
         BaseEffectDefinition rule = _rules.BaseEffects.Find(
@@ -40,16 +41,16 @@ public class AlchemySystem
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, power, duration);
 
-        return CreatePotion(resultEffect);
+        return resultEffect;
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="Potion"/> из переданных ингредиентов.
+    /// Создаёт объект <see cref="PotionEffect"/> из переданных ингредиентов.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Id созданного <see cref="Potion"/>.</returns>
-    public string BrewPotion(Ingredient firstIngredient, Ingredient secondIngredient)
+    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
+    public PotionEffect BrewPotion(Ingredient firstIngredient, Ingredient secondIngredient)
     {
         // Ищем правило для комбинации атрибутов
         PrimaryInteraction rule = _rules.PrimaryInteractions.Find(
@@ -81,17 +82,34 @@ public class AlchemySystem
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, power, duration);
 
-        return CreatePotion(resultEffect);
+        return resultEffect;
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="Potion"/> модифицируя уже готовый эффект переданным ингредиентом.
+    /// Создаёт объект <see cref="PotionEffect"/> модифицируя уже готовый эффект переданным ингредиентом.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Id созданного <see cref="Potion"/>.</returns>
-    public string BrewPotion(PotionEffect effect, Ingredient ingredient)
+    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
+    public PotionEffect BrewPotion(PotionEffect effect, Ingredient ingredient)
     {
+        if (effect is CompositeEffect composite)
+        {
+            List<PotionEffect> effects = new List<PotionEffect>();
+            foreach (var compositePart in composite.GetEffects())
+            {
+                PotionEffect newEffect = BrewPotion (compositePart, ingredient);
+                if (newEffect is CompositeEffect)
+                {
+                    effects.Add(compositePart);
+                }
+                else
+                {
+                    effects.Add(newEffect);
+                }
+            }
+            return PotionEffectFactory.CreateCompositeEffect(0,0, effects);
+        }
         // Ищем правило для модификации эффекта
         ModificationRule rule = _rules.ModificationRules.Find(
             r => r.ModifiedEffectClassName == effect.GetType().Name &&
@@ -121,7 +139,7 @@ public class AlchemySystem
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.NewEffectClassName, power, duration);
 
-        return CreatePotion(resultEffect);
+        return resultEffect;
     }
 
     /// <summary>
@@ -130,7 +148,7 @@ public class AlchemySystem
     /// </summary>
     /// <param name="resultEffect"></param>
     /// <returns>Id необходимого <see cref="Potion"/>.</returns>
-    private string CreatePotion(PotionEffect resultEffect)
+    public string CreatePotion(PotionEffect resultEffect)
     {
         // Вычисляем параметры для создаваемого Potion
         string id = PotionDataGenerator.GenerateId(resultEffect);
@@ -143,7 +161,7 @@ public class AlchemySystem
         {
             return id;
         }
-
+        
         // Если нет - то создаём это зелье
         Potion resultPotion = new Potion
             (id, name, description, _pathToPotionIcon, true, resultEffect, color);

@@ -1,4 +1,6 @@
-﻿/// <summary>
+﻿using System.Collections.Generic;
+
+/// <summary>
 /// Создаёт объекты конкретных типов <see cref="PotionEffect"/>.
 /// </summary>
 public static class PotionEffectFactory 
@@ -15,9 +17,29 @@ public static class PotionEffectFactory
         return className.ToLower() switch
         {
             "healeffect" => new HealEffect(power, duration),
+            "regenerationeffect" => new RegenerationEffect(power, duration),
+            "hasteeffect" => new HasteEffect(power, duration),
+            "damageeffect" => new DamageEffect(power, duration),
+            "doteffect" => new DoTEffect(power, duration),
+            "poisondoteffect" => new PoisonDoTEffect(power, duration),
+            "poisondamageeffect" => new PoisonDamageEffect(power, duration),
+            "compositeeffect" => new CompositeEffect(power, duration, new List<PotionEffect>()),
             _ => null
             //Для расширения фабрики таким же образом преобразуем строки в типы
         };
+    }
+
+    /// <summary>
+    /// Создаёт объект типа <see cref="CompositeEffect"/>
+    /// </summary>
+    /// <param name="duration"></param>
+    /// <param name="power"></param>
+    /// <param name="effects"></param>
+    /// <returns></returns>
+    public static CompositeEffect CreateCompositeEffect(float duration, float power, List<PotionEffect> effects)
+    {
+        // Вся ответственность за сборку ложится сюда
+        return new CompositeEffect(duration, power, effects);
     }
 
     /// <summary>
