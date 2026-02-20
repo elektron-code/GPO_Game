@@ -40,7 +40,7 @@ public class ModificationRule
     public bool IsCalculateDuration;
 
     [Tooltip("Новый эффект")]
-    public string NewEffectClassName;
+    public string ResultEffectClassName;
 }
 
 [System.Serializable]

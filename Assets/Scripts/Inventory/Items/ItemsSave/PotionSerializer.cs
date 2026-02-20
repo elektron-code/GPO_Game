@@ -159,7 +159,7 @@ public static class PotionSerializer
         {
             {"effectType", effect.GetType().Name},
             {"duration", effect.GetDuration},
-            {"power", effect.GetPower}
+            {"power", effect.Power}
         };
 
         // Если это композитный эффект - добавляем вложенные эффекты

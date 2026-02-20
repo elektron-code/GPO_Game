@@ -15,6 +15,36 @@ public class AlchemySystem
     }
 
     /// <summary>
+    /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="PotionEffect"/>.
+    /// Если такой <see cref="Potion"/> уже был когла-либо создан, то создавать не будет.
+    /// </summary>
+    /// <param name="resultEffect"></param>
+    /// <returns>Id необходимого <see cref="Potion"/>.</returns>
+    public string CreatePotion(PotionEffect resultEffect)
+    {
+        // Вычисляем параметры для создаваемого Potion
+        string id = PotionDataGenerator.GenerateId(resultEffect);
+        string name = PotionDataGenerator.GenerateName(resultEffect);
+        string description = PotionDataGenerator.GenerateDescription(resultEffect);
+        Color color = PotionDataGenerator.GenerateColor(resultEffect);
+
+        // Проверяем, создавалось ли уже зелье с таким эффектом
+        if (ItemController.Instance.GetItem(id) != null)
+        {
+            return id;
+        }
+
+        // Если нет - то создаём это зелье
+        Potion resultPotion = new Potion
+            (id, name, description, _pathToPotionIcon, true, resultEffect, color);
+
+        //Сохраняем в базу предметов и в JSON файл
+        ItemController.Instance.AddNewPotion(resultPotion);
+
+        return id;
+    }
+
+    /// <summary>
     /// Создаёт объект <see cref="PotionEffect"/> из переданного ингредиента.
     /// </summary>
     /// <param name="firstIngredient"></param>
@@ -93,23 +123,12 @@ public class AlchemySystem
     /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
     public PotionEffect BrewPotion(PotionEffect effect, Ingredient ingredient)
     {
+        // Если переданный эффект составной (состоит из 2 подэффектов)
         if (effect is CompositeEffect composite)
         {
-            List<PotionEffect> effects = new List<PotionEffect>();
-            foreach (var compositePart in composite.GetEffects())
-            {
-                PotionEffect newEffect = BrewPotion (compositePart, ingredient);
-                if (newEffect is CompositeEffect)
-                {
-                    effects.Add(compositePart);
-                }
-                else
-                {
-                    effects.Add(newEffect);
-                }
-            }
-            return PotionEffectFactory.CreateCompositeEffect(0,0, effects);
+            return ModifyCompositeEffect(ingredient, composite);
         }
+
         // Ищем правило для модификации эффекта
         ModificationRule rule = _rules.ModificationRules.Find(
             r => r.ModifiedEffectClassName == effect.GetType().Name &&
@@ -128,7 +147,7 @@ public class AlchemySystem
 
         // Вычисляем значения параметров эффекта
         power = FormulaCalculator.CalculateValue
-            (rule.PowerFormula, effect.GetPower, ingredient.Power);
+            (rule.PowerFormula, effect.Power, ingredient.Power);
         if (rule.IsCalculateDuration)
         {
             duration = FormulaCalculator.CalculateValue
@@ -137,39 +156,72 @@ public class AlchemySystem
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.NewEffectClassName, power, duration);
+            (rule.ResultEffectClassName, power, duration);
 
         return resultEffect;
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="PotionEffect"/>.
-    /// Если такой <see cref="Potion"/> уже был когла-либо создан, то создавать не будет.
+    /// Проводит преобразования над <see cref="CompositeEffect"/>.
     /// </summary>
-    /// <param name="resultEffect"></param>
-    /// <returns>Id необходимого <see cref="Potion"/>.</returns>
-    public string CreatePotion(PotionEffect resultEffect)
+    /// <param name="ingredient"></param>
+    /// <param name="composite"></param>
+    /// <returns> Новый <see cref="CompositeEffect"/> если на выходе получили 2 эффекта.
+    /// Новый <see cref="PotionEffect"/> если на выходе получили 1 эффект.
+    /// null если на выходе нету эффектов.</returns>
+    private PotionEffect ModifyCompositeEffect(Ingredient ingredient, CompositeEffect composite)
     {
-        // Вычисляем параметры для создаваемого Potion
-        string id = PotionDataGenerator.GenerateId(resultEffect);
-        string name = PotionDataGenerator.GenerateName(resultEffect);
-        string description = PotionDataGenerator.GenerateDescription(resultEffect);
-        Color color = PotionDataGenerator.GenerateColor(resultEffect);
+        // Список из которого будем собирать новый эффект
+        List<PotionEffect> effects = new List<PotionEffect>();
 
-        // Проверяем, создавалось ли уже зелье с таким эффектом
-        if (ItemController.Instance.GetItem(id) != null)
+        // Список по которому смотрим, сколько всего эффектов у нас получилось
+        // Используется в том случае, если один эффект преобразовался в составной, 
+        // а другой был уничтожен
+        List<PotionEffect> totalEffects = new List<PotionEffect>();
+
+        // Проходимся по каждому эффекту
+        foreach (var compositePart in composite.GetEffects())
         {
-            return id;
+            // Преобразовываем
+            PotionEffect newEffect = BrewPotion(compositePart, ingredient);
+
+            // Если нет правила для создания нового эффекта
+            // То есть взаимодействие данных частей невозможно
+            if (newEffect == null) continue;
+
+            // Защита от рекурсивного CompositeEffect
+            // Если в результате преобразования мы получили новый составной эффект
+            // То сохраняем только искодный эффект и ослабляем его
+            if (newEffect is CompositeEffect subComposite)
+            {
+                foreach (var compositePart2 in subComposite.GetEffects())
+                {
+                    totalEffects.Add(compositePart2);
+                }
+                // Возможно, стоит пересмотреть логику ослабления и сделать её на основе параметров ингредиента
+                compositePart.Power *= 0.8f;
+
+                effects.Add(compositePart);
+            }
+            else
+            {
+                effects.Add(newEffect);
+                totalEffects.Add(newEffect);
+            }
         }
-        
-        // Если нет - то создаём это зелье
-        Potion resultPotion = new Potion
-            (id, name, description, _pathToPotionIcon, true, resultEffect, color);
+        // Если остался только один эффект
+        if (effects.Count == 1)
+        {
+            // Если один эффект преобразовался в составной, а другой был уничтожен
+            if (totalEffects.Count == 2)
+            {
+                return PotionEffectFactory.CreateCompositeEffect(0, 0, totalEffects);
+            }
+            return effects[0];
+        }
+        // Если все эффекты саомустранились 
+        else if (effects.Count == 0) return null;
 
-        //Сохраняем в базу предметов и в JSON файл
-        ItemController.Instance.AddNewPotion(resultPotion);
-
-        return id;
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, effects);
     }
-
 }

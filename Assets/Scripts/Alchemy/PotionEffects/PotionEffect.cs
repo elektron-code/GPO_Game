@@ -12,7 +12,11 @@ public abstract class PotionEffect
 
     public string GetName => _name;
     public string GetDescription => _description;
-    public float GetPower => _power;
+    public float Power
+    {
+        get { return _power; }
+        set { _power = value; }
+    }
     public float GetDuration => _duration;
 
     public PotionEffect(float duration, float power)
