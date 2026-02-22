@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 
 [System.Serializable]
 public class EffectFormula
@@ -55,10 +56,19 @@ public class BaseEffectDefinition
     public EffectFormula PowerFormula;
 }
 
+[System.Serializable]
+public class CompositionRule
+{
+    [Header("Эффекты для объединения")]
+    public string FirstEffect;
+    public string SecondEffect;
+}
+
 [CreateAssetMenu(fileName = "AlchemyRules", menuName = "Alchemy/Alchemy Rules")]
 public class AlchemyRules : ScriptableObject
 {
     public List<PrimaryInteraction> PrimaryInteractions = new List<PrimaryInteraction>();
     public List<ModificationRule> ModificationRules = new List<ModificationRule>();
     public List<BaseEffectDefinition> BaseEffects = new List<BaseEffectDefinition>();
+    public List<CompositionRule> CompositeRules = new List<CompositionRule>();
 }

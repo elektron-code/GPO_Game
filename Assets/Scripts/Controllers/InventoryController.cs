@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.Processors;
 public class InventoryController : MonoBehaviour
 {
    /// <summary>
-   /// Список слотов инвентаря (содержат именно UI часть).
+   /// Список слотов инвентаря (конкретно UI часть).
    /// Вся логика в Inventory.
    /// </summary>
     private List<InventorySlot> _slots = new List<InventorySlot>();
@@ -558,11 +558,11 @@ public class InventoryController : MonoBehaviour
         List<Item> foundItems = new List<Item>();
         for (int i = 0; i < InventorySize; i++)
         {
-            string itemId = _inventory.Slots[i].ItemId; // берем ид от слота в инвентаре
-            if (!string.IsNullOrEmpty(itemId))         // если не нуль
+            string itemId = _inventory.Slots[i].ItemId; 
+            if (!string.IsNullOrEmpty(itemId))         
             {
                 Item item = ItemController.Instance.GetItem(itemId);
-                if (item.Type == itemType)             // если совпадает
+                if (item.Type == itemType)
                 {
                     foundItems.Add(item);
                 }

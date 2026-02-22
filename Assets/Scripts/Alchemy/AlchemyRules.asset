@@ -21,5 +21,16 @@ MonoBehaviour:
     DurationFormula:
       Type: 0
     IsCalculateDuration: 0
-  ModificationRules: []
+  ModificationRules:
+  - ModifiedEffectClassName: 
+    ModifierAttribute: 0
+    PowerFormula:
+      Type: 0
+    DurationFormula:
+      Type: 0
+    IsCalculateDuration: 0
+    ResultEffectClassName: 
   BaseEffects: []
+  CompositeRules:
+  - FirstEffect: 
+    SecondEffect: 

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using NUnit.Framework.Internal;
 
 /// <summary>
 /// Реализует логику создания объекта <see cref="Potion"/>.
@@ -159,6 +160,30 @@ public class AlchemySystem
             (rule.ResultEffectClassName, power, duration);
 
         return resultEffect;
+    }
+
+    /// <summary>
+    /// Создаёт объект <see cref="CompositeEffect"/> из двух эффектов.
+    /// </summary>
+    /// <param name="effect1"></param>
+    /// <param name="effect2"></param>
+    /// <returns></returns>
+    public PotionEffect BrewPotion(PotionEffect effect1, PotionEffect effect2)
+    {
+        List<PotionEffect> effects = new List<PotionEffect> { effect1, effect2 };
+
+        // Ищем правило для создания эффекта
+        CompositionRule rule = _rules.CompositeRules.Find(
+            r => r.FirstEffect == effect1.GetType().Name &&
+            r.SecondEffect == effect2.GetType().Name
+        );
+
+        if (rule == null)
+        {
+            return null;
+        }
+
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, effects);
     }
 
     /// <summary>
