@@ -49,7 +49,7 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
 
         Item item = ItemController.Instance.GetItem(itemId);
-        if (item != null)
+        if (item != null && amount > 0)
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
             ItemImage.enabled = true;
@@ -120,6 +120,6 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        InventoryController.Instance.HandleSlotClick(SlotIndex, eventData);
+        AlchemyController.Instance.HandleSlotClick(SlotIndex, eventData);
     }
 }

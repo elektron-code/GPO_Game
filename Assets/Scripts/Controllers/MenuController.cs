@@ -111,6 +111,8 @@ public class MenuController : MonoBehaviour
 
     private void ClosePage(InputAction.CallbackContext context)
     {
+        AlchemyController.Instance.ReturnAllItemsToInventory();
+
         CloseMenu();
     }
 

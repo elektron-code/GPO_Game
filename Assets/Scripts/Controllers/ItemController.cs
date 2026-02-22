@@ -42,7 +42,7 @@ public class ItemController : MonoBehaviour
         LoadItemsFromJson();
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         PotionSerializer.AppendPotionsList(_newPotions);
         Destroy(this.gameObject);
@@ -119,7 +119,7 @@ public class ItemController : MonoBehaviour
         }
         else
         {
-            Debug.LogError($"Item with ID {id} not found!");
+            Debug.Log($"Item with ID {id} not found!");
             return null;
         }
     }

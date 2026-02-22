@@ -13,24 +13,44 @@ MonoBehaviour:
   m_Name: AlchemyRules
   m_EditorClassIdentifier: Assembly-CSharp::AlchemyRules
   PrimaryInteractions:
-  - Attribute1: 0
-    Attribute2: 0
-    ResultEffectClassName: 
+  - Attribute1: 1
+    Attribute2: 1
+    ResultEffectClassName: HealEffect
     PowerFormula:
       Type: 0
     DurationFormula:
       Type: 0
     IsCalculateDuration: 0
+  - Attribute1: 1
+    Attribute2: 5
+    ResultEffectClassName: RegenerationEffect
+    PowerFormula:
+      Type: 0
+    DurationFormula:
+      Type: 0
+    IsCalculateDuration: 1
   ModificationRules:
-  - ModifiedEffectClassName: 
-    ModifierAttribute: 0
+  - ModifiedEffectClassName: HealEffect
+    ModifierAttribute: 5
     PowerFormula:
-      Type: 0
+      Type: 2
     DurationFormula:
       Type: 0
-    IsCalculateDuration: 0
-    ResultEffectClassName: 
-  BaseEffects: []
+    IsCalculateDuration: 1
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: RegenerationEffect
+    ModifierAttribute: 2
+    PowerFormula:
+      Type: 2
+    DurationFormula:
+      Type: 4
+    IsCalculateDuration: 1
+    ResultEffectClassName: RegenerationEffect
+  BaseEffects:
+  - Attribute: 1
+    ResultEffectClassName: HealEffect
+    PowerFormula:
+      Type: 0
   CompositeRules:
   - FirstEffect: 
     SecondEffect: 

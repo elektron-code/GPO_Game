@@ -16,14 +16,14 @@ public static class PotionEffectFactory
     {
         return className.ToLower() switch
         {
-            "healeffect" => new HealEffect(power, duration),
-            "regenerationeffect" => new RegenerationEffect(power, duration),
-            "hasteeffect" => new HasteEffect(power, duration),
-            "damageeffect" => new DamageEffect(power, duration),
-            "doteffect" => new DoTEffect(power, duration),
-            "poisondoteffect" => new PoisonDoTEffect(power, duration),
-            "poisondamageeffect" => new PoisonDamageEffect(power, duration),
-            "compositeeffect" => new CompositeEffect(power, duration, new List<PotionEffect>()),
+            "healeffect" => new HealEffect(duration, power),
+            "regenerationeffect" => new RegenerationEffect(duration, power),
+            "hasteeffect" => new HasteEffect(duration, power),
+            "damageeffect" => new DamageEffect(duration, power),
+            "doteffect" => new DoTEffect(duration, power),
+            "poisondoteffect" => new PoisonDoTEffect(duration, power),
+            "poisondamageeffect" => new PoisonDamageEffect(duration, power),
+            "compositeeffect" => new CompositeEffect(duration, power, new List<PotionEffect>()),
             _ => null
             //Для расширения фабрики таким же образом преобразуем строки в типы
         };
@@ -51,6 +51,6 @@ public static class PotionEffectFactory
     /// <returns>Объект типа <see cref="HealEffect"/>.</returns>
     private static PotionEffect CreateHealEffect(float power, float duration)
     {
-        return new HealEffect(power, duration);
+        return new HealEffect(duration, power);
     }
 }

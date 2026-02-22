@@ -89,6 +89,8 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0004", 1);
         AddItemToInventory("0005", 1);
         AddItemToInventory("ingr_001", 20);
+        AddItemToInventory("ingr_002", 20); 
+        AddItemToInventory("ingr_004", 20); 
     }
 
     /// <summary>
@@ -424,7 +426,7 @@ public class InventoryController : MonoBehaviour
         {
             if (!ItemController.Instance.GetItem(slotItemId).IsStackable) return;
             // Добавляем один предмет к курсору из стопки
-            if (slotAmount >= 1) 
+            if (slotAmount >= 1 && cursorAmount < _inventory.MaxStackSize) 
             {
                 _inventory.Slots[slotIndex].Amount -= 1;
                 InventoryCursor.Instance.SetCursorItem(cursorItemId, cursorAmount + 1);

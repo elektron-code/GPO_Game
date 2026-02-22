@@ -8,7 +8,7 @@ using NUnit.Framework.Internal;
 public class AlchemySystem
 {
     private readonly AlchemyRules _rules;
-    private readonly string _pathToPotionIcon; //нужно задать путь
+    private readonly string _pathToPotionIcon = "Sprites/Icons/Items/Potions/Potion"; 
 
     public AlchemySystem(AlchemyRules rules)
     {
@@ -23,6 +23,8 @@ public class AlchemySystem
     /// <returns>Id необходимого <see cref="Potion"/>.</returns>
     public string CreatePotion(PotionEffect resultEffect)
     {
+        if (resultEffect == null) return null;
+
         // Вычисляем параметры для создаваемого Potion
         string id = PotionDataGenerator.GenerateId(resultEffect);
         string name = PotionDataGenerator.GenerateName(resultEffect);
@@ -123,7 +125,8 @@ public class AlchemySystem
     /// <param name="secondIngredient"></param>
     /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
     public PotionEffect BrewPotion(PotionEffect effect, Ingredient ingredient)
-    {
+    { 
+        if (effect == null) { return null; }
         // Если переданный эффект составной (состоит из 2 подэффектов)
         if (effect is CompositeEffect composite)
         {

@@ -10,7 +10,7 @@ using UnityEngine;
 /// </summary>
 public static class PotionSerializer
 {
-    private const string _filePath = "Data/Items/Potions.json";
+    private static string _filePath = Path.Combine(Application.dataPath, "Resources/Data/Items/Potions.json");
 
     /// <summary>
     /// Добавляет список зелий в существующий JSON файл. 
@@ -21,7 +21,6 @@ public static class PotionSerializer
     {
         if (potionsToAppend == null || potionsToAppend.Count == 0)
         {
-            Debug.LogWarning("List of potions to append is empty. Nothing saved.");
             return;
         }
 
