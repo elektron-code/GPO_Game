@@ -11,11 +11,6 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private Vector2 _originalScale;
 
     /// <summary>
-    /// Спрайт слота (фон).
-    /// </summary>
-    private Image _slotImage;
-
-    /// <summary>
     /// Коэффициент увеличения спрайта предмета при наведении.
     /// </summary>
     private float _scaleFactor = 1.1f;
@@ -34,18 +29,6 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     /// Индекс слота в инвентаре.
     /// </summary>
     public int SlotIndex;
-
-    private void Awake()
-    {
-        //Поиск SpriteRenderer на том же GameObject'е
-        _slotImage = GetComponent<Image>();
-
-        //Проверка, был ли найден SpriteRenderer
-        if (_slotImage == null)
-        {
-            Debug.LogError("Image not found on " + gameObject.name);
-        }
-    }
 
     private void Start()
     {

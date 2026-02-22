@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>
     /// Скорость игрока.
     /// </summary>
-    [SerializeField] private float _movementSpeed = 1f;
+    [SerializeField] private float _movementSpeed = 4f;
 
     /// <summary>
     /// Минимальное движение игрока.

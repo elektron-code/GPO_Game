@@ -7,22 +7,26 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Ссылка на GameObject меню.
     /// </summary>
-    [SerializeField] private GameObject MenuCanvas;
+    [SerializeField] 
+    private GameObject MenuCanvas;
 
     /// <summary>
     /// Ссылка на TabsCoontroller.
     /// </summary>
-    [SerializeField] private TabsController _tabsController;
+    [SerializeField] 
+    private TabsController _tabsController;
 
     /// <summary>
     /// Ссылка на GameObject хотбара.
     /// </summary>
-    [SerializeField] private GameObject _hotbarPanel;
+    [SerializeField] 
+    private GameObject _hotbarPanel;
     
     /// <summary>
     /// Ссылка на объект, переключающий вкладки (крафт, экипировка) внутри инвентаря.
     /// </summary>
-    [SerializeField] private InventoryPagesController _inventoryPagesController;
+    [SerializeField] 
+    private InventoryPagesController _inventoryPagesController;
 
     /// <summary>
     /// Индекс вкладки инвентаря.
@@ -45,6 +49,9 @@ public class MenuController : MonoBehaviour
     private bool _isMenuOpen = false;
 
     private int _activeTab;
+
+    public bool IsMenuOpen { get { return _isMenuOpen; } }
+
 
     private void Start()
     {
@@ -105,7 +112,6 @@ public class MenuController : MonoBehaviour
     private void ClosePage(InputAction.CallbackContext context)
     {
         CloseMenu();
-        GameStateController.Instance.SwitchState(GameState.Exploring);
     }
 
     /// <summary>
@@ -128,37 +134,24 @@ public class MenuController : MonoBehaviour
         }
     }
 
-    private void CloseMenu()
+    public void CloseMenu()
     {
-        //if (_isMenuOpen)
-        //{
-            _hotbarPanel.SetActive(true);
+        GameStateController.Instance.SwitchState(GameState.Exploring);
 
-            MenuCanvas.SetActive(false);
-             
-            if (_activeTab == 0) //если инвентарь, то открепляем перетаскиваемый предмет.
-            {
-                InventoryController.Instance.ReturnCursorItemToInventory();
-            }
+        _hotbarPanel.SetActive(true);
 
-            _activeTab = -1;
-
-            _isMenuOpen = false;
-        //}
-        
-    }
-
-    public bool IsMenuOpen { get { return _isMenuOpen; } }
-
-    public void ContinueGame()
-    {
-        _isMenuOpen = false;
         MenuCanvas.SetActive(false);
+             
+        if (_activeTab == 0) //если инвентарь, то открепляем перетаскиваемый предмет.
+        {
+            InventoryController.Instance.ReturnCursorItemToInventory();
+        }
+
+        TooltipController.Instance.HideTooltip();
+
+        _activeTab = -1;
+
+        _isMenuOpen = false;
     }
 
-    public void ExitGame()
-    {
-        _isMenuOpen = false;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 2);
-    }
 }
