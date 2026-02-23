@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a6587a34ede92fc45aecf79bff23fae9
+guid: e2077e24204f48948a6b60c42048ec50
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 447926653892412510
-    second: Icon33_0
+      213: 4145100776150910970
+    second: Bottle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 16
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Icon33_0
+      name: Bottle_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 1
-        width: 22
-        height: 30
+        x: 9
+        y: 6
+        width: 15
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e54cfa22bea573600800000000000000
-      internalID: 447926653892412510
+      spriteID: af7cba8b13b568930800000000000000
+      internalID: 4145100776150910970
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Icon33_0: 447926653892412510
+      Bottle_0: 4145100776150910970
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

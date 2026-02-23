@@ -8,7 +8,7 @@ public class Potion  : Item
 {
     private PotionEffect _potionEffect;
 
-    private Color _potionColor = Color.white;
+    private Color _potionColor;
 
     /// <summary>
     /// Возвращает эффект зелья.
@@ -30,6 +30,7 @@ public class Potion  : Item
         : base(id, name, description, pathToIcon, ItemType.Potion, isStackable)
     {
         _potionEffect = potionEffect;
+        _potionColor = color;
     }
 }
 

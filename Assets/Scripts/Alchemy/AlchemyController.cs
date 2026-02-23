@@ -88,6 +88,10 @@ public class AlchemyController : MonoBehaviour
         string cursorItemId = InventoryCursor.Instance.GetItemId();
         int cursorAmount = InventoryCursor.Instance.GetAmount();
 
+        Item item = ItemController.Instance.GetItem(cursorItemId);
+
+        if (!(item is Ingredient)) return;
+
         string slotItemId = _slotsData[slotIndex].ItemId;
         int slotAmount = _slotsData[slotIndex].ItemAmount;
 

@@ -8,7 +8,7 @@ using NUnit.Framework.Internal;
 public class AlchemySystem
 {
     private readonly AlchemyRules _rules;
-    private readonly string _pathToPotionIcon = "Sprites/Icons/Items/Potions/Potion"; 
+    private readonly string _pathToPotionIcon = "Sprites/Icons/Items/Potions/Bottle"; 
 
     public AlchemySystem(AlchemyRules rules)
     {

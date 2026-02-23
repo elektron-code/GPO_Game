@@ -27,8 +27,67 @@ public static class PotionDataGenerator
     /// <returns>Сгенерированный объект типа <see cref="Color"/>.</returns>
     public static Color GenerateColor(PotionEffect effect)
     {
-        // заглушка. Позже реализовать создание цвета по эффекту.
-        return new Color(0, 0, 0);
+        // Получаем тип эффекта
+        string effectType = effect.GetType().Name;
+
+        // Добавьте отладочный вывод
+        Color result = effectType switch
+        {
+            "HealEffect" => new Color(1f, 0.2f, 0.2f),
+            "RegenerationEffect" => new Color(1f, 0.5f, 0.5f),
+            "HasteEffect" => new Color(0.2f, 0.8f, 0.2f),
+            "DamageEffect" => new Color(0.8f, 0.2f, 0.2f),
+            "PoisonEffect" => new Color(0.3f, 0.8f, 0.3f),
+            "FireEffect" => new Color(1f, 0.5f, 0f),
+            "IceEffect" => new Color(0.3f, 0.6f, 1f),
+            "LightningEffect" => new Color(1f, 1f, 0.2f),
+            "CompositeEffect" => GenerateCompositeColor(effect as CompositeEffect),
+            _ => GenerateRandomColorFromPower(effect)
+        };
+
+        // Для отладки
+        Debug.Log($"Generated color for {effectType}: R={result.r}, G={result.g}, B={result.b}");
+
+        return result;
+    }
+
+    private static Color GenerateCompositeColor(CompositeEffect composite)
+    {
+        if (composite == null || composite.GetEffects().Count == 0)
+            return Color.white;
+
+        // Смешиваем цвета всех вложенных эффектов
+        Color result = Color.black;
+        int count = 0;
+
+        foreach (var subEffect in composite.GetEffects())
+        {
+            result += GenerateColor(subEffect);
+            count++;
+        }
+
+        // Усредняем
+        return new Color(
+            result.r / count,
+            result.g / count,
+            result.b / count
+        );
+    }
+
+    private static Color GenerateRandomColorFromPower(PotionEffect effect)
+    {
+        // Используем силу эффекта для вариаций
+        float power = Mathf.Clamp01(effect.Power / 100f);
+
+        // Генерируем цвет на основе хэша от имени + сила
+        int hash = effect.GetName.GetHashCode() + (int)(power * 100);
+        System.Random random = new System.Random(hash);
+
+        return new Color(
+            (float)random.NextDouble(),
+            (float)random.NextDouble(),
+            (float)random.NextDouble()
+        );
     }
 
     /// <summary>

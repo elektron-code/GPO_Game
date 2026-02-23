@@ -21,7 +21,13 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <summary>
     /// Ссылка на спрайт предмета.
     /// </summary>
-    public Image ItemImage; 
+    public Image ItemImage;
+
+    /// <summary>
+    /// Ссылка на спрайт жидкости.
+    /// Используется только для отображения зелий.
+    /// </summary>
+    public Image LiquidImage;
 
     /// <summary>
     /// Ссылка на текст количества предмета в слоте.
@@ -56,6 +62,19 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
             ItemImage.enabled = true;
+            // Если это зелье - настраиваем цвет жидкости
+            if (item is Potion potion)
+            {
+                // Показываем жидкость и красим её в цвет зелья
+                LiquidImage.enabled = true;
+                LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
+                LiquidImage.color = potion.GetPotionColor;
+            }
+            else
+            {
+                // Для не-зелий (ингредиентов) прячем жидкость
+                LiquidImage.enabled = false;
+            }
             if (item.IsStackable && amount > 1)
             {
                 ItemCountText.text = amount.ToString();
@@ -65,6 +84,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             {
                 ItemCountText.enabled = false;
             }
+
         }
         else
         {
@@ -80,7 +100,8 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         ItemImage.sprite = null;
         ItemImage.enabled = false;
-        ItemCountText.enabled = false; ;
+        ItemCountText.enabled = false;
+        LiquidImage.enabled = false;
     }
 
     /// <summary>
