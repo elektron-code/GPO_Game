@@ -1,3 +1,16 @@
 [
-  
+  {
+    "id": "POTION_Heal_1_0_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает здоровье",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 1.0
+    }
+  }
 ]

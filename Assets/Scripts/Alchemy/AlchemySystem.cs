@@ -30,9 +30,10 @@ public class AlchemySystem
         string name = PotionDataGenerator.GenerateName(resultEffect);
         string description = PotionDataGenerator.GenerateDescription(resultEffect);
         Color color = PotionDataGenerator.GenerateColor(resultEffect);
-
+        
         // Проверяем, создавалось ли уже зелье с таким эффектом
-        if (ItemController.Instance.GetItem(id) != null)
+        Item item = ItemController.Instance.GetItem(id);
+        if (item != null)
         {
             return id;
         }

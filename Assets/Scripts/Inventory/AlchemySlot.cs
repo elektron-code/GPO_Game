@@ -91,7 +91,7 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         {
             if (!InventoryCursor.Instance.HasItem())
             {
-                string itemId = InventoryController.Instance.GetItemIdFromSlot(SlotIndex);
+                string itemId = AlchemyController.Instance.GetItemIdFromSlot(SlotIndex);
                 TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
             }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;

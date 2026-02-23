@@ -88,10 +88,13 @@ public class AlchemyController : MonoBehaviour
         string cursorItemId = InventoryCursor.Instance.GetItemId();
         int cursorAmount = InventoryCursor.Instance.GetAmount();
 
-        Item item = ItemController.Instance.GetItem(cursorItemId);
+        if (hasCursorItem)
+        {
+            Item item = ItemController.Instance.GetItem(cursorItemId);
 
-        if (!(item is Ingredient)) return;
-
+            if (!(item is Ingredient)) return;
+        }
+        
         string slotItemId = _slotsData[slotIndex].ItemId;
         int slotAmount = _slotsData[slotIndex].ItemAmount;
 
@@ -128,6 +131,17 @@ public class AlchemyController : MonoBehaviour
         }
         // Обновляем UI после всех операций
         UpdateSlotUI(slotIndex);
+        _slots[slotIndex].OnPointerEnter(eventData);
+    }
+
+    /// <summary>
+    /// Возвращает Id предмета из из заданного слота инвентаря.
+    /// </summary>
+    /// <param name="slotNumber"></param>
+    /// <returns></returns>
+    public string GetItemIdFromSlot(int slotNumber)
+    {
+        return _slotsData[slotNumber].ItemId;
     }
 
     /// <summary>
