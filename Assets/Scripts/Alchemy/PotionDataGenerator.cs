@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// Создаёт данные для объекта <see cref="Potion"/>.
@@ -12,6 +13,29 @@ public static class PotionDataGenerator
     /// <returns></returns>
     public static string GenerateId(PotionEffect effect)
     {
+        // Обработка составного эффекта
+        if (effect is CompositeEffect composite)
+        {
+            // Собираем ID из дочерних эффектов
+            List<string> childIds = new List<string>();
+
+            foreach (var subEffect in composite.GetEffects())
+            {
+                // Рекурсивно генерируем ID для каждого дочернего эффекта
+                string childId = GenerateId(subEffect);
+
+                // Убираем префикс "POTION_" у дочерних 
+                if (childId.StartsWith("POTION_"))
+                    childId = childId.Substring(7);
+
+                childIds.Add(childId);
+            }
+
+            // Сортируем для детерминированности (если порядок не важен)
+            //childIds.Sort();
+
+            return $"POTION_COMPOSITE_{string.Join("_", childIds)}";
+        }
         // Просто создаем читаемый ID из параметров
         string effectName = effect.GetType().Name.Replace("Effect", "");
         string power = effect.Power.ToString("F1").Replace(",", "_");

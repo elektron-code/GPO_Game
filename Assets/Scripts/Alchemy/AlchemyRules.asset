@@ -22,7 +22,7 @@ MonoBehaviour:
       Type: 0
     IsCalculateDuration: 0
   - Attribute1: 1
-    Attribute2: 5
+    Attribute2: 2
     ResultEffectClassName: RegenerationEffect
     PowerFormula:
       Type: 0
@@ -31,7 +31,7 @@ MonoBehaviour:
     IsCalculateDuration: 1
   ModificationRules:
   - ModifiedEffectClassName: HealEffect
-    ModifierAttribute: 5
+    ModifierAttribute: 2
     PowerFormula:
       Type: 2
     DurationFormula:

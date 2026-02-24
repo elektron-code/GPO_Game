@@ -54,5 +54,61 @@
       "duration": 0.0,
       "power": 46.0
     }
+  },
+  {
+    "id": "POTION_Heal_14_0_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает здоровье",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 14.0
+    }
+  },
+  {
+    "id": "POTION_Regeneration_42_0_6_0",
+    "name": "Зелье регенерации",
+    "description": "Восстанавливает здоровье с течением времени",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF8080",
+    "potionEffect": {
+      "effectType": "RegenerationEffect",
+      "duration": 6.0,
+      "power": 42.0
+    }
+  },
+  {
+    "id": "POTION_Regeneration_378_0_6_0",
+    "name": "Зелье регенерации",
+    "description": "Восстанавливает здоровье с течением времени",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF8080",
+    "potionEffect": {
+      "effectType": "RegenerationEffect",
+      "duration": 6.0,
+      "power": 378.0
+    }
+  },
+  {
+    "id": "POTION_Regeneration_126_0_6_0",
+    "name": "Зелье регенерации",
+    "description": "Восстанавливает здоровье с течением времени",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF8080",
+    "potionEffect": {
+      "effectType": "RegenerationEffect",
+      "duration": 6.0,
+      "power": 126.0
+    }
   }
 ]

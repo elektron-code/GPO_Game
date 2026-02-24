@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -11,19 +12,21 @@ public class AlchemyController : MonoBehaviour
         public int MaxStackSize; // Максимальное количество предметов в слоте
     }
 
-    private AlchemySlotData[] _slotsData = new AlchemySlotData[3];
+    private AlchemySlotData[] _slotsData = new AlchemySlotData[0];
 
     private AlchemySystem _alchemySystem;
 
     private List<AlchemySlot> _slots = new List<AlchemySlot>();
 
-    private int _slotsCount = 3;
+    private int _slotsCount = 5;
 
     public AlchemyRules Rules;
 
     public GameObject AlchemySlotPrefab;
 
     public Transform SlotsPanel;
+
+    public Transform SlotsPanel2;
 
     public static AlchemyController Instance { get; private set; }
 
@@ -34,6 +37,8 @@ public class AlchemyController : MonoBehaviour
             Instance = this;
 
             // Инициализируем максимальный размер стопки для каждого слота
+            _slotsData = new AlchemySlotData[_slotsCount];
+
             for (int i = 0; i < _slotsCount; i++)
             {
                 _slotsData[i].MaxStackSize = 999;
@@ -55,7 +60,8 @@ public class AlchemyController : MonoBehaviour
     {
         for (int i = 0; i < _slotsCount; i++)
         {
-            GameObject slotGO = Instantiate(AlchemySlotPrefab, SlotsPanel);
+            Transform panel = (i < 3) ? SlotsPanel : SlotsPanel2;
+            GameObject slotGO = Instantiate(AlchemySlotPrefab, panel);
 
             AlchemySlot slot = slotGO.GetComponent<AlchemySlot>();
             slot.SlotIndex = i;
@@ -412,6 +418,9 @@ public class AlchemyController : MonoBehaviour
         InventoryController.Instance.UpdateInventoryUI();
     }
 
+    /// <summary>
+    /// Создаёт зелье на основе текущих ингредиентов в слотах <see cref="AlchemySlot"/>.
+    /// </summary>
     public void CreatePotion()
     {
         // Собираем ингредиенты и запоминаем их слоты
@@ -448,6 +457,8 @@ public class AlchemyController : MonoBehaviour
             3 => _alchemySystem.BrewPotion(
                     _alchemySystem.BrewPotion(items[0].ingredient, items[1].ingredient),
                     items[2].ingredient),
+            4 => CreateComposite(items),
+            5 => CreateComposite(items),
             _ => null
         };
 
@@ -493,5 +504,50 @@ public class AlchemyController : MonoBehaviour
                 UpdateSlotUI(slotIndex);
             }
         }
+    }
+
+    /// <summary>
+    /// Создаёт зелье из 4 или 5 ингредиентов.
+    /// </summary>
+    /// <param name="items"></param>
+    /// <returns></returns>
+    private PotionEffect CreateComposite(List<(Ingredient ingredient, int slotIndex)> items)
+    {
+        PotionEffect effect;
+        if (items.Count == 4)
+        {
+            effect = _alchemySystem.BrewPotion(
+                _alchemySystem.BrewPotion(items[0].ingredient, items[1].ingredient),
+                _alchemySystem.BrewPotion(items[2].ingredient, items[3].ingredient));
+            if (effect != null)
+            {
+                return effect;
+            }
+            else
+            {
+                effect = _alchemySystem.BrewPotion(
+                    _alchemySystem.BrewPotion(_alchemySystem.BrewPotion(items[0].ingredient, 
+                    items[1].ingredient),items[2].ingredient), items[3].ingredient);
+            }
+        }
+        // Иначе их 5
+        else 
+        {
+            effect = _alchemySystem.BrewPotion(
+                _alchemySystem.BrewPotion(items[0].ingredient, items[1].ingredient),
+                _alchemySystem.BrewPotion(items[2].ingredient, items[3].ingredient));
+            if (effect != null)
+            {
+                return _alchemySystem.BrewPotion(effect, items[4].ingredient);
+            }
+            else
+            {
+                effect = _alchemySystem.BrewPotion(
+                    _alchemySystem.BrewPotion(_alchemySystem.BrewPotion(items[0].ingredient,
+                    items[1].ingredient), items[2].ingredient), items[3].ingredient);
+                effect = _alchemySystem.BrewPotion(effect, items[4].ingredient);
+            }
+        }
+        return effect;
     }
 }
