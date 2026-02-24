@@ -12,5 +12,47 @@
       "duration": 0.0,
       "power": 1.0
     }
+  },
+  {
+    "id": "POTION_Regeneration_4_0_4_0",
+    "name": "Зелье регенерации",
+    "description": "Восстанавливает здоровье с течением времени",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF8080",
+    "potionEffect": {
+      "effectType": "RegenerationEffect",
+      "duration": 4.0,
+      "power": 4.0
+    }
+  },
+  {
+    "id": "POTION_Heal_92_0_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает здоровье",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 92.0
+    }
+  },
+  {
+    "id": "POTION_Heal_46_0_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает здоровье",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 46.0
+    }
   }
 ]

@@ -90,7 +90,16 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0005", 1);
         AddItemToInventory("ingr_001", 20);
         AddItemToInventory("ingr_002", 20); 
+        AddItemToInventory("ingr_003", 20); 
         AddItemToInventory("ingr_004", 20); 
+        AddItemToInventory("ingr_005", 20); 
+        AddItemToInventory("ingr_006", 20); 
+        AddItemToInventory("ingr_007", 20); 
+        AddItemToInventory("ingr_008", 20); 
+        AddItemToInventory("ingr_009", 20); 
+        AddItemToInventory("ingr_010", 20); 
+        AddItemToInventory("ingr_011", 20); 
+        AddItemToInventory("ingr_012", 20); 
     }
 
     /// <summary>
