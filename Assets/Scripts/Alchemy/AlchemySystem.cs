@@ -158,7 +158,10 @@ public class AlchemySystem
             duration = FormulaCalculator.CalculateValue
                 (rule.DurationFormula, effect.GetDuration, ingredient.Power);
         }
-
+        if (duration < 0 || power < 0)
+        {
+            return null;
+        }
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, power, duration);
@@ -174,6 +177,8 @@ public class AlchemySystem
     /// <returns></returns>
     public PotionEffect BrewPotion(PotionEffect effect1, PotionEffect effect2)
     {
+        if (effect1 == null) { return null; }
+        if (effect2 == null) { return null; }
         List<PotionEffect> effects = new List<PotionEffect> { effect1, effect2 };
 
         // Ищем правило для создания эффекта

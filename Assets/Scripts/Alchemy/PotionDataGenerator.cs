@@ -60,13 +60,13 @@ public static class PotionDataGenerator
             "HealEffect" => new Color(1f, 0.2f, 0.2f),
             "RegenerationEffect" => new Color(1f, 0.5f, 0.5f),
             "HasteEffect" => new Color(0.2f, 0.8f, 0.2f),
-            "DamageEffect" => new Color(0.8f, 0.2f, 0.2f),
-            "PoisonEffect" => new Color(0.3f, 0.8f, 0.3f),
-            "FireEffect" => new Color(1f, 0.5f, 0f),
-            "IceEffect" => new Color(0.3f, 0.6f, 1f),
-            "LightningEffect" => new Color(1f, 1f, 0.2f),
+            "DamageEffect" => new Color(0.6f, 0.2f, 0.2f),
+            "PoisonDamageEffect" => new Color(0.3f, 0.8f, 0.3f),
+            "DoTEffect" => new Color(1f, 0.5f, 0f),
+            "PoisonDoTEffect" => new Color(0.3f, 0.6f, 1f),
+            //"LightningEffect" => new Color(1f, 1f, 0.2f),
             "CompositeEffect" => GenerateCompositeColor(effect as CompositeEffect),
-            _ => GenerateRandomColorFromPower(effect)
+            _ => new Color(1f, 1f, 1f),// GenerateRandomColorFromPower(effect)
         };
 
         // Для отладки

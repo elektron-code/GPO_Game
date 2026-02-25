@@ -98,11 +98,18 @@ public class ItemController : MonoBehaviour
     /// <param name="potion"></param>
     public void AddNewPotion(Potion potion)
     {
-        if (_itemData.ContainsKey(potion.ID)) return;
+        if (GetItem(potion.ID) != null)
+        {
+            Debug.Log($"Попытка добавить существующее зелье: {potion.ID} - {potion.Name}");
+            return;
+        }
+        else
+        {
+            Debug.Log($"Добавляю новое зелье: {potion.ID} - {potion.Name}");
+            _itemData.Add(potion.ID, potion);
 
-        _itemData.Add(potion.ID, potion);
-
-        _newPotions.Add(potion);
+            _newPotions.Add(potion);
+        }
     }
 
     /// <summary>

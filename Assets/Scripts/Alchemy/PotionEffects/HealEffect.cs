@@ -9,7 +9,7 @@ public class HealEffect : PotionEffect
         : base(duration, power)
     {
         _name = "Исцеление";
-        _description = "Восстанавливает здоровье";
+        _description = $"Восстанавливает {power} здоровья";
     }
 
     /// <summary>

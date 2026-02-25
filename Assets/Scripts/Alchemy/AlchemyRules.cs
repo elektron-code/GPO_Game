@@ -1,11 +1,10 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
-using JetBrains.Annotations;
 
 [System.Serializable]
 public class EffectFormula
 {
-    public enum FormulaType { Sum, Multiply, Average, Max, Min, MaxPlusHalfMin, None }
+    public enum FormulaType { Sum, Multiply, Average, Max, Min, MaxPlusHalfMin, Divide, BackDivide, None, SumDivide, SumBackDivide, Minus, PercentWeak, PercentEnhance }
     public FormulaType Type;
 }
 

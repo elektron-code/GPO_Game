@@ -62,28 +62,6 @@ public class TooltipController : MonoBehaviour
     }
 
     /// <summary>
-    /// Управляет перемещением подсказки за курсором с проверкой границ.
-    /// </summary>
-    private System.Collections.IEnumerator FollowCursor()
-    {
-        while (_tooltip.activeInHierarchy)
-        {
-            // Даем время на обновление Layout, чтобы размеры подсказки стали актуальными
-            yield return null;
-
-            // Получаем желаемую позицию (курсор + отступ)
-            Vector2 desiredPosition = (Vector2)Input.mousePosition + _cursorOffset;
-
-            // Корректируем позицию с учетом границ экрана
-            Vector2 finalPosition = GetValidPosition(desiredPosition);
-
-            _tooltip.transform.position = finalPosition;
-
-            yield return null;
-        }
-    }
-
-    /// <summary>
     /// Вычисляет валидную позицию, чтобы подсказка не выходила за границы экрана.
     /// </summary>
     private Vector2 GetValidPosition(Vector2 desiredPosition)
@@ -132,20 +110,38 @@ public class TooltipController : MonoBehaviour
     {
         if (item == null) return;
 
-        // Устанавливаем текст
         _itemNameText.text = item.Name;
         _itemDescriptionText.text = item.Description + GetDescription(item);
 
-        // Активируем подсказку
         _tooltip.SetActive(true);
-
-        // Принудительно обновляем Layout, чтобы размеры стали актуальными
         LayoutRebuilder.ForceRebuildLayoutImmediate(_tooltipRect);
 
-        // Запускаем корутину для следования за курсором
+        // Немедленно устанавливаем позицию, чтобы подсказка появилась в правильном месте
+        Vector2 desiredPosition = (Vector2)Input.mousePosition + _cursorOffset;
+        _tooltip.transform.position = GetValidPosition(desiredPosition);
+
         if (_followCursorCoroutine != null)
             StopCoroutine(_followCursorCoroutine);
         _followCursorCoroutine = StartCoroutine(FollowCursor());
+    }
+
+    /// <summary>
+    /// Управляет перемещением подсказки за курсором с проверкой границ.
+    /// </summary>
+    private System.Collections.IEnumerator FollowCursor()
+    {
+        while (_tooltip.activeInHierarchy)
+        {
+            // Получаем желаемую позицию (курсор + отступ)
+            Vector2 desiredPosition = (Vector2)Input.mousePosition + _cursorOffset;
+
+            // Корректируем позицию с учетом границ экрана
+            Vector2 finalPosition = GetValidPosition(desiredPosition);
+
+            _tooltip.transform.position = finalPosition;
+
+            yield return null; // Ждем следующий кадр
+        }
     }
 
     private string GetDescription(Item item)
@@ -156,7 +152,7 @@ public class TooltipController : MonoBehaviour
         }
         else if (item is Potion potion)
         {
-            return "\nСила эффекта: " + potion.GetPotionEffect.Power + "\nДлительность: " + potion.GetPotionEffect.GetDuration;
+            return "";
         }
         return "";
     }

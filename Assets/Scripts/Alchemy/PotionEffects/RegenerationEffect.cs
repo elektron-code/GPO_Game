@@ -7,7 +7,7 @@ public class RegenerationEffect : PotionEffect
         : base(duration, power)
     {
         _name = "Регенерация";
-        _description = "Восстанавливает здоровье с течением времени";
+        _description = $"Восстанавливает {power} здоровья каждую секунду в течении {duration} секунд";
     }
 
     public override void Use(GameObject target)

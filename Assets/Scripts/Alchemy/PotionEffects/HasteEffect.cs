@@ -7,7 +7,7 @@ public class HasteEffect : PotionEffect
         : base(duration, power)
     {
         _name = "Ускорение";
-        _description = "Увеличивает скорость передвижения";
+        _description = $"Увеличивает скорость передвижения на {power} единиц в течении {duration} секунд";
     }
 
     public override void Use(GameObject target)

@@ -21,7 +21,15 @@ public static class FormulaCalculator
             EffectFormula.FormulaType.Min => Math.Min(firstValue, secondValue),
             EffectFormula.FormulaType.Max => Math.Max(firstValue, secondValue),
             EffectFormula.FormulaType.Average => firstValue * secondValue / 2,
-            EffectFormula.FormulaType.MaxPlusHalfMin => firstValue + (secondValue / 2),
+            EffectFormula.FormulaType.MaxPlusHalfMin => Math.Max(firstValue, secondValue) + (Math.Min(firstValue, secondValue) / 2),
+            EffectFormula.FormulaType.BackDivide => secondValue/ firstValue,
+            EffectFormula.FormulaType.Divide => firstValue / secondValue,
+            EffectFormula.FormulaType.SumDivide => (firstValue + secondValue) / secondValue,
+            EffectFormula.FormulaType.SumBackDivide => (firstValue + secondValue) / firstValue,
+            EffectFormula.FormulaType.Minus => firstValue - secondValue,
+            EffectFormula.FormulaType.PercentWeak => firstValue - (firstValue * (secondValue / 60)),
+            EffectFormula.FormulaType.PercentEnhance => firstValue + (firstValue * (secondValue / 60)),
+            EffectFormula.FormulaType.None => firstValue,
         };
     }
 }

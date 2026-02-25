@@ -8,10 +8,10 @@ public class CompositeEffect : PotionEffect
     public CompositeEffect(float duration, float power, List<PotionEffect> effects)
         : base(duration, power)
     {
-        // Позже поменять логику определения названия и описания
-        _name = "Составное зелье";
-        _description = "Зелье с несколькими эффектами";
+        _name = "Составной эффект";
         _effects = effects;
+        _description = GetDescription(effects);
+        
     }
 
     public override void Use(GameObject target)
@@ -31,5 +31,22 @@ public class CompositeEffect : PotionEffect
     public IReadOnlyList<PotionEffect> GetEffects()
     {
         return _effects.AsReadOnly();
+    }
+
+    private string GetDescription(List<PotionEffect> effects)
+    {
+        if (effects.Count == 0 || effects == null)
+        {
+            return "";
+        }
+        string result = "";
+        foreach (var effect in effects)
+        {
+            if (effect != null)
+            {
+                result += effect.GetDescription + " и ";
+            }
+        }
+        return result = result.Remove(result.LastIndexOf(" и "));
     }
 }
