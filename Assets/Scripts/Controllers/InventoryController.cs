@@ -1,8 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using System.Linq;
-using UnityEngine.InputSystem.Processors;
 
 public class InventoryController : MonoBehaviour
 {
@@ -61,6 +60,12 @@ public class InventoryController : MonoBehaviour
     /// Префаб для создания выброшенного из инвентаря объекта в мире.
     /// </summary>
     public GameObject ItemPrefab;
+
+    /// <summary>
+    /// Срабатывает при добавлении предмета в инвентарь.
+    /// </summary>
+    public Action<string, int> OnItemAdded;
+
 
     private void Awake()
     {
@@ -181,7 +186,14 @@ public class InventoryController : MonoBehaviour
     {
         bool result = _inventory.AddItem(itemId, amount);
         UpdateInventoryUI();
-        return result;
+
+        if (result) 
+        {
+            OnItemAdded?.Invoke(itemId, amount);
+
+        }
+
+return result;
     }
 
     /// <summary>
