@@ -39,7 +39,7 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         // Очистка от уничтоженных объектов (защита от null-ссылок)
         _interactableObjects.RemoveAll(obj => obj == null);

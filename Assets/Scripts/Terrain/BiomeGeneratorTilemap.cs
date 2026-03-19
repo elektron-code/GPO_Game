@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.IO;
+using NavMeshPlus.Components;
+
+using UnityEngine.AI;
 
 /// <summary>
 /// Класс для генерации биомов на Tilemap.
@@ -56,6 +59,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     private RiverGeneration riverGen;
     public ObjectGeneration ObjectGen;
     private MapGlobal mapGlobal;
+    public NavMeshSurface surface;
 
     // Start оставлен пустым — генерацию запускает SceneLoader
     void Start(){ }
@@ -100,7 +104,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
                 yield return RunFullGenerationWithProgress(onProgress, generateObjects: true, randomRegion);
                 break;
         }
-        
+        surface.BuildNavMesh();
 
         onComplete?.Invoke();
     }
