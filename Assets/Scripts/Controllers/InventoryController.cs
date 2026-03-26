@@ -66,6 +66,10 @@ public class InventoryController : MonoBehaviour
     /// </summary>
     public Action<string, int> OnItemAdded;
 
+    /// <summary>
+    /// Срабатывает при выбрасывании предмета из инвентаря.
+    /// </summary>
+    public Action<string, int> OnItemDrop;
 
     private void Awake()
     {
@@ -545,6 +549,8 @@ return result;
                 }
             }
         }
+
+        OnItemDrop?.Invoke(itemId, amount);
         InventoryCursor.Instance.ClearCursor();
     }
 

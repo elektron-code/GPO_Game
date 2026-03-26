@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Хранит шаблоны и методы для работы с шаблонами квестовой
+/// Хранит шаблоны описаний квестов и методы для работы с шаблонами квестовой
 /// системы. 
 /// </summary>
 public static class QuestDataStorage
@@ -12,12 +12,18 @@ public static class QuestDataStorage
     private static List<string> killQuestTemplates;
     private static List<string> reachQuestTemplates;
 
+    /// <summary>
+    /// Создает экземпляр класса <see cref="QuestDataStorage">.
+    /// </summary>
     static QuestDataStorage()
     {
         InitializeTargetDatabase();
         InitializeTemplates();
     }
 
+    /// <summary>
+    /// Инициализирует словарь целей.
+    /// </summary>
     private static void InitializeTargetDatabase()
     {
         targetDatabase = new Dictionary<AtomType, string[]>
@@ -27,6 +33,9 @@ public static class QuestDataStorage
         };
     }
 
+    /// <summary>
+    /// Инициализирует шаблоны описаний квестов.
+    /// </summary>
     private static void InitializeTemplates()
     {
         collectQuestTemplates = new List<string>()
@@ -50,15 +59,6 @@ public static class QuestDataStorage
             "Доберись до этого места. Посмотри, что там происходит."
         };
     }
-
-    public static string[] GetTargets(AtomType type) =>
-        targetDatabase.TryGetValue(type, out var targets) ? targets : new string[0];
-
-    public static string GetRandomCollectTemplate() =>
-        collectQuestTemplates[UnityEngine.Random.Range(0, collectQuestTemplates.Count)];
-
-    public static string GetRandomKillTemplate() =>
-        killQuestTemplates[UnityEngine.Random.Range(0, killQuestTemplates.Count)];
 
     /// <summary>
     /// Генерирует описание для квеста на сбор из шаблонов

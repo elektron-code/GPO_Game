@@ -71,7 +71,7 @@ public class HogEntity : MonoBehaviour
             {
                 if (killQuest.Enemy.enemyID == enemyID)
                 {
-                    killQuest.CurrentKills++;
+                    killQuest.CurrentAmount++;
                 }
             }
 
@@ -97,7 +97,8 @@ public class HogEntity : MonoBehaviour
     {
         if (_currentHealth <= 0)
         {
-            CheckKills(_enemyID);
+            //QuestManager.OnEnemyKilled?.Invoke(_enemyID);
+            //CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }
@@ -122,8 +123,9 @@ public class HogEntity : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
             Debug.Log("Нажатие на Hog");
-            CheckKills(_enemyID);
+            //CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }

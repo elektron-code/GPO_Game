@@ -14,20 +14,13 @@ public class QuestGenerator : MonoBehaviour
     [SerializeField] private bool useRules = true; // Включить/выключить правила для A/B теста
 
     [Header("Настройки ReachQuest")]
-    public float reachMinDistance = 1f;
-    public float reachMaxDistance = 1.05f;
+    public float reachMinDistance = 0.005f;
+    public float reachMaxDistance = 0.005f;
 
     [Header("Префаб точки")]
     public GameObject reachPointPrefab;
 
     public RuleBasedAtom[] allAtoms;
-
-    // Базы данных целей
-    private Dictionary<AtomType, string[]> targetDatabase = new Dictionary<AtomType, string[]>
-    {
-        { AtomType.COLLECT, new string[] { "0001", "0002", "0003", "0004", "0005" } },
-        { AtomType.ELIMINATE, new string[] { "0001", "0002"} },
-    };
 
     public List<EnemySO> enemies;
 
@@ -47,7 +40,6 @@ public class QuestGenerator : MonoBehaviour
         quest.QuestType = QuestType.Collect;
         quest.QuestID = GenerateQuestID(); // Уникальный ID
         quest.TargetItem = GetRandomCollectibleItem(); // Случайный предмет
-        //quest.TargetItem = ItemController.Instance.GetItem("0001");
         quest.RequiredAmount = UnityEngine.Random.Range(5, 16); // Случайное количество
 
         // Генерация описания из шаблонов
@@ -69,10 +61,10 @@ public class QuestGenerator : MonoBehaviour
         quest.QuestType = QuestType.Kill;
         //quest.EnemyID = GetRandomEnemyID(); // Случайный тип монстра
         quest.Enemy = enemies[UnityEngine.Random.Range(0, 2)];
-        quest.RequiredKills = UnityEngine.Random.Range(1, 3); // Случайное количество убийств
+        quest.RequiredAmount = UnityEngine.Random.Range(1, 3); // Случайное количество убийств
 
         // Генерация описания
-        quest.QuestDescription = GetKillDescription(quest.Enemy, quest.RequiredKills);
+        quest.QuestDescription = GetKillDescription(quest.Enemy, quest.RequiredAmount);
         quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
@@ -92,6 +84,9 @@ public class QuestGenerator : MonoBehaviour
         quest.QuestDescription = GetReachDescription();
 
         quest.targetPosition = CreateReachPointInWorld();
+
+        quest.RequiredAmount = 1;
+
         quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
@@ -123,7 +118,6 @@ public class QuestGenerator : MonoBehaviour
         var quest = new MultiStepQuest
         {
             QuestName = "Многошаговый квест",
-            isAtomic = true,
             generationMethod = useRules ? "RULES" : "RANDOM" // Для аналитики
         };
 
@@ -193,7 +187,7 @@ public class QuestGenerator : MonoBehaviour
     /// <summary>
     /// Создает квест указанного типа.
     /// </summary>
-    /// <param name="type"></param>
+    /// <param name="type">Тип квеста.</param>
     /// <returns></returns>
     private QuestBase GenerateQuestOfType(QuestType type)
     {
@@ -292,18 +286,6 @@ public class QuestGenerator : MonoBehaviour
         return atomStep;
     }
 
-    /// <summary>
-    /// Возвращает цель для атома.
-    /// </summary>
-    /// <param name="atomType"></param>
-    /// <returns></returns>
-    private string GetRandomTarget(AtomType atomType)
-    {
-        if (targetDatabase.ContainsKey(atomType) && targetDatabase[atomType].Length > 0)
-            return targetDatabase[atomType][UnityEngine.Random.Range(0, targetDatabase[atomType].Length)];
-
-        return "цель";
-    }
     private Vector2 GetPlayerPosition()
     {
         // Запасной вариант - ищем объект с тегом Player
@@ -328,7 +310,8 @@ public class QuestGenerator : MonoBehaviour
         float distance = UnityEngine.Random.Range(reachMinDistance, reachMaxDistance);
 
         Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-        Vector2 targetPos = playerPos + direction * distance;
+        //Vector2 targetPos = playerPos + direction * distance;
+        Vector2 targetPos = playerPos * 0.1f;
 
         // Если есть префаб - используем его
         if (reachPointPrefab != null)

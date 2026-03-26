@@ -72,7 +72,7 @@ public class EnemyEntity : MonoBehaviour
             {
                 if (killQuest.Enemy.enemyID == enemyID)
                 {
-                    killQuest.CurrentKills++;
+                    killQuest.CurrentAmount++;
                 }
             }
 
@@ -98,7 +98,6 @@ public class EnemyEntity : MonoBehaviour
     {
         if (_currentHealth <= 0)
         {
-            CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }
@@ -123,8 +122,8 @@ public class EnemyEntity : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
             Debug.Log("Нажатие на слайма");
-            CheckKills(_enemyID);
             Destroy(gameObject);
         }
     }
