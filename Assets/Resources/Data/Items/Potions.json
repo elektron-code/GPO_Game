@@ -1,3 +1,136 @@
 [
-  
+  {
+    "id": "POTION_Haste_1_7_8_0",
+    "name": "Зелье ускорения",
+    "description": "Увеличивает скорость передвижения на 1,666667 единиц в течении 8 секунд",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "33CC33",
+    "potionEffect": {
+      "effectType": "HasteEffect",
+      "duration": 8.0,
+      "power": 1.66666663
+    }
+  },
+  {
+    "id": "POTION_Haste_2_5_8_0",
+    "name": "Зелье ускорения",
+    "description": "Увеличивает скорость передвижения на 2,5 единиц в течении 8 секунд",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "33CC33",
+    "potionEffect": {
+      "effectType": "HasteEffect",
+      "duration": 8.0,
+      "power": 2.5
+    }
+  },
+  {
+    "id": "POTION_COMPOSITE_Haste_2_5_8_0_PoisonDamage_13_0_0_0",
+    "name": "Зелье ускорения и урона ядом",
+    "description": "Увеличивает скорость передвижения на 2,5 единиц в течении 8 секунд и Наносит 13 урона ядом",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "40CC40",
+    "potionEffect": {
+      "effectType": "CompositeEffect",
+      "duration": 0.0,
+      "power": 0.0,
+      "subEffects": [
+        {
+          "effectType": "HasteEffect",
+          "duration": 8.0,
+          "power": 2.5
+        },
+        {
+          "effectType": "PoisonDamageEffect",
+          "duration": 0.0,
+          "power": 13.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "POTION_Regeneration_2_2_10_0",
+    "name": "Зелье регенерации",
+    "description": "Восстанавливает 2,166667 здоровья каждую секунду в течении 10 секунд",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF8080",
+    "potionEffect": {
+      "effectType": "RegenerationEffect",
+      "duration": 10.0,
+      "power": 2.16666675
+    }
+  },
+  {
+    "id": "POTION_Heal_16_0_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает 16 здоровья",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 16.0
+    }
+  },
+  {
+    "id": "POTION_COMPOSITE_DoT_2_5_10_0_PoisonDoT_2_8_12_0",
+    "name": "Зелье периодического урона и периодического урона ядом",
+    "description": "Наносит 2,455556 урона каждую секунду в течение 10 сек и Наносит 2,833333 урона ядом каждую секунду в течение 12 сек",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "A68C80",
+    "potionEffect": {
+      "effectType": "CompositeEffect",
+      "duration": 0.0,
+      "power": 0.0,
+      "subEffects": [
+        {
+          "effectType": "DoTEffect",
+          "duration": 10.0,
+          "power": 2.45555568
+        },
+        {
+          "effectType": "PoisonDoTEffect",
+          "duration": 12.0,
+          "power": 2.83333325
+        }
+      ]
+    }
+  },
+  {
+    "id": "POTION_COMPOSITE_PoisonDoT_2_5_12_0_DoT_2_3_11_0",
+    "name": "Зелье периодического урона ядом и периодического урона",
+    "description": "Наносит 2,5 урона ядом каждую секунду в течение 12 сек и Наносит 2,333333 урона каждую секунду в течение 11 сек",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "A68C80",
+    "potionEffect": {
+      "effectType": "CompositeEffect",
+      "duration": 0.0,
+      "power": 0.0,
+      "subEffects": [
+        {
+          "effectType": "PoisonDoTEffect",
+          "duration": 12.0,
+          "power": 2.5
+        },
+        {
+          "effectType": "DoTEffect",
+          "duration": 11.0,
+          "power": 2.33333325
+        }
+      ]
+    }
+  }
 ]

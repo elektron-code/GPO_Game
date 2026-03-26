@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(HogAI))]
-public class HogEntity : MonoBehaviour
+public class HogEntity : MonoBehaviour, IDamageable
 {
     /// <summary>
     /// Объект scriptable object.
@@ -16,12 +16,19 @@ public class HogEntity : MonoBehaviour
 
     [SerializeField] private string _enemyID = "0002";
 
+    [SerializeField] private float _currentHealth;
+
+    private float _maxHealth;
+
     public string Name { get; set; } = "Hog";
+
+    public float CurrentHealth => _currentHealth;
+
+    public float MaxHealth => _maxHealth;
 
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>
-    [SerializeField] private int _currentHealth;
 
     /// <summary>
     /// PolygonCollider.
@@ -40,7 +47,8 @@ public class HogEntity : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _enemySO.enemyHealth;
+        _maxHealth = _enemySO.enemyHealth;
+        _currentHealth = MaxHealth;
     }
 
     /// <summary>
@@ -56,7 +64,7 @@ public class HogEntity : MonoBehaviour
     /// Отслеживает получение урона врагом.
     /// </summary>
     /// <param name="damage"></param>
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
         OnTakeHit?.Invoke(this, EventArgs.Empty);

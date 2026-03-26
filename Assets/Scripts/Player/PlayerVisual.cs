@@ -54,4 +54,6 @@ public class PlayerVisual : MonoBehaviour
         // Устанавливаем параметры для аниматора
         _animator.SetBool("IsWalking", isWalking);
     }
+
+    public Vector2 FaceDirection => _lastMovementDirection;
 }

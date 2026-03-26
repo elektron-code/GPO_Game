@@ -45,8 +45,8 @@ public class HotbarItemUseController : MonoBehaviour
                     Debug.Log("Это не может атаковать.");
                     return;
                 case ItemType.Weapon:
-                    Debug.Log("Атака!");
-                    Animator.SetTrigger("Attack");
+                    activeItem.PrimaryAction.Perform(gameObject);
+
                     return;
                 case ItemType.Tool:
                     Debug.Log("Слабая атака!");

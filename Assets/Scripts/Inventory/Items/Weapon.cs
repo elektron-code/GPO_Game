@@ -7,6 +7,7 @@ public class Weapon : Item
     private int _damage;
     private float _attackSpeed;
     private float _attackRange;
+    private float _attackWidth;
 
     /// <summary>
     /// Возвращает тип оружия.
@@ -27,6 +28,11 @@ public class Weapon : Item
     /// Дальность атаки.
     /// </summary>
     public float AttackRange => _attackRange;
+
+    /// <summary>
+    /// Ширина конуса атаки.
+    /// </summary>
+    public float AttackWidth => _attackWidth;
 
     protected override void InitializeActions()
     {
@@ -61,5 +67,6 @@ public class Weapon : Item
         _damage = damage;
         _attackSpeed = attackSpeed;
         _attackRange = attackRange;
+        _attackWidth = 1.6f;
     }
 }
