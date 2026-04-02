@@ -165,10 +165,25 @@ public class Inventory
         {
             _slots[slotId].ItemId = null;
             _slots[slotId].Amount = 0;
-            Debug.Log("Item removed!");
             return true;
         }
-        Debug.Log("Slot is empty!");
+        return false;
+    }
+    
+    public bool RemoveItemAtSlot(int slotId, int amount)
+    {
+        if (_slots[slotId].Amount > amount)
+        {
+            _slots[slotId].Amount -= amount;
+            return true;
+        }
+        else
+        {
+            amount -= _slots[slotId].Amount;
+            _slots[slotId].ItemId = null; // Слот теперь пустой
+            _slots[slotId].Amount = 0;
+            if (amount <= 0) return true; // Удалили все из слота и все, что нужно
+        }
         return false;
     }
 

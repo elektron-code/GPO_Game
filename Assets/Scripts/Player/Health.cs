@@ -61,6 +61,8 @@ public class Health : MonoBehaviour
     /// </summary>
     public HealthBar HealthBar;
 
+    public bool IsStarve { get; set; } = false;
+
     private void Start()
     {
         _currentHealth = _maxHealth;
@@ -107,6 +109,8 @@ public class Health : MonoBehaviour
     /// </summary>
     private void RegenerateHealth()
     {
+        if (IsStarve) return;
+
         // Если здоровье уже максимальное, не восстанавливаем
         if (_currentHealth >= _maxHealth)
         {

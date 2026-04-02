@@ -90,6 +90,10 @@ public class HotbarItemUseController : MonoBehaviour
                 case ItemType.Ingredient:
                     Debug.Log("Это тоже так не может");
                     return;
+                case ItemType.Food:
+                    activeItem.SecondaryAction.Perform(gameObject);
+                    InventoryController.Instance.RemoveItemFromInventorySlot(HotbarController.Instance.SelectedSlot, 1);
+                    return;
                 default:
                     return;
             }
