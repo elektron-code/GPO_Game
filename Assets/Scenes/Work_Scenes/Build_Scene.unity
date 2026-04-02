@@ -3603,6 +3603,7 @@ GameObject:
   - component: {fileID: 629693584}
   - component: {fileID: 629693583}
   - component: {fileID: 629693582}
+  - component: {fileID: 629693585}
   m_Layer: 0
   m_Name: PlayerVisual
   m_TagString: Untagged
@@ -3718,6 +3719,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _player: {fileID: 123250358}
+--- !u!114 &629693585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629693580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973f95d61fb203445ac02d752dee89af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackHandler
 --- !u!1 &663293436
 GameObject:
   m_ObjectHideFlags: 0

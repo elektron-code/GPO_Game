@@ -8,7 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
-public class EnemyEntity : MonoBehaviour
+public class EnemyEntity : MonoBehaviour, IDamageable
 {
     /// <summary>
     /// Объект scriptable object.
@@ -19,10 +19,16 @@ public class EnemyEntity : MonoBehaviour
 
     public string Name { get; set; } = "Слайм";
 
+    [SerializeField] private float _maxHealth;
+
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>
-    [SerializeField] private int _currentHealth;
+    [SerializeField] private float _currentHealth;
+
+    public float CurrentHealth => _currentHealth;
+
+    public float MaxHealth => _maxHealth;
 
     /// <summary>
     /// PolygonCollider.
@@ -41,7 +47,8 @@ public class EnemyEntity : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _enemySO.enemyHealth;
+        _maxHealth = _enemySO.enemyHealth;
+        _currentHealth = _maxHealth;
     }
 
     /// <summary>
@@ -57,7 +64,7 @@ public class EnemyEntity : MonoBehaviour
     /// Отслеживает получение урона врагом.
     /// </summary>
     /// <param name="damage"></param>
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
         OnTakeHit?.Invoke(this, EventArgs.Empty);
