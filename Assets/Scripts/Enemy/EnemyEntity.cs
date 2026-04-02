@@ -105,6 +105,8 @@ public class EnemyEntity : MonoBehaviour, IDamageable
     {
         if (_currentHealth <= 0)
         {
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
+            Debug.Log("Смерть слайма");
             Destroy(gameObject);
         }
     }
@@ -125,6 +127,7 @@ public class EnemyEntity : MonoBehaviour, IDamageable
         _polygonCollider2D.enabled = true;
     }
 
+    /*
     private void OnMouseDown()
     {
         if (Input.GetMouseButtonDown(0))
@@ -133,5 +136,5 @@ public class EnemyEntity : MonoBehaviour, IDamageable
             Debug.Log("Нажатие на слайма");
             Destroy(gameObject);
         }
-    }
+    }*/
 }

@@ -105,8 +105,8 @@ public class HogEntity : MonoBehaviour, IDamageable
     {
         if (_currentHealth <= 0)
         {
-            //QuestManager.OnEnemyKilled?.Invoke(_enemyID);
-            //CheckKills(_enemyID);
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
+            Debug.Log("Смерть Hog");
             Destroy(gameObject);
         }
     }
@@ -127,6 +127,7 @@ public class HogEntity : MonoBehaviour, IDamageable
         _polygonCollider2D.enabled = true;
     }
 
+    /*
     private void OnMouseDown()
     {
         if (Input.GetMouseButtonDown(0))
@@ -136,5 +137,5 @@ public class HogEntity : MonoBehaviour, IDamageable
             //CheckKills(_enemyID);
             Destroy(gameObject);
         }
-    }
+    }*/
 }

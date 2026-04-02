@@ -44,6 +44,7 @@ public class QuestGenerator : MonoBehaviour
 
         // Генерация описания из шаблонов
         quest.QuestDescription = GetCollectDescription(quest.TargetItem, quest.RequiredAmount);
+        quest.RewardAmount.Coins = GetCoinsAmount();
 
         quest.Status = QuestStatus.NotAccepted;
         return quest;
@@ -65,6 +66,9 @@ public class QuestGenerator : MonoBehaviour
 
         // Генерация описания
         quest.QuestDescription = GetKillDescription(quest.Enemy, quest.RequiredAmount);
+
+        quest.RewardAmount.Coins = GetCoinsAmount();
+
         quest.Status = QuestStatus.NotAccepted;
         return quest;
     }
@@ -86,6 +90,8 @@ public class QuestGenerator : MonoBehaviour
         quest.targetPosition = CreateReachPointInWorld();
 
         quest.RequiredAmount = 1;
+
+        quest.RewardAmount.Coins = GetCoinsAmount();
 
         quest.Status = QuestStatus.NotAccepted;
         return quest;
@@ -155,6 +161,8 @@ public class QuestGenerator : MonoBehaviour
             }
 
         }
+        quest.RewardAmount.Coins = GetCoinsAmount();
+
         quest.Status = QuestStatus.NotAccepted;
 
         Debug.Log($"Сгенерирован {'(' + quest.generationMethod + ')'} квест: {quest.QuestName} " +
@@ -216,6 +224,16 @@ public class QuestGenerator : MonoBehaviour
     }
 
     /// <summary>
+    /// Возвращает количество монет, выдаваемых за
+    /// выполнение квеста.
+    /// </summary>
+    private int GetCoinsAmount()
+    {
+        int randomCoins = UnityEngine.Random.Range(2, 5);
+        return randomCoins;
+    }
+
+    /// <summary>
     /// Выбирает случайный предмет из доступных для сбора
     /// </summary>
     private Item GetRandomCollectibleItem()
@@ -230,14 +248,6 @@ public class QuestGenerator : MonoBehaviour
         Item item = ItemController.Instance.GetItem(id);
 
         return item;
-    }
-
-    /// <summary>
-    /// Выбирает случайный тип монстра из доступных
-    /// </summary>
-    private string GetRandomEnemyID()
-    {
-        return "0001";
     }
 
     /// <summary>

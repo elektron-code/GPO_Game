@@ -36,6 +36,12 @@ public abstract class QuestBase : ScriptableObject
     public int RequiredAmount { get; set; }
 
     /// <summary>
+    /// Количество награды, выдаваемое после
+    /// завершения квеста.
+    /// </summary>
+    public Reward RewardAmount;
+
+    /// <summary>
     /// Возвращает и задет тип квеста.
     /// </summary>
     public QuestType QuestType { get; set; }

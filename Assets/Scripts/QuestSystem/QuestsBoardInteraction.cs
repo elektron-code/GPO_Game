@@ -151,6 +151,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                             InventoryController.Instance.RemoveItem(
                                 collectQuest.TargetItem.ID, collectQuest.RequiredAmount);
 
+                            EconomyManager.Instance.AddCoins(collectQuest.RewardAmount.Coins);
+
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
                             anyQuestCompleted = true;
 
@@ -163,6 +165,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                         {
                             quest.Status = QuestStatus.Completed;
 
+                            EconomyManager.Instance.AddCoins(killQuest.RewardAmount.Coins);
+
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
                             anyQuestCompleted = true;
@@ -174,6 +178,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                         if (reachQuest.CheckCompletion())
                         {
                             quest.Status = QuestStatus.Completed;
+
+                            EconomyManager.Instance.AddCoins(reachQuest.RewardAmount.Coins);
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
@@ -256,6 +262,8 @@ public class QuestsBoardInteraction : MonoBehaviour
             {
                 multiStepQuest.isCompleted = true;
                 quest.Status = QuestStatus.Completed;
+
+                EconomyManager.Instance.AddCoins(multiStepQuest.RewardAmount.Coins);
 
                 QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
                 anyQuestCompleted = true;
