@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 /// <summary>
 /// Хранит механики игрока.
@@ -7,105 +6,78 @@ using System.Collections.Generic;
 public class Player : MonoBehaviour
 {
     /// <summary>
-    /// Скорость игрока.
+    /// Звук шагов.
     /// </summary>
-    [SerializeField] private float _movingSpeed = 18f;
-
-    private float _minMovingSpeed = 0.1f;
-    private bool _isWalking = false;
+    [SerializeField] private AudioSource _stepsSound;
 
     /// <summary>
-    /// Список всех объектов, с которыми игрок сейчас пересекается.
+    /// Звук взмаха меча.
     /// </summary>
-    private List<GameObject> _interactableObjects = new List<GameObject>();
+    [SerializeField] private AudioSource _swingSwordSound;
 
     /// <summary>
-    /// Возвращает флаг для передвижения персонажа.
+    /// Компонент для передвижения персонажа.
     /// </summary>
-    public bool IsWalking => _isWalking;
-
-    private Vector2 inputVector;
+    private PlayerMovement _playerMovement;
 
     /// <summary>
-    /// Компонент для передвижения.
-    /// </summary> 
-    private Rigidbody2D rb;
-
+    /// Ссылка на экземпляр <see cref="Player"/>.
+    /// </summary>
     public static Player Instance { get; private set; }
 
     private void Awake()
     {
         Instance = this;
-        rb = GetComponent<Rigidbody2D>();
+
+        _playerMovement = GetComponent<PlayerMovement>();
+    }
+
+    private void Start()
+    {
+        // Подписываемся на события движения
+        if (_playerMovement != null)
+        {
+            _playerMovement.OnWalkingStateChanged += HandleFootsteps;
+        }
     }
 
     private void Update()
     {
-        // Очистка от уничтоженных объектов (защита от null-ссылок)
-        _interactableObjects.RemoveAll(obj => obj == null);
+        if (Time.timeScale == 0) return;
 
-        // Получение и обработка движения
-        inputVector = GameInput.Instance.GetMovementVector();
-        HandleMovement();
+    }
 
-        // Обработка взаимодействия
-        if (IsInteractPressed() && _interactableObjects.Count > 0)
+    private void Update()
+    {
+        // Управление состоянием игрового ввода
+        if (Time.timeScale == 0)
         {
-            GameObject nearest = null;
-            float minDistance = float.MaxValue;
-            Vector2 playerPos = rb.position;
-
-            foreach (GameObject obj in _interactableObjects)
+            // Останавливаем звук шагов при паузе
+            if (_stepsSound.isPlaying)
             {
-                if (obj == null) continue;
-
-                float dist = Vector2.Distance(playerPos, obj.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    nearest = obj;
-                }
-            }
-
-            if (nearest != null)
-            {
-                ObjectInteractionHandler.DestroyInteractableObject(nearest);
-                _interactableObjects.Remove(nearest);
+                _stepsSound.Stop();
             }
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    /// <summary>
+    /// Воспроизводит звук шагов.
+    /// </summary>
+    private void HandleFootsteps(bool isWalking)
     {
-        if (other.CompareTag("GeneratedObject"))
+        if (isWalking)
         {
-            if (!_interactableObjects.Contains(other.gameObject))
+            if (!_stepsSound.isPlaying)
             {
-                _interactableObjects.Add(other.gameObject);
+                _stepsSound.Play();
             }
         }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("GeneratedObject"))
+        else
         {
-            _interactableObjects.Remove(other.gameObject);
+            if (_stepsSound.isPlaying)
+            {
+                _stepsSound.Stop();
+            }
         }
-    }
-
-    private bool IsInteractPressed()
-    {
-        var interactAction = GameInput.Instance?.GetAction("Player", "Attack");
-        return interactAction?.WasPressedThisFrame() == true;
-    }
-
-    private void HandleMovement()
-    {
-        inputVector = inputVector.normalized;
-        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.fixedDeltaTime));
-
-        _isWalking = Mathf.Abs(inputVector.x) > _minMovingSpeed ||
-                     Mathf.Abs(inputVector.y) > _minMovingSpeed;
     }
 }

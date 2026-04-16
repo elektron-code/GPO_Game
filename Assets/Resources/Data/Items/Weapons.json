@@ -7,6 +7,8 @@
     "type": 0,
     "isStackable": false,
     "weaponType": 0,
-    "damage": 5
+    "damage": 300,
+    "attackSpeed":  1,
+    "attackRange":  2
   }
 ]

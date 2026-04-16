@@ -5,7 +5,12 @@ TagManager:
   serializedVersion: 3
   tags:
   - Item
+  - Menu
+  - MenuTab
+  - MenuPage
+  - PlayerWeapon
   - GeneratedObject
+  - Enemy
   layers:
   - Default
   - TransparentFX

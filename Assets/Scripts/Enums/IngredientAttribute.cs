@@ -2,7 +2,7 @@ public enum IngredientAttribute
 {
     None,
     Heal,
-    Regeneration,
+    Duration,
     Speed,
     Damage,
     Poison,

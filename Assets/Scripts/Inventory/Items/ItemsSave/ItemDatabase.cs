@@ -44,9 +44,15 @@ public class ItemData
 
     [JsonProperty("power")]
     public int power;
-    public bool ShouldSerializepower() { return type == ItemType.Tool; }
+    public bool ShouldSerializepower() { return type == ItemType.Tool || type == ItemType.Ingredient; }
 
     [JsonProperty("resourceType")]
     public ResourceType resourceType;
     public bool ShouldSerializeresourceType() { return type == ItemType.Resource; }
+
+    public bool ShouldSerializeingredientType() { return type == ItemType.Ingredient; }
+
+    [JsonProperty("ingredientAttribute")]
+    public IngredientAttribute ingredientAttribute;
+    public bool ShouldSerializeingredientAttribute() { return type == ItemType.Ingredient; }
 }

@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/Sprites/Terrain/Attack/Attack1Down.anim.meta
+guid: 31231b1ac7723854cb308ae68217aede
+========
 guid: 9e4e9c2244667d04591b9a42d8d03b79
+>>>>>>>> features/11_genegation_map:Assets/Resources/Sprites/Terrain/1 sand.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000

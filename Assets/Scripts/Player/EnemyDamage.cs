@@ -7,7 +7,7 @@ public class EnemyDamage : MonoBehaviour
 {
     public int DamageAmount = 10;
 
-    public PlayerHealthSystem PlayerHealth;
+    public Health PlayerHealth;
 
     /// <summary>
     /// Отнятие здоровья, при вхождении в хитбокс противника.

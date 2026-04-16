@@ -1,13 +1,7 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 
 public class TabsController : MonoBehaviour
 {
-    /// <summary>
-    /// Массив с изображениями вкладок (верхняя часть, которая управляет переключением между вкладками).
-    /// </summary>
-    public Image[] TabImages;
-
     /// <summary>
     /// Массив вкладок меню.
     /// </summary>
@@ -23,7 +17,7 @@ public class TabsController : MonoBehaviour
     /// Делает вкладку активной.
     /// </summary>
     /// <param name="tabNo"></param>
-    public void setActivateTab(int tabNo)
+    public void SetActiveTab(int tabNo)
     {
         if (_activeTabNo == tabNo)
         {
@@ -34,15 +28,13 @@ public class TabsController : MonoBehaviour
         for (int i = 0; i < Pages.Length; i++)
         {
             Pages[i].SetActive(false);
-            TabImages[i].color = Color.grey;
         }
         Pages[tabNo].SetActive(true);
-        TabImages[tabNo].color = Color.white;
 
         InventoryController.Instance.ReturnCursorItemToInventory();
     }
 
-    public int getActivateTab()
+    public int getActiveTab()
     {
         return _activeTabNo;
     }

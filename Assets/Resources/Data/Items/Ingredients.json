@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ingr_001",
+    "name": "Трава",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/Grass",
+    "type": 4,
+    "isStackable": true,
+    "power": 5,
+    "ingredientAttribute": 0
+  },
+  {
+    "id": "ingr_002",
+    "name": "Листва",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/Leaf",
+    "type": 4,
+    "isStackable": true,
+    "power": 6,
+    "ingredientAttribute": 0
+  },
+  {
+    "id": "ingr_003",
+    "name": "Целебный корень",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/HealingRoot",
+    "type": 4,
+    "isStackable": true,
+    "power": 7,
+    "ingredientAttribute": 1
+  },
+  {
+    "id": "ingr_004",
+    "name": "Целебный росток",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/HealingPlant",
+    "type": 4,
+    "isStackable": true,
+    "power": 9,
+    "ingredientAttribute": 1
+  },
+  {
+    "id": "ingr_005",
+    "name": "Корень длительности",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/DurationRoot",
+    "type": 4,
+    "isStackable": true,
+    "power": 6,
+    "ingredientAttribute": 2
+  },
+  {
+    "id": "ingr_006",
+    "name": "Гриб длительности",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/DurationMushroom",
+    "type": 4,
+    "isStackable": true,
+    "power": 6,
+    "ingredientAttribute": 2
+  },
+  {
+    "id": "ingr_007",
+    "name": "Цветок скорости",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/SpeedFlower",
+    "type": 4,
+    "isStackable": true,
+    "power": 4,
+    "ingredientAttribute": 3
+  },
+  {
+    "id": "ingr_008",
+    "name": "Листва скорости",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/SpeedLeaf",
+    "type": 4,
+    "isStackable": true,
+    "power": 4,
+    "ingredientAttribute": 3
+  },
+  {
+    "id": "ingr_009",
+    "name": "Корень урона",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/DamageRoot",
+    "type": 4,
+    "isStackable": true,
+    "power": 8,
+    "ingredientAttribute": 4
+  },
+  {
+    "id": "ingr_010",
+    "name": "Плод урона",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/DamageLeaf",
+    "type": 4,
+    "isStackable": true,
+    "power": 7,
+    "ingredientAttribute": 4
+  },
+  {
+    "id": "ingr_011",
+    "name": "Ядовитый корень",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/PoisonRoot",
+    "type": 4,
+    "isStackable": true,
+    "power": 9,
+    "ingredientAttribute": 5
+  },
+  {
+    "id": "ingr_012",
+    "name": "Ядовитый плод",
+    "description": "Место для описания",
+    "pathToIcon": "Sprites/Icons/Items/Ingredients/PoisonFruit",
+    "type": 4,
+    "isStackable": true,
+    "power": 3,
+    "ingredientAttribute": 5
+  }
+]

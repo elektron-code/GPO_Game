@@ -7,37 +7,26 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Ссылка на GameObject меню.
     /// </summary>
-    [SerializeField] private GameObject MenuCanvas;
+    [SerializeField] 
+    private GameObject MenuCanvas;
 
     /// <summary>
     /// Ссылка на TabsCoontroller.
     /// </summary>
-    [SerializeField] private TabsController TabsController;
+    [SerializeField] 
+    private TabsController _tabsController;
 
     /// <summary>
-    /// Ссылка на GameObject хотбара..
+    /// Ссылка на GameObject хотбара.
     /// </summary>
-    [SerializeField] private GameObject HotbarPanel;
-
+    [SerializeField] 
+    private GameObject _hotbarPanel;
+    
     /// <summary>
-    /// Имя Action Map, где находится действие "ToggleMenu".
+    /// Ссылка на объект, переключающий вкладки (крафт, экипировка) внутри инвентаря.
     /// </summary>
-    private string _actionMapName = "UI";
-
-    /// <summary>
-    /// Имя действия для открытия инвентаря.
-    /// </summary> 
-    private string _inventoryActionName = "ToggleInventory";
-
-    /// <summary>
-    /// Имя действия для открытия карты.
-    /// </summary>
-    private string _mapActionName = "ToggleMap";
-
-    /// <summary>
-    /// Имя действия для открытия меню.
-    /// </summary> 
-    private string _menuActionName = "ToggleMenu";
+    [SerializeField] 
+    private InventoryPagesController _inventoryPagesController;
 
     /// <summary>
     /// Индекс вкладки инвентаря.
@@ -52,12 +41,17 @@ public class MenuController : MonoBehaviour
     /// <summary>
     /// Индекс вкладки меню.
     /// </summary>
-    private int _menuTabIndex = 3;
+    private int _menuTabIndex = 2;
 
     /// <summary>
     /// Флаг, показывающий, открыто ли меню.
     /// </summary>
-    private bool _isMenuOpen = false; 
+    private bool _isMenuOpen = false;
+
+    private int _activeTab;
+
+    public bool IsMenuOpen { get { return _isMenuOpen; } }
+
 
     private void Start()
     {
@@ -70,9 +64,12 @@ public class MenuController : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        GameInput.Instance.GetAction(_actionMapName, _inventoryActionName).performed += OnToggleInventory;
-        GameInput.Instance.GetAction(_actionMapName, _mapActionName).performed += OnToggleMap;
-        GameInput.Instance.GetAction(_actionMapName, _menuActionName).performed += OnToggleMenu;
+        GameInput.Instance.GetAction("Player", "ToggleInventory").performed += OnToggleInventory;
+        GameInput.Instance.GetAction("Player", "ToggleMap").performed += OnToggleMap;
+        GameInput.Instance.GetAction("Player", "ToggleMenu").performed += OnToggleMenu;
+        GameInput.Instance.GetAction("Inventory", "CloseInventory").performed += ClosePage;
+        GameInput.Instance.GetAction("Map", "CloseMap").performed += ClosePage;
+        GameInput.Instance.GetAction("InGameMenu", "CloseInGameMenu").performed += ClosePage;
     }
 
     /// <summary>
@@ -81,71 +78,82 @@ public class MenuController : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
-        if (GameInput.Instance == null) return; 
-
-        GameInput.Instance.GetAction(_actionMapName, _inventoryActionName).performed -= OnToggleInventory;
-        GameInput.Instance.GetAction(_actionMapName, _mapActionName).performed -= OnToggleMap;
-        GameInput.Instance.GetAction(_actionMapName, _menuActionName).performed -= OnToggleMenu;
+        GameInput.Instance.GetAction("Player", "ToggleInventory").performed -= OnToggleInventory;
+        GameInput.Instance.GetAction("Player", "ToggleMap").performed -= OnToggleMap;
+        GameInput.Instance.GetAction("Player", "ToggleMenu").performed -= OnToggleMenu;
+        GameInput.Instance.GetAction("Inventory", "CloseInventory").performed -= ClosePage;
+        GameInput.Instance.GetAction("Map", "CloseMap").performed -= ClosePage;
+        GameInput.Instance.GetAction("InGameMenu", "CloseInGameMenu").performed -= ClosePage;
     }
 
 
     private void OnToggleInventory(InputAction.CallbackContext context)
     {
         ToggleMenu(_inventoryTabIndex);
+        if (_inventoryPagesController.ActiveTabNo != 0)
+        {
+            _inventoryPagesController.SetActiveTab(0);
+        }
+        GameStateController.Instance.SwitchState(GameState.Inventory);
     }
 
     private void OnToggleMap(InputAction.CallbackContext context)
     {
         ToggleMenu(_mapTabIndex);
+        GameStateController.Instance.SwitchState(GameState.Map);
     }
 
     private void OnToggleMenu(InputAction.CallbackContext context)
     {
         ToggleMenu(_menuTabIndex);
+        GameStateController.Instance.SwitchState(GameState.InGameMenu);
+    }
+
+    private void ClosePage(InputAction.CallbackContext context)
+    {
+        AlchemyController.Instance.ReturnAllItemsToInventory();
+
+        CloseMenu();
     }
 
     /// <summary>
-    /// Переключает видимость меню (включает или выключает).
+    /// Переключает видимость вкладок (включает или выключает).
     /// </summary>
     /// <param name="context">Контекст действия (не используется).</param>
     private void ToggleMenu(int tabIndex)
     {
-        if (!_isMenuOpen || TabsController.getActivateTab() == tabIndex)
-        {
-            _isMenuOpen = !_isMenuOpen;
-        }
-
         if (_isMenuOpen)
         {
-            HotbarPanel.SetActive(false);
+            return;
+        }
+        else if (!_isMenuOpen || _tabsController.getActiveTab() != tabIndex)
+        {
+            _hotbarPanel.SetActive(false);
 
             MenuCanvas.SetActive(true);
-            TabsController.setActivateTab(tabIndex);
-            Time.timeScale = 0;
+            _tabsController.SetActiveTab(tabIndex);
+            _activeTab = tabIndex;
         }
-        else
-        {
-            HotbarPanel.SetActive(true);
-
-            MenuCanvas.SetActive(false);
-            Time.timeScale = 1;
-        }
-        InventoryController.Instance.ReturnCursorItemToInventory();
     }
 
-    public bool IsMenuOpen { get { return _isMenuOpen; } }
-
-    public void ContinueGame()
+    public void CloseMenu()
     {
-        _isMenuOpen = false;
+        GameStateController.Instance.SwitchState(GameState.Exploring);
+
+        _hotbarPanel.SetActive(true);
+
         MenuCanvas.SetActive(false);
-        Time.timeScale = 1;
+             
+        if (_activeTab == 0) //если инвентарь, то открепляем перетаскиваемый предмет.
+        {
+            InventoryController.Instance.ReturnCursorItemToInventory();
+        }
+
+        TooltipController.Instance.HideTooltip();
+
+        _activeTab = -1;
+
+        _isMenuOpen = false;
     }
 
-    public void ExitGame()
-    {
-        _isMenuOpen = false;
-        Time.timeScale = 1;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 2);
-    }
 }
