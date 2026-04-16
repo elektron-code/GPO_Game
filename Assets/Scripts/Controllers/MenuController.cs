@@ -110,9 +110,12 @@ public class MenuController : MonoBehaviour
     /// <param name="context">Контекст действия (не используется).</param>
     private void ToggleMenu(int tabIndex)
     {
-        _isMenuOpen = !_isMenuOpen; 
+        if (!_isMenuOpen || TabsController.getActivateTab() == tabIndex)
+        {
+            _isMenuOpen = !_isMenuOpen;
+        }
 
-        if (_isMenuOpen || TabsController.getActivateTab() != tabIndex)
+        if (_isMenuOpen)
         {
             HotbarPanel.SetActive(false);
 

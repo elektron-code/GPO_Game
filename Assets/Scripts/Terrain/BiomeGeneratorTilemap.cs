@@ -6,6 +6,7 @@ using System.IO;
 using NavMeshPlus.Components;
 
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// Класс для генерации биомов на Tilemap.
@@ -35,6 +36,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public TileBase desertTile;
     public TileBase jungleTile;
     public TileBase testTitle;
+    public TileBase safeZoneTitle;
 
     [Header("Текстура")]
     public SpriteRenderer spriteRenderer;
@@ -52,16 +54,20 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     [HideInInspector] public int[,] regionMap;
 
     [Header("NavMesh")]
-    //public TilemapToNavMesh navMeshGenerator;
+    public NavMeshSurface surface;
 
+    [Header("Map")]
     private MapGeneration mapGen;
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
     public ObjectGeneration ObjectGen;
     private MapGlobal mapGlobal;
-    public NavMeshSurface surface;
 
-    // Start оставлен пустым — генерацию запускает SceneLoader
+    [Header("Player")]
+    public Player player;
+
+
+    // Start оставлен пустым — генерацию запускает SceneLoader (GenerateMapWithProgress)
     void Start(){ }
 
     /// <summary>
@@ -130,6 +136,9 @@ public class BiomeGeneratorTilemap : MonoBehaviour
 
 
         terrainGen = new TerrainGeneration(this, mapGen);
+        terrainGen.SetSafeZoneCenter(20,20);
+        terrainGen.GetSafeZoneSpawnPoint();
+        player.transform.position = terrainGen.GetSafeZoneSpawnPoint();
         terrainGen.GenerateTerrain(typeRegionIndex);
         terrainTilemap = terrainGen.getTerrainTilemap();
         heightMap = mapGen.heightMap;

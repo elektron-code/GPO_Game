@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: 4 swamp
   m_EditorClassIdentifier: 
-  m_DefaultSprite: {fileID: -8093324950678878029, guid: 9a51950500117d24ea6a42dd549f10d3, type: 3}
+  m_DefaultSprite: {fileID: 8334544467119229905, guid: 9f69e611725c10945bb7a83baa48f6d9, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 0
   m_TilingRules: []

@@ -69,7 +69,7 @@ public class InventoryController : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
+            
         }
     }
 

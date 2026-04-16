@@ -2603,6 +2603,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Slime
       objectReference: {fileID: 0}
+    - target: {fileID: 8901761440245959348, guid: 2a559b22ea4642443891b8c4a036020d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3609,6 +3613,7 @@ MonoBehaviour:
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
   jungleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
   testTitle: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
+  safeZoneTitle: {fileID: 11400000, guid: b71eb4f42f9a64e4083690eab79101c8, type: 2}
   spriteRenderer: {fileID: 950911433}
   width: 256
   height: 256
@@ -3619,6 +3624,7 @@ MonoBehaviour:
   moistureScale: 0
   regionCount: 4
   surface: {fileID: 363228075}
+  player: {fileID: 950911432}
 --- !u!483693784 &1540973940
 TilemapRenderer:
   m_ObjectHideFlags: 0
