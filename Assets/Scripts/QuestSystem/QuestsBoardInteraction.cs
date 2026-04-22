@@ -151,6 +151,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                             InventoryController.Instance.RemoveItem(
                                 collectQuest.TargetItem.ID, collectQuest.RequiredAmount);
 
+                            EconomyManager.Instance.AddCoins(collectQuest.RewardAmount.Coins);
+
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
                             anyQuestCompleted = true;
 
@@ -163,6 +165,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                         {
                             quest.Status = QuestStatus.Completed;
 
+                            EconomyManager.Instance.AddCoins(killQuest.RewardAmount.Coins);
+
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
                             anyQuestCompleted = true;
@@ -174,6 +178,8 @@ public class QuestsBoardInteraction : MonoBehaviour
                         if (reachQuest.CheckCompletion())
                         {
                             quest.Status = QuestStatus.Completed;
+
+                            EconomyManager.Instance.AddCoins(reachQuest.RewardAmount.Coins);
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
@@ -199,113 +205,80 @@ public class QuestsBoardInteraction : MonoBehaviour
         }
     }
 
-    private bool CheckStepCompletion(AtomStep step)
-    {
-        switch (step.atom.atomType)
-        {
-            case AtomType.COLLECT:
-                if (InventoryController.Instance.HasEnoughItems
-                    (step.targetItem.ID, step.requiredCount))
-                {
-                    InventoryController.Instance.RemoveItem(
-                        step.targetItem.ID,
-                        step.requiredCount);
-
-                    Debug.Log($"Шаг выполнен: " + $"{step.description}");
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-
-            case AtomType.ELIMINATE:
-                if (step.CheckCompletion())
-                {
-                    Debug.Log($"Шаг выполнен: " +
-                        $"{step.description}");
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            case AtomType.REACH:
-                if (step.CheckReached())
-                {
-                    Debug.Log($"Шаг выполнен: " +
-                        $"{step.description}");
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-                    default:
-                Debug.LogWarning($"Неизвестный тип атома: {step.atom.atomType}");
-                return false;
-        }
-    }
-
     private void HandleMultiStepQuestCompletion(QuestBase quest, ref bool anyQuestCompleted)
     {
         if (quest is MultiStepQuest multiStepQuest)
         {
-            // Флаг для продолжения проверки
-            bool continueChecking = true;
+            bool anyStepHandedIn = false;
 
-            // Цикл будет проверять шаги ПОКА они выполняются
-            while (continueChecking && multiStepQuest.Status != QuestStatus.Completed)
+            // 1. Проверяем и пытаемся сдать каждый шаг по отдельности
+            foreach (var step in multiStepQuest.steps)
             {
-                var currentStep = multiStepQuest.GetCurrentStep();
+                // Если этот шаг уже был сдан ранее, пропускаем его
+                if (step.IsCompleted) continue;
 
-                if (currentStep == null)
+                bool canCompleteStep = false;
+
+                switch (step.atom.atomType)
                 {
-                    Debug.LogWarning($"У квеста " +
-                        $"{multiStepQuest.QuestDescription} нет активных шагов");
-                    return;
+                    case AtomType.COLLECT:
+                        if (InventoryController.Instance.HasEnoughItems(step.targetItem.ID, step.requiredCount))
+                        {
+                            // Забираем предметы сразу при сдаче шага
+                            InventoryController.Instance.RemoveItem(step.targetItem.ID, step.requiredCount);
+                            canCompleteStep = true;
+                        }
+                        break;
+                    case AtomType.ELIMINATE:
+                        if (step.CheckCompletion()) canCompleteStep = true;
+                        break;
+                    case AtomType.REACH:
+                        if (step.CheckReached()) canCompleteStep = true;
+                        break;
+               
                 }
-
-                // Проверяем выполнение в зависимости от типа атома
-                bool stepCompleted = CheckStepCompletion(currentStep);
-
-                if (stepCompleted)
+                // Если условия выполнены, официально "сдаем" этот шаг
+                if (canCompleteStep)
                 {
-                    // Шаг выполнен - переходим к следующему
-                    bool hasMoreSteps = multiStepQuest.MoveToNextStep();
-
-                    if (!hasMoreSteps)
-                    {
-                        quest.Status = QuestStatus.Completed;
-
-                        QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
-
-                        anyQuestCompleted = true;
-
-                        Debug.Log($"Квест выполнен: {quest.QuestDescription}");
-
-                        continueChecking = false; // Выходим из цикла
-                    }
-                    else
-                    {
-                        // ЕСТЬ ЕЩЕ ШАГИ - продолжаем проверять
-                        Debug.Log($"Перешли к следующему шагу");
-                    }
-                }
-                else
-                {
-                    // Текущий шаг НЕ выполнен - выходим из цикла
-                    continueChecking = false;
-
-                    // Можем показать прогресс
-                    if (currentStep.currentCount > 0)
-                    {
-                        Debug.Log($"Прогресс шага: {currentStep.currentCount}" +
-                            $"/{currentStep.requiredCount}");
-                    }
+                    step.IsCompleted = true;
+                    anyStepHandedIn = true;
+                    Debug.Log($"Сдан шаг: {step.description}");
                 }
             }
+
+            // 2. Проверяем, сданы ли ТЕПЕРЬ абсолютно все шаги в квесте
+            bool allStepsCompleted = true;
+            foreach (var step in multiStepQuest.steps)
+            {
+                if (!step.IsCompleted)
+                {
+                    allStepsCompleted = false;
+                    break;
+                }
+            }
+
+            // 3. Завершаем квест, если все шаги сданы
+            if (allStepsCompleted)
+            {
+                multiStepQuest.isCompleted = true;
+                quest.Status = QuestStatus.Completed;
+
+                EconomyManager.Instance.AddCoins(multiStepQuest.RewardAmount.Coins);
+
+                QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
+                anyQuestCompleted = true;
+
+                Debug.Log($"Составной квест полностью выполнен: {quest.QuestDescription}");
+            }
+            else if (anyStepHandedIn)
+            {
+                // Если мы сдали только часть, квест остается активным.
+                // ЗДЕСЬ нужно вызвать обновление твоего UI, чтобы текст квеста перерисовался.
+                // QuestManager.Instance.OnQuestUpdated?.Invoke(quest); // Раскомментируй, если есть такое событие
+                Debug.Log($"Часть шагов сдана, но квест {quest.QuestDescription} еще активен.");
+            }
         }
+
     }
 
     /// <summary>

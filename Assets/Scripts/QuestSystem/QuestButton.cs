@@ -19,6 +19,8 @@ public class QuestButton : MonoBehaviour, IPointerClickHandler
     /// </summary>
     private TMP_Text _questDescription;
 
+    private TMP_Text _questDetails;
+
     /// <summary>
     /// Объект квеста.
     /// </summary>
@@ -29,6 +31,8 @@ public class QuestButton : MonoBehaviour, IPointerClickHandler
         Transform questDetailsParent = GameObject.Find("Backing").transform;
 
         _questDescription = questDetailsParent.Find("QuestDescription").GetComponent<TMP_Text>();
+
+        _questDetails = questDetailsParent.Find("QuestDetails").GetComponent<TMP_Text>();
     }
 
     /// <summary>
@@ -56,6 +60,11 @@ public class QuestButton : MonoBehaviour, IPointerClickHandler
             _questDescription.text = quest.QuestDescription;
         }
 
+        if (_questDetails != null)
+        {
+            _questDetails.text = quest.GetProgressString();
+        }
+
         Debug.Log($"QuestButton инициализирован: {quest.QuestName}");
     }
 
@@ -76,6 +85,14 @@ public class QuestButton : MonoBehaviour, IPointerClickHandler
         {
             _questDescription.text = _quest.QuestDescription;
         }
-        
+        if (_questDetails != null)
+        {
+            _questDetails.text = _quest.GetProgressString();
+        }
+        else
+        {
+            Debug.Log("questDetails null");
+        }
+
     }
 }

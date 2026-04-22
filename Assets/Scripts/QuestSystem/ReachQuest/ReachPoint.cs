@@ -1,18 +1,39 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// Описывает точку, которую необходимо достичь по квесту.
+/// </summary>
 public class ReachPoint : MonoBehaviour
 {
-    [Header("Настройки")]
-    public string pointName = "Точка назначения"; // Название для отображения
-    public bool oneTimeUse = true;       // Использовать только один раз
-
-    [Header("Визуал")]
-    public Color gizmoColor = Color.green;
-    public float gizmoRadius = 1f;
-
+    /// <summary>
+    /// Флаг, определяющий достигнута ли точка.
+    /// </summary>
     private bool wasReached = false;
+
     private CircleCollider2D circleCollider;
     private SpriteRenderer spriteRenderer;
+
+    [Header("Настройки")]
+    /// <summary>
+    /// Название точки.
+    /// </summary>
+    public string pointName = "Точка назначения";
+
+    /// <summary>
+    /// Флаг для использования один раз.
+    /// </summary>
+    public bool oneTimeUse = true;
+
+    [Header("Визуал")]
+    /// <summary>
+    /// Цвет точки в игре.
+    /// </summary>
+    public Color visualColor = Color.red;
+
+    /// <summary>
+    /// Радиус точки.
+    /// </summary>
+    public float gizmoRadius = 1f;
 
     void Start()
     {
@@ -23,6 +44,9 @@ public class ReachPoint : MonoBehaviour
         SetupVisual();
     }
 
+    /// <summary>
+    /// Настраивает коллайдер.
+    /// </summary>
     private void SetupCollider()
     {
         // Добавляем CircleCollider2D если его нет
@@ -36,6 +60,9 @@ public class ReachPoint : MonoBehaviour
         circleCollider.radius = 1f; // Радиус срабатывания
     }
 
+    /// <summary>
+    /// Настраивает визуал точки.
+    /// </summary>
     private void SetupVisual()
     {
         // Добавляем SpriteRenderer если его нет
@@ -52,7 +79,8 @@ public class ReachPoint : MonoBehaviour
             for (int y = 0; y < 32; y++)
             {
                 float distance = Vector2.Distance(new Vector2(x, y), new Vector2(16, 16));
-                Color color = distance < 14 ? new Color(0, 1, 0, 0.5f) : Color.clear;
+                Color color = distance < 14 ? visualColor : Color.clear;
+                //color.a = 1f;
                 texture.SetPixel(x, y, color);
             }
         }
@@ -60,9 +88,15 @@ public class ReachPoint : MonoBehaviour
 
         Sprite sprite = Sprite.Create(texture, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
         spriteRenderer.sprite = sprite;
+        spriteRenderer.color = Color.red;
         spriteRenderer.sortingOrder = 10; // Поверх всего
+
     }
 
+    /// <summary>
+    /// Обрабатывает событий пересечения игрока с точкой.
+    /// </summary>
+    /// <param name="other"></param>
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
@@ -73,12 +107,15 @@ public class ReachPoint : MonoBehaviour
         wasReached = true;
 
         // Вызываем событие
-        QuestManager.Instance.OnReached?.Invoke();
+        QuestManager.OnReached?.Invoke();
 
         // Визуальный эффект
         ShowReachEffect();
     }
 
+    /// <summary>
+    /// Добавляет визуальные эффекты для точки.
+    /// </summary>
     private void ShowReachEffect()
     {
         Debug.Log($"✨ Точка {pointName} достигнута!");
@@ -90,6 +127,10 @@ public class ReachPoint : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Описывает логику исчезновения точки.
+    /// </summary>
+    /// <returns></returns>
     private System.Collections.IEnumerator FadeOut()
     {
         float duration = 1f;
@@ -106,17 +147,5 @@ public class ReachPoint : MonoBehaviour
 
         // Уничтожаем объект
         Destroy(gameObject);
-    }
-
-    // Визуализация в редакторе
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = gizmoColor;
-        Gizmos.DrawWireSphere(transform.position, gizmoRadius);
-
-        // Рисуем название
-#if UNITY_EDITOR
-        UnityEditor.Handles.Label(transform.position + Vector3.up * 2, pointName);
-#endif
     }
 }

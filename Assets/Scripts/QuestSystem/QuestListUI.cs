@@ -24,6 +24,11 @@ public class QuestListUI : MonoBehaviour
     [SerializeField] private TMP_Text _questDescription;
 
     /// <summary>
+    /// Детали прогресса квеста.
+    /// </summary>
+    [SerializeField] private TMP_Text _questDetails;
+
+    /// <summary>
     /// Словарь, который хранит в совокупности квест и его кнопку.
     /// </summary>
     private Dictionary<QuestBase, QuestButton> questButtonMap = new Dictionary<QuestBase, QuestButton>();
@@ -203,6 +208,11 @@ public class QuestListUI : MonoBehaviour
         _questDescription.text = "";
     }
 
+    private void ClearQuestDetails()
+    {
+        _questDetails.text = "";
+    }
+
     private void OnDestroy()
     {
         // Отписываемся от событий при уничтожении
@@ -227,7 +237,8 @@ public class QuestListUI : MonoBehaviour
     {
         QuestsList.SetActive(false);
         ClearQuestDescription();
-        Time.timeScale = 1;
+        ClearQuestDetails();
+        GameStateController.Instance.SwitchState(GameState.Exploring);
     }
 
 }

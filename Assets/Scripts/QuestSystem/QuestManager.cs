@@ -21,7 +21,8 @@ public class QuestManager : MonoBehaviour
 
     public System.Action<QuestBase> OnQuestAdded;
     public System.Action<QuestBase> OnQuestCompleted;
-    public System.Action OnReached;
+    public static System.Action OnReached;
+    public static System.Action<string> OnEnemyKilled;
 
     /// <summary>
     /// Инициализация Singleton при создании объекта
@@ -73,6 +74,7 @@ public class QuestManager : MonoBehaviour
         // Проверяем что квест еще не был принят или завершен
         if (quest.Status != QuestStatus.Completed && !activeQuests.Contains(quest))
         {
+            quest.Initialize();
             activeQuests.Add(quest); // Добавляем в активные
         }
     }
@@ -87,6 +89,7 @@ public class QuestManager : MonoBehaviour
         {
             if (activeQuests[i].Status == QuestStatus.Completed)
             {
+                activeQuests[i].Dispose();
                 activeQuests.RemoveAt(i);
             }
         }

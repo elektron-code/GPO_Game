@@ -1,13 +1,22 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Описывает атом для многошагового квеста.
+/// </summary>
 [CreateAssetMenu(fileName = "NewQuestAtom", menuName = "Quest System/Atom")]
 public class RuleBasedAtom : ScriptableObject
 {
+    /// <summary>
+    /// Тип атома.
+    /// </summary>
     public AtomType atomType;
-    public string displayName;
 
-    // Создать экземпляр шага с конкретными параметрами
+    /// <summary>
+    /// Создает экземпляр шага с конкретными параметрами.
+    /// </summary>
+    /// <param name="count"></param>
+    /// <returns></returns>
     public AtomStep CreateStep(int count)
     {
         Debug.Log($"RuleBasedAtom.CreateStep( {count}) âûçâàí");
@@ -17,7 +26,6 @@ public class RuleBasedAtom : ScriptableObject
             var step = new AtomStep
             {
                 atom = this,
-                //targetName = target,
                 requiredCount = count,
                 currentCount = 0,
             };
@@ -27,7 +35,7 @@ public class RuleBasedAtom : ScriptableObject
 
         catch (System.Exception e)
         {
-            Debug.LogError($"Îøèáêà ïðè ñîçäàíèè øàãà: {e.Message}");
+            Debug.LogError($"Шаг не создан: {e.Message}");
             return null;
         }
     }

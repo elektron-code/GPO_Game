@@ -1,9 +1,14 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Описывает правила следования атомов.
+/// </summary>
 public static class AtomRules
 {
-    // Матрица совместимости: [из какого атома] -> [в какой атом можно перейти]
+    /// <summary>
+    /// Матрица совместимости: [из какого атома] -> [в какой атом можно перейти].
+    /// </summary>
     private static Dictionary<AtomType, List<AtomType>> transitionRules =
         new Dictionary<AtomType, List<AtomType>>
     {
@@ -27,7 +32,12 @@ public static class AtomRules
         // DELIVER: доставка обычно завершает цепочку
     };
 
-    // Проверка, может ли атом B следовать за атомом A
+    /// <summary>
+    /// Проверка, может ли атом B следовать за атомом A.
+    /// </summary>
+    /// <param name="atomA"></param>
+    /// <param name="atomB"></param>
+    /// <returns></returns>
     public static bool CanFollow(AtomType atomA, AtomType atomB)
     {
         if (!transitionRules.ContainsKey(atomA))
@@ -36,7 +46,11 @@ public static class AtomRules
         return transitionRules[atomA].Contains(atomB);
     }
 
-    // Получить все возможные следующие атомы
+    /// <summary>
+    /// Возвращает все возможные следующие атомы.
+    /// </summary>
+    /// <param name="currentAtom"></param>
+    /// <returns></returns>
     public static List<AtomType> GetPossibleNextAtoms(AtomType currentAtom)
     {
         if (transitionRules.ContainsKey(currentAtom))
@@ -45,7 +59,12 @@ public static class AtomRules
         return new List<AtomType>();
     }
 
-    // Создание цепочки с учетом правил
+    /// <summary>
+    /// Создает цепочку атомов.
+    /// </summary>
+    /// <param name="length"></param>
+    /// <param name="startAtom"></param>
+    /// <returns></returns>
     public static List<AtomType> GenerateAtomChain(int length, AtomType startAtom = AtomType.COLLECT)
     {
         var chain = new List<AtomType> { startAtom };
