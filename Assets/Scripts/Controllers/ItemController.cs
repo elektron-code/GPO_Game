@@ -183,7 +183,9 @@ public class ItemController : MonoBehaviour
             itemData["pathToIcon"].ToString(),
             (bool)itemData["isStackable"],
             (ToolType)itemData["toolType"].ToObject<int>(),
-            itemData["power"].ToObject<int>()
+            itemData["power"].ToObject<float>(),
+            itemData["attackRange"].ToObject<float>(),
+            itemData["attackSpeed"].ToObject<float>()
         );
     }
     

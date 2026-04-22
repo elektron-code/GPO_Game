@@ -3,18 +3,30 @@
 /// </summary>
 public class Tool : Item
 {
-    private ToolType _toolType;
-    private float _power;
-
     /// <summary>
     /// Возвращает тип инструмента.
     /// </summary>
-    public ToolType ToolType { get { return _toolType; } }
+    public ToolType ToolType { get; }
 
     /// <summary>
     /// Возвращает мощность предмета.
     /// </summary>
-    public float Power { get {  return _power; } }
+    public float Power { get; }
+
+    /// <summary>
+    /// Дальность доычи ресурсов.
+    /// </summary>
+    public float AttackRange { get; }
+
+    /// <summary>
+    /// Скорость добычи ресурсов.
+    /// </summary>
+    public float AttackSpeed { get; }
+
+    protected override void InitializeActions()
+    {
+        _primaryAction = new ToolAction(this);
+    }
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Tool"/>.
@@ -27,10 +39,13 @@ public class Tool : Item
     /// <param name="toolType">Тип инструмента.</param>
     /// <param name="power">Мощность инструмента.</param>
     public Tool(string id, string name, string description, string pathToIcon, 
-            bool isStackable, ToolType toolType, float power)
+            bool isStackable, ToolType toolType, float power, float attackRange, float attackSpeed)
         : base(id, name, description, pathToIcon, ItemType.Tool, isStackable)
     {
-        this._toolType = toolType;
-        _power = power;
+        ToolType = toolType;
+        Power  = power;
+        AttackRange = attackRange;
+        AttackSpeed = attackSpeed;
+        InitializeActions();
     }
 }

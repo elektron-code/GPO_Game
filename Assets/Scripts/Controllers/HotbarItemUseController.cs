@@ -49,7 +49,7 @@ public class HotbarItemUseController : MonoBehaviour
 
                     return;
                 case ItemType.Tool:
-                    Debug.Log("Слабая атака!");
+                    activeItem.PrimaryAction.Perform(gameObject);
                     return;
                 case ItemType.Ingredient:
                     Debug.Log("Это не может атаковать!");

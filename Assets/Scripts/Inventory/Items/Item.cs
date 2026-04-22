@@ -1,4 +1,4 @@
-public abstract class Item
+п»їpublic abstract class Item
 {
     private protected readonly string _id;
     private protected string _name;
@@ -25,7 +25,7 @@ public abstract class Item
 
     protected virtual void InitializeActions()
     {
-        // Наследники переопределяют чтобы добавить свои действия
+        // РќР°СЃР»РµРґРЅРёРєРё РїРµСЂРµРѕРїСЂРµРґРµР»СЏСЋС‚ С‡С‚РѕР±С‹ РґРѕР±Р°РІРёС‚СЊ СЃРІРѕРё РґРµР№СЃС‚РІРёСЏ
     }
 
     public Item(string id, string name, string description, string pathToIcon, 
