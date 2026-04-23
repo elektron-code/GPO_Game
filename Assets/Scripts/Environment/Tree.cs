@@ -2,30 +2,20 @@
 
 public class Tree : MineableResource
 {
-    [Header("Tree Specific")]
+    public override ToolType RequiredToolType => ToolType.Axe;
+
+    [Header("Tree Effects")]
     [SerializeField] private AudioClip _chopSound;
     [SerializeField] private GameObject _chopEffect;
 
     public override void Mine(float power, GameObject miner)
     {
-        // Проигрываем звук и эффект рубки (через SoundEmitter или глобальный менеджер)
-        PlayChopFeedback();
+        // Эффекты рубки
+        if (_chopSound != null)
+            AudioSource.PlayClipAtPoint(_chopSound, transform.position);
+        if (_chopEffect != null)
+            Instantiate(_chopEffect, transform.position, Quaternion.identity);
 
         base.Mine(power, miner);
-    }
-
-    private void PlayChopFeedback()
-    {
-        // Звук
-        if (_chopSound != null)
-        {
-            AudioSource.PlayClipAtPoint(_chopSound, transform.position);
-        }
-
-        // Визуальный эффект (можно создать и уничтожить через время)
-        if (_chopEffect != null)
-        {
-            Instantiate(_chopEffect, transform.position, Quaternion.identity);
-        }
     }
 }

@@ -5,21 +5,29 @@ public abstract class MineableResource : MonoBehaviour, IMineable
 {
     [Header("Resource Settings")]
     [SerializeField] protected float _maxHealth = 10f;
-    [SerializeField] protected string _dropItemId;      // ID предмета, который выпадает
-    [SerializeField] protected int _dropAmount = 1;     // Количество предметов
-    [SerializeField] protected GameObject _itemPrefab;   // Префаб WorldItem (назначается в инспекторе)
+    [SerializeField] protected string _dropItemId;
+    [SerializeField] protected int _dropAmount = 1;
+    [SerializeField] protected GameObject _worldItemPrefab; // префаб WorldItem
 
     protected float _currentHealth;
 
     protected virtual void Start()
     {
         _currentHealth = _maxHealth;
+        // Убедимся, что у объекта выставлен тег "Mineable"
+        if (!CompareTag("Mineable"))
+        {
+            Debug.LogWarning($"{name} has no 'Mineable' tag. Please assign it.");
+            tag = "Mineable";
+        }
     }
+
+    public abstract ToolType RequiredToolType { get; }
 
     public virtual void Mine(float power, GameObject miner)
     {
         _currentHealth -= power;
-        Debug.Log($"{name} took {power} damage, remaining {_currentHealth}");
+        Debug.Log($"{name} damaged by {power}, health: {_currentHealth}");
 
         if (_currentHealth <= 0)
         {
@@ -30,28 +38,25 @@ public abstract class MineableResource : MonoBehaviour, IMineable
 
     protected virtual void DropLoot()
     {
-        // Используем существующий префаб WorldItem (например, через глобальный менеджер)
-        if (_itemPrefab == null)
+        if (_worldItemPrefab == null)
         {
-            Debug.LogError($"ItemPrefab not assigned for {name}");
+            Debug.LogError($"WorldItemPrefab not set on {name}");
             return;
         }
 
-        // Создаём объект в мире на позиции ресурса
-        GameObject droppedItem = Instantiate(_itemPrefab, transform.position, Quaternion.identity);
-        WorldItem worldItem = droppedItem.GetComponent<WorldItem>();
-
+        GameObject dropped = Instantiate(_worldItemPrefab, transform.position, Quaternion.identity);
+        WorldItem worldItem = dropped.GetComponent<WorldItem>();
         if (worldItem != null)
         {
             worldItem.SetItem(_dropItemId, _dropAmount);
         }
 
-        // Добавляем случайный разброс (опционально)
-        Rigidbody2D rb = droppedItem.GetComponent<Rigidbody2D>();
+        // Небольшой разброс
+        Rigidbody2D rb = dropped.GetComponent<Rigidbody2D>();
         if (rb != null)
         {
-            Vector2 randomDirection = Random.insideUnitCircle.normalized;
-            rb.AddForce(randomDirection * 2f, ForceMode2D.Impulse);
+            Vector2 randomDir = Random.insideUnitCircle.normalized;
+            rb.AddForce(randomDir * 2f, ForceMode2D.Impulse);
         }
     }
 

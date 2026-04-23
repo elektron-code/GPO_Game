@@ -1,7 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public interface IMineable
 {
     void Mine(float damage, GameObject miner);
-    bool CanMine { get; } 
+    bool CanMine { get; }
+    ToolType RequiredToolType { get; }
 }

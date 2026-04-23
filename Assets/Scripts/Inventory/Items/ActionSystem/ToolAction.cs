@@ -22,34 +22,30 @@ public class ToolAction : IItemAction
     {
         _lastUseTime = Time.time;
 
-        // Направление взгляда (как у атаки)
         PlayerVisual visual = user.GetComponentInChildren<PlayerVisual>();
         Vector2 direction = visual != null ? visual.FaceDirection : Vector2.right;
 
-        // Raycast вперёд
-        RaycastHit2D hit = Physics2D.Raycast(
-            user.transform.position,
-            direction,
-            _tool.AttackRange,
-            LayerMask.GetMask("Mineable") // слой для ресурсов
-        );
+        Vector2 origin = (Vector2)user.transform.position + direction * (_tool.AttackRange * 0.5f);
+        float angle = Vector2.SignedAngle(Vector2.right, direction);
 
-        if (hit.collider != null)
+        Collider2D[] hits = Physics2D.OverlapBoxAll(origin, new Vector2(_tool.AttackRange, 0.8f), angle);
+
+        foreach (var hit in hits)
         {
-            IMineable mineable = hit.collider.GetComponent<IMineable>();
-            if (mineable != null && mineable.CanMine)
+            if (hit.gameObject == user) continue;
+            if (!hit.CompareTag("Mineable")) continue;
+
+            IMineable mineable = hit.GetComponent<IMineable>();
+            if (mineable != null && mineable.CanMine && mineable.RequiredToolType == _tool.ToolType)
             {
                 mineable.Mine(_tool.Power, user);
-                Debug.Log($"Mined {hit.collider.name} with {_tool.Name}");
-                // Визуальный/звуковой фидбек
-                PlayMiningFeedback(user);
+                Debug.Log($"Mined {hit.name}");
+                break;
             }
         }
-        else
-        {
-            Debug.Log("Nothing to mine");
-        }
+        //PlayMiningFeedback(user);
     }
+
     private void PlayMiningFeedback(GameObject user)
     {
         // Анимация удара (если есть)

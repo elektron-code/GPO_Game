@@ -97,6 +97,7 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
         AddItemToInventory("tool_001", 1);
+        AddItemToInventory("tool_002", 1);
         AddItemToInventory("food_001", 20); 
         AddItemToInventory("ingr_001", 20);
         AddItemToInventory("ingr_002", 20); 
