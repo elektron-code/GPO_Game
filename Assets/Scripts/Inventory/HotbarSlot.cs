@@ -29,12 +29,6 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
     public TextMeshProUGUI ItemCountText;
 
     /// <summary>
-    /// Ссылка на спрайт жидкости.
-    /// Используется только для отображения зелий.
-    /// </summary>
-    public Image LiquidImage;
-
-    /// <summary>
     /// Индекс слота хотбара.
     /// </summary>
     public int SlotIndex;
@@ -54,17 +48,6 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
         {
             ItemImage.enabled = true;
             ItemImage.sprite = InventorySlot.ItemImage.sprite;
-
-            if(InventorySlot.LiquidImage.enabled)
-            {
-                LiquidImage.enabled = true;
-                LiquidImage.sprite = InventorySlot.LiquidImage.sprite;
-                LiquidImage.color = InventorySlot.LiquidImage.color;
-            }
-            else
-            {
-                LiquidImage.enabled=false;
-            }
 
             if (InventorySlot.ItemCountText.enabled)
             {

@@ -4,31 +4,21 @@ using UnityEngine;
 /// <summary>
 /// Описывает сущность врага.
 /// </summary>
-[RequireComponent(typeof(PolygonCollider2D))]
+[RequireComponent (typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
-public class EnemyEntity : MonoBehaviour, IDamageable
+public class EnemyEntity : MonoBehaviour
 {
     /// <summary>
     /// Объект scriptable object.
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
 
-    [SerializeField] private string _enemyID = "0001";
-
-    public string Name { get; set; } = "Слайм";
-
-    [SerializeField] private float _maxHealth;
-
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>
-    [SerializeField] private float _currentHealth;
-
-    public float CurrentHealth => _currentHealth;
-
-    public float MaxHealth => _maxHealth;
+    [SerializeField] private int _currentHealth;
 
     /// <summary>
     /// PolygonCollider.
@@ -47,8 +37,7 @@ public class EnemyEntity : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        _maxHealth = _enemySO.enemyHealth;
-        _currentHealth = _maxHealth;
+        _currentHealth = _enemySO.enemyHealth;
     }
 
     /// <summary>
@@ -57,45 +46,18 @@ public class EnemyEntity : MonoBehaviour, IDamageable
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Attack");
+        Debug.Log("Attack");    
     }
 
     /// <summary>
     /// Отслеживает получение урона врагом.
     /// </summary>
     /// <param name="damage"></param>
-    public void TakeDamage(float damage)
+    public void TakeDamage(int damage)
     {
         _currentHealth -= damage;
         OnTakeHit?.Invoke(this, EventArgs.Empty);
         DetectDeath();
-    }
-
-    public void CheckKills(string enemyID)
-    {
-        foreach (QuestBase quest in QuestManager.Instance.activeQuests)
-        {
-            if (quest is KillQuest killQuest)
-            {
-                if (killQuest.Enemy.enemyID == enemyID)
-                {
-                    killQuest.CurrentAmount++;
-                }
-            }
-
-            else if (quest is MultiStepQuest multiStepQuest)
-            {
-                foreach (var step in multiStepQuest.steps)
-                {
-                    if (step.atom.atomType == AtomType.ELIMINATE &&
-                        step.enemyTarget.enemyID== enemyID && !step.IsCompleted)
-                    {
-                        step.currentCount++;
-                        break;
-                    }
-                }
-            }
-        }
     }
 
     /// <summary>
@@ -105,8 +67,6 @@ public class EnemyEntity : MonoBehaviour, IDamageable
     {
         if (_currentHealth <= 0)
         {
-            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
-            Debug.Log("Смерть слайма");
             Destroy(gameObject);
         }
     }
@@ -126,15 +86,4 @@ public class EnemyEntity : MonoBehaviour, IDamageable
     {
         _polygonCollider2D.enabled = true;
     }
-
-    /*
-    private void OnMouseDown()
-    {
-        if (Input.GetMouseButtonDown(0))
-        {
-            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
-            Debug.Log("Нажатие на слайма");
-            Destroy(gameObject);
-        }
-    }*/
 }

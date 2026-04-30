@@ -1,4 +1,4 @@
-using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,13 +11,17 @@ public class GameInput : MonoBehaviour
     /// <summary>
     /// Экземпляр сгенерированного класса действий ввода.
     /// </summary>
-    private PlayerInput _inputSystemActions;
+    private InputSystem_Actions _inputSystemActions;
 
     /// <summary>
     /// Глобальный статический экземпляр класса <see cref="GameInput"/> (синглтон).
     /// </summary>
     public static GameInput Instance { get; private set; }
 
+    /// <summary>
+    /// Инициализирует синглтон и создаёт экземпляр системы ввода.
+    /// Уничтожает дубликаты объекта.
+    /// </summary>
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,9 +29,35 @@ public class GameInput : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        // Инициализация компонентов
+
         Instance = this;
-        _inputSystemActions = GetComponent<PlayerInput>();
+        _inputSystemActions = new InputSystem_Actions();
+    }
+
+    /// <summary>
+    /// Включает все карты действий ввода при активации объекта.
+    /// </summary>
+    private void OnEnable()
+    {
+        _inputSystemActions.Enable();
+    }
+
+    /// <summary>
+    /// Отключает все карты действий ввода при деактивации объекта.
+    /// </summary>
+    private void OnDisable()
+    {
+        _inputSystemActions.Disable();
+    }
+
+    /// <summary>
+    /// Освобождает ресурсы системы ввода при уничтожении объекта,
+    /// предотвращая утечки памяти.
+    /// </summary>
+    private void OnDestroy()
+    {
+        _inputSystemActions?.Dispose();
+        _inputSystemActions = null;
     }
 
     /// <summary>
@@ -36,8 +66,7 @@ public class GameInput : MonoBehaviour
     /// <returns>Вектор двумерного ввода (x, y) в диапазоне [-1, 1].</returns>
     public Vector2 GetMovementVector()
     {
-        Vector2 inputVector = _inputSystemActions.actions.FindAction("Move").ReadValue<Vector2>();
-        return inputVector;
+        return _inputSystemActions.Player.Move.ReadValue<Vector2>();
     }
 
     /// <summary>
@@ -48,24 +77,10 @@ public class GameInput : MonoBehaviour
     /// <returns>Экземпляр <see cref="InputAction"/>, если найден; иначе <c>null</c>.</returns>
     public InputAction GetAction(string actionMapName, string actionName)
     {
-        return _inputSystemActions.actions.FindActionMap(actionMapName).FindAction(actionName);
-    }
-
-    /// <summary>
-    /// Переключает активную ActionMap, за исключением Global_Input. Global_Input всегда активен.
-    /// </summary>
-    public void SwitchActionMap(string name)
-    {
-        foreach (var map in _inputSystemActions.actions.actionMaps)
+        if (_inputSystemActions != null)
         {
-            if (map.name == name || map.name == "Global_Input")
-            {
-                map.Enable();
-            }
-            else
-            {
-                map.Disable();
-            }
+            return _inputSystemActions.asset.FindActionMap(actionMapName)?.FindAction(actionName);
         }
+        return null;
     }
 }

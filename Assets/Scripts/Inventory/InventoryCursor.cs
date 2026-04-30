@@ -31,11 +31,6 @@ public class InventoryCursor : MonoBehaviour
     /// Изображение перетаскиваемого предмета.
     /// </summary>
     public Image ItemImage;
-    
-    /// <summary>
-    /// Изображение перетаскиваемого предмета.
-    /// </summary>
-    public Image LiquidImage;
 
     /// <summary>
     /// Ссылка на текст количества перетаскиваемого предмета.
@@ -60,11 +55,6 @@ public class InventoryCursor : MonoBehaviour
         Instance = this;
         _canvasGroup.alpha = 0f;
         _canvasGroup.blocksRaycasts = false; // Важно! Курсор не должен блокировать клики
-    }
-
-    private void Start()
-    {
-        gameObject.SetActive(true);
     }
 
     private void Update()
@@ -93,19 +83,6 @@ public class InventoryCursor : MonoBehaviour
         }
 
         Item item = ItemController.Instance.GetItem(itemId);
-        // Если это зелье - настраиваем цвет жидкости
-        if (item is Potion potion)
-        {
-            // Показываем жидкость и красим её в цвет зелья
-            LiquidImage.enabled = true;
-            LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
-            LiquidImage.color = potion.GetPotionColor;
-        }
-        else
-        {
-            // Для не-зелий (ингредиентов) прячем жидкость
-            LiquidImage.enabled = false;
-        }
         if (item != null)
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);

@@ -1,14 +1,18 @@
-﻿using TMPro;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// UI часть системы голода.
+/// Функции для инициализации голода.
 /// </summary>
 public class HungerBar : MonoBehaviour
 {
-    [SerializeField] private Slider HungerSlider;
-    [SerializeField] private TextMeshProUGUI HungerText;
+    public Slider HungerSlider;
+    public Text HungerText;
+
+    private void Update()
+    {
+        HungerText.text = "Hunger: " + HungerSlider.value.ToString("");
+    }
 
     /// <summary>
     /// Фиксирование голода.
@@ -18,7 +22,6 @@ public class HungerBar : MonoBehaviour
     {
         HungerSlider.maxValue = hunger;
         HungerSlider.value = hunger;
-        HungerText.text = HungerSlider.value.ToString("") + "|" + HungerSlider.maxValue.ToString("");
     }
 
     /// <summary>
@@ -28,6 +31,5 @@ public class HungerBar : MonoBehaviour
     public void UpdateHunger(int hunger)
     {
         HungerSlider.value = hunger;
-        HungerText.text = HungerSlider.value.ToString("") + "|" + HungerSlider.maxValue.ToString("");
     }
 }

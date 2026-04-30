@@ -42,8 +42,8 @@ public class HotbarController : MonoBehaviour
 
     private void OnEnable()
     {
-        GameInput.Instance.GetAction("Player", "ToggleHotbar").performed += OnHotbarPressed;
-        GameInput.Instance.GetAction("Player", "ScrollWheel").performed += OnScrollHotbar;
+        GameInput.Instance.GetAction("UI", "ToggleHotbar").performed += OnHotbarPressed;
+        GameInput.Instance.GetAction("UI", "ScrollWheel").performed += OnScrollHotbar;
         UpdateSelectionVisual();
     }
 

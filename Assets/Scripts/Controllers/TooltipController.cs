@@ -1,7 +1,5 @@
-﻿using System;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>
 /// Управляет отображением подсказок о предмете в инвентаре.
@@ -11,26 +9,12 @@ public class TooltipController : MonoBehaviour
     /// <summary>
     /// Ссылка на GameObject подсказки.
     /// </summary>
-    [SerializeField]
-    private GameObject _tooltip;
+    [SerializeField] private GameObject _tooltip;
 
     /// <summary>
-    /// Ссылка на текст подсказки.
+    /// Ссылка на тект подсказки.
     /// </summary>
-    [SerializeField]
-    private TextMeshProUGUI _itemNameText;
-
-    /// <summary>
-    /// Ссылка на текст подсказки.
-    /// </summary>
-    [SerializeField]
-    private TextMeshProUGUI _itemDescriptionText;
-
-    /// <summary>
-    /// Отступ от курсора.
-    /// </summary>
-    [SerializeField]
-    private Vector2 _cursorOffset = new Vector2(20f, -20f);
+    [SerializeField] private TextMeshProUGUI _itemNameText;
 
     /// <summary>
     /// Корутина для управления передвижением подсказки.
@@ -38,14 +22,9 @@ public class TooltipController : MonoBehaviour
     private Coroutine _followCursorCoroutine;
 
     /// <summary>
-    /// Кэшированный RectTransform подсказки для оптимизации.
-    /// </summary>
-    private RectTransform _tooltipRect;
-
-    /// <summary>
     /// Глобальная точка доступа к <see cref="TooltipController"/>.
     /// </summary>
-    public static TooltipController Instance;
+    public static TooltipController Instance; 
 
     private void Awake()
     {
@@ -56,105 +35,39 @@ public class TooltipController : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject);
-            _tooltipRect = _tooltip.GetComponent<RectTransform>();
+            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
         }
     }
 
     /// <summary>
-    /// Вычисляет валидную позицию, чтобы подсказка не выходила за границы экрана.
+    /// Управляет перемещением подсказки за курсором.
     /// </summary>
-    private Vector2 GetValidPosition(Vector2 desiredPosition)
+    /// <returns></returns>
+    private System.Collections.IEnumerator FollowCursor()
     {
-        // Получаем размеры подсказки
-        float tooltipWidth = _tooltipRect.rect.width;
-        float tooltipHeight = _tooltipRect.rect.height;
-
-        // Получаем границы экрана в координатах экрана
-        float screenWidth = Screen.width;
-        float screenHeight = Screen.height;
-
-        Vector2 finalPosition = desiredPosition;
-
-        // Проверка правого края
-        if (finalPosition.x + tooltipWidth > screenWidth)
+        while (_tooltip.activeInHierarchy)
         {
-            finalPosition.x = screenWidth - tooltipWidth;
+            _tooltip.transform.position = (Vector2)Input.mousePosition;
+            yield return null; // Ждем следующий кадр
         }
-
-        // Проверка левого края
-        if (finalPosition.x < 0)
-        {
-            finalPosition.x = 0;
-        }
-
-        // Проверка верхнего края
-        if (finalPosition.y + tooltipHeight > screenHeight)
-        {
-            finalPosition.y = screenHeight - tooltipHeight;
-        }
-
-        // Проверка нижнего края
-        if (finalPosition.y < 0)
-        {
-            finalPosition.y = 0;
-        }
-
-        return finalPosition;
     }
 
     /// <summary>
     /// Отображает подсказку.
     /// </summary>
+    /// <param name="item"></param>
     public void ShowTooltip(Item item)
     {
         if (item == null) return;
 
         _itemNameText.text = item.Name;
-        _itemDescriptionText.text = item.Description + GetDescription(item);
 
         _tooltip.SetActive(true);
-        LayoutRebuilder.ForceRebuildLayoutImmediate(_tooltipRect);
 
-        // Немедленно устанавливаем позицию, чтобы подсказка появилась в правильном месте
-        Vector2 desiredPosition = (Vector2)Input.mousePosition + _cursorOffset;
-        _tooltip.transform.position = GetValidPosition(desiredPosition);
-
+        // Запускаем корутину для следования за курсором
         if (_followCursorCoroutine != null)
             StopCoroutine(_followCursorCoroutine);
         _followCursorCoroutine = StartCoroutine(FollowCursor());
-    }
-
-    /// <summary>
-    /// Управляет перемещением подсказки за курсором с проверкой границ.
-    /// </summary>
-    private System.Collections.IEnumerator FollowCursor()
-    {
-        while (_tooltip.activeInHierarchy)
-        {
-            // Получаем желаемую позицию (курсор + отступ)
-            Vector2 desiredPosition = (Vector2)Input.mousePosition + _cursorOffset;
-
-            // Корректируем позицию с учетом границ экрана
-            Vector2 finalPosition = GetValidPosition(desiredPosition);
-
-            _tooltip.transform.position = finalPosition;
-
-            yield return null; // Ждем следующий кадр
-        }
-    }
-
-    private string GetDescription(Item item)
-    {
-        if (item is Ingredient ingredient)
-        {
-            return "\nАтрибут: " + ingredient.Attribute.ToString();
-        }
-        else if (item is Potion potion)
-        {
-            return "";
-        }
-        return "";
     }
 
     /// <summary>

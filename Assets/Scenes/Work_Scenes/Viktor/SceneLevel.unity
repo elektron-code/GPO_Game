@@ -1847,9 +1847,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _movingSpeed: 4
-  _stepsSound: {fileID: 0}
-  _swingSwordSound: {fileID: 0}
-  _damageAmount: 2
 --- !u!212 &950911433
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3608,9 +3605,9 @@ MonoBehaviour:
   - {fileID: -395372245731049757, guid: 24e0dbb81cc5c7f4e87ec3c8c469d413, type: 3}
   terrainTilemap: {fileID: 1540973941}
   waterTile: {fileID: 11400000, guid: 410254d3a97499248938b6989888bda8, type: 2}
-  sandTile: {fileID: 11400000, guid: 31231b1ac7723854cb308ae68217aede, type: 2}
-  grassTile: {fileID: 11400000, guid: 84f8afb2e2be7fb4e869fbd960eb0a2c, type: 2}
-  forestTile: {fileID: 11400000, guid: 436b71957e54f7645be530b180e75c23, type: 2}
+  sandTile: {fileID: 11400000, guid: 9e4e9c2244667d04591b9a42d8d03b79, type: 2}
+  grassTile: {fileID: 11400000, guid: 6fc5744ebbe91ea4784e2bddd0246509, type: 2}
+  forestTile: {fileID: 11400000, guid: 99a8a38bfed667a4988d5b07f232829c, type: 2}
   swampTile: {fileID: 11400000, guid: f1918f22c2e73b748a0f035f476e9ba8, type: 2}
   rockTile: {fileID: 11400000, guid: 477b061c9473c8e47a98a9d565adb358, type: 2}
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}

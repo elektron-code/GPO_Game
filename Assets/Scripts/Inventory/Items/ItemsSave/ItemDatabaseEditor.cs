@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEditor;
 using System.IO;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ public class ItemDatabaseEditor : Editor
     private ItemDatabase _itemDatabase;
     private string _newId = ""; // Initialize _newId
 
-    // Настройки сериализации для игнорирования null значений и добавления отступов
+    // РќР°СЃС‚СЂРѕР№РєРё СЃРµСЂРёР°Р»РёР·Р°С†РёРё РґР»СЏ РёРіРЅРѕСЂРёСЂРѕРІР°РЅРёСЏ null Р·РЅР°С‡РµРЅРёР№ Рё РґРѕР±Р°РІР»РµРЅРёСЏ РѕС‚СЃС‚СѓРїРѕРІ
     private static readonly JsonSerializerSettings _jsonSettings = new JsonSerializerSettings
     {
         NullValueHandling = NullValueHandling.Ignore,
@@ -69,13 +69,13 @@ public class ItemDatabaseEditor : Editor
 
     private void DrawItemData(ItemData itemData, int index)
     {
-        // Use EditorGUILayout.BeginHorizontal() и EditorGUILayout.EndHorizontal() для более гибкой компоновки
+        // Use EditorGUILayout.BeginHorizontal() Рё EditorGUILayout.EndHorizontal() РґР»СЏ Р±РѕР»РµРµ РіРёР±РєРѕР№ РєРѕРјРїРѕРЅРѕРІРєРё
         EditorGUILayout.BeginHorizontal();
         itemData.id = EditorGUILayout.TextField("ID", itemData.id);
         if (GUILayout.Button("Remove", GUILayout.Width(70)))
         {
             RemoveItemAtIndex(index);
-            return; // Чтобы избежать ошибок индексации
+            return; // Р§С‚РѕР±С‹ РёР·Р±РµР¶Р°С‚СЊ РѕС€РёР±РѕРє РёРЅРґРµРєСЃР°С†РёРё
         }
         EditorGUILayout.EndHorizontal();
 
@@ -98,10 +98,6 @@ public class ItemDatabaseEditor : Editor
                 break;
             case ItemType.Resource:
                 itemData.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource Type", itemData.resourceType);
-                break;
-            case ItemType.Ingredient:
-                itemData.ingredientAttribute = (IngredientAttribute)EditorGUILayout.EnumPopup("Ingredient Attribute", itemData.ingredientAttribute);
-                itemData.power = EditorGUILayout.IntField("Power", itemData.power);
                 break;
         }
     }

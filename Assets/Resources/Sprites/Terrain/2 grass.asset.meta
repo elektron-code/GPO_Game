@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Resources/Sprites/Terrain/Attack/Attack1Left.anim.meta
-guid: 84f8afb2e2be7fb4e869fbd960eb0a2c
-========
 guid: 6fc5744ebbe91ea4784e2bddd0246509
->>>>>>>> features/11_genegation_map:Assets/Resources/Sprites/Terrain/2 grass.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000

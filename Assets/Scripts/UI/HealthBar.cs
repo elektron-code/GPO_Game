@@ -1,14 +1,18 @@
-﻿using TMPro;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// UI часть системы здоровья.
+/// Функции для инициализации здоровья.
 /// </summary>
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private Slider HealthSlider;
-    [SerializeField] private TextMeshProUGUI HealthText;
+    public Slider HealthSlider;
+    public Text HealthText;
+
+    private void Update()
+    {
+        HealthText.text = "HP: " + HealthSlider.value.ToString("");
+    }
 
     /// <summary>
     /// Фиксирование здоровья.
@@ -18,7 +22,6 @@ public class HealthBar : MonoBehaviour
     {
         HealthSlider.maxValue = health;
         HealthSlider.value = health;
-        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
     }
 
     /// <summary>
@@ -28,6 +31,5 @@ public class HealthBar : MonoBehaviour
     public void UpdateHealth(int health)
     {
         HealthSlider.value = health;
-        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
     }
 }
