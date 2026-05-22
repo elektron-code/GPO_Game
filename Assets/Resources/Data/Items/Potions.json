@@ -202,5 +202,19 @@
       "duration": 0.0,
       "power": 9.583333
     }
+  },
+  {
+    "id": "POTION_Damage_12_0_0_0",
+    "name": "Зелье урона",
+    "description": "Наносит 12 урона",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "993333",
+    "potionEffect": {
+      "effectType": "DamageEffect",
+      "duration": 0.0,
+      "power": 12.0
+    }
   }
 ]
