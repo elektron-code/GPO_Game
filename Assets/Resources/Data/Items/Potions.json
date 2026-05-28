@@ -132,5 +132,19 @@
         }
       ]
     }
+  },
+  {
+    "id": "POTION_Heal_24_5_0_0",
+    "name": "Зелье лечения",
+    "description": "Восстанавливает 24,5 здоровья",
+    "pathToIcon": "Sprites/Icons/Items/Potions/Bottle",
+    "isStackable": true,
+    "type": 5,
+    "potionColor": "FF3333",
+    "potionEffect": {
+      "effectType": "HealEffect",
+      "duration": 0.0,
+      "power": 24.5
+    }
   }
 ]
