@@ -5,9 +5,12 @@ using UnityEngine;
 /// Управляет переключением состояния игры (путешествие по миру, меню, диалог и пр.).
 /// Переключает схему управления.
 /// </summary>
-public class GameStateController : MonoBehaviour
+public class GameStateController : IGameStateController
 {
-    public static GameStateController Instance { get; private set; }
+    private readonly IGameInput _gameInput;
+
+    // Instance временно - для обратной совместимости. После перехода всех систем на DI - удалить.
+    public static GameStateController Instance;
 
     public GameState CurrentState { get; private set; }
 
@@ -22,22 +25,18 @@ public class GameStateController : MonoBehaviour
         { GameState.QuestBoard, "QuestBoard" },
     };
 
-    private void Awake()
+    public GameStateController(IGameInput gameInput)
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        // Инициализация компонентов
-        Instance = this;
+        _gameInput = gameInput;
         SwitchState(GameState.Exploring);
+        Instance = this;
     }
-
+    
     public void SwitchState(GameState state)
     {
-        GameInput.Instance.SwitchActionMap(_stateActionMaps[state]);
+        _gameInput.SwitchActionMap(_stateActionMaps[state]);
         CurrentState = state;
+
         if (_stateActionMaps[state] == "Player")
         {
             Time.timeScale = 1.0f;
@@ -46,6 +45,7 @@ public class GameStateController : MonoBehaviour
         {                   
             Time.timeScale = 0.0f; //Останавливаем время если не в игре (меню, инвентарь и т.д.)
         }
+
         Debug.Log("State changed: " + state.ToString());
     }
 }
