@@ -1057,6 +1057,7 @@ GameObject:
   - component: {fileID: 187699650}
   - component: {fileID: 187699649}
   - component: {fileID: 187699653}
+  - component: {fileID: 187699654}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -1164,9 +1165,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MenuCanvas: {fileID: 83113469}
-  _tabsController: {fileID: 0}
-  _hotbarPanel: {fileID: 0}
-  _inventoryPagesController: {fileID: 0}
+  _tabsController: {fileID: 83113473}
+  _hotbarPanel: {fileID: 906807538}
+  _inventoryPagesController: {fileID: 1096543859}
+--- !u!114 &187699654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187699648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d56685748347ce74790c603a4da226c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentUI
 --- !u!1 &197388404
 GameObject:
   m_ObjectHideFlags: 0
@@ -8462,7 +8475,7 @@ MonoBehaviour:
   desertTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
   jungleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
   testTitle: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
-  safeZoneTitle: {fileID: 0}
+  safeZoneTitle: {fileID: 11400000, guid: 31231b1ac7723854cb308ae68217aede, type: 2}
   spriteRenderer: {fileID: 629693582}
   width: 256
   height: 256
@@ -8473,7 +8486,7 @@ MonoBehaviour:
   moistureScale: 0
   regionCount: 4
   surface: {fileID: 0}
-  player: {fileID: 0}
+  player: {fileID: 123250358}
 --- !u!483693784 &1562772954
 TilemapRenderer:
   m_ObjectHideFlags: 0
