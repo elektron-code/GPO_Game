@@ -45,10 +45,6 @@ public class TextPrinter : MonoBehaviour
 
     private IEnumerator PrintCharacters(string message, float speed)
     {
-        
-        string currentText = textComponent.text;
-        string remainingMessage = message;
-
         for (int i = 0; i < message.Length; i++)
         {
             textComponent.text += message[i];

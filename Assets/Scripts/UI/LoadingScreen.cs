@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-public class SceneLoader : MonoBehaviour
+public class LoadingScreen : MonoBehaviour
 {
     public Slider loadingSlider;
     public TMP_Text loadingText;

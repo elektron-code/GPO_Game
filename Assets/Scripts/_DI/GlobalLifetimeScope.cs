@@ -1,15 +1,20 @@
 ﻿using VContainer;
 using VContainer.Unity;
 
-public class GameLifetimeScope : LifetimeScope
+public class GlobalLifetimeScope : LifetimeScope
 {
     protected override void Configure(IContainerBuilder builder)
     {
         // === Система ввода ===
         builder.Register<GameInput>(Lifetime.Singleton).As<IGameInput>();
 
+        // === Новая система загрузки сцен ===
+        builder.Register<SceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
+
         // === Система управления состоянием игры ===
         builder.Register<GameStateController>(Lifetime.Singleton).As<IGameStateController>();
+
+        builder.RegisterComponentInHierarchy<Bootstrapper>();
 
         // Временно сами создаём объекты. Потом удалить
         builder.RegisterComponentInHierarchy<GameInitializer>();

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class PersistentUI : MonoBehaviour
+public class DontDestroyOnLoadThisGO : MonoBehaviour
 {
     private void Awake()
     {
