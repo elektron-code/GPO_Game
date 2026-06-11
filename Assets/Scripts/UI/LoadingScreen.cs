@@ -64,6 +64,8 @@ public class LoadingScreen : MonoBehaviour
         {
             UpdateUI(1f, "Ошибка!");
         }
+
+        GameStateController.Instance.SwitchState(GameState.Exploring);
     }
 
     void UpdateUI(float value, string text)

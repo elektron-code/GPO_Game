@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 24659599}
   - component: {fileID: 24659598}
-  - component: {fileID: 24659600}
   m_Layer: 0
   m_Name: GameLifetimeScope
   m_TagString: Untagged
@@ -168,18 +167,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &24659600
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 24659597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6533a8d7872f3e743a77cc81e36becff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameInitializer
 --- !u!1 &24731609
 GameObject:
   m_ObjectHideFlags: 0
@@ -2201,6 +2188,7 @@ GameObject:
   - component: {fileID: 333319425}
   - component: {fileID: 333319427}
   - component: {fileID: 333319428}
+  - component: {fileID: 333319429}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -2339,6 +2327,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebceea999a33b994ab0e5a956bdb80c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+--- !u!114 &333319429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333319416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3137f1edae0a32540a90c5b55f23098a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
 --- !u!1 &380105510
 GameObject:
   m_ObjectHideFlags: 0
@@ -2537,9 +2537,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 333319428}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: ExitGame
+      - m_Target: {fileID: 333319429}
+        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+        m_MethodName: ExitToDesktop
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4048,9 +4048,9 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 333319428}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: LoadMenu
+      - m_Target: {fileID: 333319429}
+        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+        m_MethodName: ExitToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
