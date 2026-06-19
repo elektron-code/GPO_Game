@@ -71,6 +71,39 @@ public class HogEntity : MonoBehaviour, IDamageable
         DetectDeath();
     }
 
+    /// <summary>
+    /// Позже реализовать разные типы урона с рачсчётом резистов.
+    /// </summary>
+    /// <param name="damage"></param>
+    /// <param name="type"></param>
+    public void TakeDamage(float damage, DamageType type)
+    {
+        _currentHealth -= damage;
+        OnTakeHit?.Invoke(this, EventArgs.Empty);
+        DetectDeath();
+    }
+
+    /// <summary>
+    /// Восстанавливает здоровье в размере <see cref="healAmount"/>.
+    /// </summary>
+    /// <param name="healAmount">Объём восстанавливаемого здоровья.</param>
+    /// <returns></returns>
+    public void Heal(float healAmount)
+    {
+        //Если здоровье максимальное - не восстанавливаем
+        if (_currentHealth == _maxHealth) return;
+        //В ином случае - восстанавливаем здоровье
+        else
+        {
+            _currentHealth += healAmount;
+        }
+        //Если перехилили - сбрасываем хп до максимума
+        if (_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
+    }
+
     public void CheckKills(string enemyID)
     {
         foreach (QuestBase quest in QuestManager.Instance.activeQuests)

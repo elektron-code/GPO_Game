@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 /// <summary>
 ///  Управляет предметами в игре (десереализация, хранение, предоставление)
 /// </summary>
-public class ItemController : MonoBehaviour
+public class ItemCatalog : IItemCatalog
 {
     /// <summary>
     /// Путь до папки с файлами, где хранятся данны о предметах.
@@ -18,35 +18,19 @@ public class ItemController : MonoBehaviour
     /// </summary>
     private Dictionary<string, Item> _itemData = new Dictionary<string, Item>();
 
-    /// <summary>
-    /// Список впервые созданных зелий для их последующего сохранения в JSON файл.
-    /// </summary>
-    private List<Potion> _newPotions = new List<Potion>();
+    // Временно для обратной совместимости
+    public static ItemCatalog Instance { get; private set; }
 
-    /// <summary>
-    /// Глобальная точка доступа к <see cref="ItemController"/>.
-    /// </summary>
-    public static ItemController Instance { get; private set; }
-
-    private void Awake()
+    public ItemCatalog()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(this.gameObject);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
-        }
         LoadItemsFromJson();
+        Instance = this;
     }
 
-    private void OnDisable()
+    /*private void OnDisable()
     {
         PotionSerializer.AppendPotionsList(_newPotions);
-        Destroy(this.gameObject);
-    }
+    }*/
 
     /// <summary>
     /// Выполняет десереализацию объектов <see cref="Item"/> из JSON файлов.
@@ -108,8 +92,6 @@ public class ItemController : MonoBehaviour
         {
             Debug.Log($"Добавляю новое зелье: {potion.ID} - {potion.Name}");
             _itemData.Add(potion.ID, potion);
-
-            _newPotions.Add(potion);
         }
     }
 

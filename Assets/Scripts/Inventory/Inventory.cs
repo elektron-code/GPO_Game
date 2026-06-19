@@ -30,11 +30,13 @@ public class Inventory
 
     public int MaxStackSize => _maxStackSize;
 
+    private IItemCatalog _itemCatalog;
+
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Inventory"/>.
     /// </summary>
     /// <param name="size"></param>
-    public Inventory(int size)
+    public Inventory(int size, IItemCatalog itemCatalog)
     {
         _inventorySize = size;
         _slots = new List<InventorySlotData>(size);
@@ -42,6 +44,8 @@ public class Inventory
         {
             _slots.Add(new InventorySlotData()); // Создаем пустые слоты
         }
+
+        _itemCatalog = itemCatalog;
     }
 
     /// <summary>
@@ -55,7 +59,7 @@ public class Inventory
     {
         if (string.IsNullOrEmpty(itemId)) return false;
 
-        Item item = ItemController.Instance.GetItem(itemId);
+        Item item = _itemCatalog.GetItem(itemId);
         if (item == null)
         {
             Debug.LogError($"Item with ID {itemId} not found!");
@@ -220,7 +224,7 @@ public class Inventory
         else if (sourceSlot.ItemId == destinationSlot.ItemId)
         {
             // Destination содержит предмет того же типа и стакающийся
-            Item item = ItemController.Instance.GetItem(sourceSlot.ItemId);
+            Item item = _itemCatalog.GetItem(sourceSlot.ItemId);
             if (item != null && item.IsStackable)
             {
                 int spaceInStack = _maxStackSize - destinationSlot.Amount;
@@ -285,7 +289,7 @@ public class Inventory
         // Destination содержит такой же предмет
         else if (sourceSlot.ItemId == destinationSlot.ItemId)
         {
-            Item item = ItemController.Instance.GetItem(sourceSlot.ItemId);
+            Item item = _itemCatalog.GetItem(sourceSlot.ItemId);
             // если стакается
             if (item != null && item.IsStackable)
             {

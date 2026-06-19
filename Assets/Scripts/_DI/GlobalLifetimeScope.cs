@@ -18,5 +18,14 @@ public class GlobalLifetimeScope : LifetimeScope
 
         // Временно сами создаём объекты. Потом удалить
         builder.RegisterComponentInHierarchy<GameInitializer>();
+
+        // === AudioManager ===
+        builder.RegisterComponentInHierarchy<AudioManager>()
+               .As<IMusicPlayer>()
+               .As<ISFXPlayer>()
+               .As<IAmbientPlayer>()
+               .As<IAudioSettings>()
+               .As<IDialoguePlayer>();
+
     }
 }

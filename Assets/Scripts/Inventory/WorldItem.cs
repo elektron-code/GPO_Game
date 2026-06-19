@@ -57,7 +57,7 @@ public class WorldItem : MonoBehaviour
         ItemId = itemId;
         Amount = amount;
 
-        Item item = ItemController.Instance.GetItem(itemId);
+        Item item = ItemCatalog.Instance.GetItem(itemId);
 
         if (item != null)
         {

@@ -1,6 +1,8 @@
 ﻿public interface IDamageable
 {
-    void TakeDamage(float damage);
     float CurrentHealth { get; }
     float MaxHealth { get; }
+    void Heal(float amount);
+    void TakeDamage(float damage);
+    void TakeDamage(float damage, DamageType type);
 }

@@ -3,7 +3,7 @@
 /// <summary>
 /// Система здоровья игрока.
 /// </summary>
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour, IDamageable
 {
     /// <summary>
     /// Значение максимального здоровья.
@@ -51,6 +51,10 @@ public class Health : MonoBehaviour
     /// </summary>
     private float _invincibleTimer = 0f;
 
+    public float MaxHealth => _maxHealth;
+
+    public float CurrentHealth => _currentHealth;
+
     /// <summary>
     /// Флаг, показывающий есть ли сейчас неуязвимость к получению урона.
     /// </summary>
@@ -60,6 +64,8 @@ public class Health : MonoBehaviour
     /// Ссылка на скрипт для управления UI здоровья.
     /// </summary>
     public HealthBar HealthBar;
+
+    public bool IsDead = false;
 
     public bool IsStarve { get; set; } = false;
 
@@ -206,34 +212,14 @@ public class Health : MonoBehaviour
     }
 
     /// <summary>
-    /// Изменяет значение пассивного восстановления здоровья.
-    /// Добавляет к текущему значению восстановления здоровья переданное.
-    /// </summary>
-    /// <param name="regeration"></param>
-    public void ModifyRegerationValue(float regeration)
-    {
-        _healthRegeneration += regeration;
-    }
-
-    /// <summary>
-    /// Изменяет скорость пассивного восстановления здоровья.
-    /// Добавляет к текущему значению скорости восстановления здоровья переданное.
-    /// </summary>
-    /// <param name="regeration"></param>
-    public void ModifyRegerationRate(float regeration)
-    {
-        _regenRate += regeration;
-    }
-
-    /// <summary>
     /// Восстанавливает здоровье в размере <see cref="healAmount"/>.
     /// </summary>
     /// <param name="healAmount">Объём восстанавливаемого здоровья.</param>
     /// <returns></returns>
-    public bool Heal(float healAmount)
+    public void Heal(float healAmount)
     {
         //Если здоровье максимальное - не восстанавливаем
-        if(_currentHealth == _maxHealth) return false;
+        if(_currentHealth == _maxHealth) return;
         //В ином случае - восстанавливаем здоровье
         else
         {
@@ -244,6 +230,6 @@ public class Health : MonoBehaviour
         {
             _currentHealth = _maxHealth;
         }
-        return true;
+        HealthBar.UpdateHealth((int)_currentHealth);
     }
 }

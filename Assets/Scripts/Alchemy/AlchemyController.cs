@@ -96,7 +96,7 @@ public class AlchemyController : MonoBehaviour
 
         if (hasCursorItem)
         {
-            Item item = ItemController.Instance.GetItem(cursorItemId);
+            Item item = ItemCatalog.Instance.GetItem(cursorItemId);
 
             if (!(item is Ingredient)) return;
         }
@@ -187,7 +187,7 @@ public class AlchemyController : MonoBehaviour
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - пытаемся добавить к существующей стопке
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable)
                 {
                     int spaceLeft = _slotsData[slotIndex].MaxStackSize - slotAmount;
@@ -271,7 +271,7 @@ public class AlchemyController : MonoBehaviour
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - добавляем один к стопке, если не превышает максимум
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable && slotAmount < _slotsData[slotIndex].MaxStackSize)
                 {
                     _slotsData[slotIndex].ItemAmount += 1;
@@ -352,7 +352,7 @@ public class AlchemyController : MonoBehaviour
         if (hasCursorItem && !string.IsNullOrEmpty(slotItemId) &&
             cursorItemId == slotItemId)
         {
-            if (!ItemController.Instance.GetItem(slotItemId).IsStackable) return;
+            if (!ItemCatalog.Instance.GetItem(slotItemId).IsStackable) return;
 
             // Добавляем один предмет к курсору из стопки
             if (slotAmount >= 1 && cursorAmount < _slotsData[slotIndex].MaxStackSize)
@@ -433,7 +433,7 @@ public class AlchemyController : MonoBehaviour
                 Ingredient ingredient = null;
                 try
                 {
-                    ingredient = (Ingredient)ItemController.Instance.GetItem(_slotsData[i].ItemId);
+                    ingredient = (Ingredient)ItemCatalog.Instance.GetItem(_slotsData[i].ItemId);
                 }
                 catch { }
                 if (ingredient != null)

@@ -31,7 +31,7 @@ public class AlchemySystem
         Color color = PotionDataGenerator.GenerateColor(resultEffect);
         
         // Проверяем, создавалось ли уже зелье с таким эффектом
-        Item item = ItemController.Instance.GetItem(id);
+        Item item = ItemCatalog.Instance.GetItem(id);
         if (item != null)
         {
             return id;
@@ -42,7 +42,7 @@ public class AlchemySystem
             (id, name, description, _pathToPotionIcon, true, resultEffect, color);
 
         //Сохраняем в базу предметов и в JSON файл
-        ItemController.Instance.AddNewPotion(resultPotion);
+        ItemCatalog.Instance.AddNewPotion(resultPotion);
 
         return id;
     }

@@ -48,7 +48,7 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             return;
         }
 
-        Item item = ItemController.Instance.GetItem(itemId);
+        Item item = ItemCatalog.Instance.GetItem(itemId);
         if (item != null && amount > 0)
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
@@ -92,7 +92,7 @@ public class AlchemySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             if (!InventoryCursor.Instance.HasItem())
             {
                 string itemId = AlchemyController.Instance.GetItemIdFromSlot(SlotIndex);
-                TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
+                TooltipController.Instance.ShowTooltip(ItemCatalog.Instance.GetItem(itemId));
             }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;
         }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VContainer;
 
 public class InventoryController : MonoBehaviour
 {
@@ -71,6 +72,8 @@ public class InventoryController : MonoBehaviour
     /// </summary>
     public Action<string, int> OnItemDrop;
 
+    [Inject] private IItemCatalog _itemCatalog;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -86,7 +89,7 @@ public class InventoryController : MonoBehaviour
 
     private void Start()
     {
-        _inventory = new Inventory(InventorySize);
+        _inventory = new Inventory(InventorySize, _itemCatalog);
         CreateInventoryUI();
 
         // Для тестов
@@ -305,7 +308,7 @@ return result;
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - пытаемся добавить к существующей стопке
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable)
                 {
                     int spaceLeft = _inventory.MaxStackSize - slotAmount;
@@ -384,7 +387,7 @@ return result;
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - добавляем один к стопке
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable && slotAmount < _inventory.MaxStackSize)
                 {
                     _inventory.Slots[slotIndex].Amount += 1;
@@ -458,7 +461,7 @@ return result;
         if (hasCursorItem && !string.IsNullOrEmpty(slotItemId) &&
             cursorItemId == slotItemId)
         {
-            if (!ItemController.Instance.GetItem(slotItemId).IsStackable) return;
+            if (!ItemCatalog.Instance.GetItem(slotItemId).IsStackable) return;
             // Добавляем один предмет к курсору из стопки
             if (slotAmount >= 1 && cursorAmount < _inventory.MaxStackSize) 
             {
@@ -599,7 +602,7 @@ return result;
             string itemId = _inventory.Slots[i].ItemId; 
             if (!string.IsNullOrEmpty(itemId))         
             {
-                Item item = ItemController.Instance.GetItem(itemId);
+                Item item = ItemCatalog.Instance.GetItem(itemId);
                 if (item.Type == itemType)
                 {
                     foundItems.Add(item);

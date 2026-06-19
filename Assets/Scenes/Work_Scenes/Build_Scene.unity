@@ -754,6 +754,7 @@ MonoBehaviour:
   _regenDelay: 3
   IsInvincible: 0
   HealthBar: {fileID: 380105512}
+  IsDead: 0
 --- !u!58 &123250363
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2181,7 +2182,6 @@ GameObject:
   m_Component:
   - component: {fileID: 333319418}
   - component: {fileID: 333319419}
-  - component: {fileID: 333319420}
   - component: {fileID: 333319421}
   - component: {fileID: 333319422}
   - component: {fileID: 333319423}
@@ -2230,18 +2230,6 @@ MonoBehaviour:
   HotbarSlotPrefab: {fileID: 490814434372439926, guid: bbd506bbb68c6af439c583be735665da, type: 3}
   InventorySize: 60
   ItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
---- !u!114 &333319420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 333319416}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c64dd07f6470ad48b20b9f3101c6e08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &333319421
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -18,10 +18,22 @@ public class RegenerationEffect : PotionEffect
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)
     {
-        target.GetComponent<Health>().ModifyRegerationValue(power);
+        IDamageable health = target.GetComponent<IDamageable>();
+        float elapsedTime = 0f;
 
-        yield return new WaitForSeconds(time);
+        // Используем WaitForSeconds с меньшим интервалом для более точного отсчета
+        WaitForSeconds wait = new WaitForSeconds(1f);
 
-        target.GetComponent<Health>().ModifyRegerationValue(-power);
+        while (elapsedTime < time)
+        {
+            // Лечим каждую секунду
+            health.Heal(power);
+
+            // Ждем 1 секунду
+            yield return wait;
+
+            // Увеличиваем прошедшее время
+            elapsedTime += 1f;
+        }
     }
 }

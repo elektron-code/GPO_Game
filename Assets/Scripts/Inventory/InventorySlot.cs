@@ -57,7 +57,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             return;
         }
 
-        Item item = ItemController.Instance.GetItem(itemId); 
+        Item item = ItemCatalog.Instance.GetItem(itemId); 
         if (item != null)
         {
             ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
@@ -116,7 +116,7 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             if (!InventoryCursor.Instance.HasItem())
             {
                 string itemId = InventoryController.Instance.GetItemIdFromSlot(SlotIndex);
-                TooltipController.Instance.ShowTooltip(ItemController.Instance.GetItem(itemId));
+                TooltipController.Instance.ShowTooltip(ItemCatalog.Instance.GetItem(itemId));
             }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;
         }

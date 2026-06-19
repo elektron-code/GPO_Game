@@ -92,7 +92,7 @@ public class InventoryCursor : MonoBehaviour
             return;
         }
 
-        Item item = ItemController.Instance.GetItem(itemId);
+        Item item = ItemCatalog.Instance.GetItem(itemId);
         // Если это зелье - настраиваем цвет жидкости
         if (item is Potion potion)
         {

@@ -106,7 +106,7 @@ public class HotbarItemUseController : MonoBehaviour
     /// <returns></returns>
     private Item GetActiveItem()
     {
-        return ItemController.Instance.GetItem(InventoryController.Instance.GetItemIdFromSlot
+        return ItemCatalog.Instance.GetItem(InventoryController.Instance.GetItemIdFromSlot
             (HotbarController.Instance.SelectedSlot));
     }
 }
