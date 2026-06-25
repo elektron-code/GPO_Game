@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class Inventory
+public class Inventory: IInventory
 {
     /// <summary>
     /// Список с данными в слотах инвентаря.
@@ -11,7 +11,7 @@ public class Inventory
     /// <summary>
     /// Размер инвентаря.
     /// </summary>
-    private int _inventorySize;
+    private int _inventorySize = 60;
 
     /// <summary>
     /// Максимальное количество предмета в одном слоте.
@@ -36,11 +36,10 @@ public class Inventory
     /// Создаёт экземпляр класса <see cref="Inventory"/>.
     /// </summary>
     /// <param name="size"></param>
-    public Inventory(int size, IItemCatalog itemCatalog)
+    public Inventory(IItemCatalog itemCatalog)
     {
-        _inventorySize = size;
-        _slots = new List<InventorySlotData>(size);
-        for (int i = 0; i < size; i++)
+        _slots = new List<InventorySlotData>(_inventorySize);
+        for (int i = 0; i < _inventorySize; i++)
         {
             _slots.Add(new InventorySlotData()); // Создаем пустые слоты
         }

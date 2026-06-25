@@ -2183,7 +2183,6 @@ GameObject:
   - component: {fileID: 333319418}
   - component: {fileID: 333319419}
   - component: {fileID: 333319421}
-  - component: {fileID: 333319422}
   - component: {fileID: 333319423}
   - component: {fileID: 333319425}
   - component: {fileID: 333319427}
@@ -2208,7 +2207,8 @@ Transform:
   m_LocalPosition: {x: 863.0435, y: 536.00745, z: 14784.427}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2017058982}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &333319419
@@ -2223,13 +2223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aad923f386a3e7419c2676de0027c2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InventoryHotBarPanel: {fileID: 320577061}
-  HotBarPanel: {fileID: 906807539}
-  InventoryPanel: {fileID: 1082085805}
-  InventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
-  HotbarSlotPrefab: {fileID: 490814434372439926, guid: bbd506bbb68c6af439c583be735665da, type: 3}
   InventorySize: 60
-  ItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
 --- !u!114 &333319421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2245,22 +2239,6 @@ MonoBehaviour:
   HotbarSlots: []
   SelectedSlot: 0
   _menuController: {fileID: 187699653}
---- !u!114 &333319422
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 333319416}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e5baa0f5cae5dd40b49c6c949839359, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipController
-  _tooltip: {fileID: 626804672}
-  _itemNameText: {fileID: 851922043}
-  _itemDescriptionText: {fileID: 424395136}
-  _cursorOffset: {x: 20, y: -20}
 --- !u!114 &333319423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3686,7 +3664,7 @@ GameObject:
   - component: {fileID: 626804674}
   - component: {fileID: 626804678}
   m_Layer: 5
-  m_Name: TooltipName
+  m_Name: Tooltip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9743,8 +9721,8 @@ GameObject:
   - component: {fileID: 1939878157}
   - component: {fileID: 1939878160}
   - component: {fileID: 1939878159}
-  - component: {fileID: 1939878158}
   - component: {fileID: 1939878161}
+  - component: {fileID: 1939878162}
   m_Layer: 5
   m_Name: ItemImage
   m_TagString: Untagged
@@ -9773,21 +9751,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 90, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1939878158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1939878156}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31b261e3aefe222439162eacac210f5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ItemImage: {fileID: 1939878159}
-  LiquidImage: {fileID: 0}
-  ItemCountText: {fileID: 901666850}
 --- !u!114 &1939878159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9838,6 +9801,21 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1939878162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939878156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4330a68c9c38c1545a97f61893b39c86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryCursor
+  ItemImage: {fileID: 1939878159}
+  LiquidImage: {fileID: 207332324}
+  ItemCountText: {fileID: 901666850}
 --- !u!1 &1953678039
 GameObject:
   m_ObjectHideFlags: 0
@@ -10276,6 +10254,86 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &2017058981
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2017058982}
+  - component: {fileID: 2017058985}
+  - component: {fileID: 2017058984}
+  - component: {fileID: 2017058983}
+  m_Layer: 0
+  m_Name: Inventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2017058982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017058981}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 333319418}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2017058983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017058981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c4afa5a9426001428976ff05b776905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
+  _inventoryHotBarPanel: {fileID: 320577061}
+  _hotBarPanel: {fileID: 906807539}
+  _inventoryPanel: {fileID: 1082085805}
+  _inventorySlotPrefab: {fileID: 731396969116847664, guid: 9517540cd61b90e4d9a58c6be7ceb2d2, type: 3}
+  _hotbarSlotPrefab: {fileID: 490814434372439926, guid: bbd506bbb68c6af439c583be735665da, type: 3}
+--- !u!114 &2017058984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017058981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a1bdd21098e764faf1b416ae9e82bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipController
+  _tooltip: {fileID: 626804672}
+  _itemNameText: {fileID: 851922043}
+  _itemDescriptionText: {fileID: 424395136}
+  _cursorOffset: {x: 20, y: -20}
+--- !u!114 &2017058985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017058981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b5407323c5230242a940fc24f51b523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDropHandler
+  _itemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
 --- !u!1 &2038660077
 GameObject:
   m_ObjectHideFlags: 0

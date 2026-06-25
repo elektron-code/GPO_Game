@@ -3202,7 +3202,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1382473443}
-  - component: {fileID: 1382473442}
   - component: {fileID: 1382473444}
   - component: {fileID: 1382473445}
   - component: {fileID: 1382473446}
@@ -3213,18 +3212,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1382473442
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1382473441}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b86064b2e2c33d49a8e47b5ae865eed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Testinteractive
 --- !u!4 &1382473443
 Transform:
   m_ObjectHideFlags: 0

@@ -27,11 +27,6 @@ public class ItemCatalog : IItemCatalog
         Instance = this;
     }
 
-    /*private void OnDisable()
-    {
-        PotionSerializer.AppendPotionsList(_newPotions);
-    }*/
-
     /// <summary>
     /// Выполняет десереализацию объектов <see cref="Item"/> из JSON файлов.
     /// </summary>
@@ -103,6 +98,7 @@ public class ItemCatalog : IItemCatalog
     /// <returns>Объект <see cref="Item"/>.</returns>
     public Item GetItem(string id)
     {
+        if (string.IsNullOrEmpty(id)) return null;
         if (_itemData.ContainsKey(id))
         {
             return _itemData[id];

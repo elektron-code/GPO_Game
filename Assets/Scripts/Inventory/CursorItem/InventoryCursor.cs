@@ -1,11 +1,12 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using VContainer;
 
 /// <summary>
 /// Управляет привязанным к курсору предметом.
 /// </summary>
-public class InventoryCursor : MonoBehaviour
+public class InventoryCursor : MonoBehaviour, IInventoryCursor
 {
     /// <summary>
     /// Id привязанного к курсору предмета.
@@ -13,7 +14,7 @@ public class InventoryCursor : MonoBehaviour
     private string _currentItemId;
 
     /// <summary>
-    /// Количество привязанного к курсору предметаю
+    /// Количество привязанного к курсору предмета.
     /// </summary>
     private int _currentAmount;
 
@@ -23,9 +24,14 @@ public class InventoryCursor : MonoBehaviour
     private CanvasGroup _canvasGroup;
 
     /// <summary>
-    /// Глобальная точка доступа к объекту <see cref="InventoryCursor"/>.
+    /// Ссылка на библиотеку игровых предметов.
     /// </summary>
-    public static InventoryCursor Instance;
+    [Inject] private IItemCatalog _itemCatalog;
+
+    /// <summary>
+    /// Подсказка о предмете.
+    /// </summary>
+    [Inject] private ITooltipService _tooltipService;
 
     /// <summary>
     /// Изображение перетаскиваемого предмета.
@@ -33,7 +39,7 @@ public class InventoryCursor : MonoBehaviour
     public Image ItemImage;
     
     /// <summary>
-    /// Изображение перетаскиваемого предмета.
+    /// Изображение перетаскиваемого предмета (только для зелий).
     /// </summary>
     public Image LiquidImage;
 
@@ -54,17 +60,21 @@ public class InventoryCursor : MonoBehaviour
     /// <returns></returns>
     public int GetAmount() => _currentAmount;
 
+    /// <summary>
+    /// Флаг наличия прикреплённого предмета.
+    /// </summary>
+    /// <returns></returns>
+    public bool HasItem() => !string.IsNullOrEmpty(_currentItemId) && _currentAmount > 0;
+
+    public static InventoryCursor Instance { get; private set; }
+
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
-        Instance = this;
         _canvasGroup.alpha = 0f;
         _canvasGroup.blocksRaycasts = false; // Важно! Курсор не должен блокировать клики
-    }
 
-    private void Start()
-    {
-        gameObject.SetActive(true);
+        Instance = this;
     }
 
     private void Update()
@@ -92,7 +102,7 @@ public class InventoryCursor : MonoBehaviour
             return;
         }
 
-        Item item = ItemCatalog.Instance.GetItem(itemId);
+        Item item = _itemCatalog.GetItem(itemId);
         // Если это зелье - настраиваем цвет жидкости
         if (item is Potion potion)
         {
@@ -103,7 +113,7 @@ public class InventoryCursor : MonoBehaviour
         }
         else
         {
-            // Для не-зелий (ингредиентов) прячем жидкость
+            // Для не-зелий прячем жидкость
             LiquidImage.enabled = false;
         }
         if (item != null)
@@ -113,7 +123,7 @@ public class InventoryCursor : MonoBehaviour
             _canvasGroup.alpha = 1f;
         }
 
-        TooltipController.Instance.HideTooltip();
+        _tooltipService.HideTooltip();
     }
 
     /// <summary>
@@ -123,14 +133,4 @@ public class InventoryCursor : MonoBehaviour
     {
         SetCursorItem(null, 0);
     }
-
-    /// <summary>
-    /// Фалг наличия прикреплённого предмета.
-    /// </summary>
-    /// <returns></returns>
-    public bool HasItem()
-    {
-        return !string.IsNullOrEmpty(_currentItemId) && _currentAmount > 0;
-    }
-
 }

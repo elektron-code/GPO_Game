@@ -2,21 +2,28 @@
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using VContainer;
 
 /// <summary>
 /// Управляет отображением слотов инвентаря.
 /// </summary>
 public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
+    [Inject] private InventoryDragDropHandler _dragDropHandler;
+    [Inject] private IInventoryCursor _inventoryCursor;
+    [Inject] private ITooltipService _tooltip;
+    [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private IInventory _inventory;
+
     /// <summary>
     /// Исходный размер спрайта предмета в слоте.
     /// </summary>
-    private Vector2 _originalScale; 
+    private Vector2 _originalScale;
 
     /// <summary>
     /// Коэффициент увеличения спрайта предмета при наведении.
     /// </summary>
-    private float _scaleFactor = 1.1f; 
+    private float _scaleFactor = 1.1f;
 
     /// <summary>
     /// Ссылка на спрайт предмета.
@@ -37,59 +44,48 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <summary>
     /// Индекс слота в инвентаре.
     /// </summary>
-    public int SlotIndex; 
+    public int SlotIndex;
 
     private void Start()
     {
-        _originalScale = ItemImage.transform.localScale; 
+        _originalScale = ItemImage.transform.localScale;
     }
 
     /// <summary>
     /// Устанавливает в слот заданное количество предметов.
     /// </summary>
-    /// <param name="item"></param>
+    /// <param name="itemToSet"></param>
     /// <param name="amount"></param>
-    public void SetItem(string itemId, int amount)
+    public void SetItem(Item item, int amount)
     {
-        if (string.IsNullOrEmpty(itemId)) 
+        if (item == null)
         {
             ClearSlot();
             return;
         }
-
-        Item item = ItemCatalog.Instance.GetItem(itemId); 
-        if (item != null)
+        ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+        ItemImage.enabled = true;
+        // Если это зелье - настраиваем цвет жидкости
+        if (item is Potion potion)
         {
-            ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
-            ItemImage.enabled = true;
-            // Если это зелье - настраиваем цвет жидкости
-            if (item is Potion potion)
-            {
-                // Показываем жидкость и красим её в цвет зелья
-                LiquidImage.enabled = true;
-                LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
-                LiquidImage.color = potion.GetPotionColor;
-            }
-            else
-            {
-                // Для не-зелий (ингредиентов) прячем жидкость
-                LiquidImage.enabled = false;
-            }
-            if (item.IsStackable && amount > 1)
-            {
-                ItemCountText.text = amount.ToString();
-                ItemCountText.enabled = true;
-            }
-            else
-            {
-                ItemCountText.enabled = false;
-            }
-
+            // Показываем жидкость и красим её в цвет зелья
+            LiquidImage.enabled = true;
+            LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
+            LiquidImage.color = potion.GetPotionColor;
         }
         else
         {
-            Debug.LogError($"Item with ID {itemId} not found!");
-            ClearSlot(); 
+            // Для не-зелий (ингредиентов) прячем жидкость
+            LiquidImage.enabled = false;
+        }
+        if (item.IsStackable && amount > 1)
+        {
+            ItemCountText.text = amount.ToString();
+            ItemCountText.enabled = true;
+        }
+        else
+        {
+            ItemCountText.enabled = false;
         }
     }
 
@@ -113,10 +109,10 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         if (ItemImage.sprite != null)
         {
-            if (!InventoryCursor.Instance.HasItem())
+            if (!_inventoryCursor.HasItem())
             {
-                string itemId = InventoryController.Instance.GetItemIdFromSlot(SlotIndex);
-                TooltipController.Instance.ShowTooltip(ItemCatalog.Instance.GetItem(itemId));
+                string itemId = _inventory.GetItemId(SlotIndex);
+                _tooltip.ShowTooltip(_itemCatalog.GetItem(itemId));
             }
             ItemImage.transform.localScale = _originalScale * _scaleFactor;
         }
@@ -130,11 +126,11 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if(ItemImage.sprite != null )
+        if (ItemImage.sprite != null)
         {
             ItemImage.transform.localScale = _originalScale;
 
-            TooltipController.Instance.HideTooltip();
+            _tooltip.HideTooltip();
         }
     }
 
@@ -144,6 +140,6 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerClick(PointerEventData eventData)
     {
-        InventoryController.Instance.HandleSlotClick(SlotIndex, eventData);
+        _dragDropHandler.HandleSlotClick(SlotIndex, eventData);
     }
 }

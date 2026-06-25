@@ -415,6 +415,7 @@ public class AlchemyController : MonoBehaviour
             }
         }
         UpdateSlotsUI();
+
         InventoryController.Instance.UpdateInventoryUI();
     }
 

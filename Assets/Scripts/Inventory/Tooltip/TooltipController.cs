@@ -1,12 +1,11 @@
-﻿using System;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// Управляет отображением подсказок о предмете в инвентаре.
 /// </summary>
-public class TooltipController : MonoBehaviour
+public class TooltipController : MonoBehaviour, ITooltipService
 {
     /// <summary>
     /// Ссылка на GameObject подсказки.
@@ -42,23 +41,12 @@ public class TooltipController : MonoBehaviour
     /// </summary>
     private RectTransform _tooltipRect;
 
-    /// <summary>
-    /// Глобальная точка доступа к <see cref="TooltipController"/>.
-    /// </summary>
-    public static TooltipController Instance;
+    public static TooltipController Instance { get; private set; }
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(this.gameObject);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(this.gameObject);
-            _tooltipRect = _tooltip.GetComponent<RectTransform>();
-        }
+        _tooltipRect = _tooltip.GetComponent<RectTransform>();
+        Instance = this;
     }
 
     /// <summary>
