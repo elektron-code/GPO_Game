@@ -21,8 +21,8 @@ public class InventoryUIManager : MonoBehaviour
     [Inject] private IItemCatalog _itemCatalog;
     [Inject] private IObjectResolver _container; 
 
-    public IReadOnlyList<InventorySlot> Slots => _slots;
-    public IReadOnlyList<HotbarSlot> HotbarSlots => _hotbarSlots;
+    public List<InventorySlot> Slots => _slots;
+    public List<HotbarSlot> HotbarSlots => _hotbarSlots;
 
     private void Start()
     {

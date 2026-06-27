@@ -92,7 +92,7 @@ public class HotbarItemUseController : MonoBehaviour
                     return;
                 case ItemType.Food:
                     activeItem.SecondaryAction.Perform(gameObject);
-                    InventoryController.Instance.RemoveItemFromInventorySlot(HotbarController.Instance.SelectedSlot, 1);
+                    InventoryController.Instance.RemoveItemFromInventorySlot(HotbarSelectionManager.Instance.SelectedSlot, 1);
                     return;
                 default:
                     return;
@@ -107,6 +107,6 @@ public class HotbarItemUseController : MonoBehaviour
     private Item GetActiveItem()
     {
         return ItemCatalog.Instance.GetItem(InventoryController.Instance.GetItemIdFromSlot
-            (HotbarController.Instance.SelectedSlot));
+            (HotbarSelectionManager.Instance.SelectedSlot));
     }
 }

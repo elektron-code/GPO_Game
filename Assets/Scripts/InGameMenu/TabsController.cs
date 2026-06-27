@@ -1,7 +1,10 @@
 ﻿using UnityEngine;
+using VContainer;
 
 public class TabsController : MonoBehaviour
 {
+    [Inject] private ItemDropHandler _dropHandler;
+
     /// <summary>
     /// Массив вкладок меню.
     /// </summary>
@@ -11,7 +14,6 @@ public class TabsController : MonoBehaviour
     /// Номер активной вкладки.
     /// </summary>
     private int _activeTabNo = -1;
-
 
     /// <summary>
     /// Делает вкладку активной.
@@ -31,7 +33,7 @@ public class TabsController : MonoBehaviour
         }
         Pages[tabNo].SetActive(true);
 
-        InventoryController.Instance.ReturnCursorItemToInventory();
+        _dropHandler.ReturnCursorItemToInventory();
     }
 
     public int getActiveTab()

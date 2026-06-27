@@ -2,12 +2,15 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using VContainer;
 
 /// <summary>
 /// Отображет информацию о текущем предмете в слоте хотбара.
 /// </summary>
 public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 {
+    [Inject] private HotbarSelectionManager _hotbarSelectionManager;
+    
     /// <summary>
     /// Изображение предмета в слоте.
     /// </summary>
@@ -41,7 +44,7 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
 
     private void Start()
     {
-        if (HotbarController.Instance.SelectedSlot != SlotIndex)
+        if (_hotbarSelectionManager.SelectedSlot != SlotIndex)
             SelectorImage.enabled = false;
     }
     
@@ -90,7 +93,7 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
     {
         if (eventData.button == PointerEventData.InputButton.Left) // ЛКМ
         {
-            HotbarController.Instance.SetSelectedIndex(SlotIndex);
+            _hotbarSelectionManager.SelectSlot(SlotIndex);
         }
     }
 }

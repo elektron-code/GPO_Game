@@ -1,7 +1,7 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using VContainer;
 
-public class PauseMenu : MonoBehaviour
+public class PauseMenuEvents : MonoBehaviour
 {
     [Inject] private ISceneLoader _sceneLoader;
     [Inject] private IGameStateController _gameStateController;
@@ -10,7 +10,7 @@ public class PauseMenu : MonoBehaviour
     {
         _gameStateController.SwitchState(GameState.MainMenu);
 
-        // 3. Загружаем главное меню
+        // 3. Р—Р°РіСЂСѓР¶Р°РµРј РіР»Р°РІРЅРѕРµ РјРµРЅСЋ
         _sceneLoader.LoadScene("MainMenu", showLoadingScreen: false);
     }
 

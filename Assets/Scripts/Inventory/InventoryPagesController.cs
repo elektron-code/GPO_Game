@@ -1,8 +1,11 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using VContainer;
 
 public class InventoryPagesController : MonoBehaviour
 {
+    [Inject] ItemDropHandler _dropHanlder; 
+
     /// <summary>
     /// Массив с изображениями вкладок (верхняя часть, которая управляет переключением между вкладками).
     /// </summary>
@@ -40,6 +43,6 @@ public class InventoryPagesController : MonoBehaviour
         Pages[tabNo].SetActive(true);
         TabImages[tabNo].color = Color.white;
 
-        InventoryController.Instance.ReturnCursorItemToInventory();
+        _dropHanlder.ReturnCursorItemToInventory();
     }
 }

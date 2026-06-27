@@ -1,12 +1,16 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using VContainer;
 
 /// <summary>
-/// Управляет слотами хотбара.
+/// Управляет переключением активного слота хотбара.
 /// </summary>
-public class HotbarController : MonoBehaviour
+public class HotbarSelectionManager : MonoBehaviour
 {
+    private IGameInput _gameInput;
+    private MenuController _menuController;
+
     /// <summary>
     /// Список слотов.
     /// </summary>
@@ -18,14 +22,20 @@ public class HotbarController : MonoBehaviour
     public int SelectedSlot = 0;
 
     /// <summary>
-    /// Глобальная точка доступа к <see cref="HotbarController"/>.
+    /// Для обратной совместимости.
     /// </summary>
-    public static HotbarController Instance { get; private set; }
+    public static HotbarSelectionManager Instance { get; private set; }
 
-    /// <summary>
-    /// Ссылка на <see cref="MenuController"/>.
-    /// </summary>
-    [SerializeField] private MenuController _menuController;
+    [Inject]
+    public void Construct(IGameInput gameInput, 
+                          MenuController menuController, 
+                          InventoryUIManager inventoryUIManager)
+    {
+        _gameInput = gameInput;
+        _menuController = menuController;
+
+        HotbarSlots = inventoryUIManager.HotbarSlots;
+    }
 
     private void Awake()
     {
@@ -36,26 +46,25 @@ public class HotbarController : MonoBehaviour
         else
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject); // Сохраняем между сценами
         }
     }
 
     private void OnEnable()
     {
-        GameInput.Instance.GetAction("Player", "ToggleHotbar").performed += OnHotbarPressed;
-        GameInput.Instance.GetAction("Player", "ScrollWheel").performed += OnScrollHotbar;
+        _gameInput.GetAction("Player", "ToggleHotbar").performed += OnHotbarPressed;
+        _gameInput.GetAction("Player", "ScrollWheel").performed += OnScrollHotbar;
         UpdateSelectionVisual();
     }
 
     private void OnDisable()
     {
-        var toggleAction = GameInput.Instance?.GetAction("UI", "ToggleHotbar");
+        var toggleAction = _gameInput?.GetAction("Player", "ToggleHotbar");
         if (toggleAction != null)
         {
             toggleAction.performed -= OnHotbarPressed;
         }
 
-        var scrollAction = GameInput.Instance?.GetAction("UI", "ScrollWheel");
+        var scrollAction = _gameInput?.GetAction("Player", "ScrollWheel");
         if (scrollAction != null)
         {
             scrollAction.performed -= OnScrollHotbar;
@@ -87,7 +96,7 @@ public class HotbarController : MonoBehaviour
                 "0" => 9,
                 _ => SelectedSlot
             };
-            SetSelectedIndex(newIndex);
+            SelectSlot(newIndex);
         }
     }
 
@@ -113,21 +122,7 @@ public class HotbarController : MonoBehaviour
         else if (newIndex >= HotbarSlots.Count)
             newIndex = 0;
 
-        SetSelectedIndex(newIndex);
-    }
-
-    /// <summary>
-    /// Управляет переключением активного слота.
-    /// </summary>
-    /// <param name="index"></param>
-    public void SetSelectedIndex(int index)
-    {
-        if (SelectedSlot == index || _menuController.IsMenuOpen)
-        {
-            return;
-        }
-        SelectedSlot = index;
-        UpdateSelectionVisual();
+        SelectSlot(newIndex);
     }
 
     /// <summary>
@@ -139,5 +134,19 @@ public class HotbarController : MonoBehaviour
         {
             HotbarSlots[i].SelectorImage.enabled = SelectedSlot == i ? true : false;
         }
+    }
+
+    /// <summary>
+    /// Управляет переключением активного слота.
+    /// </summary>
+    /// <param name="index"></param>
+    public void SelectSlot(int index)
+    {
+        if (SelectedSlot == index || _menuController.IsMenuOpen)
+        {
+            return;
+        }
+        SelectedSlot = index;
+        UpdateSelectionVisual();
     }
 }

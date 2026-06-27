@@ -6,7 +6,7 @@ public class GameLifetimeScope : LifetimeScope
     protected override void Configure(IContainerBuilder builder)
     {
         // === Меню паузы ===
-        builder.RegisterComponentInHierarchy<PauseMenu>();
+        builder.RegisterComponentInHierarchy<PauseMenuEvents>();
 
         // === БД с предметами ===
         builder.Register<ItemCatalog>(Lifetime.Singleton).As<IItemCatalog>();
@@ -30,10 +30,16 @@ public class GameLifetimeScope : LifetimeScope
         // Обрабатывает выбрасывание предметов
         builder.RegisterComponentInHierarchy<ItemDropHandler>();
 
+        // Обрабатывает нажатия по слотам инвентаря
+        builder.Register<InventoryDragDropHandler>(Lifetime.Singleton);
+
         // Контроллер (как фасад над инвентарём) для обратной совместимости.
         builder.RegisterComponentInHierarchy<InventoryController>();
 
-        builder.Register<InventoryDragDropHandler>(Lifetime.Singleton);
+        builder.RegisterComponentInHierarchy<MenuController>();
 
+        builder.RegisterComponentInHierarchy<InventoryPagesController>();
+        builder.RegisterComponentInHierarchy<TabsController>();
+        builder.RegisterComponentInHierarchy<HotbarSelectionManager>();
     }
 }
