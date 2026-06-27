@@ -33,13 +33,26 @@ public class GameLifetimeScope : LifetimeScope
         // Обрабатывает нажатия по слотам инвентаря
         builder.Register<InventoryDragDropHandler>(Lifetime.Singleton);
 
+        // Управляет активным слотом хотбара
+        builder.RegisterComponentInHierarchy<HotbarSelectionManager>();
+
+        // Управляет подбором предметов игроком в мире
+        builder.RegisterComponentInHierarchy<ItemCollector>();
+
+        // Управляет использованием предметов
+        builder.RegisterComponentInHierarchy<HotbarItemUseController>();
+
         // Контроллер (как фасад над инвентарём) для обратной совместимости.
         builder.RegisterComponentInHierarchy<InventoryController>();
 
+        // === Логика вкладок (Инвентарь, карта, внутриигровое меню) ===
         builder.RegisterComponentInHierarchy<MenuController>();
 
-        builder.RegisterComponentInHierarchy<InventoryPagesController>();
+        // Переключает вкладки
         builder.RegisterComponentInHierarchy<TabsController>();
-        builder.RegisterComponentInHierarchy<HotbarSelectionManager>();
+
+        // Переключает подвкладки инвентаря
+        builder.RegisterComponentInHierarchy<InventoryPagesController>();
+
     }
 }

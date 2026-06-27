@@ -1092,7 +1092,6 @@ GameObject:
   - component: {fileID: 187699650}
   - component: {fileID: 187699649}
   - component: {fileID: 187699653}
-  - component: {fileID: 187699654}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -1202,19 +1201,6 @@ MonoBehaviour:
   MenuCanvas: {fileID: 83113469}
   _tabsController: {fileID: 83113473}
   _hotbarPanel: {fileID: 906807538}
-  _inventoryPagesController: {fileID: 1096543859}
---- !u!114 &187699654
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 187699648}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d56685748347ce74790c603a4da226c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PersistentUI
 --- !u!1 &197388404
 GameObject:
   m_ObjectHideFlags: 0
@@ -2238,7 +2224,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HotbarController
   HotbarSlots: []
   SelectedSlot: 0
-  _menuController: {fileID: 187699653}
 --- !u!114 &333319423
 MonoBehaviour:
   m_ObjectHideFlags: 0

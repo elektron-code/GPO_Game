@@ -1,10 +1,14 @@
 ﻿using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Управляет подбором предметов в мире.
 /// </summary>
 public class ItemCollector : MonoBehaviour
 {
+    [Inject] private IInventory _inventory;
+    [Inject] private InventoryUIManager _inventoryUIManager;
+
     /// <summary>
     /// Добавляет предмет в инвентарь при коллизии. 
     /// </summary>
@@ -20,10 +24,11 @@ public class ItemCollector : MonoBehaviour
             if (Time.time > worldItem.GetComponent<WorldItem>().SpawnTime + worldItem.PickupDelay)
             {
                 // Пытаемся добавить предмет в инвентарь
-                if (InventoryController.Instance.AddItemToInventory(worldItem.ItemId, worldItem.Amount))
+                if (_inventory.AddItem(worldItem.ItemId, worldItem.Amount))
                 {
                     // Если предмет добавлен в инвентарь, уничтожаем объект в мире
                     Destroy(other.gameObject);
+                    _inventoryUIManager.UpdateHotbarSlots();
                 }
                 else
                 {

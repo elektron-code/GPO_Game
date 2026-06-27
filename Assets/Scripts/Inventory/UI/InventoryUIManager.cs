@@ -70,4 +70,9 @@ public class InventoryUIManager : MonoBehaviour
         for (int i = 0; i < _inventory.InventorySize; i++)
             UpdateSlot(i);
     }
+    public void UpdateHotbarSlots()
+    {
+        for (int i = 0; i < 10; i++)
+            UpdateSlot(i);
+    }
 }

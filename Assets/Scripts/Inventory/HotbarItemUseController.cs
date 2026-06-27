@@ -1,9 +1,24 @@
 ﻿using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using VContainer;
 
 public class HotbarItemUseController : MonoBehaviour
 {
+    [Inject] private IGameInput _gameInput;
+    [Inject] private IInventory _inventory;
+    [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private HotbarSelectionManager _selectionManager;
+    [Inject] private IGameStateController _gameStateController;
+
     [SerializeField] public Animator Animator;
+
+    /// <summary>
+    /// Возвращает выбранный предмет инвентаря. 
+    /// </summary>
+    /// <returns></returns>
+    private Item ActiveItem => _itemCatalog.GetItem(_inventory.GetItemId(_selectionManager.SelectedSlot));
+
     void Start()
     {
         InicializeInput();
@@ -14,14 +29,14 @@ public class HotbarItemUseController : MonoBehaviour
     /// </summary>
     private void InicializeInput()
     {
-        GameInput.Instance.GetAction("Global_Input", "LeftClick").performed += OnLeftClickPerformed;
-        GameInput.Instance.GetAction("Global_Input", "RightClick").performed += OnRightClickPerformed;
+        _gameInput.GetAction("Global_Input", "LeftClick").performed += OnLeftClickPerformed;
+        _gameInput.GetAction("Global_Input", "RightClick").performed += OnRightClickPerformed;
     }
 
     private void OnDestroy()
     {
-        GameInput.Instance.GetAction("Global_Input", "LeftClick").performed -= OnLeftClickPerformed;
-        GameInput.Instance.GetAction("Global_Input", "RightClick").performed -= OnRightClickPerformed;
+        _gameInput.GetAction("Global_Input", "LeftClick").performed -= OnLeftClickPerformed;
+        _gameInput.GetAction("Global_Input", "RightClick").performed -= OnRightClickPerformed;
     }
 
     /// <summary>
@@ -31,12 +46,15 @@ public class HotbarItemUseController : MonoBehaviour
     private void OnLeftClickPerformed(InputAction.CallbackContext context)
     {
         //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
-        if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
-        
+        if (_gameStateController.CurrentState != GameState.Exploring) return;
+
+        // Если нажали на UI элемент (хотбар, хп бар, и пр.) - клик не обрабатываем
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+
         //Обрабатываем только при нажатии клавиши. 
         //Если не делать эту проверку, то код отработает дважды - при нажатии и отжатии клавиши.
-        
-        Item activeItem = GetActiveItem();
+
+        Item activeItem = ActiveItem;
         if (activeItem != null)
         {
             switch (activeItem.Type)
@@ -68,12 +86,15 @@ public class HotbarItemUseController : MonoBehaviour
     private void OnRightClickPerformed(InputAction.CallbackContext context)
     {
         //Если игрок сейчас не может атаковать (находится в инвентаре и т.д.)
-        if (GameStateController.Instance.CurrentState != GameState.Exploring) return;
-        
+        if (_gameStateController.CurrentState != GameState.Exploring) return;
+
+        // Если нажали на UI элемент (хотбар, хп бар, и пр.) - клик не обрабатываем
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+
         //Обрабатываем только при нажатии клавиши. 
         //Если не делать эту проверку, то код отработает дважды - при нажатии и отжатии клавиши.
 
-        Item activeItem = GetActiveItem();
+        Item activeItem = ActiveItem;
         if (activeItem != null)
         {
             switch (activeItem.Type)
@@ -92,21 +113,11 @@ public class HotbarItemUseController : MonoBehaviour
                     return;
                 case ItemType.Food:
                     activeItem.SecondaryAction.Perform(gameObject);
-                    InventoryController.Instance.RemoveItemFromInventorySlot(HotbarSelectionManager.Instance.SelectedSlot, 1);
+                    _inventory.RemoveItemAtSlot(HotbarSelectionManager.Instance.SelectedSlot, 1);
                     return;
                 default:
                     return;
             }
         }
-    }
-
-    /// <summary>
-    /// Возвращает выбранный предмет инвентаря. Null если слот пуст.
-    /// </summary>
-    /// <returns></returns>
-    private Item GetActiveItem()
-    {
-        return ItemCatalog.Instance.GetItem(InventoryController.Instance.GetItemIdFromSlot
-            (HotbarSelectionManager.Instance.SelectedSlot));
     }
 }
