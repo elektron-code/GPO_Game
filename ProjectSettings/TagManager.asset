@@ -12,6 +12,7 @@ TagManager:
   - GeneratedObject
   - Enemy
   - Mineable
+  - BlockClick
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - LoadingScreen
   - 
   - 
   - 
@@ -51,3 +52,5 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  - UI
+  - LoadingScreen

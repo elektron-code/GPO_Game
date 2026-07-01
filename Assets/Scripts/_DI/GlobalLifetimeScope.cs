@@ -11,6 +11,9 @@ public class GlobalLifetimeScope : LifetimeScope
         // === Новая система загрузки сцен ===
         builder.Register<SceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
 
+        // === Загрузочный экран между сценами ===
+        builder.Register<LoadingScreen>(Lifetime.Singleton).As<ILoadingScreen>();
+
         // === Система управления состоянием игры ===
         builder.Register<GameStateController>(Lifetime.Singleton).As<IGameStateController>();
 

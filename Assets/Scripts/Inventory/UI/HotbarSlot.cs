@@ -81,7 +81,8 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
         {
             ItemImage.sprite = null;
             ItemImage.enabled = false;
-            ItemCountText.enabled = false; ;
+            ItemCountText.enabled = false;
+            LiquidImage.enabled = false;
         }
     }
 

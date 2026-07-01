@@ -12,16 +12,16 @@ public class MenuEventsSystem : MonoBehaviour
         _musicPlayer.PlayMusic("MenuMusic");
     }
 
-    public void StartGame(string gameSceneName)
+    public async void StartGame(string gameSceneName)
     {
         _musicPlayer.StopMusic(0.5f);
-        _sceneLoader.LoadScene(gameSceneName, showLoadingScreen: false);
+        _sceneLoader.LoadScene(gameSceneName, showLoadingScreen: true);
+        await System.Threading.Tasks.Task.Delay(100);
     }
 
     public void ExitGame()
     {
         _musicPlayer.StopMusic(0.5f);
-        Debug.Log("Игра закрылась");
         Application.Quit();
     }
 

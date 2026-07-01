@@ -1,10 +1,10 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
 
 /// <summary>
-/// Загружает сцены с возможностью показа экрана загрузки.
+/// Р—Р°РіСЂСѓР¶Р°РµС‚ СЃС†РµРЅС‹ СЃ РІРѕР·РјРѕР¶РЅРѕСЃС‚СЊСЋ РїРѕРєР°Р·Р° СЌРєСЂР°РЅР° Р·Р°РіСЂСѓР·РєРё.
 /// </summary>
 public class SceneLoader : ISceneLoader
 {
@@ -12,7 +12,7 @@ public class SceneLoader : ISceneLoader
     private GameObject _loadingScreenInstance;
     private ILoadingScreen _loadingScreen;
 
-    // Конструктор с DI - контейнер нужен, чтобы создавать префабы через DI
+    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ DI - РєРѕРЅС‚РµР№РЅРµСЂ РЅСѓР¶РµРЅ, С‡С‚РѕР±С‹ СЃРѕР·РґР°РІР°С‚СЊ РїСЂРµС„Р°Р±С‹ С‡РµСЂРµР· DI
     public SceneLoader(IObjectResolver container)
     {
         _container = container;
@@ -21,31 +21,45 @@ public class SceneLoader : ISceneLoader
     public async void LoadScene(string sceneName, bool showLoadingScreen = true)
     {
         if (showLoadingScreen)
+        {
             ShowLoadingScreen();
+            _loadingScreen?.SetText("Р—Р°РіСЂСѓР·РєР°...");
+            _loadingScreen?.SetProgress(0f);
+        }
 
-        // Асинхронная загрузка сцены
+        // РђСЃРёРЅС…СЂРѕРЅРЅР°СЏ Р·Р°РіСЂСѓР·РєР° СЃС†РµРЅС‹
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         asyncLoad.allowSceneActivation = false;
 
-        // Имитация прогресса (реальный прогресс идёт до 0.9, потом стоит)
+        // РћС‚СЃР»РµР¶РёРІР°РµРј РїСЂРѕРіСЂРµСЃСЃ Р·Р°РіСЂСѓР·РєРё (0 - 0.9)
         while (asyncLoad.progress < 0.9f)
         {
             float progress = Mathf.Clamp01(asyncLoad.progress / 0.9f);
-            UpdateLoadingProgress(progress);
-            await System.Threading.Tasks.Task.Yield(); // Аналог yield return null
+
+            if (showLoadingScreen)
+            {
+                _loadingScreen?.SetProgress(progress);
+                _loadingScreen?.SetText($"Р—Р°РіСЂСѓР·РєР°: {Mathf.RoundToInt(progress * 100)}%");
+            }
+
+            await System.Threading.Tasks.Task.Yield();
         }
 
-        // Прогресс 100% - активируем сцену
-        UpdateLoadingProgress(1f);
+        // РџСЂРѕРіСЂРµСЃСЃ 100% - Р°РєС‚РёРІРёСЂСѓРµРј СЃС†РµРЅСѓ
+        if (showLoadingScreen)
+        {
+            _loadingScreen?.SetProgress(1f);
+            _loadingScreen?.SetText("РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ...");
+        }
+
         asyncLoad.allowSceneActivation = true;
 
-        // Ждём полной активации
+        // Р–РґС‘Рј РїРѕР»РЅРѕР№ Р°РєС‚РёРІР°С†РёРё
         while (!asyncLoad.isDone)
         {
             await System.Threading.Tasks.Task.Yield();
         }
-
-        HideLoadingScreen();
+        // Р—РґРµСЃСЊ Р·Р°РіСЂСѓР·РѕС‡РЅС‹Р№ СЌРєСЂР°РЅ РЅРµ СЃРєСЂС‹РІР°РµРј. РЎРєСЂС‹РІР°РµРј РІ РёРЅРёС†РёР°Р»РёР·РѕС‚РѕСЂРµ СЃС†РµРЅС‹
     }
 
     public void LoadScene(int sceneIndex, bool showLoadingScreen = true)
@@ -60,46 +74,53 @@ public class SceneLoader : ISceneLoader
         LoadScene(currentScene);
     }
 
+    public void UpdateLoadingProgress(float progress)
+    {
+        _loadingScreen?.SetProgress(Mathf.Clamp01(progress));
+    }
+
+    public void UpdateLoadingText(string message)
+    {
+        _loadingScreen?.SetText(message);
+    }
+
     private void ShowLoadingScreen()
     {
         if (_loadingScreenInstance != null)
             return;
 
-        // Загружаем префаб экрана загрузки из Resources 
-        GameObject loadingPrefab = Resources.Load<GameObject>("LoadingScreen");
+        // Р—Р°РіСЂСѓР¶Р°РµРј РїСЂРµС„Р°Р± СЌРєСЂР°РЅР° Р·Р°РіСЂСѓР·РєРё РёР· Resources
+        GameObject loadingPrefab = Resources.Load<GameObject>("Prefabs/LoadingScreen");
         if (loadingPrefab == null)
         {
-            Debug.LogWarning("LoadingScreen prefab not found in Resources. Creating default.");
-            loadingPrefab = CreateDefaultLoadingScreen();
+            Debug.LogError("LoadingScreen prefab not found in Resources!");
+            return;
         }
 
         _loadingScreenInstance = _container.Instantiate(loadingPrefab);
         _loadingScreen = _loadingScreenInstance.GetComponent<ILoadingScreen>();
 
         if (_loadingScreen == null)
+        {
             Debug.LogError("LoadingScreen prefab must have a component implementing ILoadingScreen!");
+            return;
+        }
+
+        // РџРѕРєР°Р·С‹РІР°РµРј СЌРєСЂР°РЅ
+        _loadingScreen.Show();
     }
 
-    private void UpdateLoadingProgress(float progress)
-    {
-        _loadingScreen?.SetProgress(progress);
-    }
-
-    private void HideLoadingScreen()
+    public void HideLoadingScreen()
     {
         if (_loadingScreenInstance != null)
         {
-            UnityEngine.Object.Destroy(_loadingScreenInstance);
+            var screen = _loadingScreenInstance.GetComponent<ILoadingScreen>();
+            screen?.Hide();
+
+            // РЈРЅРёС‡С‚РѕР¶Р°РµРј РїРѕСЃР»Рµ СЃРєСЂС‹С‚РёСЏ (РґР°С‘Рј РІСЂРµРјСЏ РЅР° Р°РЅРёРјР°С†РёСЋ)
+            UnityEngine.Object.Destroy(_loadingScreenInstance, 0.3f);
             _loadingScreenInstance = null;
             _loadingScreen = null;
         }
-    }
-
-    private GameObject CreateDefaultLoadingScreen()
-    {
-        // Создаём простой Canvas с полосой прогресса
-        GameObject go = new GameObject("LoadingScreen");
-        // ... код создания простого UI (можно пропустить, лучше сразу сделать префаб)
-        return go;
     }
 }

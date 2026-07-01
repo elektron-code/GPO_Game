@@ -54,5 +54,8 @@ public class GameLifetimeScope : LifetimeScope
         // Переключает подвкладки инвентаря
         builder.RegisterComponentInHierarchy<InventoryPagesController>();
 
+        // === Инициализирует сцену (генерация мира и пр.) ===
+        builder.RegisterComponentInHierarchy<HubInitializer>();
+
     }
 }

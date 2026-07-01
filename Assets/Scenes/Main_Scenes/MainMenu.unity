@@ -4291,7 +4291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8874443809630553757, guid: 16e867f3e70afd1429c432319fecbc2c, type: 3}
       propertyPath: m_Delegates.Array.data[2].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: SceneLoad
+      value: HubScene
       objectReference: {fileID: 0}
     - target: {fileID: 8874443809630553757, guid: 16e867f3e70afd1429c432319fecbc2c, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[5].m_Arguments.m_ObjectArgumentAssemblyTypeName

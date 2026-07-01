@@ -645,13 +645,13 @@ GameObject:
   - component: {fileID: 123250360}
   - component: {fileID: 123250359}
   - component: {fileID: 123250358}
-  - component: {fileID: 123250366}
   - component: {fileID: 123250362}
   - component: {fileID: 123250361}
   - component: {fileID: 123250364}
   - component: {fileID: 123250367}
   - component: {fileID: 123250363}
   - component: {fileID: 123250365}
+  - component: {fileID: 123250368}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -840,19 +840,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.05, y: -0.4}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
---- !u!114 &123250366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 123250354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e76e689a8eef76446aa49f30c085aa88, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _movementSpeed: 4
 --- !u!114 &123250367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -866,6 +853,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotbarItemUseController
   Animator: {fileID: 629693583}
+--- !u!114 &123250368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123250354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e76e689a8eef76446aa49f30c085aa88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  _movementSpeed: 4
 --- !u!1 &147910636
 GameObject:
   m_ObjectHideFlags: 0
@@ -2172,8 +2172,8 @@ GameObject:
   - component: {fileID: 333319423}
   - component: {fileID: 333319425}
   - component: {fileID: 333319427}
-  - component: {fileID: 333319428}
   - component: {fileID: 333319429}
+  - component: {fileID: 333319430}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -2266,18 +2266,6 @@ MonoBehaviour:
   AlchemySlotPrefab: {fileID: 4867144010881137834, guid: dd8a0e99ac4bc6d4ab930e78678fb842, type: 3}
   SlotsPanel: {fileID: 2004627954}
   SlotsPanel2: {fileID: 1429532395}
---- !u!114 &333319428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 333319416}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebceea999a33b994ab0e5a956bdb80c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
 --- !u!114 &333319429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2290,6 +2278,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3137f1edae0a32540a90c5b55f23098a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+--- !u!114 &333319430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333319416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48fc52c5504d88f458f5fe376f6db735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HubInitializer
+  _needsWorldGeneration: 1
+  _playerPrefab: {fileID: 0}
+  _spawnPoint: {fileID: 0}
 --- !u!1 &380105510
 GameObject:
   m_ObjectHideFlags: 0
@@ -3409,7 +3412,7 @@ MonoBehaviour:
   OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 333319428}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: LoadNextScene
         m_Mode: 1
@@ -7235,7 +7238,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1357037319}
   - component: {fileID: 1357037318}
-  - component: {fileID: 1357037317}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -7243,18 +7245,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1357037317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357037316}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21dff716f49137d46bfd5de161a8f2bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!156049354 &1357037318
 Grid:
   m_ObjectHideFlags: 0
