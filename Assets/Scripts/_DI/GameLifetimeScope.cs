@@ -36,12 +36,6 @@ public class GameLifetimeScope : LifetimeScope
         // Управляет активным слотом хотбара
         builder.RegisterComponentInHierarchy<HotbarSelectionManager>();
 
-        // Управляет подбором предметов игроком в мире
-        builder.RegisterComponentInHierarchy<ItemCollector>();
-
-        // Управляет использованием предметов
-        builder.RegisterComponentInHierarchy<HotbarItemUseController>();
-
         // Контроллер (как фасад над инвентарём) для обратной совместимости.
         builder.RegisterComponentInHierarchy<InventoryController>();
 
@@ -56,6 +50,10 @@ public class GameLifetimeScope : LifetimeScope
 
         // === Инициализирует сцену (генерация мира и пр.) ===
         builder.RegisterComponentInHierarchy<HubInitializer>();
+
+        // Хп бар для передачи в Health игрока
+        builder.RegisterComponentInHierarchy<HealthBar>();
+        builder.RegisterComponentInHierarchy<HungerBar>();
 
     }
 }

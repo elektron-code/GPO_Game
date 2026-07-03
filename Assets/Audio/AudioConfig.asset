@@ -16,5 +16,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d63c71dcab6ebf24ab3de224dee9aab1, type: 3}
   sfxClips:
   - {fileID: 8300000, guid: 436fac90922280d438c85b2dd9782937, type: 3}
+  - {fileID: 8300000, guid: fc50222223ffaf34bb1a3623fe305262, type: 3}
+  - {fileID: 8300000, guid: 9463a59590fb43845b0721fcbd451e4d, type: 3}
   ambientClips: []
   dialogueClips: []

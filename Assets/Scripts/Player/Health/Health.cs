@@ -1,10 +1,12 @@
 ﻿using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Система здоровья игрока.
 /// </summary>
 public class Health : MonoBehaviour, IDamageable
 {
+    [Inject] HealthBar _healthBar;
     /// <summary>
     /// Значение максимального здоровья.
     /// </summary>
@@ -60,11 +62,6 @@ public class Health : MonoBehaviour, IDamageable
     /// </summary>
     public bool IsInvincible = false;
 
-    /// <summary>
-    /// Ссылка на скрипт для управления UI здоровья.
-    /// </summary>
-    public HealthBar HealthBar;
-
     public bool IsDead = false;
 
     public bool IsStarve { get; set; } = false;
@@ -72,7 +69,7 @@ public class Health : MonoBehaviour, IDamageable
     private void Start()
     {
         _currentHealth = _maxHealth;
-        HealthBar.SetMaxHealth((int)_maxHealth);
+        _healthBar.SetMaxHealth((int)_maxHealth);
     }
 
     private void Update()
@@ -90,7 +87,7 @@ public class Health : MonoBehaviour, IDamageable
         if (Input.GetKeyDown(KeyCode.R))
         {
             _currentHealth = _maxHealth;
-            HealthBar.UpdateHealth((int)_currentHealth);
+            _healthBar.UpdateHealth((int)_currentHealth);
         }
     }
 
@@ -149,7 +146,7 @@ public class Health : MonoBehaviour, IDamageable
             }
 
             _currentHealth += healAmount;
-            HealthBar.UpdateHealth((int)_currentHealth);
+            _healthBar.UpdateHealth((int)_currentHealth);
 
             // Сбрасываем таймер (остаток времени переносим на следующий цикл)
             _regenTimer -= _regenRate;
@@ -171,7 +168,7 @@ public class Health : MonoBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
-        HealthBar.UpdateHealth((int)_currentHealth);
+        _healthBar.UpdateHealth((int)_currentHealth);
 
         if (_currentHealth <= 0)
         {
@@ -196,7 +193,7 @@ public class Health : MonoBehaviour, IDamageable
         // Реализовать логику расчёта получаемого урона в зависимости от его типа.
 
         _currentHealth -= damage;
-        HealthBar.UpdateHealth((int)_currentHealth);
+        _healthBar.UpdateHealth((int)_currentHealth);
 
         if (_currentHealth <= 0)
         {
@@ -230,6 +227,6 @@ public class Health : MonoBehaviour, IDamageable
         {
             _currentHealth = _maxHealth;
         }
-        HealthBar.UpdateHealth((int)_currentHealth);
+        _healthBar.UpdateHealth((int)_currentHealth);
     }
 }

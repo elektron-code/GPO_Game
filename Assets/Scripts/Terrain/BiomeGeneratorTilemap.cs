@@ -63,13 +63,6 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public ObjectGeneration ObjectGen;
     private MapGlobal mapGlobal;
 
-    [Header("Player")]
-    public Player player;
-
-
-    // Start оставлен пустым — генерацию запускает SceneLoader (GenerateMapWithProgress)
-    void Start(){ }
-
     /// <summary>
     /// Запускает полную генерацию мира с прогрессом.
     /// </summary>
@@ -138,7 +131,6 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         terrainGen = new TerrainGeneration(this, mapGen);
         terrainGen.SetSafeZoneCenter(20,20);
         terrainGen.GetSafeZoneSpawnPoint();
-        player.transform.position = terrainGen.GetSafeZoneSpawnPoint();
         terrainGen.GenerateTerrain(typeRegionIndex);
         terrainTilemap = terrainGen.getTerrainTilemap();
         heightMap = mapGen.heightMap;

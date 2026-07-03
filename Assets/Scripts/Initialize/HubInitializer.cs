@@ -1,6 +1,7 @@
 using UnityEngine;
 using VContainer;
 using System.Collections;
+using VContainer.Unity;
 
 /// <summary>
 /// Инициализирует хаб/игровую сцену после загрузки.
@@ -10,6 +11,7 @@ public class HubInitializer : MonoBehaviour
 {
     [Inject] private ISceneLoader _sceneLoader;
     [Inject] private IGameStateController _gameStateController;
+    [Inject] private IObjectResolver _container;
 
     [Header("Scene Settings")]
     [SerializeField] private bool _needsWorldGeneration = true;
@@ -101,8 +103,9 @@ public class HubInitializer : MonoBehaviour
                 ? _spawnPoint.position
                 : Vector3.zero;
 
-            Instantiate(_playerPrefab, spawnPosition, Quaternion.identity);
+            GameObject playerGO = _container.Instantiate(_playerPrefab, spawnPosition, Quaternion.identity);
             Debug.Log($"[HubInitializer] Player spawned at {spawnPosition}");
+            PlayerEvents.OnPlayerSpawned?.Invoke(playerGO.transform);
         }
 
         _sceneLoader.UpdateLoadingProgress(0.85f);

@@ -1,10 +1,13 @@
 ﻿using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Система голода игрока.
 /// </summary>
 public class PlayerHunger : MonoBehaviour
 {
+    [Inject] private HungerBar _hungerBar;
+
     /// <summary>
     /// Максимальное значение сытости игрока.
     /// </summary>
@@ -33,14 +36,9 @@ public class PlayerHunger : MonoBehaviour
     public float HungerTimer = 0f;
 
     /// <summary>
-    /// Сссылка на скрипт для управления UI.
-    /// </summary>
-    public HungerBar HungerBar;
-
-    /// <summary>
     /// Ссылка на систему здоровья игрока.
     /// </summary>
-    public Health PlayerHealthSystem;
+    private Health _playerHealth;
 
     public int MaxHunger => _maxHunger;
 
@@ -48,8 +46,10 @@ public class PlayerHunger : MonoBehaviour
 
     private void Start()
     {
+        _playerHealth = GetComponent<Health>();
+
         _currentHunger = _maxHunger;
-        HungerBar.SetMaxHunger(_maxHunger);
+        _hungerBar.SetMaxHunger(_maxHunger);
         HungerTimer = _hungerCooldown;
     }
 
@@ -87,13 +87,13 @@ public class PlayerHunger : MonoBehaviour
     private void HungerDamage()
     {
         // Если персонаж голодает, то получает фиксированый урон каждое обновление таймера
-        PlayerHealthSystem.TakeDamage(_starvationDamage);
+        _playerHealth.TakeDamage(_starvationDamage);
         HungerTimer = _hungerCooldown;
 
         if (!_isStarve)
         {
             _isStarve = true;
-            PlayerHealthSystem.IsStarve = true;
+            _playerHealth.IsStarve = true;
         }
     }
 
@@ -102,10 +102,10 @@ public class PlayerHunger : MonoBehaviour
         if (_isStarve)
         {
             _isStarve = false;
-            PlayerHealthSystem.IsStarve = false;
+            _playerHealth.IsStarve = false;
         }
         _currentHunger -= 1;
-        HungerBar.UpdateHunger(_currentHunger);
+        _hungerBar.UpdateHunger(_currentHunger);
         HungerTimer = _hungerCooldown;
     }
 
@@ -120,6 +120,6 @@ public class PlayerHunger : MonoBehaviour
         {
             _currentHunger = _maxHunger;
         }
-        HungerBar.UpdateHunger(_currentHunger);
+        _hungerBar.UpdateHunger(_currentHunger);
     }
 }

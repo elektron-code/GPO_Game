@@ -1,10 +1,15 @@
 ﻿using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Управляет передвижением персонажа.
 /// </summary>
 public class PlayerMovement : MonoBehaviour
 {
+    [Inject] private IGameInput _gameInput;
+    [Inject] private ISFXPlayer _sfxPlayer;
+    [Inject] private IGameStateController _gameStateController;
+
     /// <summary>
     /// Скорость игрока.
     /// </summary>
@@ -15,6 +20,14 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     private float _minMovingSpeed = 0.1f;
 
+    [Header("Sound Settings")]
+    [SerializeField] private string _footstepSoundId = "PlayerSteps";
+
+    /// <summary>
+    /// Ссылка на активный AudioSource (воспроизводит звук шагов).
+    /// </summary>
+    private AudioSource _footstepSource;
+
     /// <summary>
     /// Флаг на движение.
     /// </summary>
@@ -23,12 +36,12 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>
     /// Вектор передвижения.
     /// </summary>
-    private Vector2 inputVector;
+    private Vector2 _inputVector;
 
     /// <summary>
     /// Компонент для передвижения.
     /// </summary> 
-    private Rigidbody2D rb;
+    private Rigidbody2D _rb;
 
     /// <summary>
     /// Событие изменения состояния ходьбы.
@@ -41,26 +54,21 @@ public class PlayerMovement : MonoBehaviour
     public event System.Action<Vector2> OnMovementDirectionChanged;
 
     /// <summary>
-    /// Получает состояние ходьбы.
-    /// </summary>
-    public bool IsWalking => _isWalking;
-
-    /// <summary>
     /// Получает текущее направление движения.
     /// </summary>
-    public Vector2 CurrentDirection => inputVector.normalized;
+    public Vector2 CurrentDirection => _inputVector.normalized;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
     }
 
     private void FixedUpdate()
     {
-        if (Time.timeScale == 0) return;
+        if (_gameStateController.CurrentState != GameState.Exploring) return;
 
         // Получаем вектор ввода
-        inputVector = GameInput.Instance.GetMovementVector();
+        _inputVector = _gameInput.GetMovementVector();
 
         // Обрабатываем движение
         HandleMovement();
@@ -72,15 +80,17 @@ public class PlayerMovement : MonoBehaviour
     private void HandleMovement()
     {
         // Нормализация вектора
-        inputVector = inputVector.normalized;
+        _inputVector = _inputVector.normalized;
 
         // Реализация передвижения
-        rb.MovePosition(rb.position + inputVector * (_movementSpeed * Time.deltaTime));
+        _rb.MovePosition(_rb.position + _inputVector * (_movementSpeed * Time.deltaTime));
 
         // Проверяем движение
         bool wasWalking = _isWalking;
-        _isWalking = Mathf.Abs(inputVector.x) > _minMovingSpeed ||
-                     Mathf.Abs(inputVector.y) > _minMovingSpeed;
+        _isWalking = Mathf.Abs(_inputVector.x) > _minMovingSpeed ||
+                     Mathf.Abs(_inputVector.y) > _minMovingSpeed;
+
+        HandleFootstepSound();
 
         // Уведомляем об изменении состояния
         if (wasWalking != _isWalking)
@@ -91,7 +101,38 @@ public class PlayerMovement : MonoBehaviour
         // Уведомляем об изменении направления (если есть движение)
         if (_isWalking)
         {
-            OnMovementDirectionChanged?.Invoke(inputVector);
+            OnMovementDirectionChanged?.Invoke(_inputVector);
+        }
+    }
+
+    private void HandleFootstepSound()
+    {
+        if (_isWalking)
+        {
+            // Если звук ещё не создан или остановлен — создаём
+            if (_footstepSource == null || !_footstepSource.isPlaying)
+            {
+                _footstepSource = _sfxPlayer.PlayLoopingSFX(_footstepSoundId, transform);
+            }
+        }
+        else
+        {
+            // Останавливаем звук шагов
+            if (_footstepSource != null)
+            {
+                _sfxPlayer.StopLoopingSFX(_footstepSource);
+                _footstepSource = null;
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        // Останавливаем звук при уничтожении
+        if (_footstepSource != null)
+        {
+            _sfxPlayer.StopLoopingSFX(_footstepSource);
+            _footstepSource = null;
         }
     }
 

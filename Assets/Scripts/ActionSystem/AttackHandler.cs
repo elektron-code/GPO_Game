@@ -1,7 +1,7 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 /// <summary>
-/// Принимает события из анимаций и передаёт их текущему действию атаки.
+/// РџСЂРёРЅРёРјР°РµС‚ СЃРѕР±С‹С‚РёСЏ РёР· Р°РЅРёРјР°С†РёР№ Рё РїРµСЂРµРґР°С‘С‚ РёС… С‚РµРєСѓС‰РµРјСѓ РґРµР№СЃС‚РІРёСЋ Р°С‚Р°РєРё.
 /// </summary>
 public class AttackHandler : MonoBehaviour
 {
@@ -14,16 +14,16 @@ public class AttackHandler : MonoBehaviour
         _currentAttackAction = action;
     }
 
-    // Вызывается из Animation Event в момент удара
+    // Р’С‹Р·С‹РІР°РµС‚СЃСЏ РёР· Animation Event РІ РјРѕРјРµРЅС‚ СѓРґР°СЂР°
     public void OnAttackHit()
     {
         _currentAttackAction?.OnAttackHit(gameObject);
     }
 
-    // Вызывается из Animation Event в конце анимации
+    // Р’С‹Р·С‹РІР°РµС‚СЃСЏ РёР· Animation Event РІ РєРѕРЅС†Рµ Р°РЅРёРјР°С†РёРё
     public void OnAttackEnd()
     {
         _currentAttackAction?.OnAttackEnd(gameObject);
-        _currentAttackAction = null; // на всякий случай очищаем
+        _currentAttackAction = null; // РЅР° РІСЃСЏРєРёР№ СЃР»СѓС‡Р°Р№ РѕС‡РёС‰Р°РµРј
     }
 }

@@ -1,10 +1,13 @@
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Хранит логику отображения анимаций движения главного героя.
 /// </summary>
 public class PlayerVisual : MonoBehaviour
 {
+    [Inject] private IGameStateController _gameStateController;
+
     /// <summary>
     /// Аниматор для <see cref="Player"/>.
     /// </summary>
@@ -32,7 +35,7 @@ public class PlayerVisual : MonoBehaviour
 
     private void Update()
     {
-        if (GameStateController.Instance.CurrentState != GameState.Exploring) return; 
+        if (_gameStateController.CurrentState != GameState.Exploring) return; 
 
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");

@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using VContainer;
 
-public class HotbarItemUseController : MonoBehaviour
+public class ItemUseHandler : MonoBehaviour
 {
     [Inject] private IGameInput _gameInput;
     [Inject] private IInventory _inventory;
