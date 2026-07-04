@@ -10,6 +10,7 @@ public class ItemUseHandler : MonoBehaviour
     [Inject] private IItemCatalog _itemCatalog;
     [Inject] private HotbarSelectionManager _selectionManager;
     [Inject] private IGameStateController _gameStateController;
+    [Inject] private ISFXPlayer _sfxPlayer;
 
     [SerializeField] public Animator Animator;
 
@@ -63,11 +64,12 @@ public class ItemUseHandler : MonoBehaviour
                     Debug.Log("Это не может атаковать.");
                     return;
                 case ItemType.Weapon:
-                    activeItem.PrimaryAction.Perform(gameObject);
-
+                    if(activeItem.PrimaryAction.CanPerform(gameObject))
+                        activeItem.PrimaryAction.Perform(gameObject, _sfxPlayer);
                     return;
                 case ItemType.Tool:
-                    activeItem.PrimaryAction.Perform(gameObject);
+                    if (activeItem.PrimaryAction.CanPerform(gameObject))
+                        activeItem.PrimaryAction.Perform(gameObject);
                     return;
                 case ItemType.Ingredient:
                     Debug.Log("Это не может атаковать!");
@@ -112,8 +114,11 @@ public class ItemUseHandler : MonoBehaviour
                     Debug.Log("Это тоже так не может");
                     return;
                 case ItemType.Food:
-                    activeItem.SecondaryAction.Perform(gameObject);
-                    _inventory.RemoveItemAtSlot(HotbarSelectionManager.Instance.SelectedSlot, 1);
+                    if (activeItem.SecondaryAction.CanPerform(gameObject))
+                    {
+                        activeItem.SecondaryAction.Perform(gameObject, _sfxPlayer);
+                        _inventory.RemoveItemAtSlot(_selectionManager.SelectedSlot, 1);
+                    }
                     return;
                 default:
                     return;

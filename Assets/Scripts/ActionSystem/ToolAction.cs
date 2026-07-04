@@ -18,7 +18,7 @@ public class ToolAction : IItemAction
         return Time.time - _lastUseTime >= Cooldown;
     }
 
-    public void Perform(GameObject user)
+    public void Perform(GameObject user, ISFXPlayer sfxPlayer = null)
     {
         _lastUseTime = Time.time;
 

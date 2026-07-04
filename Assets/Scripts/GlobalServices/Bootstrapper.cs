@@ -6,13 +6,16 @@ using VContainer;
 /// </summary>
 public class Bootstrapper : MonoBehaviour
 {
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
-
     [Inject] private ISceneLoader _sceneLoader;
+
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     private void Start()
     {
-        LoadMainMenu();
+        // Для тестов скипаем загрузку меню. Сразу загружаем игровую сцену.
+        //LoadMainMenu();
+
+        LoadHub();
     }
 
     private void LoadMainMenu()
@@ -23,5 +26,11 @@ public class Bootstrapper : MonoBehaviour
         _sceneLoader.LoadScene(mainMenuSceneName, showLoadingScreen: false);
 
         Destroy(gameObject);
+    }
+
+    private void LoadHub()
+    {
+
+        _sceneLoader.LoadScene("HubScene", showLoadingScreen: true);
     }
 }

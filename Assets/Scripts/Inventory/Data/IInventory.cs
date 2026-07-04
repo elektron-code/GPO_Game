@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 /// <summary>
@@ -5,6 +6,8 @@ using System.Collections.Generic;
 /// </summary>
 public interface IInventory
 {
+    event Action<int> OnSlotChanged;
+
     /// <summary>
     /// Возвращает список с данными в слотах инвентаря.
     /// </summary>
@@ -50,23 +53,6 @@ public interface IInventory
     /// <param name="amount">Количество для удаления.</param>
     /// <returns>true, если предметы удалены, иначе false.</returns>
     bool RemoveItemAtSlot(int slotId, int amount);
-
-    /// <summary>
-    /// Полностью перемещает стопку предметов из одного слота в другой.
-    /// </summary>
-    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
-    /// <param name="destinationSlotIndex">Индекс целевого слота.</param>
-    /// <returns>true, если перемещение выполнено, иначе false.</returns>
-    bool MoveItem(int sourceSlotIndex, int destinationSlotIndex);
-
-    /// <summary>
-    /// Перемещает часть стопки предметов из одного слота в другой.
-    /// </summary>
-    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
-    /// <param name="destinationSlotIndex">Индекс целевого слота.</param>
-    /// <param name="amount">Количество для перемещения.</param>
-    /// <returns>true, если перемещение выполнено, иначе false.</returns>
-    bool MoveItem(int sourceSlotIndex, int destinationSlotIndex, int amount);
 
     /// <summary>
     /// Возвращает ID предмета из слота.

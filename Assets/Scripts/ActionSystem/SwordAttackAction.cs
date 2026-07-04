@@ -8,6 +8,9 @@ public class SwordAttackAction : IAttackAction
     private bool _isAttacking;
     private HashSet<GameObject> _alreadyHit; // предотвращает двойное попадание за одну атаку
 
+    // Настройки звука
+    private const string _swingSoundName = "SwordAttack";
+
     public float Cooldown => _weapon.AttackSpeed;
 
     public SwordAttackAction(Weapon weapon)
@@ -22,12 +25,18 @@ public class SwordAttackAction : IAttackAction
         return !_isAttacking && Time.time - _lastAttackTime >= Cooldown;
     }
 
-    public void Perform(GameObject user)
+    public void Perform(GameObject user, ISFXPlayer sfxPlayer = null)
     {
         // Запоминаем время начала
         _lastAttackTime = Time.time;
         _isAttacking = true;
         _alreadyHit.Clear();
+
+        // Воспроизводим звук взмаха
+        if (sfxPlayer != null)
+        {
+            sfxPlayer.PlaySFX(_swingSoundName, user.transform.position);
+        }
 
         // 1. Запуск анимации
         Animator animator = user.GetComponentInChildren<Animator>();

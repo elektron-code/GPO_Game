@@ -6,6 +6,6 @@
 public interface IItemAction
 {
     bool CanPerform(GameObject user);
-    void Perform(GameObject User);
+    void Perform(GameObject User, ISFXPlayer sfxPlayer = null);
     float Cooldown { get; }
 }

@@ -28,6 +28,7 @@ public class InventoryUIManager : MonoBehaviour
     {
         CreateInventoryUI();
         UpdateAllSlots();
+        _inventory.OnSlotChanged += OnSlotChanged;
     }
 
     private void CreateInventoryUI()
@@ -52,6 +53,15 @@ public class InventoryUIManager : MonoBehaviour
             slot.UpdateImage();
             _hotbarSlots.Add(slot);
         }
+    }
+
+    private void OnSlotChanged(int slotIndex)
+    {
+        UpdateSlot(slotIndex);
+    }
+    private void OnDestroy()
+    {
+        _inventory.OnSlotChanged -= OnSlotChanged;
     }
 
     public void UpdateSlot(int slotIndex)

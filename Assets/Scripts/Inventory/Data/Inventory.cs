@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Inventory: IInventory
 {
+    private IItemCatalog _itemCatalog;
+
     /// <summary>
     /// Список с данными в слотах инвентаря.
     /// </summary>
@@ -28,9 +31,15 @@ public class Inventory: IInventory
     /// </summary>
     public int InventorySize => _inventorySize;
 
+    /// <summary>
+    /// Максимальная вместимость одного слота.
+    /// </summary>
     public int MaxStackSize => _maxStackSize;
 
-    private IItemCatalog _itemCatalog;
+    /// <summary>
+    /// Уведомялет UI об изменениях в слотах.
+    /// </summary>
+    public event Action<int> OnSlotChanged;
 
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Inventory"/>.
@@ -68,8 +77,9 @@ public class Inventory: IInventory
         if (item.IsStackable)
         {
             // 1. Сначала ищем существующие стаки, если предмет стакающийся
-            foreach (var slot in _slots)
+            for (int i = 0; i < _inventorySize; i++)
             {
+                var slot = _slots[i];
                 if (slot.ItemId == itemId && slot.Amount < _maxStackSize)
                 {
                     int spaceInStack = _maxStackSize - slot.Amount;
@@ -78,6 +88,7 @@ public class Inventory: IInventory
                     slot.Amount += amountToAdd;
                     amount -= amountToAdd; // Уменьшаем количество, которое осталось добавить
 
+                    OnSlotChanged?.Invoke(i);
                     if (amount <= 0)
                     {
                         return true;
@@ -98,6 +109,8 @@ public class Inventory: IInventory
 
                     amount -= amountToAdd; // Обновляем остаток
 
+                    OnSlotChanged?.Invoke(i);
+
                     if (amount <= 0)
                     {
                         return true; // Все предметы добавлены
@@ -112,6 +125,8 @@ public class Inventory: IInventory
             {
                 if (string.IsNullOrEmpty(_slots[i].ItemId))
                 {
+                    OnSlotChanged?.Invoke(i);
+
                     _slots[i].ItemId = itemId;
                     _slots[i].Amount = 1;
                     break;
@@ -142,6 +157,9 @@ public class Inventory: IInventory
                 if (_slots[i].Amount > amount)
                 {
                     _slots[i].Amount -= amount;
+
+                    OnSlotChanged?.Invoke(i);
+
                     return true;
                 }
                 else
@@ -149,6 +167,9 @@ public class Inventory: IInventory
                     amount -= _slots[i].Amount;
                     _slots[i].ItemId = null; // Слот теперь пустой
                     _slots[i].Amount = 0;
+
+                    OnSlotChanged?.Invoke(i);
+
                     if (amount <= 0) return true; // Удалили все из слота и все, что нужно
                 }
             }
@@ -168,16 +189,28 @@ public class Inventory: IInventory
         {
             _slots[slotId].ItemId = null;
             _slots[slotId].Amount = 0;
+
+            OnSlotChanged?.Invoke(slotId);
+
             return true;
         }
         return false;
     }
     
+    /// <summary>
+    /// Удаляет заднное количество предметов из слота инвентаря.
+    /// </summary>
+    /// <param name="slotId"></param>
+    /// <param name="amount"></param>
+    /// <returns></returns>
     public bool RemoveItemAtSlot(int slotId, int amount)
     {
         if (_slots[slotId].Amount > amount)
         {
             _slots[slotId].Amount -= amount;
+
+            OnSlotChanged?.Invoke(slotId);
+
             return true;
         }
         else
@@ -185,138 +218,12 @@ public class Inventory: IInventory
             amount -= _slots[slotId].Amount;
             _slots[slotId].ItemId = null; // Слот теперь пустой
             _slots[slotId].Amount = 0;
+
+            OnSlotChanged?.Invoke(slotId);
+
             if (amount <= 0) return true; // Удалили все из слота и все, что нужно
         }
         return false;
-    }
-
-    /// <summary>
-    /// Полностью перемещает стопку предметов из одного слота в другой.
-    /// </summary>
-    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
-    /// <param name="destinationSlotIndex">Индекс нового слота.</param>
-    /// <returns>true, если успешно, иначе false.</returns>
-    public bool MoveItem(int sourceSlotIndex, int destinationSlotIndex)
-    {
-        if (sourceSlotIndex < 0 || sourceSlotIndex >= _inventorySize ||
-            destinationSlotIndex < 0 || destinationSlotIndex >= _inventorySize)
-        {
-            Debug.LogError("Invalid slot index!");
-            return false;
-        }
-
-        InventorySlotData sourceSlot = _slots[sourceSlotIndex];
-        InventorySlotData destinationSlot = _slots[destinationSlotIndex];
-
-        // Обрабатываем разные случаи перемещения:
-        // 1. destination пустой: просто перемещаем
-        // 2. destination содержит предмет того же типа и стакающийся: добавляем в стак
-        // 3. destination содержит предмет другого типа: меняем местами
-
-        if (string.IsNullOrEmpty(destinationSlot.ItemId))
-        {
-            // Destination пустой, просто перемещаем
-            _slots[destinationSlotIndex] = sourceSlot;
-            _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
-            return true;
-        }
-        else if (sourceSlot.ItemId == destinationSlot.ItemId)
-        {
-            // Destination содержит предмет того же типа и стакающийся
-            Item item = _itemCatalog.GetItem(sourceSlot.ItemId);
-            if (item != null && item.IsStackable)
-            {
-                int spaceInStack = _maxStackSize - destinationSlot.Amount;
-                int amountToMove = Mathf.Min(sourceSlot.Amount, spaceInStack);
-
-                destinationSlot.Amount += amountToMove;
-                sourceSlot.Amount -= amountToMove;
-
-                if (sourceSlot.Amount <= 0)
-                {
-                    _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
-                    return true;
-                }
-                return false;
-            }
-            else
-            {
-                // Destination содержит нестакающийся предмет, меняем местами
-                InventorySlotData temp = destinationSlot;
-                _slots[destinationSlotIndex] = sourceSlot;
-                _slots[sourceSlotIndex] = temp;
-            }
-        }
-        else
-        {
-            // Destination содержит предмет другого типа, меняем местами
-            InventorySlotData temp = destinationSlot;
-            _slots[destinationSlotIndex] = sourceSlot;
-            _slots[sourceSlotIndex] = temp;
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Перемещает часть стопки предметов из одного слота в другой.
-    /// Фактически разделяет исходную стопку на две.
-    /// </summary>
-    /// <param name="sourceSlotIndex">Индекс исходного слота.</param>
-    /// <param name="destinationSlotIndex">Индекс нового слота.</param>
-    /// <param name="amount">Перемещаемое количество.</param>
-    /// <returns></returns>
-    public bool MoveItem(int sourceSlotIndex, int destinationSlotIndex, int amount)
-    {
-        if (sourceSlotIndex < 0 || sourceSlotIndex >= _inventorySize ||
-            destinationSlotIndex < 0 || destinationSlotIndex >= _inventorySize)
-        {
-            Debug.LogError("Invalid slot index!");
-            return false;
-        }
-
-        InventorySlotData sourceSlot = _slots[sourceSlotIndex];
-        InventorySlotData destinationSlot = _slots[destinationSlotIndex];
-
-        // destination пустой, просто перемещаем
-        if (string.IsNullOrEmpty(destinationSlot.ItemId))
-        {
-            _slots[sourceSlotIndex].Amount -= amount;
-            _slots[destinationSlotIndex] = new InventorySlotData(_slots[sourceSlotIndex].ItemId, amount); 
-            return true;
-        }
-        // Destination содержит такой же предмет
-        else if (sourceSlot.ItemId == destinationSlot.ItemId)
-        {
-            Item item = _itemCatalog.GetItem(sourceSlot.ItemId);
-            // если стакается
-            if (item != null && item.IsStackable)
-            {
-                int spaceInStack = _maxStackSize - destinationSlot.Amount;
-                int amountToMove = Mathf.Min(amount, spaceInStack);
-
-                destinationSlot.Amount += amountToMove;
-                sourceSlot.Amount -= amountToMove;
-
-                if (sourceSlot.Amount <= 0)
-                {
-                    _slots[sourceSlotIndex] = new InventorySlotData(); // Очищаем исходный слот
-                    return true;
-                }
-                return false;
-            }
-            // если не стакается
-            else
-            {
-                return false;
-            }
-        }
-        // если в слоте другой предмет
-        else
-        {
-            return false;
-        }
-
     }
 
     /// <summary>
