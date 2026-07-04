@@ -6,10 +6,12 @@ public abstract class MineableResource : MonoBehaviour, IMineable
     [Header("Resource Settings")]
     [SerializeField] protected float _maxHealth = 10f;
     [SerializeField] protected string _dropItemId;
-    [SerializeField] protected int _dropAmount = 1;
+    [SerializeField] protected int _dropMinAmount = 1;
+    [SerializeField] protected int _dropMaxAmount = 1;
     [SerializeField] protected GameObject _worldItemPrefab; // префаб WorldItem
 
     protected float _currentHealth;
+    public abstract ToolType RequiredToolType { get; }
 
     protected virtual void Start()
     {
@@ -21,8 +23,6 @@ public abstract class MineableResource : MonoBehaviour, IMineable
             tag = "Mineable";
         }
     }
-
-    public abstract ToolType RequiredToolType { get; }
 
     public virtual void Mine(float power, GameObject miner)
     {
@@ -44,19 +44,26 @@ public abstract class MineableResource : MonoBehaviour, IMineable
             return;
         }
 
-        GameObject dropped = Instantiate(_worldItemPrefab, transform.position, Quaternion.identity);
-        WorldItem worldItem = dropped.GetComponent<WorldItem>();
-        if (worldItem != null)
-        {
-            worldItem.SetItem(_dropItemId, _dropAmount);
-        }
+        int amount = Random.Range(_dropMinAmount, _dropMaxAmount + 1);
 
-        // Небольшой разброс
-        Rigidbody2D rb = dropped.GetComponent<Rigidbody2D>();
-        if (rb != null)
+        for (int i = 0; i < amount; i++)
         {
-            Vector2 randomDir = Random.insideUnitCircle.normalized;
-            rb.AddForce(randomDir * 2f, ForceMode2D.Impulse);
+            GameObject dropped = Instantiate(_worldItemPrefab, transform.position, Quaternion.identity);
+            WorldItem worldItem = dropped.GetComponent<WorldItem>();
+
+
+            if (worldItem != null)
+            {
+                worldItem.SetItem(_dropItemId, 1);
+            }
+
+            // Небольшой разброс
+            Rigidbody2D rb = dropped.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                Vector2 randomDir = Random.insideUnitCircle.normalized;
+                rb.AddForce(randomDir * 2f, ForceMode2D.Impulse);
+            }
         }
     }
 
