@@ -6,6 +6,9 @@ using System.Collections.Generic;
 /// </summary>
 public interface IInventory
 {
+    /// <summary>
+    /// Уведомляет UI об изменениях в слотах.
+    /// </summary>
     event Action<int> OnSlotChanged;
 
     /// <summary>
@@ -29,7 +32,7 @@ public interface IInventory
     /// <param name="itemId">Id добавляемого предмета.</param>
     /// <param name="amount">Количество добавляемого предмета.</param>
     /// <returns>true, если предмет добавлен, иначе false.</returns>
-    bool AddItem(string itemId, int amount = 1);
+    int AddItem(string itemId, int amount = 1);
 
     /// <summary>
     /// Удаляет предмет из инвентаря.
@@ -53,6 +56,13 @@ public interface IInventory
     /// <param name="amount">Количество для удаления.</param>
     /// <returns>true, если предметы удалены, иначе false.</returns>
     bool RemoveItemAtSlot(int slotId, int amount);
+
+    /// <summary>
+    /// Проверяет, может ли быть добавлен данный предмет.
+    /// </summary>
+    /// <param name="itemId"></param>
+    /// <returns></returns>
+    bool CanBeAdded(string itemId);
 
     /// <summary>
     /// Возвращает ID предмета из слота.

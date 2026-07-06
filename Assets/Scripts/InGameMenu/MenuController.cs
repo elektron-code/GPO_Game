@@ -138,17 +138,17 @@ public class MenuController : MonoBehaviour
 
     public void CloseMenu()
     {
+        if (_activeTab == 0) //если инвентарь, то открепляем перетаскиваемый предмет.
+        {
+            _dropHandler.ReturnCursorItemToInventory();
+        }
+
         _gameStateController.SwitchState(GameState.Exploring);
 
         _hotbarPanel.SetActive(true);
 
         MenuCanvas.SetActive(false);
              
-        if (_activeTab == 0) //если инвентарь, то открепляем перетаскиваемый предмет.
-        {
-            _dropHandler.ReturnCursorItemToInventory();
-        }
-
         _toolTipService.HideTooltip();
 
         _activeTab = -1;

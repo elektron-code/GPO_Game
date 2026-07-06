@@ -62,17 +62,20 @@ public class Inventory: IInventory
     /// </summary>
     /// <param name="itemId">Id добавляемого предмета.</param>
     /// <param name="amount">Количество добавляемого предмета.</param>
-    /// <returns></returns>
-    public bool AddItem(string itemId, int amount = 1)
+    /// <returns>Добавленное в инвентарь кол-во предметов.</returns>
+    public int AddItem(string itemId, int amount = 1)
     {
-        if (string.IsNullOrEmpty(itemId)) return false;
+        if (string.IsNullOrEmpty(itemId)) return 0;
 
         Item item = _itemCatalog.GetItem(itemId);
         if (item == null)
         {
             Debug.LogError($"Item with ID {itemId} not found!");
-            return false;
+            return 0;
         }
+
+        // Сколько уже добавили
+        int isAdd = 0;
 
         if (item.IsStackable)
         {
@@ -87,11 +90,13 @@ public class Inventory: IInventory
 
                     slot.Amount += amountToAdd;
                     amount -= amountToAdd; // Уменьшаем количество, которое осталось добавить
+                    
+                    isAdd += amountToAdd;
 
                     OnSlotChanged?.Invoke(i);
                     if (amount <= 0)
                     {
-                        return true;
+                        return isAdd;
                     }
                 }
             }
@@ -109,11 +114,13 @@ public class Inventory: IInventory
 
                     amount -= amountToAdd; // Обновляем остаток
 
+                    isAdd += amountToAdd;
+
                     OnSlotChanged?.Invoke(i);
 
                     if (amount <= 0)
                     {
-                        return true; // Все предметы добавлены
+                        return isAdd; // Все предметы добавлены
                     }
                 }
             }
@@ -125,19 +132,23 @@ public class Inventory: IInventory
             {
                 if (string.IsNullOrEmpty(_slots[i].ItemId))
                 {
-                    OnSlotChanged?.Invoke(i);
-
                     _slots[i].ItemId = itemId;
                     _slots[i].Amount = 1;
-                    break;
+
+                    isAdd += 1;
+
+                    OnSlotChanged?.Invoke(i);
+
+                    if (isAdd >= amount)
+                        return isAdd;
                 }
             }
-            return true;
+            return isAdd;
         }
 
         // Если нет свободных слотов или мест в стаках
         Debug.Log("No space in inventory!");
-        return false;
+        return isAdd;
     }
 
     /// <summary>
@@ -224,6 +235,49 @@ public class Inventory: IInventory
             if (amount <= 0) return true; // Удалили все из слота и все, что нужно
         }
         return false;
+    }
+
+    public bool CanBeAdded(string itemId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return false;
+
+        Item item = _itemCatalog.GetItem(itemId);
+        if (item == null) return false;
+
+        if (item.IsStackable)
+        {
+            // Проверяем, есть ли место в существующих стаках
+            foreach (var slot in _slots)
+            {
+                if (slot.ItemId == itemId && slot.Amount < _maxStackSize)
+                {
+                    return true; // Есть место в существующем стаке
+                }
+            }
+
+            // Проверяем, есть ли пустые слоты для новых стаков
+            foreach (var slot in _slots)
+            {
+                if (string.IsNullOrEmpty(slot.ItemId))
+                {
+                    return true; // Есть пустой слот
+                }
+            }
+
+            return false; // Нет места
+        }
+        else
+        {
+            // Для нестакающихся предметов проверяем пустые слоты
+            foreach (var slot in _slots)
+            {
+                if (string.IsNullOrEmpty(slot.ItemId))
+                {
+                    return true; // Есть пустой слот
+                }
+            }
+            return false;
+        }
     }
 
     /// <summary>

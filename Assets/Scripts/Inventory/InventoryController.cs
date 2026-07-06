@@ -56,8 +56,7 @@ public class InventoryController : MonoBehaviour
     private void AddTestItems()
     {
         AddItemToInventory("0002", 100);
-        AddItemToInventory("0001", 500);
-        AddItemToInventory("0001", 2000);
+        AddItemToInventory("0001", 950);
         AddItemToInventory("0003", 100);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
@@ -76,6 +75,7 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("ingr_010", 20);
         AddItemToInventory("ingr_011", 20);
         AddItemToInventory("ingr_012", 20);
+        AddItemToInventory("0001", 40000);
     }
 
     /// <summary>
@@ -103,12 +103,20 @@ public class InventoryController : MonoBehaviour
     /// <returns>true если успешно, иначе false.</returns>
     public bool AddItemToInventory(string itemId, int amount = 1)
     {
-        bool result = _inventory.AddItem(itemId, amount);
+        bool result = false;
+        int added = _inventory.AddItem(itemId, amount);
+
         UpdateInventoryUI();
 
-        if (result) 
+        if (added > 0)
         {
-            OnItemAdded?.Invoke(itemId, amount);
+            OnItemAdded?.Invoke(itemId, added);
+
+            // Если добавили не всё, можно вызвать событие о частичном добавлении
+            if (added == amount)
+            {
+                result = true;
+            }
         }
 
         return result;

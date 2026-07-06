@@ -41,7 +41,7 @@ public class GameStateController : IGameStateController
         _gameInput.SwitchActionMap(_stateActionMaps[state]);
         CurrentState = state;
 
-        if (state == GameState.Exploring || state == GameState.MainMenu)
+        if (state == GameState.Exploring || state == GameState.MainMenu || state == GameState.Inventory)
         {
             Time.timeScale = 1.0f;
         }

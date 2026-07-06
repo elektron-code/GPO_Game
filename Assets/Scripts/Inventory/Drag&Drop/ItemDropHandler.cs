@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using VContainer;
+using VContainer.Unity;
 
 /// <summary>
 /// Обрабатывает выбрасывание предметов из инвентаря.
@@ -9,11 +10,13 @@ public class ItemDropHandler : MonoBehaviour
     [Inject] private IInventory _inventory;
     [Inject] private IInventoryCursor _cursor;
     [Inject] private InventoryUIManager _inventoryUIManager;
+    [Inject] private IObjectResolver _container;
 
     [SerializeField] private GameObject _itemPrefab;
 
     /// <summary>
     /// Возвращает предмет с курсора обратно в инвентарь.
+    /// Если места не хватило - выбрасывает.
     /// </summary>
     public void ReturnCursorItemToInventory()
     {
@@ -22,10 +25,17 @@ public class ItemDropHandler : MonoBehaviour
         string itemId = _cursor.GetItemId();
         int amount = _cursor.GetAmount();
 
-        if (_inventory.AddItem(itemId, amount))
+        int added = _inventory.AddItem(itemId, amount);
+        if (added > 0)
         {
-            Debug.Log($"Item {itemId} x{amount} returned to inventory");
-            _cursor.ClearCursor();
+            if (added == amount)
+            {
+                _cursor.ClearCursor();
+            }
+            else
+            {
+                DropItem(itemId, amount - added);
+            }
         }
         else
         {
@@ -44,11 +54,17 @@ public class ItemDropHandler : MonoBehaviour
 
         string itemId = _cursor.GetItemId();
         int amount = _cursor.GetAmount();
+        DropItem(itemId, amount);
 
+        _cursor.ClearCursor();
+    }
+
+    private void DropItem(string itemId, int amount)
+    {
         Transform playerTransform = GameObject.FindGameObjectWithTag("Player")?.transform;
         if (playerTransform != null && _itemPrefab != null)
         {
-            GameObject droppedItemGO = Instantiate(_itemPrefab, playerTransform.position, Quaternion.identity);
+            GameObject droppedItemGO = _container.Instantiate(_itemPrefab, playerTransform.position, Quaternion.identity);
             WorldItem worldItem = droppedItemGO.GetComponent<WorldItem>();
 
             if (worldItem != null)
@@ -63,7 +79,5 @@ public class ItemDropHandler : MonoBehaviour
                 }
             }
         }
-
-        _cursor.ClearCursor();
     }
 }
