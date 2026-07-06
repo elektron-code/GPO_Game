@@ -65,7 +65,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_gameStateController.CurrentState != GameState.Exploring) return;
+        if (_gameStateController.CurrentState != GameState.Exploring)
+        {
+            if (_isWalking)
+            {
+                _isWalking = false;
+                HandleFootstepSound();
+            }
+            return;
+        }
 
         // Получаем вектор ввода
         _inputVector = _gameInput.GetMovementVector();

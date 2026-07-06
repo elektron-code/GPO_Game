@@ -23,11 +23,6 @@ public class PlayerVisual : MonoBehaviour
     /// </summary>
     private Vector2 _lastMovementDirection;
 
-    /// <summary>
-    /// Объект <see cref="Player"/>.
-    /// </summary>
-    [SerializeField] private Player _player;
-
     private void Start()
     {
         _animator = GetComponent<Animator>();
@@ -35,7 +30,14 @@ public class PlayerVisual : MonoBehaviour
 
     private void Update()
     {
-        if (_gameStateController.CurrentState != GameState.Exploring) return; 
+        if (_gameStateController.CurrentState != GameState.Exploring)
+        {
+            if (_animator.GetBool("IsWalking"))
+            {
+                _animator.SetBool("IsWalking", false);
+            }
+            return;
+        }
 
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
@@ -55,7 +57,10 @@ public class PlayerVisual : MonoBehaviour
         }
 
         // Устанавливаем параметры для аниматора
-        _animator.SetBool("IsWalking", isWalking);
+        if (_animator.GetBool("IsWalking") != isWalking)
+        {
+            _animator.SetBool("IsWalking", isWalking);
+        }
     }
 
     public Vector2 FaceDirection => _lastMovementDirection;
