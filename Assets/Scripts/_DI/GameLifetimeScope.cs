@@ -55,5 +55,8 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<HealthBar>();
         builder.RegisterComponentInHierarchy<HungerBar>();
 
+        // === Уведомления о поднятии предмета ===
+        builder.RegisterComponentInHierarchy<PickupPopupHandler>().As<IPickupPopupService>();
+
     }
 }

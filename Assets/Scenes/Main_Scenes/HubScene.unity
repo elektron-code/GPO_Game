@@ -942,6 +942,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2042205275}
   - {fileID: 380105511}
   - {fileID: 1057554905}
   - {fileID: 906807539}
@@ -1942,6 +1943,7 @@ GameObject:
   - component: {fileID: 333319427}
   - component: {fileID: 333319429}
   - component: {fileID: 333319430}
+  - component: {fileID: 333319431}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -2061,6 +2063,20 @@ MonoBehaviour:
   _needsWorldGeneration: 1
   _playerPrefab: {fileID: 758012904119012498, guid: 84538d5a89caf94448084cc9cc87f971, type: 3}
   _spawnPoint: {fileID: 333319418}
+--- !u!114 &333319431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333319416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad36a01c02002a24c97c6787753c4885, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupPopupHandler
+  _popupPrefab: {fileID: 2145901604668139463, guid: 5c8db2af82b0d5d4ca42af01c7503632, type: 3}
+  _popupArea: {fileID: 2042205275}
 --- !u!1 &380105510
 GameObject:
   m_ObjectHideFlags: 0
@@ -2097,9 +2113,9 @@ RectTransform:
   - {fileID: 425435764}
   m_Father: {fileID: 187699652}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -40}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -160, y: -40}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &380105512
@@ -2972,7 +2988,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0012817383, y: 0.00024414062}
+  m_AnchoredPosition: {x: 0.0012207031, y: 0.00024414062}
   m_SizeDelta: {x: 0.19059753, y: 0.6099014}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &586190988
@@ -4134,8 +4150,6 @@ MonoBehaviour:
   _dropMinAmount: 5
   _dropMaxAmount: 10
   _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
-  minDistance: 0.4
-  maxDistance: 1.2
   _chopSound: {fileID: 0}
   _chopEffect: {fileID: 0}
 --- !u!212 &837424465
@@ -4870,7 +4884,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0012817383, y: 0.00024414062}
+  m_AnchoredPosition: {x: 0.0012207031, y: 0.00024414062}
   m_SizeDelta: {x: 0.19059753, y: 0.6099014}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1038872372
@@ -4947,9 +4961,9 @@ RectTransform:
   - {fileID: 1138292285}
   m_Father: {fileID: 187699652}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 160, y: -110}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -160, y: -110}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1057554906
@@ -6464,8 +6478,6 @@ MonoBehaviour:
   _dropMinAmount: 1
   _dropMaxAmount: 1
   _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
-  minDistance: 1
-  maxDistance: 2
   _mineSound: {fileID: 0}
   _mineEffect: {fileID: 0}
 --- !u!70 &1263757102
@@ -10048,6 +10060,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038660077}
   m_CullTransparentMesh: 1
+--- !u!1 &2042205274
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2042205275}
+  - component: {fileID: 2042205276}
+  - component: {fileID: 2042205277}
+  m_Layer: 5
+  m_Name: PickupPopupWindow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2042205275
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042205274}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 187699652}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 160, y: 20}
+  m_SizeDelta: {x: 300, y: 0}
+  m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &2042205276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042205274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 6
+  m_Spacing: 10
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &2042205277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042205274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &2049111335
 GameObject:
   m_ObjectHideFlags: 0
@@ -10085,8 +10174,6 @@ MonoBehaviour:
   _dropMinAmount: 5
   _dropMaxAmount: 10
   _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
-  minDistance: 0.4
-  maxDistance: 1.2
   _chopSound: {fileID: 0}
   _chopEffect: {fileID: 0}
 --- !u!212 &2049111337
@@ -10372,8 +10459,6 @@ MonoBehaviour:
   _dropMinAmount: 5
   _dropMaxAmount: 10
   _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
-  minDistance: 0.4
-  maxDistance: 1.2
   _chopSound: {fileID: 0}
   _chopEffect: {fileID: 0}
 --- !u!212 &2081386324

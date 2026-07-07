@@ -9,6 +9,7 @@ public class ItemCollector : MonoBehaviour
 {
     [Inject] private IInventory _inventory;
     [Inject] private InventoryUIManager _inventoryUIManager;
+    [Inject] private IPickupPopupService _pickupPopupService;
 
     [SerializeField] private float _attractSpeed = 4f;
     [SerializeField] private float _attractRadius = 2f;
@@ -64,6 +65,8 @@ public class ItemCollector : MonoBehaviour
                 }
 
                 _inventoryUIManager.UpdateHotbarSlots();
+
+                _pickupPopupService.ShowPopup(worldItem.ItemId, added);
             }
             else
             {
