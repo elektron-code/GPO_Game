@@ -14,8 +14,16 @@ public class ItemCollector : MonoBehaviour
     [SerializeField] private float _attractSpeed = 4f;
     [SerializeField] private float _attractRadius = 2f;
 
+    private float _checkInterval = 0.1f;
+    private float _checkTimer = 0f;
+
     private void Update()
     {
+        // Ограничиваем частоту проверки до 10 раз в секунду
+        _checkTimer += Time.deltaTime;
+        if (_checkTimer < _checkInterval) return;
+        _checkTimer = 0f;
+
         Collider2D[] items = Physics2D.OverlapCircleAll(transform.position, _attractRadius);
         foreach (var collider in items)
         {
