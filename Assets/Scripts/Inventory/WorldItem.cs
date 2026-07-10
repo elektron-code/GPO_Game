@@ -72,7 +72,7 @@ public class WorldItem : MonoBehaviour
 
         if (item != null)
         {
-            _spriteRenderer.sprite = Resources.Load<Sprite>(item.IconPath);
+            _spriteRenderer.sprite = SpriteProvider.GetSprite(item.IconPath);
         }
         else
         {

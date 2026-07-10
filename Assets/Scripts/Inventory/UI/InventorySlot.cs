@@ -51,6 +51,12 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         _originalScale = ItemImage.transform.localScale;
     }
 
+    private void OnDisable()
+    {
+        if (ItemImage.sprite != null && _originalScale != Vector2.zero)
+            ItemImage.transform.localScale = _originalScale;
+    }
+
     /// <summary>
     /// Устанавливает в слот заданное количество предметов.
     /// </summary>
@@ -63,14 +69,14 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             ClearSlot();
             return;
         }
-        ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+        ItemImage.sprite = SpriteProvider.GetSprite(item.IconPath);
         ItemImage.enabled = true;
         // Если это зелье - настраиваем цвет жидкости
         if (item is Potion potion)
         {
             // Показываем жидкость и красим её в цвет зелья
             LiquidImage.enabled = true;
-            LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
+            LiquidImage.sprite = SpriteProvider.GetSprite("Sprites/Icons/Items/Potions/Liquid");
             LiquidImage.color = potion.GetPotionColor;
         }
         else

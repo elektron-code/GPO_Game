@@ -8,6 +8,9 @@ using VContainer;
 /// </summary>
 public class InventoryCursor : MonoBehaviour, IInventoryCursor
 {
+    [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private ITooltipService _tooltipService;
+
     /// <summary>
     /// Id привязанного к курсору предмета.
     /// </summary>
@@ -22,16 +25,6 @@ public class InventoryCursor : MonoBehaviour, IInventoryCursor
     /// Ссылка на сомпонент <see cref="CanvasGroup"/> для управления видимостью.
     /// </summary>
     private CanvasGroup _canvasGroup;
-
-    /// <summary>
-    /// Ссылка на библиотеку игровых предметов.
-    /// </summary>
-    [Inject] private IItemCatalog _itemCatalog;
-
-    /// <summary>
-    /// Подсказка о предмете.
-    /// </summary>
-    [Inject] private ITooltipService _tooltipService;
 
     /// <summary>
     /// Изображение перетаскиваемого предмета.
@@ -108,7 +101,7 @@ public class InventoryCursor : MonoBehaviour, IInventoryCursor
         {
             // Показываем жидкость и красим её в цвет зелья
             LiquidImage.enabled = true;
-            LiquidImage.sprite = Resources.Load<Sprite>("Sprites/Icons/Items/Potions/Liquid");
+            LiquidImage.sprite = SpriteProvider.GetSprite("Sprites/Icons/Items/Potions/Liquid");
             LiquidImage.color = potion.GetPotionColor;
         }
         else
@@ -118,7 +111,7 @@ public class InventoryCursor : MonoBehaviour, IInventoryCursor
         }
         if (item != null)
         {
-            ItemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+            ItemImage.sprite = SpriteProvider.GetSprite(item.IconPath);
             ItemCountText.text = amount > 1 ? amount.ToString() : "";
             _canvasGroup.alpha = 1f;
         }

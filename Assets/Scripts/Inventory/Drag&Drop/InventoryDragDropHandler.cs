@@ -1,30 +1,17 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
+using VContainer;
 
 /// <summary>
 /// Обрабатывает перетаскивание предметов между слотами инвентаря.
 /// </summary>
 public class InventoryDragDropHandler 
 {
-    private IInventory _inventory;
-    private IInventoryCursor _cursor;
-    private IItemCatalog _itemCatalog;
-    private InventoryUIManager _uiManager;
+    [Inject] private IInventory _inventory;
+    [Inject] private IInventoryCursor _cursor;
+    [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private InventoryUIManager _uiManager;
 
-    public static InventoryDragDropHandler Instance { get; private set; }
-
-    public InventoryDragDropHandler(IInventory inventory, 
-                                    IInventoryCursor inventoryCursor,
-                                    IItemCatalog itemCatalog, 
-                                    InventoryUIManager inventoryUIManager)
-    {
-        _inventory = inventory;
-        _cursor = inventoryCursor;
-        _itemCatalog = itemCatalog;
-        _uiManager = inventoryUIManager;
-
-        Instance = this;
-    }
     /// <summary>
     /// Обрабатывает нажатие на слот инвентаря.
     /// </summary>
@@ -86,9 +73,8 @@ public class InventoryDragDropHandler
                                string cursorItemId, int cursorAmount,
                                string slotItemId, int slotAmount)
     {
-        if (hasCursorItem)
+        if (hasCursorItem) // Есть предмет на курсоре
         {
-            // Есть предмет на курсоре
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем всю стопку

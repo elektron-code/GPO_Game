@@ -23,7 +23,7 @@ public class PickupPopup : MonoBehaviour
 
         _itemName.text = item.Name;
         _itemAmount.text = amount.ToString();
-        _itemImage.sprite = Resources.Load<Sprite>(item.IconPath);
+        _itemImage.sprite = SpriteProvider.GetSprite(item.IconPath);
 
         Amount = amount;
     }
