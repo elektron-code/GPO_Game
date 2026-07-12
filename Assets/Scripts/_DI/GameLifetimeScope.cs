@@ -58,5 +58,9 @@ public class GameLifetimeScope : LifetimeScope
         // === Уведомления о поднятии предмета ===
         builder.RegisterComponentInHierarchy<PickupPopupHandler>().As<IPickupPopupService>();
 
+        builder.RegisterComponentInHierarchy<StorageInputHandler>();
+        builder.RegisterComponentInHierarchy<StorageUIManager>();
+        builder.RegisterComponentInHierarchy<Storage>();
+
     }
 }

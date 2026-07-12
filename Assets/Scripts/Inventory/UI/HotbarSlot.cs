@@ -58,17 +58,6 @@ public class HotbarSlot : MonoBehaviour, IPointerClickHandler
             ItemImage.enabled = true;
             ItemImage.sprite = InventorySlot.ItemImage.sprite;
 
-            if(InventorySlot.LiquidImage.enabled)
-            {
-                LiquidImage.enabled = true;
-                LiquidImage.sprite = InventorySlot.LiquidImage.sprite;
-                LiquidImage.color = InventorySlot.LiquidImage.color;
-            }
-            else
-            {
-                LiquidImage.enabled=false;
-            }
-
             if (InventorySlot.ItemCountText.enabled)
             {
                 ItemCountText.enabled = true;

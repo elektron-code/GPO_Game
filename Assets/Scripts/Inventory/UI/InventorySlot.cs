@@ -7,13 +7,14 @@ using VContainer;
 /// <summary>
 /// Управляет отображением слотов инвентаря.
 /// </summary>
-public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class InventorySlot : BaseSlot, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [Inject] private InventoryDragDropHandler _dragDropHandler;
     [Inject] private IInventoryCursor _inventoryCursor;
     [Inject] private ITooltipService _tooltip;
-    [Inject] private IItemCatalog _itemCatalog;
-    [Inject] private IInventory _inventory;
+
+    public Image ItemImage => _itemImage;
+    public TextMeshProUGUI ItemCountText => _countText;
 
     /// <summary>
     /// Исходный размер спрайта предмета в слоте.
@@ -26,84 +27,19 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     private float _scaleFactor = 1.1f;
 
     /// <summary>
-    /// Ссылка на спрайт предмета.
-    /// </summary>
-    public Image ItemImage;
-
-    /// <summary>
-    /// Ссылка на спрайт жидкости.
-    /// Используется только для отображения зелий.
-    /// </summary>
-    public Image LiquidImage;
-
-    /// <summary>
-    /// Ссылка на текст количества предмета в слоте.
-    /// </summary>
-    public TextMeshProUGUI ItemCountText; // Текст количества (если стакается)
-
-    /// <summary>
     /// Индекс слота в инвентаре.
     /// </summary>
     public int SlotIndex;
 
     private void Start()
     {
-        _originalScale = ItemImage.transform.localScale;
+        _originalScale = _itemImage.transform.localScale;
     }
 
     private void OnDisable()
     {
-        if (ItemImage.sprite != null && _originalScale != Vector2.zero)
-            ItemImage.transform.localScale = _originalScale;
-    }
-
-    /// <summary>
-    /// Устанавливает в слот заданное количество предметов.
-    /// </summary>
-    /// <param name="itemToSet"></param>
-    /// <param name="amount"></param>
-    public void SetItem(Item item, int amount)
-    {
-        if (item == null)
-        {
-            ClearSlot();
-            return;
-        }
-        ItemImage.sprite = SpriteProvider.GetSprite(item.IconPath);
-        ItemImage.enabled = true;
-        // Если это зелье - настраиваем цвет жидкости
-        if (item is Potion potion)
-        {
-            // Показываем жидкость и красим её в цвет зелья
-            LiquidImage.enabled = true;
-            LiquidImage.sprite = SpriteProvider.GetSprite("Sprites/Icons/Items/Potions/Liquid");
-            LiquidImage.color = potion.GetPotionColor;
-        }
-        else
-        {
-            // Для не-зелий (ингредиентов) прячем жидкость
-            LiquidImage.enabled = false;
-        }
-        if (item.IsStackable && amount > 1)
-        {
-            ItemCountText.text = amount.ToString();
-            ItemCountText.enabled = true;
-        }
-        else
-        {
-            ItemCountText.enabled = false;
-        }
-    }
-
-    /// <summary>
-    /// Очищает слот.
-    /// </summary>
-    public void ClearSlot()
-    {
-        ItemImage.sprite = null;
-        ItemImage.enabled = false;
-        ItemCountText.enabled = false;
-        LiquidImage.enabled = false;
+        if (_itemImage.sprite != null && _originalScale != Vector2.zero)
+            _itemImage.transform.localScale = _originalScale;
     }
 
     /// <summary>
@@ -113,14 +49,13 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (ItemImage.sprite != null)
+        if (_itemImage.sprite != null)
         {
             if (!_inventoryCursor.HasItem())
             {
-                string itemId = _inventory.GetItemId(SlotIndex);
-                _tooltip.ShowTooltip(_itemCatalog.GetItem(itemId));
+                _tooltip.ShowTooltip(_item);
             }
-            ItemImage.transform.localScale = _originalScale * _scaleFactor;
+            _itemImage.transform.localScale = _originalScale * _scaleFactor;
         }
     }
 
@@ -132,9 +67,9 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (ItemImage.sprite != null)
+        if (_itemImage.sprite != null)
         {
-            ItemImage.transform.localScale = _originalScale;
+            _itemImage.transform.localScale = _originalScale;
 
             _tooltip.HideTooltip();
         }
