@@ -136,7 +136,7 @@ public class StorageInventory
     {
         if (slotId > _slots.Count) return false;
 
-        if (_slots[slotId] == null)
+        if (_slots[slotId].ItemId == null)
         {
             _slots[slotId].ItemId = itemId;
             _slots[slotId].Amount = amount;

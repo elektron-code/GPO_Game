@@ -75,18 +75,10 @@ public class StorageInputHandler : MonoBehaviour
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем всю стопку из курсора в хранилище
-                int added = _currentStorage.Inventory.AddItem(cursorItemId, cursorAmount);
-                if (added > 0)
-                {
-                    if (added >= cursorAmount)
-                    {
-                        _cursor.ClearCursor();
-                    }
-                    else
-                    {
-                        _cursor.SetCursorItem(cursorItemId, cursorAmount - added);
-                    }
-                }
+                _currentStorage.Inventory.AddItemToSlot(cursorItemId, cursorAmount, slotIndex);
+                
+                _cursor.ClearCursor();
+                   
             }
             else if (slotItemId == cursorItemId)
             {
@@ -115,40 +107,13 @@ public class StorageInputHandler : MonoBehaviour
             }
             else
             {
-                // Разные предметы - меняем местами
-                // Сначала сохраняем данные слота
-                string tempItemId = slotItemId;
-                int tempAmount = slotAmount;
-
                 // Удаляем предмет из хранилища
                 _currentStorage.Inventory.RemoveItemAtSlot(slotIndex);
 
                 // Добавляем предмет с курсора в хранилище
-                int added = _currentStorage.Inventory.AddItem(cursorItemId, cursorAmount);
+                _currentStorage.Inventory.AddItemToSlot(cursorItemId, cursorAmount, slotIndex);
 
-                if (added > 0)
-                {
-                    // Если добавили не всё - уменьшаем количество на курсоре
-                    if (added < cursorAmount)
-                    {
-                        _cursor.SetCursorItem(cursorItemId, cursorAmount - added);
-                    }
-                    else
-                    {
-                        _cursor.ClearCursor();
-                    }
-
-                    // Если в слоте были предметы - помещаем их на курсор
-                    if (!string.IsNullOrEmpty(tempItemId))
-                    {
-                        _cursor.SetCursorItem(tempItemId, tempAmount);
-                    }
-                }
-                else
-                {
-                    // Если не удалось добавить - возвращаем всё как было
-                    _currentStorage.Inventory.AddItemToSlot(tempItemId, tempAmount, slotIndex);
-                }
+                _cursor.SetCursorItem(slotItemId, slotAmount);
             }
         }
         else // Нет предмета на курсоре
@@ -173,17 +138,14 @@ public class StorageInputHandler : MonoBehaviour
                 // Слот пустой - кладем один предмет из курсора в хранилище
                 if (_currentStorage.Inventory.Slots[slotIndex].ItemId == null )
                 {
-                    int added = _currentStorage.Inventory.AddItem(cursorItemId, 1);
-                    if (added > 0)
+                    _currentStorage.Inventory.AddItemToSlot(cursorItemId, 1, slotIndex);
+                    if (cursorAmount - 1 > 0)
                     {
-                        if (cursorAmount - 1 > 0)
-                        {
-                            _cursor.SetCursorItem(cursorItemId, cursorAmount - 1);
-                        }
-                        else
-                        {
-                            _cursor.ClearCursor();
-                        }
+                        _cursor.SetCursorItem(cursorItemId, cursorAmount - 1);
+                    }
+                    else
+                    {
+                        _cursor.ClearCursor();
                     }
                 }
             }
@@ -218,7 +180,7 @@ public class StorageInputHandler : MonoBehaviour
                     _cursor.SetCursorItem(slotItemId, 1);
                     _currentStorage.Inventory.RemoveItemAtSlot(slotIndex, 1);
                 }
-                else
+                else if (slotAmount == 1)
                 {
                     // В стопке один предмет - берем весь
                     _cursor.SetCursorItem(slotItemId, 1);
