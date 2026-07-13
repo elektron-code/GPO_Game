@@ -57,7 +57,6 @@ public class InventoryDragDropHandler
                                cursorAmount, slotItemId, slotAmount);
             }
         }
-        _uiManager.Slots[slotIndex].OnPointerEnter(eventData);
     }
 
     /// <summary>

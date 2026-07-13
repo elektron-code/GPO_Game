@@ -35,6 +35,14 @@ public interface IInventory
     int AddItem(string itemId, int amount = 1);
 
     /// <summary>
+    /// Добавляет заданное количество предметов в стот инвентаря.
+    /// </summary>
+    /// <param name="itemId"></param>
+    /// <param name="amount"></param>
+    /// <param name="slotIndex"></param>
+    bool AddItemToSlot(string itemId, int amount, int slotIndex);
+
+    /// <summary>
     /// Удаляет предмет из инвентаря.
     /// </summary>
     /// <param name="itemId">Id удаляемого предмета.</param>
@@ -55,7 +63,7 @@ public interface IInventory
     /// <param name="slotId">Индекс слота.</param>
     /// <param name="amount">Количество для удаления.</param>
     /// <returns>true, если предметы удалены, иначе false.</returns>
-    bool RemoveItemAtSlot(int slotId, int amount);
+    int RemoveItemAtSlot(int slotId, int amount);
 
     /// <summary>
     /// Проверяет, может ли быть добавлен данный предмет.

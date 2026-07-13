@@ -8,6 +8,7 @@ using VContainer;
 public class StorageSlot : BaseSlot, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     [Inject] private ITooltipService _tooltip;
+    [Inject] private IInventoryCursor _inventoryCursor;
     [Inject] private StorageInputHandler _inputHandler;
 
     private Vector2 _originalScale;
@@ -45,21 +46,42 @@ public class StorageSlot : BaseSlot, IPointerEnterHandler, IPointerExitHandler, 
         if (!active) ClearSlot();
     }
 
+    /// <summary>
+    /// Увеличивает размер изображения предмета при наведении курсора мыши на него.
+    /// Показывает подсказку.
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (_item != null)
+        if (_itemImage.sprite != null)
         {
-            _tooltip.ShowTooltip(_item);
+            if (!_inventoryCursor.HasItem())
+            {
+                _tooltip.ShowTooltip(_item);
+            }
+            _itemImage.transform.localScale = _originalScale * _scaleFactor;
         }
     }
 
+    /// <summary>
+    /// Возвращает размер изображения предмета к исходному значению 
+    /// при покидании курсором мыши области предмета.
+    /// Скрывает подсказку.
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        _tooltip.HideTooltip();
+        if (_itemImage.sprite != null)
+        {
+            _itemImage.transform.localScale = _originalScale;
+
+            _tooltip.HideTooltip();
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         _inputHandler.HandleSlotClick(SlotIndex, eventData, IsInventorySlot);
+        OnPointerEnter(eventData);
     }
 }

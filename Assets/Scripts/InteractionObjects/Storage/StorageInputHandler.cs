@@ -61,8 +61,16 @@ public class StorageInputHandler : MonoBehaviour
         }
         else if (eventData.button == PointerEventData.InputButton.Right) // ПКМ
         {
-            HandleStorageRightClick(slotIndex, hasCursorItem, cursorItemId,
-                cursorAmount, slotItemId, slotAmount);
+            if (Input.GetKey(KeyCode.LeftShift)) // Shift + ЛКМ
+            {
+                HandleStorageShiftRightClick(slotIndex, hasCursorItem, cursorItemId,
+                    cursorAmount, slotItemId, slotAmount);
+            }
+            else // Обычный ЛКМ
+            {
+                HandleStorageRightClick(slotIndex, hasCursorItem, cursorItemId,
+                                        cursorAmount, slotItemId, slotAmount);
+            }
         }
     }
 
@@ -214,6 +222,20 @@ public class StorageInputHandler : MonoBehaviour
         }
     }
 
+    private void HandleStorageShiftRightClick(int slotIndex, bool hasCursorItem,
+        string cursorItemId, int cursorAmount,
+        string slotItemId, int slotAmount)
+    {
+        if (!hasCursorItem) return;
+
+        if (cursorItemId == slotItemId)
+        {
+            _cursor.SetCursorItem(cursorItemId, cursorAmount + 1);
+
+            _currentStorage.Inventory.RemoveItemAtSlot(slotIndex, 1);
+        }
+    }
+
     // ===== Обработка кликов по слотам инвентаря игрока =====
 
     private void HandlePlayerSlotClick(int slotIndex, PointerEventData eventData)
@@ -240,8 +262,16 @@ public class StorageInputHandler : MonoBehaviour
         }
         else if (eventData.button == PointerEventData.InputButton.Right) // ПКМ
         {
-            HandlePlayerRightClick(slotIndex, hasCursorItem, cursorItemId,
-                cursorAmount, slotItemId, slotAmount);
+            if (Input.GetKey(KeyCode.LeftShift)) // Shift +  ПКМ
+            {
+                HandlePlayerShiftRightClick(slotIndex, hasCursorItem, cursorItemId,
+                    cursorAmount, slotItemId, slotAmount);
+            }
+            else
+            {
+                HandlePlayerRightClick(slotIndex, hasCursorItem, cursorItemId,
+                    cursorAmount, slotItemId, slotAmount);
+            }
         }
     }
 
@@ -254,18 +284,9 @@ public class StorageInputHandler : MonoBehaviour
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем всю стопку из курсора в инвентарь игрока
-                int added = _playerInventory.AddItem(cursorItemId, cursorAmount);
-                if (added > 0)
-                {
-                    if (added >= cursorAmount)
-                    {
-                        _cursor.ClearCursor();
-                    }
-                    else
-                    {
-                        _cursor.SetCursorItem(cursorItemId, cursorAmount - added);
-                    }
-                }
+                _playerInventory.AddItemToSlot(cursorItemId, cursorAmount, slotIndex);
+                
+                _cursor.ClearCursor();
             }
             else if (slotItemId == cursorItemId)
             {
@@ -279,7 +300,7 @@ public class StorageInputHandler : MonoBehaviour
                     if (amountToAdd > 0)
                     {
                         _playerInventory.RemoveItemAtSlot(slotIndex);
-                        _playerInventory.AddItem(cursorItemId, amountToAdd);
+                        _playerInventory.AddItemToSlot(cursorItemId, slotAmount + amountToAdd, slotIndex);
 
                         if (cursorAmount - amountToAdd > 0)
                         {
@@ -295,33 +316,12 @@ public class StorageInputHandler : MonoBehaviour
             else
             {
                 // Разные предметы - меняем местами
-                string tempItemId = slotItemId;
-                int tempAmount = slotAmount;
-
                 _playerInventory.RemoveItemAtSlot(slotIndex);
 
-                int added = _playerInventory.AddItem(cursorItemId, cursorAmount);
-
-                if (added > 0)
-                {
-                    if (added < cursorAmount)
-                    {
-                        _cursor.SetCursorItem(cursorItemId, cursorAmount - added);
-                    }
-                    else
-                    {
-                        _cursor.ClearCursor();
-                    }
-
-                    if (!string.IsNullOrEmpty(tempItemId))
-                    {
-                        _cursor.SetCursorItem(tempItemId, tempAmount);
-                    }
-                }
-                else
-                {
-                    _playerInventory.AddItem(tempItemId, tempAmount);
-                }
+                _playerInventory.AddItemToSlot(cursorItemId, cursorAmount, slotIndex);
+                
+                _cursor.SetCursorItem(slotItemId, slotAmount);
+                    
             }
         }
         else // Нет предмета на курсоре
@@ -344,17 +344,15 @@ public class StorageInputHandler : MonoBehaviour
             if (string.IsNullOrEmpty(slotItemId))
             {
                 // Слот пустой - кладем один предмет из курсора в инвентарь игрока
-                int added = _playerInventory.AddItem(cursorItemId, 1);
-                if (added > 0)
+                _playerInventory.AddItemToSlot(cursorItemId, 1, slotIndex);
+                
+                if (cursorAmount - 1 > 0)
                 {
-                    if (cursorAmount - 1 > 0)
-                    {
-                        _cursor.SetCursorItem(cursorItemId, cursorAmount - 1);
-                    }
-                    else
-                    {
-                        _cursor.ClearCursor();
-                    }
+                    _cursor.SetCursorItem(cursorItemId, cursorAmount - 1);
+                }
+                else
+                {
+                    _cursor.ClearCursor();
                 }
             }
             else if (slotItemId == cursorItemId)
@@ -364,7 +362,7 @@ public class StorageInputHandler : MonoBehaviour
                 if (item != null && item.IsStackable && slotAmount < _playerInventory.MaxStackSize)
                 {
                     _playerInventory.RemoveItemAtSlot(slotIndex);
-                    _playerInventory.AddItem(cursorItemId, 1);
+                    _playerInventory.AddItemToSlot(cursorItemId, slotAmount + 1, slotIndex);
 
                     if (cursorAmount - 1 > 0)
                     {
@@ -400,7 +398,7 @@ public class StorageInputHandler : MonoBehaviour
         string cursorItemId, int cursorAmount,
         string slotItemId, int slotAmount)
     {
-        // Shift + ЛКМ - быстрая переброска предмета в хранилище (или обратно, если предмет на курсоре)
+        // Shift + ЛКМ - быстрая переброска предмета в хранилище 
         if (hasCursorItem) return; 
         
         // Если нет предмета на курсоре - быстрая переброска из инвентаря игрока в хранилище
@@ -419,5 +417,21 @@ public class StorageInputHandler : MonoBehaviour
 
         // Удаляем из инвентаря игрока
         _playerInventory.RemoveItemAtSlot(slotIndex);
+    }
+
+    private void HandlePlayerShiftRightClick(int slotIndex, bool hasCursorItem,
+        string cursorItemId, int cursorAmount,
+        string slotItemId, int slotAmount)
+    {
+        if (!hasCursorItem) return;
+
+        if (cursorAmount + 1 > _playerInventory.MaxStackSize) return;
+
+        if (cursorItemId == slotItemId)
+        {
+            _cursor.SetCursorItem(cursorItemId, cursorAmount + 1);
+
+            _playerInventory.RemoveItemAtSlot(slotIndex, 1);
+        }
     }
 }

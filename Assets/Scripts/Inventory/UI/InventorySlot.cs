@@ -82,5 +82,6 @@ public class InventorySlot : BaseSlot, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         _dragDropHandler.HandleSlotClick(SlotIndex, eventData);
+        OnPointerEnter(eventData);
     }
 }

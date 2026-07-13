@@ -150,6 +150,23 @@ public class Inventory: IInventory
         return isAdd;
     }
 
+    public bool AddItemToSlot(string itemId, int amount, int slotId)
+    {
+        if (slotId > _slots.Count) return false;
+
+        if (_slots[slotId].ItemId == null)
+        {
+            _slots[slotId].ItemId = itemId;
+            _slots[slotId].Amount = amount;
+
+            OnSlotChanged?.Invoke(slotId);
+
+            return true;
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// Удаляет предмет из инвентаря (проверяет наличие предмета в инвентаре и удаляет если нашёл).
     /// </summary>
@@ -212,8 +229,8 @@ public class Inventory: IInventory
     /// </summary>
     /// <param name="slotId"></param>
     /// <param name="amount"></param>
-    /// <returns></returns>
-    public bool RemoveItemAtSlot(int slotId, int amount)
+    /// <returns>Количество не удалённых предметов.</returns>
+    public int RemoveItemAtSlot(int slotId, int amount)
     {
         if (_slots[slotId].Amount > amount)
         {
@@ -221,7 +238,7 @@ public class Inventory: IInventory
 
             OnSlotChanged?.Invoke(slotId);
 
-            return true;
+            return 0;
         }
         else
         {
@@ -231,9 +248,8 @@ public class Inventory: IInventory
 
             OnSlotChanged?.Invoke(slotId);
 
-            if (amount <= 0) return true; // Удалили все из слота и все, что нужно
+            return amount;
         }
-        return false;
     }
 
     public bool CanBeAdded(string itemId)

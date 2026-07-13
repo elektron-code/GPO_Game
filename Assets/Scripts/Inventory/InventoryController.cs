@@ -133,13 +133,6 @@ public class InventoryController : MonoBehaviour
         UpdateInventoryUI(slotId);
         return result;
     }
-    
-    public bool RemoveItemFromInventorySlot(int slotId, int amount)
-    {
-        bool result = _inventory.RemoveItemAtSlot(slotId, amount);
-        UpdateInventoryUI(slotId);
-        return result;
-    }
 
     /// <summary>
     /// Возвращает Id предмета из из заданного слота инвентаря.
