@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -15,6 +14,8 @@ public class StorageUIManager : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private GameObject _storagePanel;
+    [SerializeField] private GameObject _menuCanvas;
+    [SerializeField] private GameObject _hotbarPanel;
 
     [Header("Pool Settings")]
     [SerializeField] private int _maxStorageSlots = 40;
@@ -22,6 +23,8 @@ public class StorageUIManager : MonoBehaviour
 
     [Inject] private IInventory _playerInventory;
     [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private IGameStateController _gameStateController;
+    [Inject] private ITooltipService _tooltipService;
     [Inject] private StorageInputHandler _inputHandler;
     [Inject] private IObjectResolver _container;
 
@@ -30,6 +33,8 @@ public class StorageUIManager : MonoBehaviour
     private Storage _currentStorage;
     private bool _isOpen = true;
 
+    public bool IsOpen => _isOpen;
+
     private void Awake()
     {
         CreateSlotPool();
@@ -37,7 +42,7 @@ public class StorageUIManager : MonoBehaviour
 
     private void Start()
     {
-        _storagePanel.SetActive(false);
+        CloseStorage();
     }
 
     private void CreateSlotPool()
@@ -68,6 +73,8 @@ public class StorageUIManager : MonoBehaviour
         _currentStorage = storage;
         _isOpen = true;
 
+        _menuCanvas.SetActive(true);
+        _hotbarPanel.SetActive(false);
         _storagePanel.SetActive(true);
 
         // Настраиваем слоты
@@ -83,6 +90,8 @@ public class StorageUIManager : MonoBehaviour
 
         // Первоначальное обновление
         UpdateAllSlots();
+
+        _gameStateController.SwitchState(GameState.Interaction);
     }
 
     public void CloseStorage()
@@ -90,7 +99,12 @@ public class StorageUIManager : MonoBehaviour
         if (!_isOpen) return;
 
         _isOpen = false;
+
         _storagePanel.SetActive(false);
+        _hotbarPanel.SetActive(true);
+        _menuCanvas.SetActive(false);
+
+        _tooltipService.HideTooltip();
 
         // Отписываемся от событий
         if (_currentStorage != null)
@@ -104,6 +118,8 @@ public class StorageUIManager : MonoBehaviour
 
         // Очищаем слоты
         ClearAllSlots();
+
+        _gameStateController.SwitchState(GameState.Exploring);
     }
 
     private void SetupStorageSlots(int size)

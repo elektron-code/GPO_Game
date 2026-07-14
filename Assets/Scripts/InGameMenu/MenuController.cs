@@ -143,6 +143,10 @@ public class MenuController : MonoBehaviour
             _dropHandler.ReturnCursorItemToInventory();
         }
 
+        //Скрываем активную вкладку и сбрасываем "флаг"
+        _tabsController.SetActiveTab(_activeTab, false);
+        _activeTab = -1;
+
         _gameStateController.SwitchState(GameState.Exploring);
 
         _hotbarPanel.SetActive(true);

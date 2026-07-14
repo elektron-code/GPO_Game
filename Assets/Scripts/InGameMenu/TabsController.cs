@@ -19,8 +19,15 @@ public class TabsController : MonoBehaviour
     /// Делает вкладку активной.
     /// </summary>
     /// <param name="tabNo"></param>
-    public void SetActiveTab(int tabNo)
+    public void SetActiveTab(int tabNo, bool isActive = true)
     {
+        if (!isActive)
+        {
+            Pages[tabNo].SetActive(false);
+            _activeTabNo = -1;
+            return;
+        }
+
         if (_activeTabNo == tabNo)
         {
             return;

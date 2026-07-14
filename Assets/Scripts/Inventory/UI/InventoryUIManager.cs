@@ -59,6 +59,7 @@ public class InventoryUIManager : MonoBehaviour
     {
         UpdateSlot(slotIndex);
     }
+
     private void OnDestroy()
     {
         _inventory.OnSlotChanged -= OnSlotChanged;

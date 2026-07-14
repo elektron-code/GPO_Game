@@ -1,7 +1,6 @@
-using UnityEngine;
-
 public interface IInteractable
 {
-    bool CanInteract(GameObject interactor); // Можно ли взаимодействовать?
-    void Interact(GameObject interactor);    // Выполнить взаимодействие
+    bool CanInteract(); // Можно ли взаимодействовать?
+    void Interact();    // Выполнить взаимодействие
+    void StopInteract();
 }

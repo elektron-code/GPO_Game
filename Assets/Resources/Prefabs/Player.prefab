@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 5676548355122303113}
   - component: {fileID: 1130190607684344305}
   - component: {fileID: 6055055857635476457}
-  - component: {fileID: 5163735729055433436}
+  - component: {fileID: 2144923939340628428}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -189,45 +189,22 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.05, y: -0.6}
+  m_Offset: {x: 0.05, y: 0}
   m_Radius: 0.5
---- !u!70 &5163735729055433436
-CapsuleCollider2D:
+--- !u!114 &2144923939340628428
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758012904119012498}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.05, y: 0}
-  m_Size: {x: 1, y: 2}
-  m_Direction: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 209df75c244842246badbd2e246e8b42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionDetector
+  _interactionRadius: 1
+  _checkInterval: 0.1
 --- !u!1 &2284067521676486363
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,7 +252,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6c5b4a3ebfb0a845ae0844a4dc3ba5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _player: {fileID: 4319435116075972283}
 --- !u!95 &5622977757569271610
 Animator:
   serializedVersion: 7

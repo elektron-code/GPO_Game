@@ -16,7 +16,7 @@ public class GameStateController : IGameStateController
         { GameState.Inventory, "Inventory" },
         { GameState.Map, "Map" },
         { GameState.InGameMenu, "InGameMenu" },
-        { GameState.Dialogue, "Dialogue" },
+        { GameState.Interaction, "Interaction" },
         { GameState.QuestBoard, "QuestBoard" },
     };
 
@@ -41,13 +41,13 @@ public class GameStateController : IGameStateController
         _gameInput.SwitchActionMap(_stateActionMaps[state]);
         CurrentState = state;
 
-        if (state == GameState.Exploring || state == GameState.MainMenu || state == GameState.Inventory)
+        if (state == GameState.Exploring || state == GameState.MainMenu || state == GameState.Inventory|| state == GameState.Interaction)
         {
             Time.timeScale = 1.0f;
         }
         else
         {                   
-            Time.timeScale = 0.0f; //Останавливаем время если не в игре (пауза, инвентарь и т.д.)
+            Time.timeScale = 0.0f; //Останавливаем время если не в игре
         }
 
         Debug.Log("State changed: " + state.ToString());

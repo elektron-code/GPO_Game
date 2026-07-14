@@ -6,7 +6,7 @@ public enum GameState
     Inventory, //Инвентарь
     Map, //Карта
     InGameMenu, //Меню в игре
-    Dialogue, // Диалог
+    Interaction, // Взаимодействие с интерактивными объектами
     QuestBoard, //Доска с квестами
 
 }

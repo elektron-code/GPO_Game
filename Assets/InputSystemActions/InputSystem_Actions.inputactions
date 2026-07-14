@@ -136,6 +136,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "bf8533f7-b9ec-463b-afc3-f19b8886535a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -402,6 +411,17 @@
                     "action": "ToggleActiveQuestsList",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b9f2ef33-a82b-4d8d-a2b3-97e90801d55a",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -540,10 +560,43 @@
             ]
         },
         {
-            "name": "Dialogue",
+            "name": "Interaction",
             "id": "85e5e98b-e051-48a5-829b-4e1b0c7cf915",
-            "actions": [],
-            "bindings": []
+            "actions": [
+                {
+                    "name": "Close",
+                    "type": "Button",
+                    "id": "4eeb810a-42a3-4e1d-bdd2-afd913e853a7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fcecb319-6f21-4fe9-9d40-6b979aa6eef3",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Close",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "db20a14a-279d-496a-bbd3-498cc539b41e",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Close",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         },
         {
             "name": "QuestBoard",

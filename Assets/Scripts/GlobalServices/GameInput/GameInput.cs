@@ -56,7 +56,7 @@ public class GameInput : IGameInput
         _inputSystemActions.Map.Disable();
         _inputSystemActions.MainMenu.Disable();
         _inputSystemActions.InGameMenu.Disable();
-        _inputSystemActions.Dialogue.Disable();
+        _inputSystemActions.Interaction.Disable();
         _inputSystemActions.QuestBoard.Disable();
 
         // Включаем нужную
@@ -80,8 +80,8 @@ public class GameInput : IGameInput
             case "InGameMenu":
                 _inputSystemActions.InGameMenu.Enable();
                 break;
-            case "Dialogue":
-                _inputSystemActions.Dialogue.Enable();
+            case "Interaction":
+                _inputSystemActions.Interaction.Enable();
                 break;
             case "QuestBoard":
                 _inputSystemActions.QuestBoard.Enable();
