@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PerlinNoiseGenerator : INoiseGenerator
 {
@@ -43,10 +43,15 @@ public class PerlinNoiseGenerator : INoiseGenerator
 
                 for (int i = 0; i < octaves; i++)
                 {
-                    float sampleX = (x - halfWidth) / scale * frequency + octaveOffsets[i].x;
-                    float sampleY = (y - halfHeight) / scale * frequency + octaveOffsets[i].y;
+                    // Убедимся, что координаты не целые числа
+                    float sampleX = (x - halfWidth + 0.1f) / scale * frequency + octaveOffsets[i].x;
+                    float sampleY = (y - halfHeight + 0.1f) / scale * frequency + octaveOffsets[i].y;
 
-                    float perlinValue = Mathf.PerlinNoise(sampleX, sampleY) * 2 - 1;
+                    float perlinValue = Mathf.PerlinNoise(sampleX, sampleY);
+
+                    // Нормализуем значение от -1 до 1 для более естественного шума
+                    perlinValue = perlinValue * 2 - 1;
+
                     noiseHeight += perlinValue * amplitude;
 
                     amplitude *= persistence;
@@ -62,11 +67,18 @@ public class PerlinNoiseGenerator : INoiseGenerator
             }
         }
 
+        // Нормализуем значения в диапазон 0..1
+        float range = maxNoiseHeight - minNoiseHeight;
+        if (range <= 0)
+        {
+            range = 1f; // Избегаем деления на ноль
+        }
+
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
             {
-                noiseMap[x, y] = Mathf.InverseLerp(minNoiseHeight, maxNoiseHeight, noiseMap[x, y]);
+                noiseMap[x, y] = (noiseMap[x, y] - minNoiseHeight) / range;
             }
         }
 
