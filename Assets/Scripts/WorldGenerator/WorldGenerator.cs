@@ -16,7 +16,7 @@ public class WorldGenerator : MonoBehaviour
     [SerializeField] private WorldConfig _config;
 
     [Header("Tilemaps")]
-    [SerializeField] private Tilemap _tilemap;
+    [SerializeField] private Tilemap[] _tilemaps;
 
     // Карты
     private float[,] _heightMap;
@@ -25,6 +25,7 @@ public class WorldGenerator : MonoBehaviour
 
     // Кэшированные слои (для быстрого доступа по условиям)
     private Dictionary<int, List<LayerData>> _layersByPriority;
+    private List<LayerData> _sortedLayers;
     private int _currentSeed;
 
     private void Start()
@@ -42,12 +43,6 @@ public class WorldGenerator : MonoBehaviour
             return;
         }
 
-        if (_tilemap == null)
-        {
-            Debug.LogError("[WorldGenerator] Tilemap is not assigned!");
-            return;
-        }
-
         // 1. Настройка Seed
         _currentSeed = _config.seed == 0 ? _seedProvider.GenerateSeed() : _config.seed;
         _seedProvider.SetSeed(_currentSeed);
@@ -57,12 +52,14 @@ public class WorldGenerator : MonoBehaviour
         GenerateHeightMap();
         GenerateMoistureMap();
         GenerateIslandMask();
-
-        // 3. Применение маски к картам
         ApplyMaskToMaps();
 
-        // 4. Кэширование слоёв по приоритету
-        CacheLayersByPriority();
+        // 3. Сортировка слоёв по приоритету (orderInLayer)
+        _sortedLayers = new List<LayerData>(_config.layers);
+        _sortedLayers.Sort((a, b) => a.orderInLayer.CompareTo(b.orderInLayer));
+
+        // 4. Создание Tilemap для каждого слоя
+        CreateTilemaps();
 
         // 5. Отрисовка мира
         RenderWorld();
@@ -150,48 +147,128 @@ public class WorldGenerator : MonoBehaviour
         }
     }
 
+    private void CreateTilemaps()
+    {
+        int layerCount = _sortedLayers.Count;
+        if (_tilemaps == null || _tilemaps.Length != layerCount)
+        {
+            // Найти или создать Grid
+            Grid grid = GetComponentInParent<Grid>();
+            if (grid == null)
+            {
+                GameObject gridGO = new GameObject("Grid");
+                gridGO.transform.SetParent(transform);
+                grid = gridGO.AddComponent<Grid>();
+            }
+
+            // Удалить старые дочерние Tilemap (если есть)
+            foreach (Transform child in grid.transform)
+            {
+                if (child.TryGetComponent<Tilemap>(out _))
+                {
+                    DestroyImmediate(child.gameObject);
+                }
+            }
+
+            _tilemaps = new Tilemap[layerCount];
+            for (int i = 0; i < layerCount; i++)
+            {
+                LayerData layer = _sortedLayers[i];
+                GameObject tilemapGO = new GameObject($"Tilemap_{layer.layerName}");
+                tilemapGO.transform.SetParent(grid.transform);
+                Tilemap tilemap = tilemapGO.AddComponent<Tilemap>();
+                TilemapRenderer renderer = tilemapGO.AddComponent<TilemapRenderer>();
+                renderer.sortingOrder = layer.orderInLayer;
+                _tilemaps[i] = tilemap;
+            }
+        }
+    }
+
     private void RenderWorld()
     {
-        // Очищаем Tilemap
-        _tilemap.ClearAllTiles();
+        int size = _config.size;
+        int layerCount = _sortedLayers.Count;
 
-        // Сортируем ключи (слои) по приоритету
-        var sortedKeys = new List<int>(_layersByPriority.Keys);
-        sortedKeys.Sort();
-
-        // Проходим по всем клеткам
-        for (int x = 0; x < _config.size; x++)
+        // Очищаем все Tilemap
+        foreach (var tilemap in _tilemaps)
         {
-            for (int y = 0; y < _config.size; y++)
+            tilemap.ClearAllTiles();
+        }
+
+        // 1. Строим карту самого верхнего активного слоя для каждой клетки
+        int[,] highestLayerMap = new int[size, size];
+        for (int x = 0; x < size; x++)
+        {
+            for (int y = 0; y < size; y++)
             {
                 float height = _heightMap[x, y];
                 float moisture = _moistureMap[x, y];
-
-                // Проверяем слои по приоритету
-                bool layerPlaced = false;
-                foreach (int priority in sortedKeys)
+                int highestIdx = -1;
+                for (int i = 0; i < layerCount; i++)
                 {
-                    foreach (var layer in _layersByPriority[priority])
+                    LayerData layer = _sortedLayers[i];
+                    if (IsLayerActive(layer, height, moisture))
                     {
-                        if (IsLayerActive(layer, height, moisture))
+                        highestIdx = i;
+                    }
+                }
+                highestLayerMap[x, y] = highestIdx;
+            }
+        }
+
+        // 2. Отрисовка слоёв (снизу вверх)
+        for (int layerIdx = 0; layerIdx < layerCount; layerIdx++)
+        {
+            LayerData layer = _sortedLayers[layerIdx];
+            Tilemap currentTilemap = _tilemaps[layerIdx];
+            bool isLastLayer = (layerIdx == layerCount - 1);
+
+            for (int x = 0; x < size; x++)
+            {
+                for (int y = 0; y < size; y++)
+                {
+                    // Если текущий слой является верхним для этой клетки
+                    if (highestLayerMap[x, y] == layerIdx)
+                    {
+                        // Ставим тайл в текущую клетку
+                        SetTile(currentTilemap, x, y, layer.ruleTile);
+
+                        // Если это не последний слой — расширяем на 2 клетки
+                        if (!isLastLayer)
                         {
-                            PlaceTile(x, y, layer);
-                            layerPlaced = true;
-                            break;
+                            // Проверяем всех соседей в радиусе 2
+                            for (int dx = -2; dx <= 2; dx++)
+                            {
+                                for (int dy = -2; dy <= 2; dy++)
+                                {
+                                    if (dx == 0 && dy == 0) continue;
+                                    int nx = x + dx;
+                                    int ny = y + dy;
+                                    TryExpandTile(currentTilemap, nx, ny, layer.ruleTile, highestLayerMap, layerIdx, size);
+                                }
+                            }
                         }
                     }
-                    if (layerPlaced) break;
                 }
+            }
+        }
+    }
 
-                // Если ни один слой не подошёл, ставим дефолтный
-                if (!layerPlaced)
-                {
-                    // Ставим первый слой из списка (обычно вода или земля)
-                    if (_config.layers.Count > 0)
-                    {
-                        PlaceTile(x, y, _config.layers[0]);
-                    }
-                }
+    /// <summary>
+    /// Пытается расширить тайл в соседнюю клетку, если там есть слой с более высоким приоритетом.
+    /// </summary>
+    private void TryExpandTile(Tilemap tilemap, int x, int y, TileBase tile, int[,] highestLayerMap, int layerIdx, int size)
+    {
+        if (tile == null) return;
+        if (x < 0 || x >= size || y < 0 || y >= size) return;
+
+        // Если в соседней клетке есть слой с индексом > layerIdx (т.е. будет перекрывать)
+        if (highestLayerMap[x, y] > layerIdx)
+        {
+            // Ставим только если там ещё нет тайла (опционально)
+            if (tilemap.GetTile(new Vector3Int(x, y, 0)) == null)
+            {
+                tilemap.SetTile(new Vector3Int(x, y, 0), tile);
             }
         }
     }
@@ -204,30 +281,16 @@ public class WorldGenerator : MonoBehaviour
                moisture <= layer.maxMoisture;
     }
 
-    private void PlaceTile(int x, int y, LayerData layer)
+    private void SetTile(Tilemap tilemap, int x, int y, TileBase tile, int size = -1)
     {
-        if (layer.ruleTile == null)
+        if (tile == null) return;
+        // Проверка границ
+        if (size > 0)
         {
-            Debug.LogWarning($"[WorldGenerator] Layer '{layer.layerName}' has no RuleTile assigned!");
-            return;
+            if (x < 0 || x >= size || y < 0 || y >= size) return;
         }
-
-        Vector3Int position = new Vector3Int(x, y, 0);
-
-        // Проверяем, нужно ли использовать случайный спрайт
-        if (layer.useRandomSprites && layer.randomSprites != null && layer.randomSprites.Length > 0)
-        {
-            // Для случайного спрайта нужно использовать специальный подход
-            // (можно создать временный Tile или использовать RuleTile с Random Tiling)
-            // Пока ставим обычный RuleTile
-            _tilemap.SetTile(position, layer.ruleTile);
-        }
-        else
-        {
-            _tilemap.SetTile(position, layer.ruleTile);
-        }
+        tilemap.SetTile(new Vector3Int(x, y, 0), tile);
     }
-
     // ===== Public методы для управления генерацией =====
 
     /// <summary>

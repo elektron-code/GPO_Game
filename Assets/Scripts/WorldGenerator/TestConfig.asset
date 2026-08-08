@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: TestConfig
   m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
   worldName: World
-  size: 200
-  seed: 0
+  size: 500
+  seed: 1
   heightNoise:
-    scale: 20
+    scale: 50
     octaves: 5
     persistence: 0.5
     lacunarity: 2
     offset: {x: 0, y: 0}
   moistureNoise:
-    scale: 15
+    scale: 25
     octaves: 3
     persistence: 0.5
     lacunarity: 1
