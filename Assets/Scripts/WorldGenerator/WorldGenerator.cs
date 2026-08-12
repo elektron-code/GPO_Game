@@ -133,20 +133,6 @@ public class WorldGenerator : MonoBehaviour
         }
     }
 
-    private void CacheLayersByPriority()
-    {
-        _layersByPriority = new Dictionary<int, List<LayerData>>();
-
-        foreach (var layer in _config.layers)
-        {
-            if (!_layersByPriority.ContainsKey(layer.orderInLayer))
-            {
-                _layersByPriority[layer.orderInLayer] = new List<LayerData>();
-            }
-            _layersByPriority[layer.orderInLayer].Add(layer);
-        }
-    }
-
     private void CreateTilemaps()
     {
         int layerCount = _sortedLayers.Count;
@@ -291,6 +277,7 @@ public class WorldGenerator : MonoBehaviour
         }
         tilemap.SetTile(new Vector3Int(x, y, 0), tile);
     }
+
     // ===== Public методы для управления генерацией =====
 
     /// <summary>
@@ -317,26 +304,5 @@ public class WorldGenerator : MonoBehaviour
     public int GetCurrentSeed()
     {
         return _currentSeed;
-    }
-
-    /// <summary>
-    /// Возвращает карту высот (для отладки).
-    /// </summary>
-    public float[,] GetHeightMap()
-    {
-        return _heightMap;
-    }
-
-    // ===== Debug =====
-
-    private void OnDrawGizmos()
-    {
-        if (_heightMap == null || _config == null) return;
-
-        // Визуализация карты высот (для отладки)
-        Gizmos.DrawWireCube(
-            new Vector3(_config.size / 2f, _config.size / 2f, 0),
-            new Vector3(_config.size, _config.size, 0)
-        );
     }
 }
