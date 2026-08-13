@@ -5,12 +5,12 @@ public class CompositeEffect : PotionEffect
 {
     private readonly List<PotionEffect> _effects;
 
-    public CompositeEffect(float duration, float power, List<PotionEffect> effects)
-        : base(duration, power)
+    public CompositeEffect(float power, List<PotionEffect> effects)
+        : base(power)
     {
         _name = "Составной эффект";
         _effects = effects;
-        _description = GetDescription(effects);
+        _description = GetDescriptions(effects);
         
     }
 
@@ -33,7 +33,7 @@ public class CompositeEffect : PotionEffect
         return _effects.AsReadOnly();
     }
 
-    private string GetDescription(List<PotionEffect> effects)
+    private string GetDescriptions(List<PotionEffect> effects)
     {
         if (effects.Count == 0 || effects == null)
         {

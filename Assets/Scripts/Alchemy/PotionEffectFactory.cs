@@ -12,18 +12,18 @@ public static class PotionEffectFactory
     /// <param name="power">Параметр силы эффекта.</param>
     /// <param name="duration">Параметр длительности эффекта.</param>
     /// <returns><see cref="PotionEffect"/> нужного типа.</returns>
-    public static PotionEffect CreateEffect(string className, float power, float duration)
+    public static PotionEffect CreateEffect(string className, float power)
     {
         return className.ToLower() switch
         {
-            "healeffect" => new HealEffect(duration, power),
-            "regenerationeffect" => new RegenerationEffect(duration, power),
-            "hasteeffect" => new HasteEffect(duration, power),
-            "damageeffect" => new DamageEffect(duration, power),
-            "doteffect" => new DoTEffect(duration, power),
-            "poisondoteffect" => new PoisonDoTEffect(duration, power),
-            "poisondamageeffect" => new PoisonDamageEffect(duration, power),
-            "compositeeffect" => new CompositeEffect(duration, power, new List<PotionEffect>()),
+            "healeffect" => new HealEffect(power),
+            "regenerationeffect" => new RegenerationEffect(power),
+            "hasteeffect" => new HasteEffect(power),
+            "damageeffect" => new DamageEffect(power),
+            "doteffect" => new DoTEffect(power),
+            "poisondoteffect" => new PoisonDoTEffect(power),
+            "poisondamageeffect" => new PoisonDamageEffect(power),
+            "compositeeffect" => new CompositeEffect(power, new List<PotionEffect>()),
             _ => null
             //Для расширения фабрики таким же образом преобразуем строки в типы
         };
@@ -39,7 +39,7 @@ public static class PotionEffectFactory
     public static CompositeEffect CreateCompositeEffect(float duration, float power, List<PotionEffect> effects)
     {
         // Вся ответственность за сборку ложится сюда
-        return new CompositeEffect(duration, power, effects);
+        return new CompositeEffect(power, effects);
     }
 
     /// <summary>
@@ -51,6 +51,6 @@ public static class PotionEffectFactory
     /// <returns>Объект типа <see cref="HealEffect"/>.</returns>
     private static PotionEffect CreateHealEffect(float power, float duration)
     {
-        return new HealEffect(duration, power);
+        return new HealEffect(power);
     }
 }

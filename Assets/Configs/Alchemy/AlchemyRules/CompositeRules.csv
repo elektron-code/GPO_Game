@@ -1,0 +1,15 @@
+FirstEffect;SecondEffect
+HealEffect;HasteEffect
+RegenerationEffect;HasteEffect
+HasteEffect;HealEffect
+HasteEffect;RegenerationEffect
+HasteEffect;DamageEffect
+HasteEffect;PoisonDoTEffect
+HasteEffect;DoTEffect
+HasteEffect;PoisonDamageEffect
+DamageEffect;PoisonDamageEffect
+DamageEffect;HasteEffect
+DoTEffect;HasteEffect
+DoTEffect;PoisonDoTEffect
+PoisonDoTEffect;HasteEffect
+PoisonDoTEffect;DoTEffect

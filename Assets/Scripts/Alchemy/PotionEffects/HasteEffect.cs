@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class HasteEffect : PotionEffect
 {
-    public HasteEffect(float duration, float power)
-        : base(duration, power)
+    public HasteEffect(float power)
+        : base(power)
     {
         _name = "Ускорение";
-        _description = $"Увеличивает скорость передвижения на {power} единиц в течении {duration} секунд";
+        _description = $"Увеличивает скорость передвижения";
     }
 
     public override void Use(GameObject target)

@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class DoTEffect : PotionEffect
 {
-    public DoTEffect(float duration, float power)
-        : base(duration, power)
+    public DoTEffect(float power)
+        : base(power)
     {
         _name = "Периодический урон";
 
-        _description =  $"Наносит {power} урона каждую секунду в течение {duration} сек";
+        _description =  $"Наносит урон каждую секунду";
     }
 
     public override void Use(GameObject target)

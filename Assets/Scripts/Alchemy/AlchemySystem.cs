@@ -66,13 +66,11 @@ public class AlchemySystem
         }
 
         // Объявляем переменные для создания эффекта
-        // duration = 0 для эффектов не имеющих длительности
         float power = ingredient.Power;
-        float duration = 0f;
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power, duration);
+            (rule.ResultEffectClassName, power);
 
         return resultEffect;
     }
@@ -97,23 +95,11 @@ public class AlchemySystem
             return null;
         }
 
-        // Объявляем переменные для создания эффекта
-        // duration = 0 для эффектов не имеющих длительности
-        float power;
-        float duration = 0f;
-
-        // Вычисляем значения параметров эффекта
-        power = FormulaCalculator.CalculateValue
-            (rule.PowerFormula, firstIngredient.Power, secondIngredient.Power);
-        if (rule.IsCalculateDuration)
-        {
-            duration = FormulaCalculator.CalculateValue
-                (rule.DurationFormula, firstIngredient.Power, secondIngredient.Power);
-        }
+        float power = (firstIngredient.Power + secondIngredient.Power) / 2;
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power, duration);
+            (rule.ResultEffectClassName, power);
 
         return resultEffect;
     }
@@ -144,26 +130,11 @@ public class AlchemySystem
             return null;
         }
 
-        // Объявляем переменные для создания эффекта
-        // duration = 0 для эффектов не имеющих длительности
-        float power;
-        float duration = 0f;
+        float power = (effect.Power + ingredient.Power) / 2;
 
-        // Вычисляем значения параметров эффекта
-        power = FormulaCalculator.CalculateValue
-            (rule.PowerFormula, effect.Power, ingredient.Power);
-        if (rule.IsCalculateDuration)
-        {
-            duration = FormulaCalculator.CalculateValue
-                (rule.DurationFormula, effect.GetDuration, ingredient.Power);
-        }
-        if (duration < 0 || power < 0)
-        {
-            return null;
-        }
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power, duration);
+            (rule.ResultEffectClassName, power);
 
         return resultEffect;
     }

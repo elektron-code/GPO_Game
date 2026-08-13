@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class RegenerationEffect : PotionEffect
 {
-    public RegenerationEffect(float duration, float power)
-        : base(duration, power)
+    public RegenerationEffect(float power)
+        : base(power)
     {
         _name = "Регенерация";
-        _description = $"Восстанавливает {power} здоровья каждую секунду в течении {duration} секунд";
+        _description = $"Восстанавливает здоровье каждую секунду";
     }
 
     public override void Use(GameObject target)

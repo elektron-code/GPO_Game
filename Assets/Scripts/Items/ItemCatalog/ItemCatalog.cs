@@ -240,7 +240,7 @@ public class ItemCatalog : IItemCatalog
         float power = (float)effectJObject["power"];
 
         // Создаем эффект через фабрику
-        PotionEffect baseEffect = PotionEffectFactory.CreateEffect(effectTypeName, duration, power);
+        PotionEffect baseEffect = PotionEffectFactory.CreateEffect(effectTypeName, power);
 
         if (baseEffect == null)
         {

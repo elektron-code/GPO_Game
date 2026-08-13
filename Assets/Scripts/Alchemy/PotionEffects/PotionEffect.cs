@@ -19,9 +19,8 @@ public abstract class PotionEffect
     }
     public float GetDuration => _duration;
 
-    public PotionEffect(float duration, float power)
+    public PotionEffect(float power)
     {
-        _duration = duration;
         _power = power;
     }
 

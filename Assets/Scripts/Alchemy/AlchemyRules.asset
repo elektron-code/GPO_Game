@@ -16,373 +16,146 @@ MonoBehaviour:
   - Attribute1: 0
     Attribute2: 1
     ResultEffectClassName: HealEffect
-    PowerFormula:
-      Type: 7
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 0
     Attribute2: 4
     ResultEffectClassName: DamageEffect
-    PowerFormula:
-      Type: 7
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 1
     Attribute2: 0
     ResultEffectClassName: HealEffect
-    PowerFormula:
-      Type: 6
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 1
     Attribute2: 1
     ResultEffectClassName: HealEffect
-    PowerFormula:
-      Type: 0
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 1
     Attribute2: 2
     ResultEffectClassName: RegenerationEffect
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 2
     Attribute2: 1
     ResultEffectClassName: RegenerationEffect
-    PowerFormula:
-      Type: 10
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 2
     Attribute2: 3
     ResultEffectClassName: HasteEffect
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 2
     Attribute2: 4
     ResultEffectClassName: DoTEffect
-    PowerFormula:
-      Type: 10
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 2
     Attribute2: 5
     ResultEffectClassName: PoisonDoTEffect
-    PowerFormula:
-      Type: 10
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 3
     Attribute2: 2
     ResultEffectClassName: HasteEffect
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 4
     Attribute2: 0
     ResultEffectClassName: DamageEffect
-    PowerFormula:
-      Type: 6
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 4
     Attribute2: 2
     ResultEffectClassName: DoTEffect
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 4
     Attribute2: 4
     ResultEffectClassName: DamageEffect
-    PowerFormula:
-      Type: 5
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 0
   - Attribute1: 4
     Attribute2: 5
     ResultEffectClassName: PoisonDamageEffect
-    PowerFormula:
-      Type: 5
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 0
   - Attribute1: 5
     Attribute2: 2
     ResultEffectClassName: PoisonDoTEffect
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
   - Attribute1: 5
     Attribute2: 4
     ResultEffectClassName: PoisonDamageEffect
-    PowerFormula:
-      Type: 5
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   - Attribute1: 5
     Attribute2: 5
     ResultEffectClassName: PoisonDamageEffect
-    PowerFormula:
-      Type: 5
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
   ModificationRules:
   - ModifiedEffectClassName: HealEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
     ResultEffectClassName: HealEffect
   - ModifiedEffectClassName: HealEffect
     ModifierAttribute: 1
-    PowerFormula:
-      Type: 5
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
     ResultEffectClassName: HealEffect
   - ModifiedEffectClassName: HealEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
     ResultEffectClassName: RegenerationEffect
   - ModifiedEffectClassName: RegenerationEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: RegenerationEffect
   - ModifiedEffectClassName: RegenerationEffect
     ModifierAttribute: 1
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 1
     ResultEffectClassName: RegenerationEffect
   - ModifiedEffectClassName: RegenerationEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 13
-    IsCalculateDuration: 1
     ResultEffectClassName: RegenerationEffect
   - ModifiedEffectClassName: RegenerationEffect
     ModifierAttribute: 3
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: RegenerationEffect
   - ModifiedEffectClassName: HasteEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: HasteEffect
   - ModifiedEffectClassName: HasteEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 13
-    IsCalculateDuration: 1
     ResultEffectClassName: HasteEffect
   - ModifiedEffectClassName: HasteEffect
     ModifierAttribute: 3
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: HasteEffect
   - ModifiedEffectClassName: DamageEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 0
     ResultEffectClassName: DamageEffect
   - ModifiedEffectClassName: DamageEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 6
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
     ResultEffectClassName: DoTEffect
   - ModifiedEffectClassName: DamageEffect
     ModifierAttribute: 4
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
     ResultEffectClassName: DamageEffect
   - ModifiedEffectClassName: DamageEffect
     ModifierAttribute: 5
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
     ResultEffectClassName: PoisonDamageEffect
   - ModifiedEffectClassName: DoTEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: DoTEffect
   - ModifiedEffectClassName: DoTEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 13
-    IsCalculateDuration: 1
     ResultEffectClassName: DoTEffect
   - ModifiedEffectClassName: DoTEffect
     ModifierAttribute: 3
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: DoTEffect
   - ModifiedEffectClassName: DoTEffect
     ModifierAttribute: 4
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 1
     ResultEffectClassName: DoTEffect
   - ModifiedEffectClassName: DoTEffect
     ModifierAttribute: 5
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDoTEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDoTEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 13
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDoTEffect
     ModifierAttribute: 3
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 12
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDoTEffect
     ModifierAttribute: 4
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDoTEffect
     ModifierAttribute: 5
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDamageEffect
     ModifierAttribute: 0
-    PowerFormula:
-      Type: 12
-    DurationFormula:
-      Type: 8
-    IsCalculateDuration: 0
     ResultEffectClassName: PoisonDamageEffect
   - ModifiedEffectClassName: PoisonDamageEffect
     ModifierAttribute: 2
-    PowerFormula:
-      Type: 9
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 1
     ResultEffectClassName: PoisonDoTEffect
   - ModifiedEffectClassName: PoisonDamageEffect
     ModifierAttribute: 4
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 0
     ResultEffectClassName: PoisonDamageEffect
   - ModifiedEffectClassName: PoisonDamageEffect
     ModifierAttribute: 5
-    PowerFormula:
-      Type: 13
-    DurationFormula:
-      Type: 5
-    IsCalculateDuration: 0
     ResultEffectClassName: PoisonDamageEffect
   BaseEffects:
   - Attribute: 1
     ResultEffectClassName: HealEffect
-    PowerFormula:
-      Type: 8
   - Attribute: 4
     ResultEffectClassName: DamageEffect
-    PowerFormula:
-      Type: 8
+  - Attribute: 5
+    ResultEffectClassName: PoisonDamageEffect
   CompositeRules:
   - FirstEffect: HealEffect
     SecondEffect: HasteEffect

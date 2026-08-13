@@ -2,13 +2,6 @@
 using System.Collections.Generic;
 
 [System.Serializable]
-public class EffectFormula
-{
-    public enum FormulaType { Sum, Multiply, Average, Max, Min, MaxPlusHalfMin, Divide, BackDivide, None, SumDivide, SumBackDivide, Minus, PercentWeak, PercentEnhance }
-    public FormulaType Type;
-}
-
-[System.Serializable]
 public class PrimaryInteraction
 {
     [Header("Входные атрибуты")]
@@ -18,11 +11,6 @@ public class PrimaryInteraction
     [Header("Результирующий эффект")]
     [Tooltip("Имя класса эффекта (например, 'RegenerationEffect')")]
     public string ResultEffectClassName;
-
-    [Header("Формулы вычисления")]
-    public EffectFormula PowerFormula;
-    public EffectFormula DurationFormula;
-    public bool IsCalculateDuration;
 }
 
 [System.Serializable]
@@ -33,11 +21,6 @@ public class ModificationRule
 
     [Header("Модифицирующий атрибут")]
     public IngredientAttribute ModifierAttribute;
-
-    [Header("Формулы вычисления")]
-    public EffectFormula PowerFormula;
-    public EffectFormula DurationFormula;
-    public bool IsCalculateDuration;
 
     [Tooltip("Новый эффект")]
     public string ResultEffectClassName;
@@ -50,9 +33,6 @@ public class BaseEffectDefinition
 
     [Tooltip("Имя класса эффекта для одиночного атрибута")]
     public string ResultEffectClassName;
-
-    [Header("Формулы вычисления")]
-    public EffectFormula PowerFormula;
 }
 
 [System.Serializable]
