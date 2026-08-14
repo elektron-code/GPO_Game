@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using VContainer;
 
@@ -71,17 +72,15 @@ public class StorageSlot : BaseSlot, IPointerEnterHandler, IPointerExitHandler, 
     /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (_itemImage.sprite != null)
-        {
-            _itemImage.transform.localScale = _originalScale;
+        _itemImage.transform.localScale = _originalScale;
 
-            _tooltip.HideTooltip();
-        }
+        _tooltip.HideTooltip();
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         _inputHandler.HandleSlotClick(SlotIndex, eventData, IsInventorySlot);
+        OnPointerExit(eventData);
         OnPointerEnter(eventData);
     }
 }
