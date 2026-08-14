@@ -1,0 +1,9 @@
+EffectClassName;Level;Power;Duration
+HealEffect;Weak;10;0
+HealEffect;Normal;25;0
+HealEffect;Strong;50;0
+HealEffect;Perfect;75;0
+RegenerationEffect;Weak;1;30
+RegenerationEffect;Normal;2,5;30
+RegenerationEffect;Strong;4;30
+RegenerationEffect;Perfect;5;30

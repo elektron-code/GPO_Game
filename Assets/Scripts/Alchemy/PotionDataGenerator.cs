@@ -64,9 +64,8 @@ public static class PotionDataGenerator
             "PoisonDamageEffect" => new Color(0.3f, 0.8f, 0.3f),
             "DoTEffect" => new Color(1f, 0.5f, 0f),
             "PoisonDoTEffect" => new Color(0.3f, 0.6f, 1f),
-            //"LightningEffect" => new Color(1f, 1f, 0.2f),
             "CompositeEffect" => GenerateCompositeColor(effect as CompositeEffect),
-            _ => new Color(1f, 1f, 1f),// GenerateRandomColorFromPower(effect)
+            _ => new Color(1f, 1f, 1f),
         };
 
         // Для отладки
@@ -74,6 +73,12 @@ public static class PotionDataGenerator
 
         return result;
     }
+
+    //public static Sprite GetIcon(PotionEffect effect, PotionLevel level)
+    //{
+    //    string path = $"Sprites/Icons/Potions/{effect.GetType().Name}_{level}";
+    //    return Resources.Load<Sprite>(path);
+    //}
 
     private static Color GenerateCompositeColor(CompositeEffect composite)
     {
@@ -95,22 +100,6 @@ public static class PotionDataGenerator
             result.r / count,
             result.g / count,
             result.b / count
-        );
-    }
-
-    private static Color GenerateRandomColorFromPower(PotionEffect effect)
-    {
-        // Используем силу эффекта для вариаций
-        float power = Mathf.Clamp01(effect.Power / 100f);
-
-        // Генерируем цвет на основе хэша от имени + сила
-        int hash = effect.GetName.GetHashCode() + (int)(power * 100);
-        System.Random random = new System.Random(hash);
-
-        return new Color(
-            (float)random.NextDouble(),
-            (float)random.NextDouble(),
-            (float)random.NextDouble()
         );
     }
 

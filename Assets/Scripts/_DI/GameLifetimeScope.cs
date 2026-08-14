@@ -1,8 +1,15 @@
-﻿using VContainer;
+﻿using System.Data;
+using UnityEngine;
+using VContainer;
 using VContainer.Unity;
 
 public class GameLifetimeScope : LifetimeScope
 {
+    // SO для алхимии
+    [Header("AlchemyConfigs")]
+    [SerializeField] private AlchemyRules _alchemyRules;
+    [SerializeField] private PotionLevelConfig _potionLevelConfig;
+
     protected override void Configure(IContainerBuilder builder)
     {
         // === Меню паузы ===
@@ -58,9 +65,14 @@ public class GameLifetimeScope : LifetimeScope
         // === Уведомления о поднятии предмета ===
         builder.RegisterComponentInHierarchy<PickupPopupHandler>().As<IPickupPopupService>();
 
+        // === Управление логикой сундуков (зависимости не внедряются если заранее разместить на сцене несколько сундуков) === 
+        //                                 (работает нормально если создавать сундуки через Instantiate)
         builder.RegisterComponentInHierarchy<StorageInputHandler>();
         builder.RegisterComponentInHierarchy<StorageUIManager>();
         builder.RegisterComponentInHierarchy<Storage>();
 
+        // === Конфиги (SO) для алхимии ===
+        builder.RegisterInstance(_alchemyRules);
+        builder.RegisterInstance(_potionLevelConfig);
     }
 }
