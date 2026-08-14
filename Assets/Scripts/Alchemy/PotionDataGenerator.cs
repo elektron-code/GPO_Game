@@ -103,6 +103,11 @@ public static class PotionDataGenerator
         );
     }
 
+    public static string GetIconPath(PotionEffect effect)
+    {
+        return "Sprites/Icons/Items/Potions/Bottle";
+    }
+
     /// <summary>
     /// Возвращает описание зелья на основе его эффекта <see cref="PotionEffect"/>.
     /// </summary>

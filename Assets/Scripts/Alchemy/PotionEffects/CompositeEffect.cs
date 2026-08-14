@@ -5,13 +5,21 @@ public class CompositeEffect : PotionEffect
 {
     private readonly List<PotionEffect> _effects;
 
-    public CompositeEffect(float power, List<PotionEffect> effects)
-        : base(power)
+    public CompositeEffect(float duration, float power, PotionLevel level, List<PotionEffect> effects)
+        : base(duration, power, level)
     {
         _name = "Составной эффект";
         _effects = effects;
         _description = GetDescriptions(effects);
-        
+
+        _level = PotionLevel.Perfect;
+        foreach (var effect in effects)
+        {
+            if (effect.GetLevel < _level)
+            {
+                _level = effect.GetLevel;
+            }
+        }
     }
 
     public override void Use(GameObject target)

@@ -20,7 +20,7 @@ public class EffectParamsImporter
     public EffectParams Load()
     {
         EffectParams config = ScriptableObject.CreateInstance<EffectParams>();
-        config.entries = new List<EffectParam>();
+        config.entries = new List<EffectParameter>();
 
         string[] lines = ReadCsv("EffectParams.csv");
         if (lines.Length == 0)
@@ -39,7 +39,7 @@ public class EffectParamsImporter
             string[] cols = line.Split(delimiter);
             if (cols.Length < 4) continue;
 
-            EffectParam entry = new EffectParam
+            EffectParameter entry = new EffectParameter
             {
                 EffectClassName = cols[0].Trim(),
                 Level = ParseLevel(cols[1].Trim()),

@@ -1,12 +1,12 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// Эффект лечения.
+/// 
 /// </summary>
 public class HealEffect : PotionEffect
 {
-    public HealEffect(float power) 
-        : base(power)
+    public HealEffect(float duration, float power, PotionLevel level)
+        : base(duration, power, level)
     {
         _name = "Исцеление";
         _description = $"Восстанавливает {power} здоровья";

@@ -1,18 +1,16 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using VContainer;
 
 /// <summary>
 /// Реализует логику создания объекта <see cref="Potion"/>.
 /// </summary>
 public class AlchemySystem
 {
-    private readonly AlchemyRules _rules;
-    private readonly string _pathToPotionIcon = "Sprites/Icons/Items/Potions/Bottle"; 
-
-    public AlchemySystem(AlchemyRules rules)
-    {
-        _rules = rules;
-    }
+    [Inject] private readonly AlchemyRules _rules;
+    [Inject] private readonly EffectParams _params;
+    [Inject] private readonly PotionLevelConfig _levelConfig;
+    [Inject] private IItemCatalog _itemCatalog;
 
     /// <summary>
     /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="PotionEffect"/>.
@@ -28,10 +26,11 @@ public class AlchemySystem
         string id = PotionDataGenerator.GenerateId(resultEffect);
         string name = PotionDataGenerator.GenerateName(resultEffect);
         string description = PotionDataGenerator.GenerateDescription(resultEffect);
+        string pathToIcon = PotionDataGenerator.GetIconPath(resultEffect);
         Color color = PotionDataGenerator.GenerateColor(resultEffect);
         
         // Проверяем, создавалось ли уже зелье с таким эффектом
-        Item item = ItemCatalog.Instance.GetItem(id);
+        Item item = _itemCatalog.GetItem(id);
         if (item != null)
         {
             return id;
@@ -39,10 +38,10 @@ public class AlchemySystem
 
         // Если нет - то создаём это зелье
         Potion resultPotion = new Potion
-            (id, name, description, _pathToPotionIcon, true, resultEffect, color);
+            (id, name, description, pathToIcon, true, resultEffect, color);
 
         //Сохраняем в базу предметов и в JSON файл
-        ItemCatalog.Instance.AddNewPotion(resultPotion);
+        _itemCatalog.AddNewPotion(resultPotion);
 
         return id;
     }
@@ -65,12 +64,14 @@ public class AlchemySystem
             return null;
         }
 
-        // Объявляем переменные для создания эффекта
+        // Вычисляем параметры для создания эффекта
         float power = ingredient.Power;
+        PotionLevel level = _levelConfig.GetLevel(power);
+        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power);
+            (rule.ResultEffectClassName, param.Power, param.Duration, level);
 
         return resultEffect;
     }
@@ -95,11 +96,14 @@ public class AlchemySystem
             return null;
         }
 
+        // Вычисляем параметры для создания эффекта
         float power = (firstIngredient.Power + secondIngredient.Power) / 2;
+        PotionLevel level = _levelConfig.GetLevel(power);
+        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power);
+            (rule.ResultEffectClassName, param.Power, param.Duration, level);
 
         return resultEffect;
     }
@@ -131,10 +135,12 @@ public class AlchemySystem
         }
 
         float power = (effect.Power + ingredient.Power) / 2;
+        PotionLevel level = _levelConfig.GetLevel(power);
+        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, power);
+            (rule.ResultEffectClassName, param.Power, param.Duration, level);
 
         return resultEffect;
     }
@@ -162,7 +168,8 @@ public class AlchemySystem
             return null;
         }
 
-        return PotionEffectFactory.CreateCompositeEffect(0, 0, effects);
+        // Передаём в конструктор нули - конструктор сам рассчитает все значения.
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, effects);
     }
 
     /// <summary>
@@ -219,13 +226,13 @@ public class AlchemySystem
             // Если один эффект преобразовался в составной, а другой был уничтожен
             if (totalEffects.Count == 2)
             {
-                return PotionEffectFactory.CreateCompositeEffect(0, 0, totalEffects);
+                return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, totalEffects);
             }
             return effects[0];
         }
         // Если все эффекты саомустранились 
         else if (effects.Count == 0) return null;
 
-        return PotionEffectFactory.CreateCompositeEffect(0, 0, effects);
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, effects);
     }
 }

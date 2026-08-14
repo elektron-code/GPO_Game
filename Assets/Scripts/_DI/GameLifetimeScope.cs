@@ -9,6 +9,7 @@ public class GameLifetimeScope : LifetimeScope
     [Header("AlchemyConfigs")]
     [SerializeField] private AlchemyRules _alchemyRules;
     [SerializeField] private PotionLevelConfig _potionLevelConfig;
+    [SerializeField] private EffectParams _potionEffectParams;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -74,5 +75,10 @@ public class GameLifetimeScope : LifetimeScope
         // === Конфиги (SO) для алхимии ===
         builder.RegisterInstance(_alchemyRules);
         builder.RegisterInstance(_potionLevelConfig);
+        builder.RegisterInstance(_potionEffectParams);
+
+        // === Система алхимии ===
+        builder.Register<AlchemySystem>(Lifetime.Singleton);
+        builder.RegisterComponentInHierarchy<AlchemyController>();
     }
 }

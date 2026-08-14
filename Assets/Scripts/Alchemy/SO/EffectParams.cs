@@ -4,19 +4,19 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "EffectParams", menuName = "Alchemy/Effect Params")]
 public class EffectParams : ScriptableObject
 {
-    public List<EffectParam> entries;
+    public List<EffectParameter> entries;
 
     /// <summary>
     /// Возвращает параметры для эффекта по имени класса и уровню.
     /// </summary>
-    public EffectParam GetParams(string effectClassName, PotionLevel level)
+    public EffectParameter GetParams(string effectClassName, PotionLevel level)
     {
         return entries.Find(e => e.EffectClassName == effectClassName && e.Level == level);
     }
 }
 
 [System.Serializable]
-public class EffectParam
+public class EffectParameter
 {
     public string EffectClassName; // "HealEffect", "RegenerationEffect", ...
     public PotionLevel Level;

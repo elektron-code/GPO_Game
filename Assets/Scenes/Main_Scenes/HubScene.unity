@@ -154,6 +154,7 @@ MonoBehaviour:
   autoInjectGameObjects: []
   _alchemyRules: {fileID: 11400000, guid: edf78cf908b4dc44db63c42b19345826, type: 2}
   _potionLevelConfig: {fileID: 11400000, guid: 2d76c8c470023614b8c0c7311c7126b9, type: 2}
+  _potionEffectParams: {fileID: 11400000, guid: 752e63fa9f4d3b544b696fa4b9854c17, type: 2}
 --- !u!4 &24659599
 Transform:
   m_ObjectHideFlags: 0

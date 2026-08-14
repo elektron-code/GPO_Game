@@ -2,9 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VContainer;
 
 public class AlchemyController : MonoBehaviour
 {
+    [Inject] private AlchemySystem _alchemySystem;
+
     private struct AlchemySlotData
     {
         public string ItemId;
@@ -14,7 +17,6 @@ public class AlchemyController : MonoBehaviour
 
     private AlchemySlotData[] _slotsData = new AlchemySlotData[0];
 
-    private AlchemySystem _alchemySystem;
 
     private List<AlchemySlot> _slots = new List<AlchemySlot>();
 
@@ -52,7 +54,6 @@ public class AlchemyController : MonoBehaviour
 
     private void Start()
     {
-        _alchemySystem = new AlchemySystem(Rules);
         InitializeSlots();
     }
 

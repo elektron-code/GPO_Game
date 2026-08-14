@@ -66,7 +66,7 @@ public class ItemCatalog : IItemCatalog
             ItemType.Weapon => CreateWeaponItem(item),
             ItemType.Tool => CreateToolItem(item),
             ItemType.Ingredient => CreateIngredientItem(item),
-            ItemType.Potion => CreatePotion(item),
+            //ItemType.Potion => CreatePotion(item),
             ItemType.Food => CreateFoodItem(item),
             _ => null
         };
@@ -202,77 +202,77 @@ public class ItemCatalog : IItemCatalog
         );
     }
 
-    /// <summary>
-    /// Создаёт объект класса <see cref="Potion"/>.
-    /// </summary>
-    /// <param name="itemData"></param>
-    /// <returns></returns>
-    private Potion CreatePotion(JObject item)
-    {
-        string id = item["id"].ToString();
-        string name = item["name"].ToString();
-        string description = item["description"].ToString();
-        string pathToIcon = item["pathToIcon"].ToString();
-        bool isStackable = (bool)item["isStackable"];
-        string colorHex = item["potionColor"].ToString();
-        ColorUtility.TryParseHtmlString("#" + colorHex, out Color color);
+    ///// <summary>
+    ///// Создаёт объект класса <see cref="Potion"/>.
+    ///// </summary>
+    ///// <param name="itemData"></param>
+    ///// <returns></returns>
+    //private Potion CreatePotion(JObject item)
+    //{
+    //    string id = item["id"].ToString();
+    //    string name = item["name"].ToString();
+    //    string description = item["description"].ToString();
+    //    string pathToIcon = item["pathToIcon"].ToString();
+    //    bool isStackable = (bool)item["isStackable"];
+    //    string colorHex = item["potionColor"].ToString();
+    //    ColorUtility.TryParseHtmlString("#" + colorHex, out Color color);
 
-        JObject effectData = item["potionEffect"] as JObject;
+    //    JObject effectData = item["potionEffect"] as JObject;
 
-        PotionEffect effect = CreatePotionEffectFromJObject(effectData);
+    //    PotionEffect effect = CreatePotionEffectFromJObject(effectData);
 
-        if (effect == null)
-        {
-            Debug.LogError($"Failed to create PotionEffect for item ID: {id}. Item creation aborted.");
-            return null;
-        }
+    //    if (effect == null)
+    //    {
+    //        Debug.LogError($"Failed to create PotionEffect for item ID: {id}. Item creation aborted.");
+    //        return null;
+    //    }
 
-        return new Potion(id, name, description, pathToIcon, isStackable, effect, color);
-    }
+    //    return new Potion(id, name, description, pathToIcon, isStackable, effect, color);
+    //}
 
 
-    private PotionEffect CreatePotionEffectFromJObject(JObject effectJObject)
-    {
-        if (effectJObject == null) return null;
+    //private PotionEffect CreatePotionEffectFromJObject(JObject effectJObject)
+    //{
+    //    if (effectJObject == null) return null;
 
-        string effectTypeName = effectJObject["effectType"]?.ToString();
-        float duration = (float)effectJObject["duration"];
-        float power = (float)effectJObject["power"];
+    //    string effectTypeName = effectJObject["effectType"]?.ToString();
+    //    float duration = (float)effectJObject["duration"];
+    //    float power = (float)effectJObject["power"];
 
-        // Создаем эффект через фабрику
-        PotionEffect baseEffect = PotionEffectFactory.CreateEffect(effectTypeName, power);
+    //    // Создаем эффект через фабрику
+    //    PotionEffect baseEffect = PotionEffectFactory.CreateEffect(effectTypeName, power);
 
-        if (baseEffect == null)
-        {
-            Debug.LogError($"Failed to create effect instance for type: {effectTypeName}");
-            return null;
-        }
+    //    if (baseEffect == null)
+    //    {
+    //        Debug.LogError($"Failed to create effect instance for type: {effectTypeName}");
+    //        return null;
+    //    }
 
-        // Если это композит, заполняем его вложенными эффектами
-        if (baseEffect is CompositeEffect compositeEffect)
-        {
-            JArray nestedArray = effectJObject["subEffects"] as JArray;
-            if (nestedArray != null)
-            {
-                List<PotionEffect> loadedEffects = new List<PotionEffect>();
+    //    // Если это композит, заполняем его вложенными эффектами
+    //    if (baseEffect is CompositeEffect compositeEffect)
+    //    {
+    //        JArray nestedArray = effectJObject["subEffects"] as JArray;
+    //        if (nestedArray != null)
+    //        {
+    //            List<PotionEffect> loadedEffects = new List<PotionEffect>();
 
-                foreach (JToken nestedToken in nestedArray)
-                {
-                    // Рекурсивный вызов для восстановления вложенного эффекта
-                    JObject nestedJObject = nestedToken.ToObject<JObject>();
-                    PotionEffect nestedEffect = CreatePotionEffectFromJObject(nestedJObject);
+    //            foreach (JToken nestedToken in nestedArray)
+    //            {
+    //                // Рекурсивный вызов для восстановления вложенного эффекта
+    //                JObject nestedJObject = nestedToken.ToObject<JObject>();
+    //                PotionEffect nestedEffect = CreatePotionEffectFromJObject(nestedJObject);
 
-                    if (nestedEffect != null)
-                    {
-                        loadedEffects.Add(nestedEffect);
-                    }
-                }
-                return PotionEffectFactory.CreateCompositeEffect(duration, power, loadedEffects);
-            }
-        }
+    //                if (nestedEffect != null)
+    //                {
+    //                    loadedEffects.Add(nestedEffect);
+    //                }
+    //            }
+    //            return PotionEffectFactory.CreateCompositeEffect(duration, power, loadedEffects);
+    //        }
+    //    }
 
-        return baseEffect;
-    }
+    //    return baseEffect;
+    //}
 
     // Придобавлении нового типа предмета нужно:
     // Добавить новый метод Create<ТипПредмета>Item

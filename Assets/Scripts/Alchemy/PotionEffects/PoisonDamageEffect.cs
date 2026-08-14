@@ -2,8 +2,8 @@
 
 public class PoisonDamageEffect : PotionEffect
 {
-    public PoisonDamageEffect(float power)
-        : base(power)
+    public PoisonDamageEffect(float duration, float power, PotionLevel level)
+        : base(duration, power, level)
     {
         _name = "Урон ядом";
 
