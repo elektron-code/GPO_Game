@@ -7,24 +7,39 @@ public abstract class PotionEffect
 {
     private protected string _name;
     private protected string _description;
-    private protected float _power;
+    private protected float _effectPower;
+    private protected float _basePower;
     private protected float _duration;
     private protected PotionLevel _level;
 
     public string GetName => _name;
     public string GetDescription => _description;
+
+    /// <summary>
+    /// Сила эффекта (объём восстановления, кол-во урона и пр.).
+    /// </summary>
     public float Power
     {
-        get { return _power; }
-        set { _power = value; }
+        get { return _effectPower; }
+        set { _effectPower = value; }
+    }
+    
+    /// <summary>
+    /// Сила ингредиентов для определения уровня эффекта.
+    /// </summary>
+    public float BasePower
+    {
+        get { return _basePower; }
+        set { _basePower = value; }
     }
     public float GetDuration => _duration;
     public PotionLevel GetLevel => _level;
 
-    public PotionEffect(float duration, float power, PotionLevel level)
+    public PotionEffect(float duration, float effectPower, float basePower,  PotionLevel level)
     {
         _duration = duration;
-        _power = power;
+        _effectPower = effectPower;
+        _basePower = basePower;
         _level = level;
     }
 

@@ -5,8 +5,8 @@ public class CompositeEffect : PotionEffect
 {
     private readonly List<PotionEffect> _effects;
 
-    public CompositeEffect(float duration, float power, PotionLevel level, List<PotionEffect> effects)
-        : base(duration, power, level)
+    public CompositeEffect(float duration, float power, float basePower, PotionLevel level, List<PotionEffect> effects)
+        : base(duration, power, basePower, level)
     {
         _name = "Составной эффект";
         _effects = effects;

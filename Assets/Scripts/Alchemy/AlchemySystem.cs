@@ -65,13 +65,13 @@ public class AlchemySystem
         }
 
         // Вычисляем параметры для создания эффекта
-        float power = ingredient.Power;
-        PotionLevel level = _levelConfig.GetLevel(power);
+        float basePower = ingredient.Power;
+        PotionLevel level = _levelConfig.GetLevel(basePower);
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Power, param.Duration, level);
+            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
     }
@@ -97,13 +97,13 @@ public class AlchemySystem
         }
 
         // Вычисляем параметры для создания эффекта
-        float power = (firstIngredient.Power + secondIngredient.Power) / 2;
-        PotionLevel level = _levelConfig.GetLevel(power);
+        float basePower = firstIngredient.Power + secondIngredient.Power;
+        PotionLevel level = _levelConfig.GetLevel(basePower);
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Power, param.Duration, level);
+            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
     }
@@ -134,13 +134,13 @@ public class AlchemySystem
             return null;
         }
 
-        float power = (effect.Power + ingredient.Power) / 2;
-        PotionLevel level = _levelConfig.GetLevel(power);
+        float basePower = effect.BasePower + ingredient.Power;
+        PotionLevel level = _levelConfig.GetLevel(basePower);
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
         PotionEffect resultEffect = PotionEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Power, param.Duration, level);
+            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
     }
@@ -169,7 +169,7 @@ public class AlchemySystem
         }
 
         // Передаём в конструктор нули - конструктор сам рассчитает все значения.
-        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, effects);
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
     }
 
     /// <summary>
@@ -226,13 +226,13 @@ public class AlchemySystem
             // Если один эффект преобразовался в составной, а другой был уничтожен
             if (totalEffects.Count == 2)
             {
-                return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, totalEffects);
+                return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, 0, totalEffects);
             }
             return effects[0];
         }
         // Если все эффекты саомустранились 
         else if (effects.Count == 0) return null;
 
-        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, effects);
+        return PotionEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
     }
 }

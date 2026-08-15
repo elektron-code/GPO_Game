@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class DoTEffect : PotionEffect
 {
-    public DoTEffect(float duration, float power, PotionLevel level)
-        : base(duration, power, level)
+    public DoTEffect(float duration, float power, float basePower, PotionLevel level)
+        : base(duration, power, basePower, level)
     {
         _name = "Периодический урон";
 
@@ -14,7 +14,7 @@ public class DoTEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _power));
+        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
     }
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)
@@ -27,7 +27,7 @@ public class DoTEffect : PotionEffect
         while (elapsed < _duration)
         {
             // Наносим урон
-            health.TakeDamage(_power);
+            health.TakeDamage(_effectPower);
 
             // Ждем следующего тика
             yield return new WaitForSeconds(tickRate);

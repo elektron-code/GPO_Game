@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class HasteEffect : PotionEffect
 {
-    public HasteEffect(float duration, float power, PotionLevel level)
-        : base(duration, power, level)
+    public HasteEffect(float duration, float power, float basePower, PotionLevel level)
+        : base(duration, power, basePower, level)
     {
         _name = "Ускорение";
         _description = $"Увеличивает скорость передвижения на {power} единиц в течении {duration} секунд";
@@ -13,7 +13,7 @@ public class HasteEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _power));
+        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
     }
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)

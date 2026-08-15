@@ -2,8 +2,8 @@
 
 public class PoisonDamageEffect : PotionEffect
 {
-    public PoisonDamageEffect(float duration, float power, PotionLevel level)
-        : base(duration, power, level)
+    public PoisonDamageEffect(float duration, float power, float basePower, PotionLevel level)
+        : base(duration, power, basePower, level)
     {
         _name = "Урон ядом";
 
@@ -12,6 +12,6 @@ public class PoisonDamageEffect : PotionEffect
 
     public override void Use(GameObject target)
     {
-        target.GetComponent<Health>().TakeDamage(_power, DamageType.Poison);
+        target.GetComponent<Health>().TakeDamage(_effectPower, DamageType.Poison);
     }
 }

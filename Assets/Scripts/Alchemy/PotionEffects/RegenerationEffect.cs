@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class RegenerationEffect : PotionEffect
 {
-    public RegenerationEffect(float duration, float power, PotionLevel level)
-        : base(duration, power, level)
+    public RegenerationEffect(float duration, float power, float basePower, PotionLevel level)
+        : base(duration, power, basePower, level)
     {
         _name = "Регенерация";
         _description = $"Восстанавливает {power} здоровья каждую секунду в течении {duration} секунд";
@@ -13,7 +13,7 @@ public class RegenerationEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _power));
+        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
     }
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)

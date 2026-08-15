@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class PoisonDoTEffect : PotionEffect
 {
-    public PoisonDoTEffect(float duration, float power, PotionLevel level)
-        : base(duration, power, level)
+    public PoisonDoTEffect(float duration, float power, float basePower, PotionLevel level)
+        : base(duration, power, basePower, level)
     {
         _name = "Отравление";
 
@@ -14,7 +14,7 @@ public class PoisonDoTEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _power));
+        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
     }
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)
@@ -27,7 +27,7 @@ public class PoisonDoTEffect : PotionEffect
         while (elapsed < _duration)
         {
             // Наносим урон
-            health.TakeDamage(_power, DamageType.Poison);
+            health.TakeDamage(_effectPower, DamageType.Poison);
 
             // Ждем следующего тика
             yield return new WaitForSeconds(tickRate);
