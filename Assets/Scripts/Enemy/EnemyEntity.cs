@@ -17,8 +17,6 @@ public class EnemyEntity : MonoBehaviour, IDamageable
 
     [SerializeField] private string _enemyID = "0001";
 
-    public string Name { get; set; } = "Слайм";
-
     [SerializeField] private float _maxHealth;
 
     /// <summary>
@@ -26,9 +24,13 @@ public class EnemyEntity : MonoBehaviour, IDamageable
     /// </summary>
     [SerializeField] private float _currentHealth;
 
+    public string Name { get; set; } = "Слайм";
+
     public float CurrentHealth => _currentHealth;
 
     public float MaxHealth => _maxHealth;
+
+    public bool IsDead { get; private set; } = false;
 
     /// <summary>
     /// PolygonCollider.

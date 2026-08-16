@@ -12,6 +12,6 @@ public class DamageEffect : PotionEffect
 
     public override void Use(GameObject target)
     {
-        target.GetComponent<Health>().TakeDamage(_effectPower);
+        target.GetComponent<IDamageable>().TakeDamage(_effectPower);
     }
 }

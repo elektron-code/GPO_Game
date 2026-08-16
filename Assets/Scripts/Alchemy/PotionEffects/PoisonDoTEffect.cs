@@ -19,7 +19,7 @@ public class PoisonDoTEffect : PotionEffect
 
     private IEnumerator EffectRoutine(GameObject target, float time, float power)
     {
-        Health health = target.GetComponent<Health>();
+        IDamageable health = target.GetComponent<IDamageable>();
 
         float elapsed = 0f;
         float tickRate = 1f; // Раз в секунду

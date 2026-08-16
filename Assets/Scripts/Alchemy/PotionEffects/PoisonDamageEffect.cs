@@ -12,6 +12,6 @@ public class PoisonDamageEffect : PotionEffect
 
     public override void Use(GameObject target)
     {
-        target.GetComponent<Health>().TakeDamage(_effectPower, DamageType.Poison);
+        target.GetComponent<IDamageable>().TakeDamage(_effectPower, DamageType.Poison);
     }
 }

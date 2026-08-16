@@ -16,6 +16,7 @@ public class HasteEffect : PotionEffect
         mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
     }
 
+    // Позже вынести логику скорости передвижения в отдельный интерфейс.
     private IEnumerator EffectRoutine(GameObject target, float time, float power)
     {
         target.GetComponent<PlayerMovement>().ModifyMovementSpeed(power);

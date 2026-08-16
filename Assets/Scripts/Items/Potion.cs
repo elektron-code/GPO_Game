@@ -17,6 +17,11 @@ public class Potion  : Item
 
     public Color GetPotionColor => _potionColor;
 
+    protected override void InitializeActions()
+    {
+        _secondaryAction = new PotionAction(this);
+    }
+
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Potion"/>.
     /// </summary>

@@ -70,7 +70,6 @@ public class InteractionDetector : MonoBehaviour
         IInteractable nearest = null;
         float nearestDistance = float.MaxValue;
 
-        // ✅ Используем OverlapCircle с ContactFilter2D
         int hitCount = Physics2D.OverlapCircle(
             _playerPosition,
             _interactionRadius,

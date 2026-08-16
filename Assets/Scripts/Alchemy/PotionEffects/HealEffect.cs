@@ -1,8 +1,5 @@
 ﻿using UnityEngine;
 
-/// <summary>
-/// 
-/// </summary>
 public class HealEffect : PotionEffect
 {
     public HealEffect(float duration, float power, float basePower, PotionLevel level)
@@ -18,6 +15,6 @@ public class HealEffect : PotionEffect
     /// <param name="target"></param>
     public override void Use(GameObject target)
     {
-        target.GetComponent<Health>().Heal(_effectPower);
+        target.GetComponent<IDamageable>().Heal(_effectPower);
     }
 }

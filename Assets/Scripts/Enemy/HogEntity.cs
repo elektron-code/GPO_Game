@@ -26,6 +26,8 @@ public class HogEntity : MonoBehaviour, IDamageable
 
     public float MaxHealth => _maxHealth;
 
+    public bool IsDead { get; private set; } = false;
+
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>

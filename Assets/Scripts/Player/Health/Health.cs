@@ -62,7 +62,7 @@ public class Health : MonoBehaviour, IDamageable
     /// </summary>
     public bool IsInvincible = false;
 
-    public bool IsDead = false;
+    public bool IsDead { get; private set; } = false;
 
     public bool IsStarve { get; set; } = false;
 

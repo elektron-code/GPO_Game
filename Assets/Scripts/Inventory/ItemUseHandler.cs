@@ -120,6 +120,13 @@ public class ItemUseHandler : MonoBehaviour
                         _inventory.RemoveItemAtSlot(_selectionManager.SelectedSlot, 1);
                     }
                     return;
+                case ItemType.Potion:
+                    if (activeItem.SecondaryAction.CanPerform(gameObject))
+                    {
+                        activeItem.SecondaryAction.Perform(gameObject, _sfxPlayer);
+                        _inventory.RemoveItemAtSlot(_selectionManager.SelectedSlot, 1);
+                    }
+                    return;
                 default:
                     return;
             }
