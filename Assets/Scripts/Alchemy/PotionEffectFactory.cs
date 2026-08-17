@@ -2,18 +2,18 @@
 using UnityEngine;
 
 /// <summary>
-/// Создаёт объекты конкретных типов <see cref="PotionEffect"/>.
+/// Создаёт объекты конкретных типов <see cref="StatusEffect"/>.
 /// </summary>
 public static class PotionEffectFactory 
 {
     /// <summary>
-    /// Создаёт необходимый тип <see cref="PotionEffect"/> по имени класса.
+    /// Создаёт необходимый тип <see cref="StatusEffect"/> по имени класса.
     /// </summary>
     /// <param name="className">Имя создаваемого класса.</param>
     /// <param name="power">Параметр силы эффекта.</param>
     /// <param name="duration">Параметр длительности эффекта.</param>
-    /// <returns><see cref="PotionEffect"/> нужного типа.</returns>
-    public static PotionEffect CreateEffect(string className, float duration, float power, float basePower, PotionLevel level)
+    /// <returns><see cref="StatusEffect"/> нужного типа.</returns>
+    public static StatusEffect CreateEffect(string className, float duration, float power, float basePower, PotionLevel level)
     {
         return className.ToLower() switch
         {
@@ -24,7 +24,7 @@ public static class PotionEffectFactory
             "doteffect" => new DoTEffect(duration, power, basePower, level),
             "poisondoteffect" => new PoisonDoTEffect(duration, power, basePower, level),
             "poisondamageeffect" => new PoisonDamageEffect(duration, power, basePower, level),
-            "compositeeffect" => new CompositeEffect(duration, power, basePower, level, new List<PotionEffect>()),
+            "compositeeffect" => new CompositeEffect(duration, power, basePower, level, new List<StatusEffect>()),
             _ => null
             //Для расширения фабрики таким же образом преобразуем строки в типы
         };
@@ -37,7 +37,7 @@ public static class PotionEffectFactory
     /// <param name="power"></param>
     /// <param name="effects"></param>
     /// <returns></returns>
-    public static CompositeEffect CreateCompositeEffect(float duration, float power, float basePower, PotionLevel level, List<PotionEffect> effects)
+    public static CompositeEffect CreateCompositeEffect(float duration, float power, float basePower, PotionLevel level, List<StatusEffect> effects)
     {
         // Вся ответственность за сборку ложится сюда
         return new CompositeEffect(duration, power, basePower, level, effects);

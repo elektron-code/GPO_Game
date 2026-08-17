@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class CompositeEffect : PotionEffect
+public class CompositeEffect : StatusEffect
 {
-    private readonly List<PotionEffect> _effects;
+    private readonly List<StatusEffect> _effects;
 
-    public CompositeEffect(float duration, float power, float basePower, PotionLevel level, List<PotionEffect> effects)
+    public CompositeEffect(float duration, float power, float basePower, PotionLevel level, List<StatusEffect> effects)
         : base(duration, power, basePower, level)
     {
         _name = "Составной эффект";
@@ -32,16 +32,16 @@ public class CompositeEffect : PotionEffect
     }
 
     /// <summary>
-    /// Точка доступа к списку <see cref="PotionEffect"/> внути объекта.
+    /// Точка доступа к списку <see cref="StatusEffect"/> внути объекта.
     /// Для сериализации.
     /// </summary>
     /// <returns></returns>
-    public IReadOnlyList<PotionEffect> GetEffects()
+    public IReadOnlyList<StatusEffect> GetEffects()
     {
         return _effects.AsReadOnly();
     }
 
-    private string GetDescriptions(List<PotionEffect> effects)
+    private string GetDescriptions(List<StatusEffect> effects)
     {
         if (effects.Count == 0 || effects == null)
         {

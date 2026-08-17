@@ -149,7 +149,7 @@ public static class PotionSerializer
     /// <summary>
     /// Рекурсивная сериализация любого PotionEffect.
     /// </summary>
-    private static JObject SerializeEffect(PotionEffect effect)
+    private static JObject SerializeEffect(StatusEffect effect)
     {
         if (effect == null) return null;
 

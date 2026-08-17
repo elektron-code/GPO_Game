@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class HealEffect : PotionEffect
+public class HealEffect : StatusEffect
 {
     public HealEffect(float duration, float power, float basePower, PotionLevel level)
         : base(duration, power, basePower, level)

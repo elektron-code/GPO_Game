@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class DamageEffect : PotionEffect
+public class DamageEffect : StatusEffect
 {
     public DamageEffect(float duration, float power, float basePower, PotionLevel level)
         : base(duration, power, basePower, level)

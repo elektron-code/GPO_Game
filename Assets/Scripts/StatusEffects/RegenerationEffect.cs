@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class RegenerationEffect : PotionEffect
+public class RegenerationEffect : StatusEffect
 {
     public RegenerationEffect(float duration, float power, float basePower, PotionLevel level)
         : base(duration, power, basePower, level)

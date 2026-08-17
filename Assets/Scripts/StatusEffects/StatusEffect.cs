@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Описывает эффекты зелий.
 /// </summary>
-public abstract class PotionEffect
+public abstract class StatusEffect
 {
     private protected string _name;
     private protected string _description;
@@ -36,7 +36,7 @@ public abstract class PotionEffect
     public float GetDuration => _duration;
     public PotionLevel GetLevel => _level;
 
-    public PotionEffect(float duration, float effectPower, float basePower,  PotionLevel level)
+    public StatusEffect(float duration, float effectPower, float basePower,  PotionLevel level)
     {
         _duration = duration;
         _effectPower = effectPower;

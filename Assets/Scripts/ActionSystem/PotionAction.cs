@@ -32,7 +32,7 @@ public class PotionAction : IItemAction
         _lastUseTime = Time.time;
 
         // Получаем эффект зелья
-        PotionEffect effect = _potion.GetPotionEffect;
+        StatusEffect effect = _potion.GetPotionEffect;
         if (effect == null)
         {
             // эффект зелья не определён

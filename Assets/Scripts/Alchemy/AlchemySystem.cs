@@ -13,12 +13,12 @@ public class AlchemySystem
     [Inject] private IItemCatalog _itemCatalog;
 
     /// <summary>
-    /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="PotionEffect"/>.
+    /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="StatusEffect"/>.
     /// Если такой <see cref="Potion"/> уже был когла-либо создан, то создавать не будет.
     /// </summary>
     /// <param name="resultEffect"></param>
     /// <returns>Id необходимого <see cref="Potion"/>.</returns>
-    public string CreatePotion(PotionEffect resultEffect)
+    public string CreatePotion(StatusEffect resultEffect)
     {
         if (resultEffect == null) return null;
 
@@ -47,12 +47,12 @@ public class AlchemySystem
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="PotionEffect"/> из переданного ингредиента.
+    /// Создаёт объект <see cref="StatusEffect"/> из переданного ингредиента.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
-    public PotionEffect BrewPotion(Ingredient ingredient)
+    /// <returns>Созданный <see cref="StatusEffect"/>.</returns>
+    public StatusEffect BrewPotion(Ingredient ingredient)
     {
         // Ищем правило для одиночного атрибута
         BaseEffectDefinition rule = _rules.BaseEffects.Find(
@@ -70,19 +70,19 @@ public class AlchemySystem
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        PotionEffect resultEffect = PotionEffectFactory.CreateEffect
+        StatusEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="PotionEffect"/> из переданных ингредиентов.
+    /// Создаёт объект <see cref="StatusEffect"/> из переданных ингредиентов.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
-    public PotionEffect BrewPotion(Ingredient firstIngredient, Ingredient secondIngredient)
+    /// <returns>Созданный <see cref="StatusEffect"/>.</returns>
+    public StatusEffect BrewPotion(Ingredient firstIngredient, Ingredient secondIngredient)
     {
         // Ищем правило для комбинации атрибутов
         PrimaryInteraction rule = _rules.PrimaryInteractions.Find(
@@ -102,19 +102,19 @@ public class AlchemySystem
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        PotionEffect resultEffect = PotionEffectFactory.CreateEffect
+        StatusEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
     }
 
     /// <summary>
-    /// Создаёт объект <see cref="PotionEffect"/> модифицируя уже готовый эффект переданным ингредиентом.
+    /// Создаёт объект <see cref="StatusEffect"/> модифицируя уже готовый эффект переданным ингредиентом.
     /// </summary>
     /// <param name="firstIngredient"></param>
     /// <param name="secondIngredient"></param>
-    /// <returns>Созданный <see cref="PotionEffect"/>.</returns>
-    public PotionEffect BrewPotion(PotionEffect effect, Ingredient ingredient)
+    /// <returns>Созданный <see cref="StatusEffect"/>.</returns>
+    public StatusEffect BrewPotion(StatusEffect effect, Ingredient ingredient)
     { 
         if (effect == null) { return null; }
         // Если переданный эффект составной (состоит из 2 подэффектов)
@@ -139,7 +139,7 @@ public class AlchemySystem
         EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        PotionEffect resultEffect = PotionEffectFactory.CreateEffect
+        StatusEffect resultEffect = PotionEffectFactory.CreateEffect
             (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
 
         return resultEffect;
@@ -151,11 +151,11 @@ public class AlchemySystem
     /// <param name="effect1"></param>
     /// <param name="effect2"></param>
     /// <returns></returns>
-    public PotionEffect BrewPotion(PotionEffect effect1, PotionEffect effect2)
+    public StatusEffect BrewPotion(StatusEffect effect1, StatusEffect effect2)
     {
         if (effect1 == null) { return null; }
         if (effect2 == null) { return null; }
-        List<PotionEffect> effects = new List<PotionEffect> { effect1, effect2 };
+        List<StatusEffect> effects = new List<StatusEffect> { effect1, effect2 };
 
         // Ищем правило для создания эффекта
         CompositionRule rule = _rules.CompositeRules.Find(
@@ -178,23 +178,23 @@ public class AlchemySystem
     /// <param name="ingredient"></param>
     /// <param name="composite"></param>
     /// <returns> Новый <see cref="CompositeEffect"/> если на выходе получили 2 эффекта.
-    /// Новый <see cref="PotionEffect"/> если на выходе получили 1 эффект.
+    /// Новый <see cref="StatusEffect"/> если на выходе получили 1 эффект.
     /// null если на выходе нету эффектов.</returns>
-    private PotionEffect ModifyCompositeEffect(Ingredient ingredient, CompositeEffect composite)
+    private StatusEffect ModifyCompositeEffect(Ingredient ingredient, CompositeEffect composite)
     {
         // Список из которого будем собирать новый эффект
-        List<PotionEffect> effects = new List<PotionEffect>();
+        List<StatusEffect> effects = new List<StatusEffect>();
 
         // Список по которому смотрим, сколько всего эффектов у нас получилось
         // Используется в том случае, если один эффект преобразовался в составной, 
         // а другой был уничтожен
-        List<PotionEffect> totalEffects = new List<PotionEffect>();
+        List<StatusEffect> totalEffects = new List<StatusEffect>();
 
         // Проходимся по каждому эффекту
         foreach (var compositePart in composite.GetEffects())
         {
             // Преобразовываем
-            PotionEffect newEffect = BrewPotion(compositePart, ingredient);
+            StatusEffect newEffect = BrewPotion(compositePart, ingredient);
 
             // Если нет правила для создания нового эффекта
             // То есть взаимодействие данных частей невозможно

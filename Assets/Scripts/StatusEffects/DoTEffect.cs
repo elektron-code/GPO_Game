@@ -1,14 +1,14 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class PoisonDoTEffect : PotionEffect
+public class DoTEffect : StatusEffect
 {
-    public PoisonDoTEffect(float duration, float power, float basePower, PotionLevel level)
+    public DoTEffect(float duration, float power, float basePower, PotionLevel level)
         : base(duration, power, basePower, level)
     {
-        _name = "Отравление";
+        _name = "Периодический урон";
 
-        _description = $"Наносит {power} урона ядом каждую секунду в течение {duration} сек";
+        _description = $"Наносит {power} урона каждую секунду в течение {duration} сек";
     }
 
     public override void Use(GameObject target)
@@ -24,10 +24,10 @@ public class PoisonDoTEffect : PotionEffect
         float elapsed = 0f;
         float tickRate = 1f; // Раз в секунду
 
-        while (elapsed < _duration)
+        while (elapsed < base._duration)
         {
             // Наносим урон
-            health.TakeDamage(_effectPower, DamageType.Poison);
+            health.TakeDamage(base._effectPower);
 
             // Ждем следующего тика
             yield return new WaitForSeconds(tickRate);

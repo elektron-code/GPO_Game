@@ -5,13 +5,13 @@ using UnityEngine;
 /// </summary>
 public class ActiveEffect
 {
-    public PotionEffect Effect { get; private set; }
+    public StatusEffect Effect { get; private set; }
     public float RemainingTime { get; set; }
     public bool IsExpired => RemainingTime <= 0;
 
     public Coroutine EffectCoroutine { get; set; }
 
-    public ActiveEffect(PotionEffect effect, float duration)
+    public ActiveEffect(StatusEffect effect, float duration)
     {
         Effect = effect;
         RemainingTime = duration;

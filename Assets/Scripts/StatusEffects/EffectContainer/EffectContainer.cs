@@ -14,7 +14,7 @@ public class EffectContainer : MonoBehaviour
     /// <summary>
     /// Применяет эффект к объекту.
     /// </summary>
-    public void ApplyEffect(PotionEffect effect, GameObject user)
+    public void ApplyEffect(StatusEffect effect, GameObject user)
     {
         if (effect == null) return;
 

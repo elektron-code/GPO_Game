@@ -452,7 +452,7 @@ public class AlchemyController : MonoBehaviour
         }
 
         // Варка в зависимости от количества
-        PotionEffect effect = items.Count switch
+        StatusEffect effect = items.Count switch
         {
             1 => _alchemySystem.BrewPotion(items[0].ingredient),
             2 => _alchemySystem.BrewPotion(items[0].ingredient, items[1].ingredient),
@@ -513,9 +513,9 @@ public class AlchemyController : MonoBehaviour
     /// </summary>
     /// <param name="items"></param>
     /// <returns></returns>
-    private PotionEffect CreateComposite(List<(Ingredient ingredient, int slotIndex)> items)
+    private StatusEffect CreateComposite(List<(Ingredient ingredient, int slotIndex)> items)
     {
-        PotionEffect effect;
+        StatusEffect effect;
         if (items.Count == 4)
         {
             effect = _alchemySystem.BrewPotion(

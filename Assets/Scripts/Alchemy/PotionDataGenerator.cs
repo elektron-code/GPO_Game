@@ -7,11 +7,11 @@ using UnityEngine;
 public static class PotionDataGenerator 
 {
     /// <summary>
-    /// Возвращает ID для объекта <see cref="Potion"/> на основе <see cref="PotionEffect"/>.
+    /// Возвращает ID для объекта <see cref="Potion"/> на основе <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateId(PotionEffect effect)
+    public static string GenerateId(StatusEffect effect)
     {
         // Обработка составного эффекта
         if (effect is CompositeEffect composite)
@@ -45,11 +45,11 @@ public static class PotionDataGenerator
     }
 
     /// <summary>
-    /// Создаёт цвет на основе переданного <see cref="PotionEffect"/>.
+    /// Создаёт цвет на основе переданного <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns>Сгенерированный объект типа <see cref="Color"/>.</returns>
-    public static Color GenerateColor(PotionEffect effect)
+    public static Color GenerateColor(StatusEffect effect)
     {
         // Получаем тип эффекта
         string effectType = effect.GetType().Name;
@@ -103,32 +103,32 @@ public static class PotionDataGenerator
         );
     }
 
-    public static string GetIconPath(PotionEffect effect)
+    public static string GetIconPath(StatusEffect effect)
     {
         return "Sprites/Icons/Items/Potions/Bottle";
     }
 
     /// <summary>
-    /// Возвращает описание зелья на основе его эффекта <see cref="PotionEffect"/>.
+    /// Возвращает описание зелья на основе его эффекта <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateDescription(PotionEffect effect)
+    public static string GenerateDescription(StatusEffect effect)
     {
         return effect.GetDescription;
     }
 
     /// <summary>
-    /// Возвращает имя зелья на основе его эффекта <see cref="PotionEffect"/>.
+    /// Возвращает имя зелья на основе его эффекта <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateName(PotionEffect effect)
+    public static string GenerateName(StatusEffect effect)
     {
         return "Зелье " + ChooseName(effect);
     }
 
-    private static string ChooseName(PotionEffect effect)
+    private static string ChooseName(StatusEffect effect)
     {
         return effect.GetType().Name switch
         {
@@ -145,7 +145,7 @@ public static class PotionDataGenerator
         };
     }
 
-    private static string GenerateCompositeName(PotionEffect effect)
+    private static string GenerateCompositeName(StatusEffect effect)
     {
         string result = "";
         if (effect is CompositeEffect composite)

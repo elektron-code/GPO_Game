@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class HasteEffect : PotionEffect
+public class HasteEffect : StatusEffect
 {
     public HasteEffect(float duration, float power, float basePower, PotionLevel level)
         : base(duration, power, basePower, level)
