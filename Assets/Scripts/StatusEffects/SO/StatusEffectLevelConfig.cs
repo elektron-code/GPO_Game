@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PotionLevelConfig", menuName = "Alchemy/Potion Level Config")]
-public class PotionLevelConfig : ScriptableObject
+[CreateAssetMenu(fileName = "StatusEffectLevelConfig", menuName = "Alchemy/Status Effect Level Config")]
+public class StatusEffectLevelConfig : ScriptableObject
 {
     public List<LevelThreshold> Thresholds;
 

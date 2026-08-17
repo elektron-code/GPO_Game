@@ -6,7 +6,7 @@ using UnityEngine;
 public class EffectParamsConfigEditor : Editor
 {
     private EffectParamsImporter _importer;
-    private readonly string _folderPath = "Assets/Configs/Alchemy/EffectParams";
+    private readonly string _folderPath = "Assets/Configs/StatusEffects";
 
     public override void OnInspectorGUI()
     {

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: acbeea0e341904e43bee6e2ea843b24a, type: 3}
-  m_Name: PotionLevelConfig
+  m_Name: StatusEffectLevelConfig
   m_EditorClassIdentifier: Assembly-CSharp::PotionLevelConfig
   Thresholds:
   - Level: 0

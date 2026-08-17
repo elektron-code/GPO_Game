@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
 
 /// <summary>
 /// Создаёт объекты конкретных типов <see cref="StatusEffect"/>.
 /// </summary>
-public static class PotionEffectFactory 
+public static class StatusEffectFactory 
 {
     /// <summary>
     /// Создаёт необходимый тип <see cref="StatusEffect"/> по имени класса.

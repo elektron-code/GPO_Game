@@ -8,7 +8,7 @@ public class GameLifetimeScope : LifetimeScope
     // SO для алхимии
     [Header("AlchemyConfigs")]
     [SerializeField] private AlchemyRules _alchemyRules;
-    [SerializeField] private PotionLevelConfig _potionLevelConfig;
+    [SerializeField] private StatusEffectLevelConfig _potionLevelConfig;
     [SerializeField] private EffectParams _potionEffectParams;
 
     protected override void Configure(IContainerBuilder builder)
