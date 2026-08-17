@@ -5,14 +5,14 @@ public class CompositeEffect : StatusEffect
 {
     private readonly List<StatusEffect> _effects;
 
-    public CompositeEffect(float duration, float power, float basePower, PotionLevel level, List<StatusEffect> effects)
+    public CompositeEffect(float duration, float power, float basePower, StatusEffectLevel level, List<StatusEffect> effects)
         : base(duration, power, basePower, level)
     {
         _name = "Составной эффект";
         _effects = effects;
         _description = GetDescriptions(effects);
 
-        _level = PotionLevel.Perfect;
+        _level = StatusEffectLevel.Perfect;
         foreach (var effect in effects)
         {
             if (effect.GetLevel < _level)

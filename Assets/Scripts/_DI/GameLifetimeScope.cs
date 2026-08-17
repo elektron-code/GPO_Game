@@ -8,8 +8,8 @@ public class GameLifetimeScope : LifetimeScope
     // SO для алхимии
     [Header("AlchemyConfigs")]
     [SerializeField] private AlchemyRules _alchemyRules;
-    [SerializeField] private StatusEffectLevelConfig _potionLevelConfig;
-    [SerializeField] private EffectParams _potionEffectParams;
+    [SerializeField] private StatusEffectLevelConfig _statusEffectLevelConfig;
+    [SerializeField] private EffectParams _statusEffectParams;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -74,11 +74,16 @@ public class GameLifetimeScope : LifetimeScope
 
         // === Конфиги (SO) для алхимии ===
         builder.RegisterInstance(_alchemyRules);
-        builder.RegisterInstance(_potionLevelConfig);
-        builder.RegisterInstance(_potionEffectParams);
 
         // === Система алхимии ===
         builder.Register<AlchemySystem>(Lifetime.Singleton);
         builder.RegisterComponentInHierarchy<AlchemyController>();
+
+        // === Конфиги (SO) для эффектов === 
+        builder.RegisterInstance(_statusEffectLevelConfig);
+        builder.RegisterInstance(_statusEffectParams);
+
+        // === Фабрика эффектов ===
+        builder.Register<StatusEffectFactory>(Lifetime.Singleton).As<IStatusEffectFactory>();
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DoTEffect : StatusEffect
 {
-    public DoTEffect(float duration, float power, float basePower, PotionLevel level)
+    public DoTEffect(float duration, float power, float basePower, StatusEffectLevel level)
         : base(duration, power, basePower, level)
     {
         _name = "Периодический урон";

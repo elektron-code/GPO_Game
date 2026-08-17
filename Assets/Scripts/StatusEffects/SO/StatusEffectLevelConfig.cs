@@ -9,7 +9,7 @@ public class StatusEffectLevelConfig : ScriptableObject
     /// <summary>
     /// Определяет уровень по силе.
     /// </summary>
-    public PotionLevel GetLevel(float power)
+    public StatusEffectLevel GetLevel(float power)
     {
         foreach (var threshold in Thresholds)
         {
@@ -25,7 +25,7 @@ public class StatusEffectLevelConfig : ScriptableObject
 [System.Serializable]
 public class LevelThreshold
 {
-    public PotionLevel Level;
+    public StatusEffectLevel Level;
     public float MinPower; //Нижняя граница 
     public float MaxPower; // верхняя граница (включительно)
 }

@@ -2,7 +2,7 @@
 
 public class DamageEffect : StatusEffect
 {
-    public DamageEffect(float duration, float power, float basePower, PotionLevel level)
+    public DamageEffect(float duration, float power, float basePower, StatusEffectLevel level)
         : base(duration, power, basePower, level)
     {
         _name = "Урон";

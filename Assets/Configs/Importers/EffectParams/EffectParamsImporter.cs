@@ -78,15 +78,15 @@ public class EffectParamsImporter
         return ';';
     }
 
-    private PotionLevel ParseLevel(string value)
+    private StatusEffectLevel ParseLevel(string value)
     {
         return value.ToLower() switch
         {
-            "weak" => PotionLevel.Weak,
-            "normal" => PotionLevel.Normal,
-            "strong" => PotionLevel.Strong,
-            "perfect" => PotionLevel.Perfect,
-            _ => PotionLevel.Normal
+            "weak" => StatusEffectLevel.Weak,
+            "normal" => StatusEffectLevel.Normal,
+            "strong" => StatusEffectLevel.Strong,
+            "perfect" => StatusEffectLevel.Perfect,
+            _ => StatusEffectLevel.Normal
         };
     }
 

@@ -8,9 +8,8 @@ using VContainer;
 public class AlchemySystem
 {
     [Inject] private readonly AlchemyRules _rules;
-    [Inject] private readonly EffectParams _params;
-    [Inject] private readonly StatusEffectLevelConfig _levelConfig;
     [Inject] private IItemCatalog _itemCatalog;
+    [Inject] private IStatusEffectFactory _statusEffectFactory;
 
     /// <summary>
     /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="StatusEffect"/>.
@@ -66,12 +65,10 @@ public class AlchemySystem
 
         // Вычисляем параметры для создания эффекта
         float basePower = ingredient.Power;
-        PotionLevel level = _levelConfig.GetLevel(basePower);
-        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        StatusEffect resultEffect = StatusEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
+        StatusEffect resultEffect = _statusEffectFactory.CreateEffect
+            (rule.ResultEffectClassName, basePower);
 
         return resultEffect;
     }
@@ -98,12 +95,10 @@ public class AlchemySystem
 
         // Вычисляем параметры для создания эффекта
         float basePower = firstIngredient.Power + secondIngredient.Power;
-        PotionLevel level = _levelConfig.GetLevel(basePower);
-        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        StatusEffect resultEffect = StatusEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
+        StatusEffect resultEffect = _statusEffectFactory.CreateEffect
+            (rule.ResultEffectClassName, basePower);
 
         return resultEffect;
     }
@@ -135,12 +130,10 @@ public class AlchemySystem
         }
 
         float basePower = effect.BasePower + ingredient.Power;
-        PotionLevel level = _levelConfig.GetLevel(basePower);
-        EffectParameter param = _params.GetParams(rule.ResultEffectClassName, level);
 
         // Собираем эффект 
-        StatusEffect resultEffect = StatusEffectFactory.CreateEffect
-            (rule.ResultEffectClassName, param.Duration, param.Power, basePower, level);
+        StatusEffect resultEffect = _statusEffectFactory.CreateEffect
+            (rule.ResultEffectClassName, basePower);
 
         return resultEffect;
     }
@@ -169,7 +162,7 @@ public class AlchemySystem
         }
 
         // Передаём в конструктор нули - конструктор сам рассчитает все значения.
-        return StatusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
+        return _statusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
     }
 
     /// <summary>
@@ -226,13 +219,13 @@ public class AlchemySystem
             // Если один эффект преобразовался в составной, а другой был уничтожен
             if (totalEffects.Count == 2)
             {
-                return StatusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, totalEffects);
+                return _statusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, totalEffects);
             }
             return effects[0];
         }
         // Если все эффекты саомустранились 
         else if (effects.Count == 0) return null;
 
-        return StatusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
+        return _statusEffectFactory.CreateCompositeEffect(0, 0, 0, 0, effects);
     }
 }

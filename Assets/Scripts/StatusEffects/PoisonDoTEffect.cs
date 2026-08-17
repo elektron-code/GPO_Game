@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PoisonDoTEffect : StatusEffect
 {
-    public PoisonDoTEffect(float duration, float power, float basePower, PotionLevel level)
+    public PoisonDoTEffect(float duration, float power, float basePower, StatusEffectLevel level)
         : base(duration, power, basePower, level)
     {
         _name = "Отравление";

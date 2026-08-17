@@ -11,7 +11,7 @@ public abstract class StatusEffect
     private protected float _effectPower;
     private protected float _basePower;
     private protected float _duration;
-    private protected PotionLevel _level;
+    private protected StatusEffectLevel _level;
 
     public string GetName => _name;
     public string GetDescription => _description;
@@ -34,9 +34,9 @@ public abstract class StatusEffect
         set { _basePower = value; }
     }
     public float GetDuration => _duration;
-    public PotionLevel GetLevel => _level;
+    public StatusEffectLevel GetLevel => _level;
 
-    public StatusEffect(float duration, float effectPower, float basePower,  PotionLevel level)
+    public StatusEffect(float duration, float effectPower, float basePower,  StatusEffectLevel level)
     {
         _duration = duration;
         _effectPower = effectPower;

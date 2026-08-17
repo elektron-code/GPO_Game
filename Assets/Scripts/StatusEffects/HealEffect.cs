@@ -2,7 +2,7 @@
 
 public class HealEffect : StatusEffect
 {
-    public HealEffect(float duration, float power, float basePower, PotionLevel level)
+    public HealEffect(float duration, float power, float basePower, StatusEffectLevel level)
         : base(duration, power, basePower, level)
     {
         _name = "Исцеление";

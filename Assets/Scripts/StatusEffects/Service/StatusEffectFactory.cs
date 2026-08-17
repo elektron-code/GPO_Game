@@ -3,8 +3,47 @@
 /// <summary>
 /// Создаёт объекты конкретных типов <see cref="StatusEffect"/>.
 /// </summary>
-public static class StatusEffectFactory 
+public class StatusEffectFactory : IStatusEffectFactory
 {
+
+    private readonly EffectParams _effectParams;
+    private readonly StatusEffectLevelConfig _levelConfig;
+
+    public StatusEffectFactory(EffectParams effectParams, StatusEffectLevelConfig levelConfig)
+    {
+        _effectParams = effectParams;
+        _levelConfig = levelConfig;
+    }
+    /// <summary>
+    /// Создаёт необходимый тип <see cref="StatusEffect"/> по имени класса.
+    /// </summary>
+    /// <param name="className"></param>
+    /// <param name="basePower"></param>
+    /// <returns></returns>
+    public StatusEffect CreateEffect(string className, float basePower)
+    {
+        StatusEffectLevel level = _levelConfig.GetLevel(basePower);
+
+        EffectParameter param = _effectParams.GetParams(className, level);
+        if (param == null) return null;
+
+        // Создаём эффект
+        return CreateEffectInternal(className, param.Duration, param.Power, basePower, level);
+    }
+
+    /// <summary>
+    /// Создаёт объект типа <see cref="CompositeEffect"/>
+    /// </summary>
+    /// <param name="duration"></param>
+    /// <param name="power"></param>
+    /// <param name="effects"></param>
+    /// <returns></returns>
+    public CompositeEffect CreateCompositeEffect(float duration, float power, float basePower, StatusEffectLevel level, List<StatusEffect> effects)
+    {
+        // Вся ответственность за сборку ложится сюда
+        return new CompositeEffect(duration, power, basePower, level, effects);
+    }
+
     /// <summary>
     /// Создаёт необходимый тип <see cref="StatusEffect"/> по имени класса.
     /// </summary>
@@ -12,7 +51,7 @@ public static class StatusEffectFactory
     /// <param name="power">Параметр силы эффекта.</param>
     /// <param name="duration">Параметр длительности эффекта.</param>
     /// <returns><see cref="StatusEffect"/> нужного типа.</returns>
-    public static StatusEffect CreateEffect(string className, float duration, float power, float basePower, PotionLevel level)
+    private StatusEffect CreateEffectInternal(string className, float duration, float power, float basePower, StatusEffectLevel level)
     {
         return className.ToLower() switch
         {
@@ -27,18 +66,5 @@ public static class StatusEffectFactory
             _ => null
             //Для расширения фабрики таким же образом преобразуем строки в типы
         };
-    }
-
-    /// <summary>
-    /// Создаёт объект типа <see cref="CompositeEffect"/>
-    /// </summary>
-    /// <param name="duration"></param>
-    /// <param name="power"></param>
-    /// <param name="effects"></param>
-    /// <returns></returns>
-    public static CompositeEffect CreateCompositeEffect(float duration, float power, float basePower, PotionLevel level, List<StatusEffect> effects)
-    {
-        // Вся ответственность за сборку ложится сюда
-        return new CompositeEffect(duration, power, basePower, level, effects);
     }
 }

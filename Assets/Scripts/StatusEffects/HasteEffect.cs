@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class HasteEffect : StatusEffect
 {
-    public HasteEffect(float duration, float power, float basePower, PotionLevel level)
+    public HasteEffect(float duration, float power, float basePower, StatusEffectLevel level)
         : base(duration, power, basePower, level)
     {
         _name = "Ускорение";
