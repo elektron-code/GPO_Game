@@ -13,21 +13,22 @@ public class RegenerationEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
+        mono.StartCoroutine(EffectRoutine(target));
     }
 
-    private IEnumerator EffectRoutine(GameObject target, float time, float power)
+    public override IEnumerator EffectRoutine(GameObject target)
     {
         IDamageable health = target.GetComponent<IDamageable>();
+        if (health == null) yield break;
         float elapsedTime = 0f;
 
         // Используем WaitForSeconds с меньшим интервалом для более точного отсчета
         WaitForSeconds wait = new WaitForSeconds(1f);
 
-        while (elapsedTime < time)
+        while (elapsedTime < _duration)
         {
             // Лечим каждую секунду
-            health.Heal(power);
+            health.Heal(_effectPower);
 
             // Ждем 1 секунду
             yield return wait;

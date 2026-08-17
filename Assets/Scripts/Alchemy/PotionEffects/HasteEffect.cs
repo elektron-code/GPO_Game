@@ -13,16 +13,16 @@ public class HasteEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
+        mono.StartCoroutine(EffectRoutine(target));
     }
 
     // Позже вынести логику скорости передвижения в отдельный интерфейс.
-    private IEnumerator EffectRoutine(GameObject target, float time, float power)
+    public override IEnumerator EffectRoutine(GameObject target)
     {
-        target.GetComponent<PlayerMovement>().ModifyMovementSpeed(power);
+        target.GetComponent<PlayerMovement>().ModifyMovementSpeed(_effectPower);
 
-        yield return new WaitForSeconds(time);
+        yield return new WaitForSeconds(_duration);
 
-        target.GetComponent<PlayerMovement>().ModifyMovementSpeed(-power);
+        target.GetComponent<PlayerMovement>().ModifyMovementSpeed(-_effectPower);
     }
 }

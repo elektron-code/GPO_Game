@@ -14,10 +14,10 @@ public class PoisonDoTEffect : PotionEffect
     public override void Use(GameObject target)
     {
         MonoBehaviour mono = target.GetComponent<MonoBehaviour>();
-        mono.StartCoroutine(EffectRoutine(target, _duration, _effectPower));
+        mono.StartCoroutine(EffectRoutine(target));
     }
 
-    private IEnumerator EffectRoutine(GameObject target, float time, float power)
+    public override IEnumerator EffectRoutine(GameObject target)
     {
         IDamageable health = target.GetComponent<IDamageable>();
 

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 /// <summary>
 /// Описывает эффекты зелий.
@@ -43,5 +44,18 @@ public abstract class PotionEffect
         _level = level;
     }
 
+    /// <summary>
+    /// Use для применения мгновенных эффектов.
+    /// </summary>
+    /// <param name="target"> Цель, на которую будет действовать эффект.</param>
     public abstract void Use(GameObject target);
+
+    /// <summary>
+    /// Для эффектов с течением времени.
+    /// По умолчанию — ничего не делает.
+    /// </summary>
+    public virtual IEnumerator EffectRoutine(GameObject target)
+    {
+        yield break;
+    }
 }

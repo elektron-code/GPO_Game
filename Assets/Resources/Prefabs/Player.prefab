@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1130190607684344305}
   - component: {fileID: 6055055857635476457}
   - component: {fileID: 2144923939340628428}
+  - component: {fileID: -8532541677800269102}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -97,7 +98,6 @@ MonoBehaviour:
   _healthRegeneration: 1
   _regenDelay: 3
   IsInvincible: 0
-  IsDead: 0
 --- !u!114 &3023951433276013541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +205,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionDetector
   _interactionRadius: 1
   _checkInterval: 0.1
+--- !u!114 &-8532541677800269102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758012904119012498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62ac3b4c70f19da49b0c839aa25045eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectContainer
 --- !u!1 &2284067521676486363
 GameObject:
   m_ObjectHideFlags: 0

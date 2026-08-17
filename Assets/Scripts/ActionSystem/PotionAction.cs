@@ -39,15 +39,20 @@ public class PotionAction : IItemAction
             return;
         }
 
-        // Применяем эффект к игроку
-        effect.Use(user);
+        // Получаем или создаём EffectContainer
+        var container = user.GetComponent<EffectContainer>();
+        if (container == null)
+        {
+            container = user.AddComponent<EffectContainer>();
+        }
+
+        // Применяем эффект через контейнер
+        container.ApplyEffect(effect, user);
 
         // Воспроизводим звук
         if (sfxPlayer != null)
         {
             sfxPlayer.PlaySFX(_drinkSoundName, user.transform.position);
         }
-
-        Debug.Log($"[PotionAction] Used potion {_potion.Name} with effect {effect.GetName}");
     }
 }
