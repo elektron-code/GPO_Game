@@ -78,6 +78,7 @@ public class GameLifetimeScope : LifetimeScope
         // === Система алхимии ===
         builder.Register<AlchemySystem>(Lifetime.Singleton);
         builder.RegisterComponentInHierarchy<AlchemyController>();
+        builder.Register<PotionDataGenerator>(Lifetime.Singleton).As<IPotionDataGenerator>();
 
         // === Конфиги (SO) для эффектов === 
         builder.RegisterInstance(_statusEffectLevelConfig);

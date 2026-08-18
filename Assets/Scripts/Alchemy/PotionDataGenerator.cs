@@ -4,14 +4,14 @@ using UnityEngine;
 /// <summary>
 /// Создаёт данные для объекта <see cref="Potion"/>.
 /// </summary>
-public static class PotionDataGenerator 
+public class PotionDataGenerator : IPotionDataGenerator
 {
     /// <summary>
     /// Возвращает ID для объекта <see cref="Potion"/> на основе <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateId(StatusEffect effect)
+    public string GenerateId(StatusEffect effect)
     {
         // Обработка составного эффекта
         if (effect is CompositeEffect composite)
@@ -49,7 +49,7 @@ public static class PotionDataGenerator
     /// </summary>
     /// <param name="effect"></param>
     /// <returns>Сгенерированный объект типа <see cref="Color"/>.</returns>
-    public static Color GenerateColor(StatusEffect effect)
+    public Color GenerateColor(StatusEffect effect)
     {
         // Получаем тип эффекта
         string effectType = effect.GetType().Name;
@@ -73,14 +73,7 @@ public static class PotionDataGenerator
 
         return result;
     }
-
-    //public static Sprite GetIcon(PotionEffect effect, PotionLevel level)
-    //{
-    //    string path = $"Sprites/Icons/Potions/{effect.GetType().Name}_{level}";
-    //    return Resources.Load<Sprite>(path);
-    //}
-
-    private static Color GenerateCompositeColor(CompositeEffect composite)
+    private Color GenerateCompositeColor(CompositeEffect composite)
     {
         if (composite == null || composite.GetEffects().Count == 0)
             return Color.white;
@@ -103,17 +96,23 @@ public static class PotionDataGenerator
         );
     }
 
-    public static string GetIconPath(StatusEffect effect)
+    public string GetIconPath(StatusEffect effect)
     {
         return "Sprites/Icons/Items/Potions/Bottle";
     }
+
+    //public static Sprite GetIcon(PotionEffect effect, PotionLevel level)
+    //{
+    //    string path = $"Sprites/Icons/Potions/{effect.GetType().Name}_{level}";
+    //    return Resources.Load<Sprite>(path);
+    //}
 
     /// <summary>
     /// Возвращает описание зелья на основе его эффекта <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateDescription(StatusEffect effect)
+    public string GenerateDescription(StatusEffect effect)
     {
         return effect.GetDescription;
     }
@@ -123,12 +122,12 @@ public static class PotionDataGenerator
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateName(StatusEffect effect)
+    public string GenerateName(StatusEffect effect)
     {
         return "Зелье " + ChooseName(effect);
     }
 
-    private static string ChooseName(StatusEffect effect)
+    private string ChooseName(StatusEffect effect)
     {
         return effect.GetType().Name switch
         {
@@ -145,7 +144,7 @@ public static class PotionDataGenerator
         };
     }
 
-    private static string GenerateCompositeName(StatusEffect effect)
+    private string GenerateCompositeName(StatusEffect effect)
     {
         string result = "";
         if (effect is CompositeEffect composite)

@@ -10,6 +10,7 @@ public class AlchemySystem
     [Inject] private readonly AlchemyRules _rules;
     [Inject] private IItemCatalog _itemCatalog;
     [Inject] private IStatusEffectFactory _statusEffectFactory;
+    [Inject] private IPotionDataGenerator _potionDataGenerator;
 
     /// <summary>
     /// Создаёт объект <see cref="Potion"/> на основе переденного <see cref="StatusEffect"/>.
@@ -22,11 +23,11 @@ public class AlchemySystem
         if (resultEffect == null) return null;
 
         // Вычисляем параметры для создаваемого Potion
-        string id = PotionDataGenerator.GenerateId(resultEffect);
-        string name = PotionDataGenerator.GenerateName(resultEffect);
-        string description = PotionDataGenerator.GenerateDescription(resultEffect);
-        string pathToIcon = PotionDataGenerator.GetIconPath(resultEffect);
-        Color color = PotionDataGenerator.GenerateColor(resultEffect);
+        string id = _potionDataGenerator.GenerateId(resultEffect);
+        string name = _potionDataGenerator.GenerateName(resultEffect);
+        string description = _potionDataGenerator.GenerateDescription(resultEffect);
+        string pathToIcon = _potionDataGenerator.GetIconPath(resultEffect);
+        Color color = _potionDataGenerator.GenerateColor(resultEffect);
         
         // Проверяем, создавалось ли уже зелье с таким эффектом
         Item item = _itemCatalog.GetItem(id);
