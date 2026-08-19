@@ -1,3 +1,4 @@
+using NUnit.Framework.Internal;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,8 +9,13 @@ public class EffectContainer : MonoBehaviour
 {
     private List<ActiveEffect> _activeEffects = new List<ActiveEffect>();
 
-    private float _updateInterval = 0.2f; // ограничиваем частоту вызовов Update 
+    private float _updateInterval = 1f; // ограничиваем частоту вызовов Update 
     private float _updateTimer = 0f;
+
+    public event System.Action<ActiveEffect> OnEffectAdded;
+    public event System.Action<ActiveEffect> OnEffectRemoved;
+
+    public IReadOnlyList<ActiveEffect> GetActiveEffects() => _activeEffects;
 
     /// <summary>
     /// Применяет эффект к объекту.
@@ -27,7 +33,7 @@ public class EffectContainer : MonoBehaviour
             RemoveEffect(existing);
         }
 
-        var activeEffect = new ActiveEffect(effect, effect.GetDuration);
+        var activeEffect = new ActiveEffect(effect);
         // Добавляем новый эффект
         _activeEffects.Add(activeEffect);
 
@@ -39,6 +45,7 @@ public class EffectContainer : MonoBehaviour
         else
         {
             activeEffect.EffectCoroutine = StartCoroutine(effect.EffectRoutine(user));
+            OnEffectAdded?.Invoke(activeEffect);
         }
     }
 
@@ -49,7 +56,8 @@ public class EffectContainer : MonoBehaviour
     {
         if (effect != null)
         {
-            StopCoroutine(effect.EffectCoroutine);
+            if (effect.EffectCoroutine != null)
+                StopCoroutine(effect.EffectCoroutine);
 
             _activeEffects.Remove(effect);
         }
@@ -59,21 +67,21 @@ public class EffectContainer : MonoBehaviour
     {
         _updateTimer += Time.deltaTime;
         if (_updateTimer < _updateInterval) return;
-        _updateTimer = 0f;
-
+        
         // Обновляем все эффекты
         for (int i = _activeEffects.Count - 1; i >= 0; i--)
         {
             var active = _activeEffects[i];
-            active.Update(Time.deltaTime);
+            active.Update(_updateTimer);
 
             // Если эффект истёк
             if (active.IsExpired)
             {
-                if(active.EffectCoroutine != null)
-                    StopCoroutine(active.EffectCoroutine);
-                _activeEffects.RemoveAt(i);
+                RemoveEffect(active);
+                OnEffectRemoved?.Invoke(active);
             }
         }
+
+        _updateTimer = 0f;
     }
 }

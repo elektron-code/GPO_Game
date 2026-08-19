@@ -11,10 +11,12 @@ public class ActiveEffect
 
     public Coroutine EffectCoroutine { get; set; }
 
-    public ActiveEffect(StatusEffect effect, float duration)
+    public event System.Action<float> OnTimeChanged;
+
+    public ActiveEffect(StatusEffect effect)
     {
         Effect = effect;
-        RemainingTime = duration;
+        RemainingTime = effect.GetDuration;
     }
 
     /// <summary>
@@ -24,5 +26,6 @@ public class ActiveEffect
     {
         if (RemainingTime > 0)
             RemainingTime -= deltaTime;
+        OnTimeChanged?.Invoke(RemainingTime);
     }
 }
