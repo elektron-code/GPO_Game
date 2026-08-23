@@ -16,8 +16,8 @@ MonoBehaviour:
   size: 500
   seed: 1
   heightNoise:
-    scale: 50
-    octaves: 5
+    scale: 65
+    octaves: 4
     persistence: 0.5
     lacunarity: 2
     offset: {x: 0, y: 0}
