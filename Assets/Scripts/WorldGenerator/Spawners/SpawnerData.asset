@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a836962908a01346a340cab9448d4c0, type: 3}
+  m_Name: SpawnerData
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnerData
+  SpawnerName: 
+  ObjectsForSpawn:
+  - Prefab: {fileID: 0}
+    Size: {x: 0, y: 0}
+    Id: 
+  SpawnMode: 0
+  MinFixedCount: 5
+  MaxFixedCount: 10
+  DensityPerUnit: 0.05
+  MinCount: 1
+  MaxCount: 50
+  Conditions:
+  - rid: 41546674351374427
+  - rid: 41546674351374428
+  UseClustering: 0
+  ClusterRadius: 3
+  ClusterSize: 3
+  MinDistance: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 41546674351374427
+      type: {class: HeightCondition, ns: , asm: Assembly-CSharp}
+      data:
+        Name: HeightCondition
+        MinHeight: 0
+        MaxHeight: 1
+    - rid: 41546674351374428
+      type: {class: LayerCondition, ns: , asm: Assembly-CSharp}
+      data:
+        Name: LayerCondition
+        AllowedLayerNames: []
+        AllowedLayerIndices: 
+        UseNames: 1

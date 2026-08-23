@@ -12,49 +12,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73375a80fcfd80248a170454c187f04a, type: 3}
   m_Name: TestConfig
   m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
-  worldName: World
-  size: 500
-  seed: 1
-  heightNoise:
-    scale: 65
-    octaves: 4
-    persistence: 0.5
-    lacunarity: 2
-    offset: {x: 0, y: 0}
-  moistureNoise:
-    scale: 25
-    octaves: 3
-    persistence: 0.5
-    lacunarity: 1
-    offset: {x: 0, y: 0}
-  useIslandMask: 1
-  falloffPower: 3
-  radiusMultiplier: 1
-  layers:
-  - layerName: Water
-    ruleTile: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
-    orderInLayer: 0
-    minHeight: 0
-    maxHeight: 0.3
-    minMoisture: 0
-    maxMoisture: 1
-    useRandomSprites: 0
-    randomSprites: []
-  - layerName: Sand
-    ruleTile: {fileID: 11400000, guid: 31231b1ac7723854cb308ae68217aede, type: 2}
-    orderInLayer: 1
-    minHeight: 0.3
-    maxHeight: 0.4
-    minMoisture: 0
-    maxMoisture: 1
-    useRandomSprites: 0
-    randomSprites: []
-  - layerName: Grass
-    ruleTile: {fileID: 11400000, guid: 84f8afb2e2be7fb4e869fbd960eb0a2c, type: 2}
-    orderInLayer: 2
-    minHeight: 0.4
-    maxHeight: 1
-    minMoisture: 0
-    maxMoisture: 1
-    useRandomSprites: 0
-    randomSprites: []
+  WorldName: World
+  Size: 500
+  Seed: 1
+  HeightNoise:
+    Scale: 50
+    Octaves: 4
+    Persistence: 0.5
+    Lacunarity: 2
+    Offset: {x: 0, y: 0}
+  MoistureNoise:
+    Scale: 25
+    Octaves: 3
+    Persistence: 0.5
+    Lacunarity: 1
+    Offset: {x: 0, y: 0}
+  UseIslandMask: 1
+  FalloffPower: 3
+  RadiusMultiplier: 0.85
+  Layers:
+  - LayerName: Water
+    RuleTile: {fileID: 11400000, guid: cf48955401c87f34b8c09ccc8a696a3c, type: 2}
+    OrderInLayer: 0
+    MinHeight: 0
+    MaxHeight: 0.3
+    MinMoisture: 0
+    MaxMoisture: 1
+  - LayerName: Sand
+    RuleTile: {fileID: 11400000, guid: 31231b1ac7723854cb308ae68217aede, type: 2}
+    OrderInLayer: 1
+    MinHeight: 0.3
+    MaxHeight: 0.4
+    MinMoisture: 0
+    MaxMoisture: 1
+  - LayerName: Grass
+    RuleTile: {fileID: 11400000, guid: 84f8afb2e2be7fb4e869fbd960eb0a2c, type: 2}
+    OrderInLayer: 2
+    MinHeight: 0.4
+    MaxHeight: 1
+    MinMoisture: 0
+    MaxMoisture: 1

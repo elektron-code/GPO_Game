@@ -7,25 +7,26 @@ public class SpawnerData : ScriptableObject
     public WorldObjectData[] ObjectsForSpawn;          
     public SpawnMode SpawnMode;           // Fixed или Density
 
-    // Для Fixed режима
+    [Header("Fixed Settings")]
     public int MinFixedCount = 5;
     public int MaxFixedCount = 10;
     // Итоговое количество = Random.Range(minFixedCount, maxFixedCount)
 
-    // Для Density режима
+    [Header("Density Settings")] 
     public float DensityPerUnit = 0.05f;  // 5% площади
     public int MinCount = 1;
     public int MaxCount = 50;
 
-    // Условия появления
-    public ISpawnCondition[] Conditions;    // Где можно ставить
+    [Header("Spawn Conditions")]
+    [SerializeReference]
+    public ISpawnCondition[] Conditions;
 
-    // Кластеризация
+    [Header("Cluster Settings")]
     public bool UseClustering = false;
     public float ClusterRadius = 3f;
     public int ClusterSize = 3;
 
-    // Расстояние между объектами
+    [Header("Distance")]
     public float MinDistance = 1f;
 }
 

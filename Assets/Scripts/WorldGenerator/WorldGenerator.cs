@@ -44,9 +44,9 @@ public class WorldGenerator : MonoBehaviour
         }
 
         // 1. Настройка Seed
-        _currentSeed = _config.seed == 0 ? _seedProvider.GenerateSeed() : _config.seed;
+        _currentSeed = _config.Seed == 0 ? _seedProvider.GenerateSeed() : _config.Seed;
         _seedProvider.SetSeed(_currentSeed);
-        Debug.Log($"[WorldGenerator] Generating world '{_config.worldName}' with seed: {_currentSeed}");
+        Debug.Log($"[WorldGenerator] Generating world '{_config.WorldName}' with seed: {_currentSeed}");
 
         // 2. Генерация карт
         GenerateHeightMap();
@@ -55,8 +55,8 @@ public class WorldGenerator : MonoBehaviour
         ApplyMaskToMaps();
 
         // 3. Сортировка слоёв по приоритету (orderInLayer)
-        _sortedLayers = new List<LayerData>(_config.layers);
-        _sortedLayers.Sort((a, b) => a.orderInLayer.CompareTo(b.orderInLayer));
+        _sortedLayers = new List<LayerData>(_config.Layers);
+        _sortedLayers.Sort((a, b) => a.OrderInLayer.CompareTo(b.OrderInLayer));
 
         // 4. Создание Tilemap для каждого слоя
         CreateTilemaps();
@@ -64,56 +64,56 @@ public class WorldGenerator : MonoBehaviour
         // 5. Отрисовка мира
         RenderWorld();
 
-        Debug.Log($"[WorldGenerator] World generation complete! Size: {_config.size}x{_config.size}");
+        Debug.Log($"[WorldGenerator] World generation complete! Size: {_config.Size}x{_config.Size}");
     }
 
     private void GenerateHeightMap()
     {
-        var settings = _config.heightNoise;
+        var settings = _config.HeightNoise;
         _heightMap = _noiseGenerator.GenerateNoiseMap(
-            _config.size,
-            _config.size,
-            settings.scale,
+            _config.Size,
+            _config.Size,
+            settings.Scale,
             _currentSeed,
-            settings.octaves,
-            settings.persistence,
-            settings.lacunarity,
-            settings.offset
+            settings.Octaves,
+            settings.Persistence,
+            settings.Lacunarity,
+            settings.Offset
         );
     }
 
     private void GenerateMoistureMap()
     {
-        var settings = _config.moistureNoise;
+        var settings = _config.MoistureNoise;
         _moistureMap = _noiseGenerator.GenerateNoiseMap(
-            _config.size,
-            _config.size,
-            settings.scale,
+            _config.Size,
+            _config.Size,
+            settings.Scale,
             _currentSeed + 1000, // Разный seed для влажности
-            settings.octaves,
-            settings.persistence,
-            settings.lacunarity,
-            settings.offset
+            settings.Octaves,
+            settings.Persistence,
+            settings.Lacunarity,
+            settings.Offset
         );
     }
 
     private void GenerateIslandMask()
     {
-        if (_config.useIslandMask)
+        if (_config.UseIslandMask)
         {
             _islandMask = _maskProvider.GenerateMask(
-                _config.size,
-                _config.falloffPower,
-                _config.radiusMultiplier
+                _config.Size,
+                _config.FalloffPower,
+                _config.RadiusMultiplier
             );
         }
         else
         {
             // Если маска не нужна, создаём массив из единиц
-            _islandMask = new float[_config.size, _config.size];
-            for (int x = 0; x < _config.size; x++)
+            _islandMask = new float[_config.Size, _config.Size];
+            for (int x = 0; x < _config.Size; x++)
             {
-                for (int y = 0; y < _config.size; y++)
+                for (int y = 0; y < _config.Size; y++)
                 {
                     _islandMask[x, y] = 1f;
                 }
@@ -123,9 +123,9 @@ public class WorldGenerator : MonoBehaviour
 
     private void ApplyMaskToMaps()
     {
-        for (int x = 0; x < _config.size; x++)
+        for (int x = 0; x < _config.Size; x++)
         {
-            for (int y = 0; y < _config.size; y++)
+            for (int y = 0; y < _config.Size; y++)
             {
                 _heightMap[x, y] *= _islandMask[x, y];
                 _moistureMap[x, y] *= _islandMask[x, y];
@@ -160,11 +160,11 @@ public class WorldGenerator : MonoBehaviour
             for (int i = 0; i < layerCount; i++)
             {
                 LayerData layer = _sortedLayers[i];
-                GameObject tilemapGO = new GameObject($"Tilemap_{layer.layerName}");
+                GameObject tilemapGO = new GameObject($"Tilemap_{layer.LayerName}");
                 tilemapGO.transform.SetParent(grid.transform);
                 Tilemap tilemap = tilemapGO.AddComponent<Tilemap>();
                 TilemapRenderer renderer = tilemapGO.AddComponent<TilemapRenderer>();
-                renderer.sortingOrder = layer.orderInLayer;
+                renderer.sortingOrder = layer.OrderInLayer;
                 _tilemaps[i] = tilemap;
             }
         }
@@ -172,7 +172,7 @@ public class WorldGenerator : MonoBehaviour
 
     private void RenderWorld()
     {
-        int size = _config.size;
+        int size = _config.Size;
         int layerCount = _sortedLayers.Count;
 
         // Очищаем все Tilemap
@@ -217,7 +217,7 @@ public class WorldGenerator : MonoBehaviour
                     if (highestLayerMap[x, y] == layerIdx)
                     {
                         // Ставим тайл в текущую клетку
-                        SetTile(currentTilemap, x, y, layer.ruleTile);
+                        SetTile(currentTilemap, x, y, layer.RuleTile);
 
                         // Если это не последний слой — расширяем на 2 клетки
                         if (!isLastLayer)
@@ -230,7 +230,7 @@ public class WorldGenerator : MonoBehaviour
                                     if (dx == 0 && dy == 0) continue;
                                     int nx = x + dx;
                                     int ny = y + dy;
-                                    TryExpandTile(currentTilemap, nx, ny, layer.ruleTile, highestLayerMap, layerIdx, size);
+                                    TryExpandTile(currentTilemap, nx, ny, layer.RuleTile, highestLayerMap, layerIdx, size);
                                 }
                             }
                         }
@@ -261,10 +261,10 @@ public class WorldGenerator : MonoBehaviour
 
     private bool IsLayerActive(LayerData layer, float height, float moisture)
     {
-        return height >= layer.minHeight &&
-               height <= layer.maxHeight &&
-               moisture >= layer.minMoisture &&
-               moisture <= layer.maxMoisture;
+        return height >= layer.MinHeight &&
+               height <= layer.MaxHeight &&
+               moisture >= layer.MinMoisture &&
+               moisture <= layer.MaxMoisture;
     }
 
     private void SetTile(Tilemap tilemap, int x, int y, TileBase tile, int size = -1)
@@ -285,7 +285,7 @@ public class WorldGenerator : MonoBehaviour
     /// </summary>
     public void RegenerateWithNewSeed()
     {
-        _config.seed = 0;
+        _config.Seed = 0;
         GenerateWorld();
     }
 
@@ -294,7 +294,7 @@ public class WorldGenerator : MonoBehaviour
     /// </summary>
     public void RegenerateWithSeed(int seed)
     {
-        _config.seed = seed;
+        _config.Seed = seed;
         GenerateWorld();
     }
 
