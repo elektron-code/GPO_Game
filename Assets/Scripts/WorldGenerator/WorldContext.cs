@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class WorldContext 
@@ -49,5 +50,28 @@ public class WorldContext
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// Вызывается при размещении объекта в мире для сохранения информации об этом.
+    /// </summary>
+    /// <param name="pos"></param>
+    /// <param name="objectId"></param>
+    public void MarkOccupied(Vector2Int pos, string objectId)
+    {
+        if (!IsWithinBounds(pos)) return;
+
+        PlacedMap[pos.x, pos.y] = objectId;
+    }
+
+    /// <summary>
+    /// Вызывается при уничтожении объекта в мире в заданной точке для сохранения информации об этом.
+    /// </summary>
+    /// <param name="pos"></param>
+    public void MarkUnoccupied(Vector2Int pos)
+    {
+        if (!IsWithinBounds(pos)) return;
+
+        PlacedMap[pos.x, pos.y] = "";
     }
 }

@@ -8,6 +8,7 @@ public class TestLifetimeScope : LifetimeScope
         builder.Register<IslandMaskHelper>(Lifetime.Singleton).As<IIslandMaskProvider>();
         builder.Register<PerlinNoiseGenerator>(Lifetime.Singleton).As<INoiseGenerator>();
         builder.Register<TimeBasedSeedProvider>(Lifetime.Singleton).As<ISeedProvider>();
+        builder.Register<WorldContext>(Lifetime.Singleton);
 
         builder.RegisterComponentInHierarchy<WorldGenerator>();
     }

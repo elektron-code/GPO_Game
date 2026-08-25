@@ -24,8 +24,9 @@ MonoBehaviour:
   MinCount: 1
   MaxCount: 50
   Conditions:
-  - rid: 41546674351374427
   - rid: 41546674351374428
+  - rid: 41546674351374429
+  - rid: 41546674351374430
   UseClustering: 0
   ClusterRadius: 3
   ClusterSize: 3
@@ -33,16 +34,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 41546674351374427
+    - rid: 41546674351374428
+      type: {class: LayerCondition, ns: , asm: Assembly-CSharp}
+      data:
+        Name: LayerCondition
+        AllowedLayerIndexes: 
+    - rid: 41546674351374429
+      type: {class: MoistureCondition, ns: , asm: Assembly-CSharp}
+      data:
+        Name: MoistureCondition
+        MinMoisture: 0
+        MaxMoisture: 1
+    - rid: 41546674351374430
       type: {class: HeightCondition, ns: , asm: Assembly-CSharp}
       data:
         Name: HeightCondition
         MinHeight: 0
         MaxHeight: 1
-    - rid: 41546674351374428
-      type: {class: LayerCondition, ns: , asm: Assembly-CSharp}
-      data:
-        Name: LayerCondition
-        AllowedLayerNames: []
-        AllowedLayerIndices: 
-        UseNames: 1
