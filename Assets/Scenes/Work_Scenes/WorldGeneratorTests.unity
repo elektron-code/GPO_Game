@@ -267,6 +267,7 @@ GameObject:
   - component: {fileID: 1368878939}
   - component: {fileID: 1368878941}
   - component: {fileID: 1368878940}
+  - component: {fileID: 1368878942}
   m_Layer: 0
   m_Name: WorldGenerator
   m_TagString: Untagged
@@ -302,7 +303,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldGenerator
   _config: {fileID: 11400000, guid: c7c41c8cd22f9f74f86549c174b23db8, type: 2}
-  _tilemaps: []
 --- !u!114 &1368878941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,6 +319,24 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+--- !u!114 &1368878942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368878937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5086b6a63e8f42429f6d83521361239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPlacer
+  _spawners:
+  - {fileID: 11400000, guid: fe9275422995edf44916a21480bbf5ed, type: 2}
+  - {fileID: 11400000, guid: 4fe2708791e753d42bdd8db3108a691b, type: 2}
+  _objectsParent: {fileID: 0}
+  _autoCreateParent: 1
+  _parentName: WorldObjects
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

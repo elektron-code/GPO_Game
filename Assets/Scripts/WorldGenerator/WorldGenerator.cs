@@ -11,20 +11,20 @@ public class WorldGenerator : MonoBehaviour
     [Inject] private ISeedProvider _seedProvider;
     [Inject] private INoiseGenerator _noiseGenerator;
     [Inject] private IIslandMaskProvider _maskProvider;
+    [Inject] private ObjectPlacer _objectPlacer;
+    [Inject] private WorldContext _context;
 
     [Header("Config")]
     [SerializeField] private WorldConfig _config;
 
-    [Header("Tilemaps")]
-    [SerializeField] private Tilemap[] _tilemaps;
+    private Tilemap[] _tilemaps;
 
     // Карты
     private float[,] _heightMap;
     private float[,] _moistureMap;
     private float[,] _islandMask;
+    private int[,] _layerMap;
 
-    // Кэшированные слои (для быстрого доступа по условиям)
-    private Dictionary<int, List<LayerData>> _layersByPriority;
     private List<LayerData> _sortedLayers;
     private int _currentSeed;
 
@@ -39,14 +39,12 @@ public class WorldGenerator : MonoBehaviour
     {
         if (_config == null)
         {
-            Debug.LogError("[WorldGenerator] WorldConfig is not assigned!");
             return;
         }
 
         // 1. Настройка Seed
         _currentSeed = _config.Seed == 0 ? _seedProvider.GenerateSeed() : _config.Seed;
         _seedProvider.SetSeed(_currentSeed);
-        Debug.Log($"[WorldGenerator] Generating world '{_config.WorldName}' with seed: {_currentSeed}");
 
         // 2. Генерация карт
         GenerateHeightMap();
@@ -64,7 +62,14 @@ public class WorldGenerator : MonoBehaviour
         // 5. Отрисовка мира
         RenderWorld();
 
-        Debug.Log($"[WorldGenerator] World generation complete! Size: {_config.Size}x{_config.Size}");
+        _context.Initialize(_heightMap, _moistureMap, _layerMap);
+
+        // 6. Размещение объектов
+        if (_objectPlacer != null)
+        {
+            _objectPlacer.PlaceAllObjects();
+        }
+
     }
 
     private void GenerateHeightMap()
@@ -238,6 +243,8 @@ public class WorldGenerator : MonoBehaviour
                 }
             }
         }
+
+        _layerMap = highestLayerMap;
     }
 
     /// <summary>

@@ -12,25 +12,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a836962908a01346a340cab9448d4c0, type: 3}
   m_Name: SpawnerData
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerData
-  SpawnerName: 
+  SpawnerName: Trees
   ObjectsForSpawn:
-  - Prefab: {fileID: 0}
-    Size: {x: 0, y: 0}
-    Id: 
-  SpawnMode: 0
+  - Prefab: {fileID: 2817609516234538152, guid: 8e490e76f925050428354d42df85cc2b, type: 3}
+    Size: {x: 1, y: 1}
+    Id: tree_01
+  SpawnMode: 1
+  PlacementMode: 1
+  NoiseSettings:
+    Scale: 1
+    Octaves: 2
+    Persistence: 0.5
+    Lacunarity: 2
+    MinThreshold: 0.4
+    MaxThreshold: 0.8
+    SeedOffset: 0
   MinFixedCount: 5
   MaxFixedCount: 10
   DensityPerUnit: 0.05
-  MinCount: 1
-  MaxCount: 50
+  MinCount: 1000
+  MaxCount: 2000
   Conditions:
   - rid: 41546674351374428
-  - rid: 41546674351374429
-  - rid: 41546674351374430
-  UseClustering: 0
-  ClusterRadius: 3
-  ClusterSize: 3
   MinDistance: 1
+  UseClustering: 0
+  ClusterSizeMin: 50
+  ClusterSizeMax: 100
+  ClusterRadiusMin: 20
+  ClusterRadiusMax: 30
+  ClusterMinDistance: 50
   references:
     version: 2
     RefIds:
@@ -38,16 +48,4 @@ MonoBehaviour:
       type: {class: LayerCondition, ns: , asm: Assembly-CSharp}
       data:
         Name: LayerCondition
-        AllowedLayerIndexes: 
-    - rid: 41546674351374429
-      type: {class: MoistureCondition, ns: , asm: Assembly-CSharp}
-      data:
-        Name: MoistureCondition
-        MinMoisture: 0
-        MaxMoisture: 1
-    - rid: 41546674351374430
-      type: {class: HeightCondition, ns: , asm: Assembly-CSharp}
-      data:
-        Name: HeightCondition
-        MinHeight: 0
-        MaxHeight: 1
+        AllowedLayerIndexes: 02000000

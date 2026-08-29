@@ -11,5 +11,6 @@ public class TestLifetimeScope : LifetimeScope
         builder.Register<WorldContext>(Lifetime.Singleton);
 
         builder.RegisterComponentInHierarchy<WorldGenerator>();
+        builder.RegisterComponentInHierarchy<ObjectPlacer>();
     }
 }

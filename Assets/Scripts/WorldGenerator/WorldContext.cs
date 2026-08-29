@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class WorldContext 
@@ -9,6 +8,14 @@ public class WorldContext
     public string[,] PlacedMap { get; set; } // Карта размещённых объектов
 
     public int Size => HeightMap.GetLength(0);
+
+    public void Initialize(float[,] heightMap, float[,] moistureMap, int[,] layerMap)
+    {
+        HeightMap = heightMap;
+        MoistureMap = moistureMap;
+        LayerMap = layerMap;
+        PlacedMap = new string[Size, Size];
+    }
 
     public bool IsWithinBounds(Vector2Int pos)
     {

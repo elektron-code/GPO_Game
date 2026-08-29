@@ -45,8 +45,6 @@ public class TimeBasedSeedProvider : ISeedProvider
         }
 
         _currentSeed = seed;
-        // Переинициализируем Random с новым Seed
-        // (если нужно, можно хранить отдельный Random для генерации мира)
     }
 
     /// <summary>
