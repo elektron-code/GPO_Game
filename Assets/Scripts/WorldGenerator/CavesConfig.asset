@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73375a80fcfd80248a170454c187f04a, type: 3}
+  m_Name: CavesConfig
+  m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
+  WorldName: World
+  Size: 200
+  Seed: 0
+  HeightNoise:
+    Scale: 50
+    Octaves: 3
+    Persistence: 0.5
+    Lacunarity: 2
+    Offset: {x: 0, y: 0}
+  MoistureNoise:
+    Scale: 0.05
+    Octaves: 3
+    Persistence: 0.5
+    Lacunarity: 2
+    Offset: {x: 0, y: 0}
+  UseIslandMask: 0
+  FalloffPower: 3
+  RadiusMultiplier: 0.85
+  Layers:
+  - LayerName: Sand
+    RuleTile: {fileID: 11400000, guid: 477b061c9473c8e47a98a9d565adb358, type: 2}
+    OrderInLayer: 1
+    MinHeight: 0.4
+    MaxHeight: 0.6
+    MinMoisture: 0
+    MaxMoisture: 1

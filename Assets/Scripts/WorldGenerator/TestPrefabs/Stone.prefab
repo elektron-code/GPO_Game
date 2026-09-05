@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8263820782009964175}
   - component: {fileID: 1012392688350335440}
+  - component: {fileID: 3395016925094066820}
   - component: {fileID: 5120904936668608555}
   - component: {fileID: 1523378595029020199}
   - component: {fileID: 9819120264146495}
@@ -93,6 +94,31 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &3395016925094066820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5192141679940898406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26224347cf9bddc4696e60a518470ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootComponent
+  _lootEntries:
+  - ItemId: 0002
+    DropChance: 1
+    MinAmount: 5
+    MaxAmount: 10
+  _useDropAnimation: 1
+  _dropRadius: 1
+  _dropDelay: 0
+  _minDistance: 0.4
+  _maxDistance: 1
+  _glideDistance: 0.05
+  _dropSoundId: ItemDrop
+  _dropSoundVolume: 0.7
 --- !u!70 &5120904936668608555
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -158,9 +184,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stone
   _maxHealth: 10
-  _dropItemId: 0003
-  _dropMinAmount: 1
-  _dropMaxAmount: 1
-  _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
+  _lootComponent: {fileID: 0}
   _mineSound: {fileID: 0}
   _mineEffect: {fileID: 0}

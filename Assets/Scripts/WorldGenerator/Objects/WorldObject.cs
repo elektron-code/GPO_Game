@@ -14,6 +14,7 @@ public class WorldObject : MonoBehaviour
 
     private void OnDestroy()
     {
-        _context.MarkUnoccupied(Position);
+        if (_context != null)
+            _context.MarkUnoccupied(Position);
     }
 }

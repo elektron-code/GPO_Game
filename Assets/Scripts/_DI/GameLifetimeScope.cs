@@ -1,5 +1,4 @@
-﻿using System.Data;
-using UnityEngine;
+﻿using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -10,6 +9,10 @@ public class GameLifetimeScope : LifetimeScope
     [SerializeField] private AlchemyRules _alchemyRules;
     [SerializeField] private StatusEffectLevelConfig _statusEffectLevelConfig;
     [SerializeField] private EffectParams _statusEffectParams;
+
+
+    [Header("LootSystem")]
+    [SerializeField] private GameObject _worldItemPrefab;
 
     protected override void Configure(IContainerBuilder builder)
     {
@@ -86,5 +89,9 @@ public class GameLifetimeScope : LifetimeScope
 
         // === Фабрика эффектов ===
         builder.Register<StatusEffectFactory>(Lifetime.Singleton).As<IStatusEffectFactory>();
+
+        // === Префаб предмета в мире ===
+        builder.RegisterInstance(_worldItemPrefab);
+        builder.RegisterComponentInHierarchy<LootComponent>();
     }
 }

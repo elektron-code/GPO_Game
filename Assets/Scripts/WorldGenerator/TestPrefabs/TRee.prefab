@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7313663037411890990}
   - component: {fileID: 142994207526827730}
   - component: {fileID: 5957867115404989815}
+  - component: {fileID: 7084682834062626415}
   - component: {fileID: 9204673815934436527}
   - component: {fileID: 5846394803528271945}
   - component: {fileID: 4305505418885331062}
@@ -113,6 +114,31 @@ MonoBehaviour:
   ObjectId: tree_001
   Position: {x: 0, y: 0}
   Size: {x: 1, y: 1}
+--- !u!114 &7084682834062626415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2817609516234538152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26224347cf9bddc4696e60a518470ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootComponent
+  _lootEntries:
+  - ItemId: 0001
+    DropChance: 1
+    MinAmount: 5
+    MaxAmount: 10
+  _useDropAnimation: 1
+  _minDropDistance: 0.4
+  _maxDropDistance: 1
+  _dropDelay: 0
+  _jumpDuration: 1.5
+  _glideDistance: 0.05
+  _dropSoundId: ItemDrop
+  _dropSoundVolume: 0.7
 --- !u!114 &9204673815934436527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,10 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tree
   _maxHealth: 10
-  _dropItemId: 0001
-  _dropMinAmount: 5
-  _dropMaxAmount: 10
-  _worldItemPrefab: {fileID: 1582047629476942681, guid: 84cbd1c7c1677a446937a3de9aa87f93, type: 3}
+  _lootComponent: {fileID: 0}
   _chopSound: {fileID: 0}
   _chopEffect: {fileID: 0}
 --- !u!70 &5846394803528271945
