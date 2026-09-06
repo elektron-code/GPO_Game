@@ -92,6 +92,7 @@ public class GameLifetimeScope : LifetimeScope
 
         // === Префаб предмета в мире ===
         builder.RegisterInstance(_worldItemPrefab);
+        // Для теста системы лута. (После тестов эти объекты поулчают зависимости через _container.Instantiate)
         builder.RegisterComponentInHierarchy<LootComponent>();
     }
 }

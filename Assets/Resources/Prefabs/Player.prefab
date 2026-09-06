@@ -93,11 +93,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3a000171d14d014cb113e0d14b613a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
-  _maxHealth: 100
+  _maxHealth: 130
   _currentHealth: 0
-  _healthRegeneration: 1
-  _regenDelay: 3
-  IsInvincible: 0
+  _enableRegeneration: 1
+  _regenerationAmount: 1
+  _regenerationRate: 2
+  _regenerationDelay: 3
+  _invincibilityCooldown: 0.5
+  _debugMode: 1
 --- !u!114 &3023951433276013541
 MonoBehaviour:
   m_ObjectHideFlags: 0

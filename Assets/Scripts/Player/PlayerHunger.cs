@@ -93,7 +93,7 @@ public class PlayerHunger : MonoBehaviour
         if (!_isStarve)
         {
             _isStarve = true;
-            _playerHealth.IsStarve = true;
+            //_playerHealth.IsStarve = true;
         }
     }
 
@@ -102,7 +102,7 @@ public class PlayerHunger : MonoBehaviour
         if (_isStarve)
         {
             _isStarve = false;
-            _playerHealth.IsStarve = false;
+            //_playerHealth.IsStarve = false;
         }
         _currentHunger -= 1;
         _hungerBar.UpdateHunger(_currentHunger);

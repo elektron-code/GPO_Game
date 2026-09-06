@@ -18,7 +18,7 @@ public class RegenerationEffect : StatusEffect
 
     public override IEnumerator EffectRoutine(GameObject target)
     {
-        IDamageable health = target.GetComponent<IDamageable>();
+        IHealable health = target.GetComponent<IHealable>();
         if (health == null) yield break;
         float elapsedTime = 0f;
 

@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(HogAI))]
-public class HogEntity : MonoBehaviour, IDamageable
+public class HogEntity : MonoBehaviour
 {
     /// <summary>
     /// Объект scriptable object.

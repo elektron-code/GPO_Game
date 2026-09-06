@@ -21,7 +21,7 @@ public class PotionAction : IItemAction
         if (Time.time - _lastUseTime < Cooldown) return false;
 
         // Проверяем, что user жив (можно добавить другие проверки)
-        var health = user.GetComponent<IDamageable>();
+        var health = user.GetComponent<IHealthData>();
         if (health != null && health.IsDead) return false;
 
         return true;

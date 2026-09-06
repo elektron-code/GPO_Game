@@ -8,7 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
-public class EnemyEntity : MonoBehaviour, IDamageable
+public class EnemyEntity : MonoBehaviour
 {
     /// <summary>
     /// Объект scriptable object.

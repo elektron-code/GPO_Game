@@ -15,6 +15,6 @@ public class HealEffect : StatusEffect
     /// <param name="target"></param>
     public override void Use(GameObject target)
     {
-        target.GetComponent<IDamageable>().Heal(_effectPower);
+        target.GetComponent<IHealable>().Heal(_effectPower);
     }
 }
