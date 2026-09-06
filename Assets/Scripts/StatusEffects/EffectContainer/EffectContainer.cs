@@ -60,6 +60,8 @@ public class EffectContainer : MonoBehaviour
                 StopCoroutine(effect.EffectCoroutine);
 
             _activeEffects.Remove(effect);
+
+            OnEffectRemoved?.Invoke(effect);
         }
     }
 
