@@ -30,7 +30,7 @@ public class EffectContainer : MonoBehaviour
         if (existing != null)
         {
             // Удаляем старый эффект
-            RemoveEffect(existing);
+            RemoveEffect(existing, user);
         }
 
         var activeEffect = new ActiveEffect(effect);
@@ -52,12 +52,15 @@ public class EffectContainer : MonoBehaviour
     /// <summary>
     /// Удаляет эффект по имени.
     /// </summary>
-    private void RemoveEffect(ActiveEffect effect)
+    private void RemoveEffect(ActiveEffect effect, GameObject user = null)
     {
         if (effect != null)
         {
             if (effect.EffectCoroutine != null)
                 StopCoroutine(effect.EffectCoroutine);
+
+            if (user != null)
+                effect.Effect.Cancel(user);
 
             _activeEffects.Remove(effect);
 

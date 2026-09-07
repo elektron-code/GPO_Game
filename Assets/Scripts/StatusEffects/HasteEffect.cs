@@ -23,6 +23,10 @@ public class HasteEffect : StatusEffect
 
         yield return new WaitForSeconds(_duration);
 
+    }
+
+    public override void Cancel(GameObject target)
+    {
         target.GetComponent<PlayerMovement>().ModifyMovementSpeed(-_effectPower);
     }
 }

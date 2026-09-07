@@ -58,4 +58,9 @@ public abstract class StatusEffect
     {
         yield break;
     }
+
+    public virtual void Cancel(GameObject target)
+    {
+        // По умолчанию ничего не делает
+    }
 }
