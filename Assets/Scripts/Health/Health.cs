@@ -34,6 +34,9 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
     private float _regenerationDelayTimer = 0f;
     private bool _isRegenerationEnabled = false;
 
+    // ===== Сопротивления к типам урона =====
+    private IDamageResistant _damageResistance;
+
     // ===== События =====
     public event Action<float, float> OnHealthChanged; // current, max
     public event Action OnDeath;
@@ -42,7 +45,18 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
 
     // ===== Свойства =====
     public float CurrentHealth => _currentHealth;
-    public float MaxHealth => _maxHealth;
+    public float MaxHealth
+    {
+        get { return _maxHealth; }
+        set 
+        {
+            if (value <= 0)
+            {
+                return;
+            }
+            _maxHealth = value;
+        }
+    }
     public bool IsDead => _isDead;
     public bool IsRegenerationEnabled 
     { 
@@ -57,6 +71,7 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
     {
         _currentHealth = _maxHealth;
         _isRegenerationEnabled = _enableRegeneration;
+        _damageResistance = GetComponent<IDamageResistant>();
     }
 
     private void Start()
@@ -115,11 +130,6 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
 
     public void TakeDamage(float damage)
     {
-        TakeDamage(damage, DamageType.Physical);
-    }
-
-    public void TakeDamage(float damage, DamageType type)
-    {
         if (_isDead) return;
         if (_isInvincible)
         {
@@ -129,21 +139,15 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
         }
         if (damage <= 0) return;
 
-        // ===== ПРИМЕНЕНИЕ СОПРОТИВЛЕНИЙ =====
-        // TODO: Применить сопротивления к типу урона
-        // float finalDamage = ApplyResistances(damage, type);
-        // Пока используем прямой урон
-        float finalDamage = damage;
-
-        _currentHealth -= finalDamage;
+        _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0f);
 
         // Уведомления
         OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
-        OnDamageTaken?.Invoke(finalDamage);
+        OnDamageTaken?.Invoke(damage);
 
         if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} took {finalDamage:F1} damage ({type}), HP: {_currentHealth:F1}/{_maxHealth:F1}");
+            Debug.Log($"[Health] {gameObject.name} took {damage:F1} damage, HP: {_currentHealth:F1}/{_maxHealth:F1}");
 
         // Активация неуязвимости
         if (_invincibilityCooldown > 0f)
@@ -164,6 +168,12 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
         {
             Die();
         }
+    }
+
+    public void TakeDamage(float damage, DamageType type)
+    {
+        float finalDamage = ApplyResistances(damage, type);
+        TakeDamage(finalDamage);
     }
 
     // ===== IHealable =====
@@ -190,90 +200,6 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
             Debug.Log($"[Health] {gameObject.name} healed {actualHeal:F1} HP, now {_currentHealth:F1}/{_maxHealth:F1}");
     }
 
-    // ===== Public API =====
-
-    /// <summary>
-    /// Устанавливает максимальное здоровье.
-    /// Текущее здоровье масштабируется пропорционально.
-    /// </summary>
-    public void SetMaxHealth(float newMaxHealth)
-    {
-        if (newMaxHealth <= 0)
-        {
-            Debug.LogWarning($"[Health] Invalid max health value: {newMaxHealth}");
-            return;
-        }
-
-        float healthPercent = _currentHealth / _maxHealth;
-        _maxHealth = newMaxHealth;
-        _currentHealth = Mathf.Min(_maxHealth * healthPercent, _maxHealth);
-
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
-
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} max HP changed to {_maxHealth:F1}, current: {_currentHealth:F1}");
-    }
-
-    /// <summary>
-    /// Восстанавливает здоровье до максимума.
-    /// </summary>
-    public void RestoreFullHealth()
-    {
-        if (_isDead) return;
-
-        _currentHealth = _maxHealth;
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
-
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} fully healed");
-    }
-
-    /// <summary>
-    /// Сбрасывает состояние здоровья (для респавна).
-    /// </summary>
-    public void ResetHealth()
-    {
-        _isDead = false;
-        _currentHealth = _maxHealth;
-        _isInvincible = false;
-        _invincibilityTimer = 0f;
-        _regenerationTimer = 0f;
-        _regenerationDelayTimer = 0f;
-
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
-
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} health reset to {_currentHealth:F1}/{_maxHealth:F1}");
-    }
-
-    /// <summary>
-    /// Включает/отключает регенерацию.
-    /// </summary>
-    public void SetRegenerationEnabled(bool enabled)
-    {
-        _isRegenerationEnabled = enabled;
-        if (!enabled)
-        {
-            _regenerationTimer = 0f;
-            _regenerationDelayTimer = 0f;
-        }
-
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} regeneration set to {enabled}");
-    }
-
-    /// <summary>
-    /// Делает существо неуязвимым на время.
-    /// </summary>
-    public void MakeInvincible(float duration)
-    {
-        _isInvincible = true;
-        _invincibilityTimer = Mathf.Max(_invincibilityTimer, duration);
-
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} invincible for {duration:F1}s");
-    }
-
     // ===== Private Methods =====
 
     private void Die()
@@ -287,30 +213,44 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
             Debug.Log($"[Health] {gameObject.name} died");
     }
 
-    // ===== ЗАГОТОВКА ДЛЯ СОПРОТИВЛЕНИЙ =====
-
     /// <summary>
-    /// Применяет сопротивления к урону.
-    /// Будет расширена при добавлении системы сопротивлений.
+    /// Применяет сопротивления к получаемому урону.
     /// </summary>
     private float ApplyResistances(float damage, DamageType type)
     {
-        // TODO: Реализовать систему сопротивлений
-        // Вариант 1: Получить компонент Сопротивлений
-        // var resistance = GetComponent<Сопротивления>();
+        // Если нет компонента сопротивлений — возвращаем полный урон
+        if (_damageResistance == null)
+            return damage;
 
+        // Проверяем иммунитет
+        if (_damageResistance.IsImmune(type))
+        {
+            if (_debugMode)
+                Debug.Log($"[Health] {gameObject.name} is immune to {type} damage!");
+            return 0f;
+        }
 
-        return damage;
+        // Получаем сопротивление
+        float resistance = _damageResistance.GetResistance(type);
+
+        // Применяем сопротивление (уменьшаем урон)
+        // resistance = 0 → урон без изменений
+        // resistance = 0.5 → урон уменьшен на 50%
+        // resistance = -0.5 → урон увеличен на 50%
+        float finalDamage = damage * (1f - resistance);
+
+        // Защита от отрицательного урона (если сопротивление > 1, что невозможно)
+        finalDamage = Mathf.Max(finalDamage, 0f);
+
+        if (_debugMode && Mathf.Abs(finalDamage - damage) > 0.01f)
+        {
+            Debug.Log($"[Health] Resistance applied: {resistance:P0} → {damage:F1} → {finalDamage:F1}");
+        }
+
+        return finalDamage;
     }
-
-    // ===== Editor =====
 
 #if UNITY_EDITOR
-    [ContextMenu("Debug/Heal Full")]
-    private void DebugHealFull()
-    {
-        RestoreFullHealth();
-    }
 
     [ContextMenu("Debug/Take 10 Damage")]
     private void DebugTakeDamage()
@@ -327,7 +267,17 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
     [ContextMenu("Debug/Reset Health")]
     private void DebugReset()
     {
-        ResetHealth();
+        _isDead = false;
+        _currentHealth = _maxHealth;
+        _isInvincible = false;
+        _invincibilityTimer = 0f;
+        _regenerationTimer = 0f;
+        _regenerationDelayTimer = 0f;
+
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+
+        if (_debugMode)
+            Debug.Log($"[Health] {gameObject.name} health reset to {_currentHealth:F1}/{_maxHealth:F1}");
     }
 #endif
 }

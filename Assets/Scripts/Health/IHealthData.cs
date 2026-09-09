@@ -5,7 +5,7 @@
 public interface IHealthData
 {
     float CurrentHealth { get; }
-    float MaxHealth { get; }
+    float MaxHealth { get; set; }
     bool IsDead { get; }
 
     event System.Action<float, float> OnHealthChanged; // current, max

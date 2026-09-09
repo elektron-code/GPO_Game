@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 259117570469418867}
   - component: {fileID: 4319435116075972283}
   - component: {fileID: 811094156935562242}
+  - component: {fileID: -9098052229058941528}
   - component: {fileID: 3023951433276013541}
   - component: {fileID: 1268858238481092605}
   - component: {fileID: 5676548355122303113}
@@ -101,6 +102,23 @@ MonoBehaviour:
   _regenerationDelay: 3
   _invincibilityCooldown: 0.5
   _debugMode: 1
+--- !u!114 &-9098052229058941528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758012904119012498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3848f70883bfca44b1c88201ae9affd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageResistance
+  _resistanceData:
+  - Name: Poison
+    DamageType: 3
+    BaseResistance: 0
+    IsImmune: 0
 --- !u!114 &3023951433276013541
 MonoBehaviour:
   m_ObjectHideFlags: 0
