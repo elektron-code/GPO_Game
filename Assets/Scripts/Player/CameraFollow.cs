@@ -5,7 +5,14 @@ public class CameraFollow : MonoBehaviour
     /// <summary>
     /// Ссылка на объект игрока.
     /// </summary>
-    public Transform Target;
+    private Transform _target;
+
+    private bool _hasTarget = false;
+
+    /// <summary>
+    /// Смещение камеры от игрока.
+    /// </summary>
+    private Vector3 _offset;
 
     /// <summary>
     /// Скорость сглаживания.
@@ -22,21 +29,12 @@ public class CameraFollow : MonoBehaviour
     /// </summary>
     public float MaxDistance = 10f; 
 
-    /// <summary>
-    /// Смещение камеры от игрока.
-    /// </summary>
-    Vector3 Offset; 
-
-    void Start()
+    private void FixedUpdate()
     {
-        // Вычисляем начальное смещение.
-        Offset = transform.position - Target.position;
-    }
+        if (!_hasTarget || _target == null) return;
 
-    void FixedUpdate()
-    {
         // Вычисляем целевую позицию камеры.
-        Vector3 targetCamPos = Target.position + Offset;
+        Vector3 targetCamPos = _target.position + _offset;
 
         //Вычисляем расстояние между камерой и целевым объектом (игроком).
         float distance = Vector3.Distance(transform.position, targetCamPos);
@@ -46,5 +44,36 @@ public class CameraFollow : MonoBehaviour
 
         //Перемещаем камеру к целевому объекту.
         transform.position = Vector3.Lerp(transform.position, targetCamPos, smoothing * Time.deltaTime);
+    }
+
+    private void OnEnable()
+    {
+        // Подписываемся на событие создания игрока
+        PlayerEvents.OnPlayerSpawned += SetTarget;
+
+        // Проверяем, не создан ли игрок уже
+        FindPlayer();
+    }
+
+    private void OnDisable()
+    {
+        PlayerEvents.OnPlayerSpawned -= SetTarget;
+    }
+
+    private void FindPlayer()
+    {
+        var player = FindFirstObjectByType<Player>();
+        if (player != null)
+        {
+            SetTarget(player.transform);
+        }
+    }
+
+    private void SetTarget(Transform playerTransform)
+    {
+        _target = playerTransform;
+        _offset = transform.position - _target.position;
+        _hasTarget = true;
+        Debug.Log("[CameraFollow] Target set to player");
     }
 }

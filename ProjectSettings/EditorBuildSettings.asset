@@ -6,14 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Main_Scenes/Main_Scene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/Main_Scenes/Boot.unity
+    guid: beed3bb930e33304cab772a5168fe47b
   - enabled: 1
-    path: Assets/Scenes/Main_Scenes/Menu.unity
-    guid: 050074011b0f1784ea907371875c2add
+    path: Assets/Scenes/Main_Scenes/MainMenu.unity
+    guid: d6967515bb7efe641be227f48427574e
   - enabled: 1
-    path: Assets/Scenes/Work_Scenes/KirillScene.unity
-    guid: 576fce4c9a1b8e24b839980e3699b85e
+    path: Assets/Scenes/Main_Scenes/HubScene.unity
+    guid: 5f774568c774a3b49b40721ed56b41b1
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 62749ccc6134abf4abfcab474049ec8e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a699be332e539264c84582bfdb0ea754, type: 3}
+  m_Name: AlchemyRules
+  m_EditorClassIdentifier: Assembly-CSharp::AlchemyRules
+  PrimaryInteractions:
+  - Attribute1: 0
+    Attribute2: 1
+    ResultEffectClassName: HealEffect
+  - Attribute1: 0
+    Attribute2: 4
+    ResultEffectClassName: DamageEffect
+  - Attribute1: 1
+    Attribute2: 0
+    ResultEffectClassName: HealEffect
+  - Attribute1: 1
+    Attribute2: 1
+    ResultEffectClassName: HealEffect
+  - Attribute1: 1
+    Attribute2: 2
+    ResultEffectClassName: RegenerationEffect
+  - Attribute1: 2
+    Attribute2: 1
+    ResultEffectClassName: RegenerationEffect
+  - Attribute1: 2
+    Attribute2: 3
+    ResultEffectClassName: HasteEffect
+  - Attribute1: 2
+    Attribute2: 4
+    ResultEffectClassName: DoTEffect
+  - Attribute1: 2
+    Attribute2: 5
+    ResultEffectClassName: PoisonDoTEffect
+  - Attribute1: 3
+    Attribute2: 2
+    ResultEffectClassName: HasteEffect
+  - Attribute1: 4
+    Attribute2: 0
+    ResultEffectClassName: DamageEffect
+  - Attribute1: 4
+    Attribute2: 2
+    ResultEffectClassName: DoTEffect
+  - Attribute1: 4
+    Attribute2: 4
+    ResultEffectClassName: DamageEffect
+  - Attribute1: 4
+    Attribute2: 5
+    ResultEffectClassName: PoisonDamageEffect
+  - Attribute1: 5
+    Attribute2: 2
+    ResultEffectClassName: PoisonDoTEffect
+  - Attribute1: 5
+    Attribute2: 4
+    ResultEffectClassName: PoisonDamageEffect
+  - Attribute1: 5
+    Attribute2: 5
+    ResultEffectClassName: PoisonDamageEffect
+  ModificationRules:
+  - ModifiedEffectClassName: HealEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: HealEffect
+  - ModifiedEffectClassName: HealEffect
+    ModifierAttribute: 1
+    ResultEffectClassName: HealEffect
+  - ModifiedEffectClassName: HealEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: RegenerationEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: RegenerationEffect
+    ModifierAttribute: 1
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: RegenerationEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: RegenerationEffect
+    ModifierAttribute: 3
+    ResultEffectClassName: RegenerationEffect
+  - ModifiedEffectClassName: HasteEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: HasteEffect
+  - ModifiedEffectClassName: HasteEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: HasteEffect
+  - ModifiedEffectClassName: HasteEffect
+    ModifierAttribute: 3
+    ResultEffectClassName: HasteEffect
+  - ModifiedEffectClassName: DamageEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: DamageEffect
+  - ModifiedEffectClassName: DamageEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: DoTEffect
+  - ModifiedEffectClassName: DamageEffect
+    ModifierAttribute: 4
+    ResultEffectClassName: DamageEffect
+  - ModifiedEffectClassName: DamageEffect
+    ModifierAttribute: 5
+    ResultEffectClassName: PoisonDamageEffect
+  - ModifiedEffectClassName: DoTEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: DoTEffect
+  - ModifiedEffectClassName: DoTEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: DoTEffect
+  - ModifiedEffectClassName: DoTEffect
+    ModifierAttribute: 3
+    ResultEffectClassName: DoTEffect
+  - ModifiedEffectClassName: DoTEffect
+    ModifierAttribute: 4
+    ResultEffectClassName: DoTEffect
+  - ModifiedEffectClassName: DoTEffect
+    ModifierAttribute: 5
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDoTEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDoTEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDoTEffect
+    ModifierAttribute: 3
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDoTEffect
+    ModifierAttribute: 4
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDoTEffect
+    ModifierAttribute: 5
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDamageEffect
+    ModifierAttribute: 0
+    ResultEffectClassName: PoisonDamageEffect
+  - ModifiedEffectClassName: PoisonDamageEffect
+    ModifierAttribute: 2
+    ResultEffectClassName: PoisonDoTEffect
+  - ModifiedEffectClassName: PoisonDamageEffect
+    ModifierAttribute: 4
+    ResultEffectClassName: PoisonDamageEffect
+  - ModifiedEffectClassName: PoisonDamageEffect
+    ModifierAttribute: 5
+    ResultEffectClassName: PoisonDamageEffect
+  BaseEffects:
+  - Attribute: 1
+    ResultEffectClassName: HealEffect
+  - Attribute: 4
+    ResultEffectClassName: DamageEffect
+  - Attribute: 5
+    ResultEffectClassName: PoisonDamageEffect
+  CompositeRules:
+  - FirstEffect: HealEffect
+    SecondEffect: HasteEffect
+  - FirstEffect: RegenerationEffect
+    SecondEffect: HasteEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: HealEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: RegenerationEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: DamageEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: PoisonDoTEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: DoTEffect
+  - FirstEffect: HasteEffect
+    SecondEffect: PoisonDamageEffect
+  - FirstEffect: DamageEffect
+    SecondEffect: PoisonDamageEffect
+  - FirstEffect: DamageEffect
+    SecondEffect: HasteEffect
+  - FirstEffect: DoTEffect
+    SecondEffect: HasteEffect
+  - FirstEffect: DoTEffect
+    SecondEffect: PoisonDoTEffect
+  - FirstEffect: PoisonDoTEffect
+    SecondEffect: HasteEffect
+  - FirstEffect: PoisonDoTEffect
+    SecondEffect: DoTEffect

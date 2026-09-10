@@ -1,14 +1,17 @@
-using System;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Хранит логику отображения анимаций движения главного героя.
 /// </summary>
 public class PlayerVisual : MonoBehaviour
 {
-    private Animator _animator;
+    [Inject] private IGameStateController _gameStateController;
 
-    private SpriteRenderer _spriteRenderer;
+    /// <summary>
+    /// Аниматор для <see cref="Player"/>.
+    /// </summary>
+    private Animator _animator;
 
     /// <summary>
     /// Направление движения главного героя.
@@ -17,70 +20,48 @@ public class PlayerVisual : MonoBehaviour
 
     /// <summary>
     /// Последнее направление движения.
-    /// По умолчанию начальное направление - вправо.
     /// </summary>
-    private Vector2 _lastMovementDirection = Vector2.right;
+    private Vector2 _lastMovementDirection;
 
     private void Start()
     {
         _animator = GetComponent<Animator>();
-        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Update()
     {
-        // Получаем движение по осям
-        _movementDirection.x = Input.GetAxisRaw("Horizontal");
-        _movementDirection.y = Input.GetAxisRaw("Vertical");
-
-        // Обновляем анимацию
-        UpdateAnimation();
-    }
-
-    /// <summary>
-    /// Отображает анимацию персонажа при движении.
-    /// </summary>
-    private void UpdateAnimation()
-    {
-        if (_movementDirection != Vector2.zero)
+        if (_gameStateController.CurrentState != GameState.Exploring)
         {
-            _lastMovementDirection = _movementDirection;
-
-            // Если есть движение по X — всегда приоритет на горизонтальное движение
-            if (_movementDirection.x != 0)
+            if (_animator.GetBool("IsWalking"))
             {
-                // Горизонтальная анимация
-                _animator.Play("Walking");
-
-                // Отражаем спрайт, если идём влево
-                _spriteRenderer.flipX = _movementDirection.x < 0;
+                _animator.SetBool("IsWalking", false);
             }
-            // Если движение только по Y (нет X)
-            else if (_movementDirection.y > 0)
-            {
-                _animator.Play("WalkingUp");
-            }
-            else if (_movementDirection.y < 0)
-            {
-                _animator.Play("WalkingDown");
-            }
+            return;
         }
-        else
+
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+
+        // Обновляем текущее направление движения
+        _movementDirection = new Vector2(horizontal, vertical);
+
+        // Проверяем, движется ли персонаж
+        bool isWalking = _movementDirection != Vector2.zero;
+
+        // Сохраняем последнее направление движения
+        if (isWalking)
         {
-            // Персонаж стоит — играем idle в ту сторону, куда шёл последний раз
-            if (_lastMovementDirection.x != 0)
-            {
-                _animator.Play("Idle");
-                _spriteRenderer.flipX = _lastMovementDirection.x < 0;
-            }
-            else if (_lastMovementDirection.y > 0)
-            {
-                _animator.Play("IdleUp");
-            }
-            else if (_lastMovementDirection.y < 0)
-            {
-                _animator.Play("IdleDown");
-            }
+            _lastMovementDirection = _movementDirection.normalized;
+            _animator.SetFloat("Horizontal", _lastMovementDirection.x);
+            _animator.SetFloat("Vertical", _lastMovementDirection.y);
+        }
+
+        // Устанавливаем параметры для аниматора
+        if (_animator.GetBool("IsWalking") != isWalking)
+        {
+            _animator.SetBool("IsWalking", isWalking);
         }
     }
+
+    public Vector2 FaceDirection => _lastMovementDirection;
 }

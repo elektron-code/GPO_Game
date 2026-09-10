@@ -1,0 +1,11 @@
+[
+  {
+    "id": "food_001",
+    "name": "Хлебушка",
+    "description": "Выглядит вкусно.",
+    "pathToIcon": "Sprites/Icons/Items/Food/Bread",
+    "type": 3,
+    "isStackable": true,
+    "hungerRestore": 10
+  }
+]

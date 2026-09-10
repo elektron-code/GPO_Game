@@ -1,0 +1,4 @@
+Attribute;ResultEffect
+Heal;HealEffect
+Damage;DamageEffect
+Poison;PoisonDamageEffect

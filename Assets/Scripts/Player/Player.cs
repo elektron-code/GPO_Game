@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Хранит механики игрока.
@@ -6,66 +7,26 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     /// <summary>
-    /// Скорость игрока.
+    /// Компонент для передвижения персонажа.
     /// </summary>
-    [SerializeField] private float _movingSpeed = 18f;
+    private PlayerMovement _playerMovement;
 
-    private float _minMovingSpeed = 0.1f;
-
-    private bool _isWalking = false;
+    private Health _health;
 
     /// <summary>
-    /// Возвращает флаг для передвижения персонажа.
+    /// Ссылка на экземпляр <see cref="Player"/>.
     /// </summary>
-    public bool IsWalking
-    {
-        get
-        {
-            return _isWalking;
-        }
-    }
-
-    Vector2 inputVector;
-
-    /// <summary>
-    /// Компонент для передвижения.
-    /// </summary> 
-    private Rigidbody2D rb;
-
     public static Player Instance { get; private set; }
 
     private void Awake()
     {
         Instance = this;
 
-        // Инициализация компонента Rigidbody.
-        rb = GetComponent<Rigidbody2D>();
+        _playerMovement = GetComponent<PlayerMovement>();
+        _health = GetComponent<Health>();
     }
 
-
-    private void FixedUpdate()
+    private void Start()
     {
-        // Инициализация вектора передвижения
-        inputVector = GameInput.Instance.GetMovementVector();
-        HandleMovement();
-    }
-
-    private void HandleMovement()
-    {
-        // Нормализация вектора
-        inputVector = inputVector.normalized;
-
-        // Реализация передвижения
-        rb.MovePosition(rb.position + inputVector * (_movingSpeed * Time.deltaTime));
-
-        if (Mathf.Abs(inputVector.x) > _minMovingSpeed ||
-            Mathf.Abs(inputVector.y) > _minMovingSpeed)
-        {
-            _isWalking = true;
-        }
-        else
-        {
-            _isWalking = false;
-        }
     }
 }

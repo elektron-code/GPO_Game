@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Описывает сущность врага.
 /// </summary>
-[RequireComponent (typeof(PolygonCollider2D))]
+[RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
@@ -15,10 +15,22 @@ public class EnemyEntity : MonoBehaviour
     /// </summary>
     [SerializeField] private EnemySO _enemySO;
 
+    [SerializeField] private string _enemyID = "0001";
+
+    [SerializeField] private float _maxHealth;
+
     /// <summary>
     /// Текущее здоровье врага.
     /// </summary>
-    [SerializeField] private int _currentHealth;
+    [SerializeField] private float _currentHealth;
+
+    public string Name { get; set; } = "Слайм";
+
+    public float CurrentHealth => _currentHealth;
+
+    public float MaxHealth => _maxHealth;
+
+    public bool IsDead { get; private set; } = false;
 
     /// <summary>
     /// PolygonCollider.
@@ -37,7 +49,8 @@ public class EnemyEntity : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _enemySO.enemyHealth;
+        _maxHealth = _enemySO.enemyHealth;
+        _currentHealth = _maxHealth;
     }
 
     /// <summary>
@@ -46,18 +59,78 @@ public class EnemyEntity : MonoBehaviour
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Attack");    
+        Debug.Log("Attack");
     }
 
     /// <summary>
     /// Отслеживает получение урона врагом.
     /// </summary>
     /// <param name="damage"></param>
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
         OnTakeHit?.Invoke(this, EventArgs.Empty);
         DetectDeath();
+    }
+
+    /// <summary>
+    /// Позже реализовать разные типы урона с рачсчётом резистов.
+    /// </summary>
+    /// <param name="damage"></param>
+    /// <param name="type"></param>
+    public void TakeDamage(float damage, DamageType type)
+    {
+        _currentHealth -= damage;
+        OnTakeHit?.Invoke(this, EventArgs.Empty);
+        DetectDeath();
+    }
+
+    /// <summary>
+    /// Восстанавливает здоровье в размере <see cref="healAmount"/>.
+    /// </summary>
+    /// <param name="healAmount">Объём восстанавливаемого здоровья.</param>
+    /// <returns></returns>
+    public void Heal(float healAmount)
+    {
+        //Если здоровье максимальное - не восстанавливаем
+        if (_currentHealth == _maxHealth) return;
+        //В ином случае - восстанавливаем здоровье
+        else
+        {
+            _currentHealth += healAmount;
+        }
+        //Если перехилили - сбрасываем хп до максимума
+        if (_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
+    }
+
+    public void CheckKills(string enemyID)
+    {
+        foreach (QuestBase quest in QuestManager.Instance.activeQuests)
+        {
+            if (quest is KillQuest killQuest)
+            {
+                if (killQuest.Enemy.enemyID == enemyID)
+                {
+                    killQuest.CurrentAmount++;
+                }
+            }
+
+            else if (quest is MultiStepQuest multiStepQuest)
+            {
+                foreach (var step in multiStepQuest.steps)
+                {
+                    if (step.atom.atomType == AtomType.ELIMINATE &&
+                        step.enemyTarget.enemyID== enemyID && !step.IsCompleted)
+                    {
+                        step.currentCount++;
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -67,6 +140,8 @@ public class EnemyEntity : MonoBehaviour
     {
         if (_currentHealth <= 0)
         {
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
+            Debug.Log("Смерть слайма");
             Destroy(gameObject);
         }
     }
@@ -86,4 +161,15 @@ public class EnemyEntity : MonoBehaviour
     {
         _polygonCollider2D.enabled = true;
     }
+
+    /*
+    private void OnMouseDown()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            QuestManager.OnEnemyKilled?.Invoke(_enemyID);
+            Debug.Log("Нажатие на слайма");
+            Destroy(gameObject);
+        }
+    }*/
 }

@@ -1,0 +1,1937 @@
+fileFormatVersion: 2
+guid: c43bed60077979c4a90ee05feb0dc037
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 403132450825579085
+    second: treesheet_full_0
+  - first:
+      213: 2718025341455665476
+    second: treesheet_full_1
+  - first:
+      213: -4498229502631421741
+    second: treesheet_full_2
+  - first:
+      213: 22451030505777480
+    second: treesheet_full_3
+  - first:
+      213: -6588433469038746905
+    second: treesheet_full_4
+  - first:
+      213: -1038761122841543824
+    second: treesheet_full_5
+  - first:
+      213: -4453687615388262984
+    second: treesheet_full_6
+  - first:
+      213: 8427139308008544363
+    second: treesheet_full_7
+  - first:
+      213: 3904427667592795312
+    second: treesheet_full_8
+  - first:
+      213: 8734231943033944532
+    second: treesheet_full_9
+  - first:
+      213: 1507288184755994077
+    second: treesheet_full_10
+  - first:
+      213: -6503285684716572741
+    second: treesheet_full_11
+  - first:
+      213: -2857518458713287799
+    second: treesheet_full_12
+  - first:
+      213: -8797610098670327177
+    second: treesheet_full_13
+  - first:
+      213: 7114710990479861999
+    second: treesheet_full_14
+  - first:
+      213: 7849595509274662734
+    second: treesheet_full_15
+  - first:
+      213: 3313149604747166350
+    second: treesheet_full_16
+  - first:
+      213: 5359517900630360723
+    second: treesheet_full_17
+  - first:
+      213: 1623911591543486492
+    second: treesheet_full_18
+  - first:
+      213: -6130392524656316126
+    second: treesheet_full_19
+  - first:
+      213: 6929302118064420968
+    second: treesheet_full_20
+  - first:
+      213: 1419606299928779864
+    second: treesheet_full_21
+  - first:
+      213: 5956527076718549801
+    second: treesheet_full_22
+  - first:
+      213: 7417314190529693698
+    second: treesheet_full_23
+  - first:
+      213: 4164207012274536459
+    second: treesheet_full_24
+  - first:
+      213: -5545179056034254274
+    second: treesheet_full_25
+  - first:
+      213: -6028212420206236874
+    second: treesheet_full_26
+  - first:
+      213: 3911962200620757860
+    second: treesheet_full_27
+  - first:
+      213: -375045886460144536
+    second: treesheet_full_28
+  - first:
+      213: -6974564225756115563
+    second: treesheet_full_29
+  - first:
+      213: -9074358655729337790
+    second: treesheet_full_30
+  - first:
+      213: 4059445282489195169
+    second: treesheet_full_31
+  - first:
+      213: 7093861543088128051
+    second: treesheet_full_32
+  - first:
+      213: 8998082929526150459
+    second: treesheet_full_33
+  - first:
+      213: -8075877140149876951
+    second: treesheet_full_34
+  - first:
+      213: 5378941211157785353
+    second: treesheet_full_35
+  - first:
+      213: 4298049792063399842
+    second: treesheet_full_36
+  - first:
+      213: -4459888379916538729
+    second: treesheet_full_37
+  - first:
+      213: 5331037272960613388
+    second: treesheet_full_38
+  - first:
+      213: 4196245109961341693
+    second: treesheet_full_39
+  - first:
+      213: 6280913063718680361
+    second: treesheet_full_40
+  - first:
+      213: 6985606643294278776
+    second: treesheet_full_41
+  - first:
+      213: -7871948594034255839
+    second: treesheet_full_42
+  - first:
+      213: -6922964995454643058
+    second: treesheet_full_43
+  - first:
+      213: -4425908114485744687
+    second: treesheet_full_44
+  - first:
+      213: 2601581247194610768
+    second: treesheet_full_45
+  - first:
+      213: -2533980447011925361
+    second: treesheet_full_46
+  - first:
+      213: -930937222429096762
+    second: treesheet_full_47
+  - first:
+      213: -7711385384339018121
+    second: treesheet_full_48
+  - first:
+      213: -6599475571129728646
+    second: treesheet_full_49
+  - first:
+      213: 30569780928270277
+    second: treesheet_full_50
+  - first:
+      213: -6592154710246562929
+    second: treesheet_full_51
+  - first:
+      213: 5128078235309331461
+    second: treesheet_full_52
+  - first:
+      213: -9086061308991942068
+    second: treesheet_full_53
+  - first:
+      213: 2214466340993735720
+    second: treesheet_full_54
+  - first:
+      213: 1991956198102781600
+    second: treesheet_full_55
+  - first:
+      213: 2424514584975483269
+    second: treesheet_full_56
+  - first:
+      213: -5596355013834840934
+    second: treesheet_full_57
+  - first:
+      213: 8553928099602745195
+    second: treesheet_full_58
+  - first:
+      213: 1954487567879526957
+    second: treesheet_full_59
+  - first:
+      213: 8340779149221835849
+    second: treesheet_full_60
+  - first:
+      213: 5028078079305661026
+    second: treesheet_full_61
+  - first:
+      213: 561989483112114602
+    second: treesheet_full_62
+  - first:
+      213: -6926167792715956537
+    second: treesheet_full_63
+  - first:
+      213: -5052085804633261706
+    second: treesheet_full_64
+  - first:
+      213: 4101514017554521336
+    second: treesheet_full_65
+  - first:
+      213: -6206487374038259558
+    second: treesheet_full_66
+  - first:
+      213: -5858360792465059436
+    second: treesheet_full_67
+  - first:
+      213: 9020581815347688520
+    second: treesheet_full_68
+  - first:
+      213: -3155649671470193111
+    second: treesheet_full_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: treesheet_full_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 436
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a24e004d6389500800000000000000
+      internalID: 403132450825579085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_1
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 443
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44989f7b5ad58b520800000000000000
+      internalID: 2718025341455665476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_2
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 443
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8d87999141391c0800000000000000
+      internalID: -4498229502631421741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_3
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 443
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8496322e713cf4000800000000000000
+      internalID: 22451030505777480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_4
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 444
+        width: 84
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2a6abbaae2194a0800000000000000
+      internalID: -6588433469038746905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_5
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 415
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b3b8a23449591f0800000000000000
+      internalID: -1038761122841543824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_6
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 409
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdd930e5b25132c0800000000000000
+      internalID: -4453687615388262984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 415
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68949e3d8633f470800000000000000
+      internalID: 8427139308008544363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_8
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 415
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b45312f6405f2630800000000000000
+      internalID: 3904427667592795312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_9
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 415
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9786e1da9363970800000000000000
+      internalID: 8734231943033944532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_10
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 414
+        width: 84
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd368a3e96fae410800000000000000
+      internalID: 1507288184755994077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_11
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 303
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfe5992020bfb5a0800000000000000
+      internalID: -6503285684716572741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_12
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 303
+        width: 35
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983d5410a1e0858d0800000000000000
+      internalID: -2857518458713287799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_13
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 303
+        width: 53
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77aad5c1a3c98e580800000000000000
+      internalID: -8797610098670327177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_14
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 303
+        width: 81
+        height: 109
+      alignment: 9
+      pivot: {x: 0.49708182, y: 0.10316566}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8ae1353f78cb260800000000000000
+      internalID: 7114710990479861999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_15
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 303
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4751d8d68d5fec60800000000000000
+      internalID: 7849595509274662734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_16
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 303
+        width: 35
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e824eaef20caafd20800000000000000
+      internalID: 3313149604747166350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_17
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 303
+        width: 53
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3928b6a7225d06a40800000000000000
+      internalID: 5359517900630360723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_18
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 303
+        width: 81
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18b6981dfa498610800000000000000
+      internalID: 1623911591543486492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_19
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 303
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2217622aa787ceaa0800000000000000
+      internalID: -6130392524656316126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_20
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 303
+        width: 35
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86877983093d92060800000000000000
+      internalID: 6929302118064420968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_21
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 303
+        width: 53
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c592c886473b310800000000000000
+      internalID: 1419606299928779864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_22
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 303
+        width: 81
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b1ec631d5d9a250800000000000000
+      internalID: 5956527076718549801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_23
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 303
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2088cf925f79fe660800000000000000
+      internalID: 7417314190529693698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_24
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 303
+        width: 44
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0080d9f63c3ac930800000000000000
+      internalID: 4164207012274536459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_25
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 303
+        width: 71
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32742537019b03b0800000000000000
+      internalID: -5545179056034254274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_26
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 303
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b620f1ebc775ca0800000000000000
+      internalID: -6028212420206236874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_27
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 303
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46371ce15e41a4630800000000000000
+      internalID: 3911962200620757860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_28
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 303
+        width: 44
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864521bd0c19bcaf0800000000000000
+      internalID: -375045886460144536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_29
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 303
+        width: 71
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59dc8ac1ace553f90800000000000000
+      internalID: -6974564225756115563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_30
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 303
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24af2c071e6611280800000000000000
+      internalID: -9074358655729337790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_31
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 159
+        width: 24
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa57eff9fb065830800000000000000
+      internalID: 4059445282489195169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_32
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 159
+        width: 34
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33082911d75727260800000000000000
+      internalID: 7093861543088128051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_33
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 159
+        width: 48
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3599e120cc9fdc70800000000000000
+      internalID: 8998082929526150459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_34
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 159
+        width: 24
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9274ba36788bcef80800000000000000
+      internalID: -8075877140149876951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_35
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 159
+        width: 34
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90be4ce5886d5aa40800000000000000
+      internalID: 5378941211157785353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_36
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 159
+        width: 48
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a761ea838db5ab30800000000000000
+      internalID: 4298049792063399842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_37
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 159
+        width: 24
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79cae21e52b4b12c0800000000000000
+      internalID: -4459888379916538729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_38
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 159
+        width: 34
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c3f2b9726abf940800000000000000
+      internalID: 5331037272960613388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_39
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 159
+        width: 48
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa37b1e1be0c3a30800000000000000
+      internalID: 4196245109961341693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_40
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 175
+        width: 14
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927ff0c57294a2750800000000000000
+      internalID: 6280913063718680361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_41
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 175
+        width: 20
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8741a221b3cd1f060800000000000000
+      internalID: 6985606643294278776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_42
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 175
+        width: 36
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128d37a067831c290800000000000000
+      internalID: -7871948594034255839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_43
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 175
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84567d1400bcef90800000000000000
+      internalID: -6922964995454643058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_44
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 175
+        width: 14
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbee83f4040492c0800000000000000
+      internalID: -4425908114485744687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_45
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 175
+        width: 20
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c3a5d4c5caa1420800000000000000
+      internalID: 2601581247194610768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_46
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 175
+        width: 36
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f829114853e75dcd0800000000000000
+      internalID: -2533980447011925361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_47
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 175
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4ccec4785a413f0800000000000000
+      internalID: -930937222429096762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_48
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 15
+        width: 56
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e655089d7abf490800000000000000
+      internalID: -7711385384339018121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_49
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 15
+        width: 66
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71c1fefee3f964a0800000000000000
+      internalID: -6599475571129728646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_50
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 15
+        width: 56
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf4715cd0b9c6000800000000000000
+      internalID: 30569780928270277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_51
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 15
+        width: 66
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f83e55fb736f384a0800000000000000
+      internalID: -6592154710246562929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_52
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 15
+        width: 56
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504560c3cf79a2740800000000000000
+      internalID: 5128078235309331461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_53
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 15
+        width: 66
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c425d162163d7e180800000000000000
+      internalID: -9086061308991942068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_54
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 108
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c9df5876d5bbe10800000000000000
+      internalID: 2214466340993735720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_55
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 15
+        width: 48
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aecd0cbb99d4ab10800000000000000
+      internalID: 1991956198102781600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_56
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 108
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581a73e5b2b95a120800000000000000
+      internalID: 2424514584975483269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_57
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 15
+        width: 48
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94e56304c0c552b0800000000000000
+      internalID: -5596355013834840934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_58
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 15
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67cd033948a5b670800000000000000
+      internalID: 8553928099602745195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_59
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 15
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a5061761cbf1b10800000000000000
+      internalID: 1954487567879526957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_60
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 15
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9443a53e17660c370800000000000000
+      internalID: 8340779149221835849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_61
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 15
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a31fb8f5257c540800000000000000
+      internalID: 5028078079305661026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_62
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 15
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9276415769cc700800000000000000
+      internalID: 561989483112114602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_63
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 15
+        width: 37
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cef964c61f41ef90800000000000000
+      internalID: -6926167792715956537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_64
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 15
+        width: 55
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6797a005ab263e9b0800000000000000
+      internalID: -5052085804633261706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_65
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 0
+        width: 35
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc5f99a4418be830800000000000000
+      internalID: 4101514017554521336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_66
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 15
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98a08fdd902ed9a0800000000000000
+      internalID: -6206487374038259558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_67
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 15
+        width: 47
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4915b0fe5ebe2bea0800000000000000
+      internalID: -5858360792465059436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_68
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 15
+        width: 35
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844b5233e5b8f2d70800000000000000
+      internalID: 9020581815347688520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treesheet_full_69
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 15
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926e078d751e434d0800000000000000
+      internalID: -3155649671470193111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 17afc8e38c8e22d41971cff5ad8c3aab
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      treesheet_full_0: 403132450825579085
+      treesheet_full_1: 2718025341455665476
+      treesheet_full_10: 1507288184755994077
+      treesheet_full_11: -6503285684716572741
+      treesheet_full_12: -2857518458713287799
+      treesheet_full_13: -8797610098670327177
+      treesheet_full_14: 7114710990479861999
+      treesheet_full_15: 7849595509274662734
+      treesheet_full_16: 3313149604747166350
+      treesheet_full_17: 5359517900630360723
+      treesheet_full_18: 1623911591543486492
+      treesheet_full_19: -6130392524656316126
+      treesheet_full_2: -4498229502631421741
+      treesheet_full_20: 6929302118064420968
+      treesheet_full_21: 1419606299928779864
+      treesheet_full_22: 5956527076718549801
+      treesheet_full_23: 7417314190529693698
+      treesheet_full_24: 4164207012274536459
+      treesheet_full_25: -5545179056034254274
+      treesheet_full_26: -6028212420206236874
+      treesheet_full_27: 3911962200620757860
+      treesheet_full_28: -375045886460144536
+      treesheet_full_29: -6974564225756115563
+      treesheet_full_3: 22451030505777480
+      treesheet_full_30: -9074358655729337790
+      treesheet_full_31: 4059445282489195169
+      treesheet_full_32: 7093861543088128051
+      treesheet_full_33: 8998082929526150459
+      treesheet_full_34: -8075877140149876951
+      treesheet_full_35: 5378941211157785353
+      treesheet_full_36: 4298049792063399842
+      treesheet_full_37: -4459888379916538729
+      treesheet_full_38: 5331037272960613388
+      treesheet_full_39: 4196245109961341693
+      treesheet_full_4: -6588433469038746905
+      treesheet_full_40: 6280913063718680361
+      treesheet_full_41: 6985606643294278776
+      treesheet_full_42: -7871948594034255839
+      treesheet_full_43: -6922964995454643058
+      treesheet_full_44: -4425908114485744687
+      treesheet_full_45: 2601581247194610768
+      treesheet_full_46: -2533980447011925361
+      treesheet_full_47: -930937222429096762
+      treesheet_full_48: -7711385384339018121
+      treesheet_full_49: -6599475571129728646
+      treesheet_full_5: -1038761122841543824
+      treesheet_full_50: 30569780928270277
+      treesheet_full_51: -6592154710246562929
+      treesheet_full_52: 5128078235309331461
+      treesheet_full_53: -9086061308991942068
+      treesheet_full_54: 2214466340993735720
+      treesheet_full_55: 1991956198102781600
+      treesheet_full_56: 2424514584975483269
+      treesheet_full_57: -5596355013834840934
+      treesheet_full_58: 8553928099602745195
+      treesheet_full_59: 1954487567879526957
+      treesheet_full_6: -4453687615388262984
+      treesheet_full_60: 8340779149221835849
+      treesheet_full_61: 5028078079305661026
+      treesheet_full_62: 561989483112114602
+      treesheet_full_63: -6926167792715956537
+      treesheet_full_64: -5052085804633261706
+      treesheet_full_65: 4101514017554521336
+      treesheet_full_66: -6206487374038259558
+      treesheet_full_67: -5858360792465059436
+      treesheet_full_68: 9020581815347688520
+      treesheet_full_69: -3155649671470193111
+      treesheet_full_7: 8427139308008544363
+      treesheet_full_8: 3904427667592795312
+      treesheet_full_9: 8734231943033944532
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
