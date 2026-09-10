@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerData
   SpawnerName: Stones
   ObjectsForSpawn:
-  - Prefab: {fileID: 5192141679940898406, guid: f53f9c249ce05664198da1d265899da3, type: 3}
+  - Prefab: {fileID: 5192141679940898406, guid: e1b2cf9a62b01fc44b2b73b2520b6650, type: 3}
     Size: {x: 1, y: 1}
     Id: stone_001
   SpawnMode: 1
