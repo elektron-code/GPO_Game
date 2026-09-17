@@ -88,6 +88,7 @@ public class ItemController : MonoBehaviour
             ItemType.Tool => CreateToolItem(item),
             ItemType.Ingredient => CreateIngredientItem(item),
             ItemType.Potion => CreatePotion(item),
+            ItemType.Food => CreateFoodItem(item),
             _ => null
         };
     }
@@ -182,7 +183,26 @@ public class ItemController : MonoBehaviour
             itemData["pathToIcon"].ToString(),
             (bool)itemData["isStackable"],
             (ToolType)itemData["toolType"].ToObject<int>(),
-            itemData["power"].ToObject<int>()
+            itemData["power"].ToObject<float>(),
+            itemData["attackRange"].ToObject<float>(),
+            itemData["attackSpeed"].ToObject<float>()
+        );
+    }
+    
+    /// <summary>
+    /// Создаёт объект класса <see cref="Food"/>.
+    /// </summary>
+    /// <param name="itemData"></param>
+    /// <returns></returns>
+    private Food CreateFoodItem(JObject itemData)
+    {
+        return new Food(
+            itemData["id"].ToString(),
+            itemData["name"].ToString(),
+            itemData["description"].ToString(),
+            itemData["pathToIcon"].ToString(),
+            (bool)itemData["isStackable"],
+            itemData["hungerRestore"].ToObject<int>()
         );
     }
 

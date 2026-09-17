@@ -49,7 +49,7 @@ public class HotbarItemUseController : MonoBehaviour
 
                     return;
                 case ItemType.Tool:
-                    Debug.Log("Слабая атака!");
+                    activeItem.PrimaryAction.Perform(gameObject);
                     return;
                 case ItemType.Ingredient:
                     Debug.Log("Это не может атаковать!");
@@ -89,6 +89,10 @@ public class HotbarItemUseController : MonoBehaviour
                     return;
                 case ItemType.Ingredient:
                     Debug.Log("Это тоже так не может");
+                    return;
+                case ItemType.Food:
+                    activeItem.SecondaryAction.Perform(gameObject);
+                    InventoryController.Instance.RemoveItemFromInventorySlot(HotbarController.Instance.SelectedSlot, 1);
                     return;
                 default:
                     return;

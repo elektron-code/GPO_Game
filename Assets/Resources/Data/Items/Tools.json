@@ -1,12 +1,26 @@
 [
   {
-    "id": "0005",
+    "id": "tool_001",
     "name": "Медная кирка",
     "description": "Неэффективный, но рабочий инструмент.",
     "pathToIcon": "Sprites/Icons/Items/Tools/item21",
     "type": 1,
     "isStackable": false,
     "toolType": 1,
-    "power": 2
+    "power": 2,
+    "attackRange": 2,
+    "attackSpeed": 2
+  },
+  {
+    "id": "tool_002",
+    "name": "Медный топор",
+    "description": "Неэффективный, но рабочий инструмент.",
+    "pathToIcon": "Sprites/Icons/Items/Tools/item36",
+    "type": 1,
+    "isStackable": false,
+    "toolType": 0,
+    "power": 2,
+    "attackRange": 2,
+    "attackSpeed": 2
   }
 ]

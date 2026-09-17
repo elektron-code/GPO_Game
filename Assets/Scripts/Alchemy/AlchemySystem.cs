@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
-using NUnit.Framework.Internal;
 
 /// <summary>
 /// Реализует логику создания объекта <see cref="Potion"/>.

@@ -3,7 +3,7 @@
 /// <summary>
 /// Система голода игрока.
 /// </summary>
-public class PlayerHungerSystem : MonoBehaviour
+public class PlayerHunger : MonoBehaviour
 {
     /// <summary>
     /// Максимальное значение сытости игрока.
@@ -25,6 +25,8 @@ public class PlayerHungerSystem : MonoBehaviour
     /// </summary>
     private const int _starvationDamage = 5;
 
+    private bool _isStarve = false;
+
     /// <summary>
     /// Таймер между моментами отнимания сытости.
     /// </summary>
@@ -40,6 +42,10 @@ public class PlayerHungerSystem : MonoBehaviour
     /// </summary>
     public Health PlayerHealthSystem;
 
+    public int MaxHunger => _maxHunger;
+
+    public int CurrentHunger => _currentHunger;
+
     private void Start()
     {
         _currentHunger = _maxHunger;
@@ -53,7 +59,7 @@ public class PlayerHungerSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// Убывание шкалы голода со временем.
+    /// Отнимает значение шкалы голода с течением времени.
     /// </summary>
     private void HungerCountdown()
     {
@@ -61,20 +67,46 @@ public class PlayerHungerSystem : MonoBehaviour
 
         if (HungerTimer <= 0)
         {
-            if (_currentHunger <= 0)
+            if (_currentHunger == 1)
             {
-                // Если персонаж голодает, то получает фиксированый урон каждое обновление таймера
-                PlayerHealthSystem.TakeDamage(_starvationDamage);
-                HungerTimer = _hungerCooldown;
+                Hungry();
+                HungerDamage();
+            }
+            else if (_currentHunger <= 0)
+            {
+                HungerDamage();
             }
             else
             {
-                _currentHunger -= 1;
-                HungerBar.UpdateHunger(_currentHunger);
-                HungerTimer = _hungerCooldown;
+                Hungry();
             }
 
         }
+    }
+
+    private void HungerDamage()
+    {
+        // Если персонаж голодает, то получает фиксированый урон каждое обновление таймера
+        PlayerHealthSystem.TakeDamage(_starvationDamage);
+        HungerTimer = _hungerCooldown;
+
+        if (!_isStarve)
+        {
+            _isStarve = true;
+            PlayerHealthSystem.IsStarve = true;
+        }
+    }
+
+    private void Hungry()
+    {
+        if (_isStarve)
+        {
+            _isStarve = false;
+            PlayerHealthSystem.IsStarve = false;
+        }
+        _currentHunger -= 1;
+        HungerBar.UpdateHunger(_currentHunger);
+        HungerTimer = _hungerCooldown;
     }
 
     /// <summary>
@@ -84,5 +116,10 @@ public class PlayerHungerSystem : MonoBehaviour
     public void Eat(int value)
     {
         _currentHunger += value;
+        if (_currentHunger > _maxHunger)
+        {
+            _currentHunger = _maxHunger;
+        }
+        HungerBar.UpdateHunger(_currentHunger);
     }
 }

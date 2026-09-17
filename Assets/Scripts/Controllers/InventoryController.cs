@@ -96,7 +96,9 @@ public class InventoryController : MonoBehaviour
         AddItemToInventory("0003", 100);
         AddItemToInventory("0004", 1);
         AddItemToInventory("0004", 1);
-        AddItemToInventory("0005", 1);
+        AddItemToInventory("tool_001", 1);
+        AddItemToInventory("tool_002", 1);
+        AddItemToInventory("food_001", 20); 
         AddItemToInventory("ingr_001", 20);
         AddItemToInventory("ingr_002", 20); 
         AddItemToInventory("ingr_003", 20); 
@@ -208,6 +210,13 @@ return result;
     public bool RemoveItemFromInventorySlot(int slotId)
     {
         bool result = _inventory.RemoveItemAtSlot(slotId);
+        UpdateInventoryUI(slotId);
+        return result;
+    }
+    
+    public bool RemoveItemFromInventorySlot(int slotId, int amount)
+    {
+        bool result = _inventory.RemoveItemAtSlot(slotId, amount);
         UpdateInventoryUI(slotId);
         return result;
     }

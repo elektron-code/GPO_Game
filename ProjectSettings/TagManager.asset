@@ -11,6 +11,7 @@ TagManager:
   - PlayerWeapon
   - GeneratedObject
   - Enemy
+  - Mineable
   layers:
   - Default
   - TransparentFX

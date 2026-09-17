@@ -129,7 +129,6 @@ public static class PotionSerializer
             {"description", potion.Description},
             {"pathToIcon", potion.IconPath},
             {"isStackable", potion.IsStackable},
-            // Важно: Преобразуем ItemType в int
             {"type", (int)ItemType.Potion},
             {"potionColor", ColorUtility.ToHtmlStringRGB(potion.GetPotionColor) }
         };

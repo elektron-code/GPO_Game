@@ -10,6 +10,12 @@ public class Food : Item
     /// </summary>
     public int GetHungerRestore => _hungerRestore;
 
+    protected override void InitializeActions()
+    {
+        _secondaryAction = new EatAction(this);
+
+    }
+
     /// <summary>
     /// Создаёт экземпляр класса <see cref="Food"/>.
     /// </summary>
