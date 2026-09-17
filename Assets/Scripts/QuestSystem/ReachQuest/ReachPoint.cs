@@ -8,32 +8,39 @@ public class ReachPoint : MonoBehaviour
     /// <summary>
     /// Флаг, определяющий достигнута ли точка.
     /// </summary>
-    private bool wasReached = false;
-
-    private CircleCollider2D circleCollider;
-    private SpriteRenderer spriteRenderer;
-
-    [Header("Настройки")]
-    /// <summary>
-    /// Название точки.
-    /// </summary>
-    public string pointName = "Точка назначения";
+    private bool _wasReached = false;
 
     /// <summary>
     /// Флаг для использования один раз.
     /// </summary>
-    public bool oneTimeUse = true;
+    private bool _oneTimeUse = true;
 
-    [Header("Визуал")]
+    /// <summary>
+    /// Коллайдер.
+    /// </summary>
+    private CircleCollider2D _circleCollider;
+
+    /// <summary>
+    /// Рендер спрайта.
+    /// </summary>
+    private SpriteRenderer _spriteRenderer;
+
     /// <summary>
     /// Цвет точки в игре.
     /// </summary>
-    public Color visualColor = Color.red;
+    [SerializeField]
+    private Color _visualColor = Color.red;
 
     /// <summary>
     /// Радиус точки.
     /// </summary>
-    public float gizmoRadius = 1f;
+    [SerializeField]
+    private float _gizmoRadius = 1f;
+
+    /// <summary>
+    /// Название точки.
+    /// </summary>
+    public string PointName = "Точка назначения";
 
     void Start()
     {
@@ -50,14 +57,14 @@ public class ReachPoint : MonoBehaviour
     private void SetupCollider()
     {
         // Добавляем CircleCollider2D если его нет
-        circleCollider = GetComponent<CircleCollider2D>();
-        if (circleCollider == null)
+        _circleCollider = GetComponent<CircleCollider2D>();
+        if (_circleCollider == null)
         {
-            circleCollider = gameObject.AddComponent<CircleCollider2D>();
+            _circleCollider = gameObject.AddComponent<CircleCollider2D>();
         }
 
-        circleCollider.isTrigger = true;
-        circleCollider.radius = 1f; // Радиус срабатывания
+        _circleCollider.isTrigger = true;
+        _circleCollider.radius = 1f; // Радиус срабатывания
     }
 
     /// <summary>
@@ -66,10 +73,10 @@ public class ReachPoint : MonoBehaviour
     private void SetupVisual()
     {
         // Добавляем SpriteRenderer если его нет
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer == null)
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_spriteRenderer == null)
         {
-            spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+            _spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
         }
 
         // Создаем простой круглый спрайт
@@ -79,7 +86,7 @@ public class ReachPoint : MonoBehaviour
             for (int y = 0; y < 32; y++)
             {
                 float distance = Vector2.Distance(new Vector2(x, y), new Vector2(16, 16));
-                Color color = distance < 14 ? visualColor : Color.clear;
+                Color color = distance < 14 ? _visualColor : Color.clear;
                 //color.a = 1f;
                 texture.SetPixel(x, y, color);
             }
@@ -87,9 +94,9 @@ public class ReachPoint : MonoBehaviour
         texture.Apply();
 
         Sprite sprite = Sprite.Create(texture, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
-        spriteRenderer.sprite = sprite;
-        spriteRenderer.color = Color.red;
-        spriteRenderer.sortingOrder = 10; // Поверх всего
+        _spriteRenderer.sprite = sprite;
+        _spriteRenderer.color = Color.red;
+        _spriteRenderer.sortingOrder = 10; // Поверх всего
 
     }
 
@@ -101,13 +108,13 @@ public class ReachPoint : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        if (oneTimeUse && wasReached) return;
+        if (_oneTimeUse && _wasReached) return;
 
-        Debug.Log($"Игрок достиг точки: {pointName}");
-        wasReached = true;
+        Debug.Log($"Игрок достиг точки: {PointName}");
+        _wasReached = true;
 
         // Вызываем событие
-        QuestManager.OnReached?.Invoke();
+        QuestManager.OnReached?.Invoke(this);
 
         // Визуальный эффект
         ShowReachEffect();
@@ -118,10 +125,10 @@ public class ReachPoint : MonoBehaviour
     /// </summary>
     private void ShowReachEffect()
     {
-        Debug.Log($"✨ Точка {pointName} достигнута!");
+        Debug.Log($"✨ Точка {PointName} достигнута!");
 
         // Анимация исчезновения
-        if (spriteRenderer != null)
+        if (_spriteRenderer != null)
         {
             StartCoroutine(FadeOut());
         }
@@ -135,13 +142,13 @@ public class ReachPoint : MonoBehaviour
     {
         float duration = 1f;
         float elapsed = 0;
-        Color startColor = spriteRenderer.color;
+        Color startColor = _spriteRenderer.color;
 
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
             float alpha = Mathf.Lerp(1, 0, elapsed / duration);
-            spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+            _spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
             yield return null;
         }
 

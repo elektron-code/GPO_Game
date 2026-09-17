@@ -73,7 +73,7 @@ public class EnemyEntity : MonoBehaviour, IDamageable
 
     public void CheckKills(string enemyID)
     {
-        foreach (QuestBase quest in QuestManager.Instance.activeQuests)
+        foreach (QuestBase quest in QuestManager.Instance.ActiveQuests)
         {
             if (quest is KillQuest killQuest)
             {
@@ -85,9 +85,9 @@ public class EnemyEntity : MonoBehaviour, IDamageable
 
             else if (quest is MultiStepQuest multiStepQuest)
             {
-                foreach (var step in multiStepQuest.steps)
+                foreach (var step in multiStepQuest.Steps)
                 {
-                    if (step.atom.atomType == AtomType.ELIMINATE &&
+                    if (step.Atom.atomType == AtomType.ELIMINATE &&
                         step.enemyTarget.enemyID== enemyID && !step.IsCompleted)
                     {
                         step.currentCount++;

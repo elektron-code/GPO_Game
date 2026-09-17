@@ -4,25 +4,59 @@ using UnityEngine;
 /// Конкретная реализация квеста на сбор предметов
 /// Наследует базовый функционал и добавляет специфичную логику
 /// </summary>
-[CreateAssetMenu(fileName = "CollectQuest", menuName = "Quests/CollectQuest")]
 public class CollectQuest : QuestBase
 {
-    // Какой предмет нужно собирать.
+    /// <summary>
+    /// Возвращает и задает предмет, который надо собрать.
     public Item TargetItem { get; set; }
 
+    /// <summary>
+    /// Создает экземпляр класса <see cref="CollectQuest".>
+    /// </summary>
     public CollectQuest()
     {
         QuestName = "Сбор предметов";
     }
 
     /// <summary>
-    /// Проверяет достаточно ли предметов в инвентаре для завершения квеста
-    /// Автоматически обновляет текущий прогресс
+    /// Обновляет прогресс квеста при добавлении
+    /// предмета в инвентарь.
+    /// </summary>
+    /// <param name="itemID">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество предмета.</param>
+    private void ItemAdded(string itemID, int amount)
+    {
+        if (itemID == TargetItem.ID)
+        {
+            AddProgress(amount);
+            Debug.LogError("ItemAdded вызвался");
+        }
+        Debug.LogError("Квест услышал подбор предмета с ID: " + TargetItem.ID);
+    }
+
+    /// <summary>
+    /// Обновляет прогресс квеста при выбрасывании
+    /// предмета из инвентаря.
+    /// </summary>
+    /// <param name="itemID">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество предмета.</param>
+    private void ItemDropped(string itemID, int amount)
+    {
+        if (itemID == TargetItem.ID)
+        {
+            RemoveProgress(amount);
+            Debug.LogError("ItemAdded вызвался");
+        }
+        Debug.LogError("Квест услышал подбор предмета с ID: " + TargetItem.ID);
+    }
+
+    /// <summary>
+    /// Проверяет достаточно ли предметов в инвентаре для завершения квеста.
+    /// Автоматически обновляет текущий прогресс.
     /// </summary>
     public override bool CheckCompletion()
     {
-        // Получаем контроллер инвентаря из сцены
-        var inventory = FindObjectOfType<InventoryController>();
+        var inventory = UnityEngine.Object.FindObjectOfType<InventoryController>();
         if (inventory != null)
         {
             // Запрашиваем количество нужного предмета в инвентаре
@@ -44,7 +78,7 @@ public class CollectQuest : QuestBase
     {
         CurrentAmount += amount;
 
-        if (IsCompleted)
+        if (_isCompleted)
         {
             CurrentAmount = RequiredAmount;
             return;
@@ -87,38 +121,6 @@ public class CollectQuest : QuestBase
         InventoryController.Instance.OnItemAdded -= ItemAdded;
         InventoryController.Instance.OnItemDrop -= ItemDropped;
         Debug.LogError("Вызван Dispose в CollectQuest"); ;
-    }
-
-    /// <summary>
-    /// Обновляет прогресс квеста при добавлении
-    /// предмета в инвентарь.
-    /// </summary>
-    /// <param name="itemID">ID добавляемого предмета.</param>
-    /// <param name="amount">Количество предмета.</param>
-    private void ItemAdded(string itemID, int amount)
-    {
-        if (itemID == TargetItem.ID)
-        {
-            AddProgress(amount);
-            Debug.LogError("ItemAdded вызвался");
-        }
-        Debug.LogError("Квест услышал подбор предмета с ID: " + TargetItem.ID);
-    }
-
-    /// <summary>
-    /// Обновляет прогресс квеста при выбрасывании
-    /// предмета из инвентаря.
-    /// </summary>
-    /// <param name="itemID">ID добавляемого предмета.</param>
-    /// <param name="amount">Количество предмета.</param>
-    private void ItemDropped(string itemID, int amount)
-    {
-        if (itemID == TargetItem.ID)
-        {
-            RemoveProgress(amount);
-            Debug.LogError("ItemAdded вызвался");
-        }
-        Debug.LogError("Квест услышал подбор предмета с ID: " + TargetItem.ID);
     }
 
     /// <summary>

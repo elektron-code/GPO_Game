@@ -1,7 +1,5 @@
 ﻿using UnityEngine;
 using System;
-using System.Xml.Serialization;
-using Unity.VisualScripting;
 
 /// <summary>
 /// Содержит методы для управления экономикой игры.

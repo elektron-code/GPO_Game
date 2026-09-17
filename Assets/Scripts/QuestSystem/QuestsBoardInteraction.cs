@@ -135,9 +135,9 @@ public class QuestsBoardInteraction : MonoBehaviour
     {
         bool anyQuestCompleted = false;
 
-        for (int i = QuestManager.Instance.activeQuests.Count - 1; i >= 0; i--)
+        for (int i = QuestManager.Instance.ActiveQuests.Count - 1; i >= 0; i--)
         {
-            QuestBase quest = QuestManager.Instance.activeQuests[i];
+            QuestBase quest = QuestManager.Instance.ActiveQuests[i];
 
             if (quest.Status == QuestStatus.Active)
             {
@@ -212,14 +212,14 @@ public class QuestsBoardInteraction : MonoBehaviour
             bool anyStepHandedIn = false;
 
             // 1. Проверяем и пытаемся сдать каждый шаг по отдельности
-            foreach (var step in multiStepQuest.steps)
+            foreach (var step in multiStepQuest.Steps)
             {
                 // Если этот шаг уже был сдан ранее, пропускаем его
                 if (step.IsCompleted) continue;
 
                 bool canCompleteStep = false;
 
-                switch (step.atom.atomType)
+                switch (step.Atom.atomType)
                 {
                     case AtomType.COLLECT:
                         if (InventoryController.Instance.HasEnoughItems(step.targetItem.ID, step.requiredCount))
@@ -244,11 +244,15 @@ public class QuestsBoardInteraction : MonoBehaviour
                     anyStepHandedIn = true;
                     Debug.Log($"Сдан шаг: {step.description}");
                 }
+                else
+                {
+                    break;
+                }
             }
 
             // 2. Проверяем, сданы ли ТЕПЕРЬ абсолютно все шаги в квесте
             bool allStepsCompleted = true;
-            foreach (var step in multiStepQuest.steps)
+            foreach (var step in multiStepQuest.Steps)
             {
                 if (!step.IsCompleted)
                 {
@@ -260,7 +264,7 @@ public class QuestsBoardInteraction : MonoBehaviour
             // 3. Завершаем квест, если все шаги сданы
             if (allStepsCompleted)
             {
-                multiStepQuest.isCompleted = true;
+                multiStepQuest.CompleteMultiStepQuest();
                 quest.Status = QuestStatus.Completed;
 
                 EconomyManager.Instance.AddCoins(multiStepQuest.RewardAmount.Coins);
@@ -370,6 +374,22 @@ public class QuestsBoardInteraction : MonoBehaviour
 
         // добавялем в список активных
         QuestManager.Instance.AcceptQuest(selectedQuest);
+
+        if (selectedQuest is ReachQuest reachQuest)
+        {
+            reachQuest.TargetPosition = questGenerator.CreateReachPointInWorld();
+        }
+        if (selectedQuest is MultiStepQuest multiStepQuest)
+        {
+            foreach(var step in multiStepQuest.Steps)
+            {
+                if (step.Atom.atomType == AtomType.REACH)
+                {
+                    step.targetPosition = questGenerator.CreateReachPointInWorld();
+                }
+            }
+        }
+
         selectedQuest.Status = QuestStatus.Active;
         QuestManager.Instance.OnQuestAdded?.Invoke(selectedQuest);
 
@@ -379,9 +399,9 @@ public class QuestsBoardInteraction : MonoBehaviour
         Debug.Log($"Принят квест: {selectedQuest.QuestDescription}");
 
         Debug.Log("Активные квесты после принятия:");
-        for (int i = 0; i < QuestManager.Instance.activeQuests.Count; i++)
+        for (int i = 0; i < QuestManager.Instance.ActiveQuests.Count; i++)
         {
-            Debug.Log($"{i}. {QuestManager.Instance.activeQuests[i].QuestDescription} (Status: {QuestManager.Instance.activeQuests[i].Status})");
+            Debug.Log($"{i}. {QuestManager.Instance.ActiveQuests[i].QuestDescription} (Status: {QuestManager.Instance.ActiveQuests[i].Status})");
         }
     }
 

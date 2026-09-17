@@ -4391,7 +4391,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781932f5999b5ed4b9e2ec6568735143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activeQuests: []
 --- !u!4 &926461051
 Transform:
   m_ObjectHideFlags: 0
@@ -8853,17 +8852,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59bee79b07c83974499bce57b970e128, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSteps: 2
-  maxSteps: 4
-  useRules: 1
-  reachMinDistance: 5
-  reachMaxDistance: 20
-  reachPointPrefab: {fileID: 7315448882647215215, guid: 2934cebe69f176e47ab06f7998e3b03c, type: 3}
-  allAtoms:
-  - {fileID: 11400000, guid: 92596bbc92649ba4ca4a2aef725a2b9b, type: 2}
-  - {fileID: 11400000, guid: 8963cbf56d814854e8b8f22bed58662f, type: 2}
-  - {fileID: 11400000, guid: e5972d9d227d129409e107a5f2801b10, type: 2}
-  enemies:
+  _minSteps: 2
+  _maxSteps: 4
+  _reachMinDistance: 0.005
+  _reachMaxDistance: 0.005
+  _spawnReachFlag: 0
+  _reachPointPrefab: {fileID: 7315448882647215215, guid: 2934cebe69f176e47ab06f7998e3b03c, type: 3}
+  _enemies:
   - {fileID: 11400000, guid: 4d9a7e270177f55439d3784c6ef24ec7, type: 2}
   - {fileID: 11400000, guid: 34ba6fdca557fc64ba4abb7775b94892, type: 2}
 --- !u!4 &1685455339

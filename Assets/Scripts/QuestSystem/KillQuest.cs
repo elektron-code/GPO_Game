@@ -20,6 +20,20 @@ public class KillQuest : QuestBase
     }
 
     /// <summary>
+    /// Обновляет прогресс квеста при убийстве врага.
+    /// </summary>
+    /// <param name="enemyID"></param>
+    private void EnemyKilled(string enemyID)
+    {
+        if (enemyID == Enemy.enemyID)
+        {
+            AddProgress(1);
+            Debug.LogError("EnemyKilled вызвался");
+        }
+        Debug.LogError("Квест услышал смерть врага с ID: " + enemyID);
+    }
+
+    /// <summary>
     /// Проверяет выполнены ли условия завершения квеста.
     /// </summary>
     /// <returns></returns>
@@ -53,26 +67,12 @@ public class KillQuest : QuestBase
     }
 
     /// <summary>
-    /// Обновляет прогресс квеста при убийстве врага.
-    /// </summary>
-    /// <param name="enemyID"></param>
-    private void EnemyKilled(string enemyID)
-    {
-        if (enemyID == Enemy.enemyID)
-        {
-            AddProgress(1);
-            Debug.LogError("EnemyKilled вызвался");
-        }
-        Debug.LogError("Квест услышал смерть врага с ID: " + enemyID);
-    }
-
-    /// <summary>
     /// Увеличивает прогресс квеста.
     /// </summary>
     /// <param name="amount">Количество, которое нужно добавить.</param>
     public override void AddProgress(int amount)
     {
-        if (IsCompleted) return;
+        if (_isCompleted) return;
 
         CurrentAmount += amount;
     }

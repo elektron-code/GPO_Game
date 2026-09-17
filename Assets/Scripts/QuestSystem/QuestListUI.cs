@@ -122,7 +122,7 @@ public class QuestListUI : MonoBehaviour
         ClearAllQuestButtons();
 
         // Создаем кнопки для активных квестов
-        var activeQuests = QuestManager.Instance.activeQuests;
+        var activeQuests = QuestManager.Instance.ActiveQuests;
         foreach (var quest in activeQuests)
         {
             if (quest != null && quest.Status == QuestStatus.Active)

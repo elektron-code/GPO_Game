@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Drawing;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -9,21 +10,98 @@ using UnityEngine.Rendering;
 public class MultiStepQuest : QuestBase
 {
     /// <summary>
-    /// Список шагов.
-    /// </summary>
-    public List<AtomStep> steps = new List<AtomStep>();
-
-    /// <summary>
-    /// Индекс текщего шага.
-    /// </summary>
-    public int currentStepIndex = 0;
-
-    public string generationMethod; // "RULES" или "RANDOM"
-
-    /// <summary>
     /// Флаг, который показывает выполнен ли квест.
     /// </summary>
-    public bool isCompleted = false;
+    private bool _isCompleted = false;
+
+    /// <summary>
+    /// Возвращает флаг, который показывает выполнен ли квест.
+    /// </summary>
+    public bool IsCompleted => _isCompleted;
+
+    /// <summary>
+    /// Список шагов.
+    /// </summary>
+    public List<AtomStep> Steps { get; } = new List<AtomStep>();
+
+    /// <summary>
+    /// Обновляет прогресс при шага при добавлении
+    /// предмета в инвентарь.
+    /// </summary>
+    /// <param name="itemID">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество предмета.</param>
+    private void ItemAdded(string itemID, int amount)
+    {
+        foreach (var step in Steps)
+        {
+            AtomStep activeStep = GetCurrentStep();
+            if (activeStep == null) return; // Все шаги пройдены
+
+            // Обновляем прогресс, только если активный шаг требует сбора ИМЕННО этого предмета
+            if (activeStep.Atom.atomType == AtomType.COLLECT && itemID == activeStep.targetItem.ID)
+            {
+                AddProgress(amount, activeStep);
+            }
+        }
+
+    }
+
+    /// <summary>
+    /// Обновляет прогресс при шага при выбрасывании
+    /// предмета из инвентаря.
+    /// </summary>
+    /// <param name="itemID">ID добавляемого предмета.</param>
+    /// <param name="amount">Количество предмета.</param>
+    private void ItemDropped(string itemID, int amount)
+    {
+        AtomStep activeStep = GetCurrentStep();
+        if (activeStep == null) return;
+
+        if (activeStep.Atom.atomType == AtomType.COLLECT && itemID == activeStep.targetItem.ID)
+        {
+            RemoveProgress(amount, activeStep);
+        }
+    }
+
+    /// <summary>
+    /// Обновляет прогресс при шага при устранении врага.
+    /// </summary>
+    /// <param name="enemyID"></param>
+    private void EnemyKilled(string enemyID)
+    {
+        AtomStep activeStep = GetCurrentStep();
+        if (activeStep == null) return; // Все шаги уже пройдены
+
+        // Проверяем, что ТЕКУЩИЙ активный шаг требует убийства ИМЕННО этого врага
+        if (activeStep.Atom.atomType == AtomType.ELIMINATE && activeStep.enemyTarget.enemyID == enemyID)
+        {
+            AddProgress(1, activeStep);
+        }
+    }
+
+    /// <summary>
+    /// Обновляет прогресс шага при достижении точки.
+    /// </summary>
+    private void PointReached(ReachPoint reachedPoint)
+    {
+        AtomStep activeStep = GetCurrentStep();
+        if (activeStep == null) return;
+
+        if (activeStep.Atom.atomType == AtomType.REACH &&
+            activeStep.targetPosition == reachedPoint)
+        {
+            activeStep.IsReached();
+            AddProgress(1, activeStep);
+        }
+    }
+
+    /// <summary>
+    /// Присваивает флагу завершения квеста значение true.
+    /// </summary>
+    public void CompleteMultiStepQuest()
+    {
+        _isCompleted = true;
+    }
 
     /// <summary>
     /// Возвращает текущий шаг.
@@ -31,29 +109,22 @@ public class MultiStepQuest : QuestBase
     /// <returns></returns>
     public AtomStep GetCurrentStep()
     {
-        if (currentStepIndex < steps.Count)
-            return steps[currentStepIndex];
-        return null;
-    }
-
-    /// <summary>
-    /// Переходит к следующему шагу.
-    /// </summary>
-    /// <returns></returns>
-    public bool MoveToNextStep()
-    {
-        currentStepIndex++;
-
-        if (currentStepIndex < steps.Count)
+        foreach (var step in Steps)
         {
-            return true; // Есть еще шаги
+            // Если шаг уже официально сдан на доске - пропускаем
+            if (step.IsCompleted)
+                continue;
+
+            // Если условия шага выполнены (например, собрано дерево или убиты слаймы), 
+            // он готов к сдаче. Пропускаем его, чтобы открыть доступ к следующему шагу!
+            if (step.CheckCompletion())
+                continue;
+
+            // Мы нашли первый шаг, условия которого ЕЩЕ НЕ выполнены.
+            return step;
         }
-        else
-        {
-            // Все шаги выполнены
-            isCompleted = true;
-            return false;
-        }
+
+        return null; // Все шаги выполнены
     }
 
     /// <summary>
@@ -88,7 +159,7 @@ public class MultiStepQuest : QuestBase
     /// <param name="step">Шаг квеста, которому обновляем прогресс.</param>
     public override void AddProgress(int amount, AtomStep step)
     {
-        switch (step.atom.atomType)
+        switch (step.Atom.atomType)
         {
             case AtomType.COLLECT:
                 step.currentCount += amount;
@@ -117,7 +188,7 @@ public class MultiStepQuest : QuestBase
     {
         AtomStep currentStep = GetCurrentStep();
 
-        switch (currentStep.atom.atomType)
+        switch (currentStep.Atom.atomType)
         {
             case AtomType.COLLECT:
         
@@ -178,129 +249,75 @@ public class MultiStepQuest : QuestBase
     }
 
     /// <summary>
-    /// Обновляет прогресс при шага при добавлении
-    /// предмета в инвентарь.
-    /// </summary>
-    /// <param name="itemID">ID добавляемого предмета.</param>
-    /// <param name="amount">Количество предмета.</param>
-    private void ItemAdded(string itemID, int amount)
-    {
-        foreach (var step in steps)
-        {
-            if (step.IsCompleted)
-            {
-                continue;
-            }
-
-            if (step.atom.atomType == AtomType.COLLECT &&
-                itemID == step.targetItem.ID)
-            {
-                AddProgress(amount, step);
-            }
-        }
-        
-    }
-
-    /// <summary>
-    /// Обновляет прогресс при шага при выбрасывании
-    /// предмета из инвентаря.
-    /// </summary>
-    /// <param name="itemID">ID добавляемого предмета.</param>
-    /// <param name="amount">Количество предмета.</param>
-    private void ItemDropped(string itemID, int amount)
-    {
-        foreach (var step in steps)
-        {
-            if (step.IsCompleted)
-            {
-                continue;
-            }
-
-            if (step.atom.atomType == AtomType.COLLECT &&
-                itemID == step.targetItem.ID)
-            {
-                RemoveProgress(amount, step);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Обновляет прогресс при шага при устранении врага.
-    /// </summary>
-    /// <param name="enemyID"></param>
-    private void EnemyKilled(string enemyID)
-    {
-
-        foreach (var step in steps)
-        {
-            if (step.IsCompleted) continue; // Игнорируем уже сданные шаги
-
-            if (step.atom.atomType == AtomType.ELIMINATE && step.enemyTarget.enemyID == enemyID)
-            {
-                AddProgress(1, step);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Обновляет прогресс шага при достижении точки.
-    /// </summary>
-    private void PointReached()
-    {
-        foreach (var step in steps)
-        {
-            if (step.atom.atomType == AtomType.REACH)
-            {
-                AddProgress(1, step);
-            }
-        }
-    }
-
-    /// <summary>
     /// Возвращает описание для прогресса шага квеста.
     /// </summary>
     /// <returns></returns>
     public override string GetProgressString()
     {
         _progress = "\n";
-        foreach (var step in steps)
-        {
-            switch (step.atom.atomType)
-            {
-                case AtomType.COLLECT:
 
-                    var inventory = FindObjectOfType<InventoryController>();
+        // Флаг, который показывает, можно ли вообще выполнять текущий шаг в цикле.
+        // Изначально первый шаг всегда доступен.
+        bool isStepUnlocked = true;
+
+        foreach (var step in Steps)
+        {
+            // Если очередь дошла до этого шага, опрашиваем инвентарь
+            if (isStepUnlocked)
+            {
+                if (step.Atom.atomType == AtomType.COLLECT)
+                {
+                    //var inventory = FindObjectOfType<InventoryController>();
+                    var inventory = UnityEngine.Object.FindObjectOfType<InventoryController>();
                     if (inventory != null)
                     {
-                        // Запрашиваем количество нужного предмета в инвентаре
                         int itemCount = inventory.GetItemCount(step.targetItem.ID);
-                        // Обновляем текущий прогресс (не больше требуемого)
                         step.currentCount = Mathf.Min(itemCount, step.requiredCount);
                     }
-                    _progress += $"Собери {step.requiredCount} {step.targetItem.Name}\t " +
-                        $"{step.currentCount}/{step.requiredCount}" + "\n";
+                }
+            }
+            else
+            {
+                // Если шаг еще заблокирован (предыдущие не сданы/не выполнены),
+                // искусственно держим его прогресс на нуле для отображения
+                step.currentCount = 0;
+            }
+
+            // Формируем текст прогресса
+            switch (step.Atom.atomType)
+            {
+                case AtomType.COLLECT:
+                    _progress += $"Собери {step.requiredCount} {step.targetItem.Name}\t {step.currentCount}/{step.requiredCount}\n";
                     break;
                 case AtomType.ELIMINATE:
-                    _progress += $"Устрани {step.requiredCount} {step.enemyTarget.enemyName}\t " +
-                        $"{step.currentCount}/{step.requiredCount}" + "\n";
+                    _progress += $"Устрани {step.requiredCount} {step.enemyTarget.enemyName}\t {step.currentCount}/{step.requiredCount}\n";
                     break;
                 case AtomType.REACH:
-                    _progress += $"Достигни точки        {step.currentCount}/1" + "\n";
+                    _progress += $"Достигни точки        {step.currentCount}/1\n";
                     break;
             }
 
             QuestStepState questStepState = QuestStepState.Normal;
 
+            // Раскрашиваем шаг
             if (step.IsCompleted)
             {
+                // Если сдан на доске - серый
                 questStepState = QuestStepState.Completed;
             }
-            else if (step.CheckCompletion())
+            else if (isStepUnlocked && step.CheckCompletion())
             {
+                // Если шаг разблокирован и условия выполнены - зеленый
                 questStepState = QuestStepState.ReadyToHandIn;
             }
 
             _progress = QuestUIHelper.WrapColor(_progress, questStepState);
+
+            // Блокируем следующие шаги
+            if (!step.IsCompleted && !step.CheckCompletion())
+            {
+                isStepUnlocked = false;
+            }
         }
         return _progress;
     }

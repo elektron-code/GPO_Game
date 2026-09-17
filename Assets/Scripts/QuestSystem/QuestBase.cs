@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Базовый класс для всех квестов
 /// </summary>
-public abstract class QuestBase : ScriptableObject
+public abstract class QuestBase
 {
     /// <summary>
     /// Строка прогресса квеста.
@@ -11,9 +11,9 @@ public abstract class QuestBase : ScriptableObject
     private protected string _progress;
 
     /// <summary>
-    /// Возвращает и задает уникальный идентификатор квеста.
+    /// Флаг, показывающий выполнен ли квест.
     /// </summary>
-    public string QuestID { get; set; }
+    private protected bool _isCompleted => CurrentAmount >= RequiredAmount;
 
     /// <summary>
     /// Возвращает и задет название квеста для отображения.
@@ -36,12 +36,6 @@ public abstract class QuestBase : ScriptableObject
     public int RequiredAmount { get; set; }
 
     /// <summary>
-    /// Количество награды, выдаваемое после
-    /// завершения квеста.
-    /// </summary>
-    public Reward RewardAmount;
-
-    /// <summary>
     /// Возвращает и задет тип квеста.
     /// </summary>
     public QuestType QuestType { get; set; }
@@ -52,9 +46,10 @@ public abstract class QuestBase : ScriptableObject
     public QuestStatus Status { get; set; }
 
     /// <summary>
-    /// Флаг, показывающий выполнен ли квест.
+    /// Количество награды, выдаваемое после
+    /// завершения квеста.
     /// </summary>
-    public bool IsCompleted => CurrentAmount >= RequiredAmount;
+    public Reward RewardAmount;
 
     /// <summary>
     /// Увеличивает прогресс квеста.

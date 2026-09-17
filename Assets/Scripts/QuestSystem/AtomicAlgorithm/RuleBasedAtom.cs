@@ -4,8 +4,8 @@ using UnityEngine;
 /// <summary>
 /// Описывает атом для многошагового квеста.
 /// </summary>
-[CreateAssetMenu(fileName = "NewQuestAtom", menuName = "Quest System/Atom")]
-public class RuleBasedAtom : ScriptableObject
+//[CreateAssetMenu(fileName = "NewQuestAtom", menuName = "Quest System/Atom")]
+public class RuleBasedAtom
 {
     /// <summary>
     /// Тип атома.
@@ -25,7 +25,7 @@ public class RuleBasedAtom : ScriptableObject
         {
             var step = new AtomStep
             {
-                atom = this,
+                Atom = this,
                 requiredCount = count,
                 currentCount = 0,
             };

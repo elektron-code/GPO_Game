@@ -8,7 +8,7 @@ public class AtomStep
     /// <summary>
     /// Атом.
     /// </summary>
-    public RuleBasedAtom atom;
+    public RuleBasedAtom Atom;
 
     /// <summary>
     /// Требуемое количестов предметов/убийств.
@@ -35,9 +35,8 @@ public class AtomStep
     /// </summary>
     public Item targetItem;
 
-    // Для REACH квеста
     /// <summary>
-    /// Флаг, который определяет достигнута ли цель.
+    /// (Для Reach квеста) Флаг, который определяет достигнута ли цель.
     /// </summary>
     private bool _isReached = false;
 
@@ -62,20 +61,35 @@ public class AtomStep
     /// <returns></returns>
     public bool CheckCompletion()
     {
-        if (currentCount >= requiredCount)
+        switch (Atom.atomType)
         {
-            return true;
+            case AtomType.COLLECT:
+                if (currentCount >= requiredCount)
+                {
+                    return true;
+                }
+                break;
+            case AtomType.ELIMINATE:
+                if (currentCount >= requiredCount)
+                {
+                    return true;
+                }
+                break;
+            case AtomType.REACH:
+                if (_isReached)
+                {
+                    return true;
+                }
+                break;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 
     /// <summary>
     /// Присваивает флагу _isReached значение true.
     /// </summary>
-    public void IsReachedTrue()
+    public void IsReached()
     {
         _isReached = true;
     }
@@ -88,5 +102,4 @@ public class AtomStep
     {
         return _isReached;
     }
-
 }

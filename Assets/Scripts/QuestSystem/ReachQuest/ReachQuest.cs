@@ -1,12 +1,12 @@
+using System.Drawing;
 using UnityEngine;
 
 /// <summary>
 /// Конкретная реализация квеста на достижение точки.
-/// Наследует базовый функционал и добавляет специфичную логику
+/// Наследует базовый функционал и добавляет специфичную логику.
 /// </summary>
 public class ReachQuest : QuestBase
 {
-    [Header("Параметры квеста")]
     /// <summary>
     /// Флаг, определяющий достигнута ли точка.
     /// </summary>
@@ -15,19 +15,35 @@ public class ReachQuest : QuestBase
     /// <summary>
     /// Точка, которой нужно достичь.
     /// </summary>
-    public ReachPoint targetPosition;
+    public ReachPoint TargetPosition { get; set; }
 
+    /// <summary>
+    /// Создает экземпляр класса <see cref="ReachQuest".>
+    /// </summary>
     public ReachQuest()
     {
-        QuestName = "Путушествие";
+        QuestName = "Путешествие";
     }
 
     /// <summary>
     /// Переводит флаг в состояние true.
     /// </summary>
-    public void IsReachedTrue()
+    public void IsReached()
     {
         _isReached = true;
+    }
+
+    /// <summary>
+    /// Обрабатывает достижение точки.
+    /// </summary>
+    private void PointReached(ReachPoint reachedPoint)
+    {
+        // Проверяем, совпадает ли достигнутая точка с целевой точкой этого квеста
+        if (TargetPosition != null && reachedPoint == TargetPosition)
+        {
+            CurrentAmount++;
+            IsReached();
+        }
     }
 
     /// <summary>
@@ -46,6 +62,7 @@ public class ReachQuest : QuestBase
     {
         QuestManager.OnReached += PointReached;
         Debug.LogError("OnReached в Initialize работает");
+
     }
 
     /// <summary>
@@ -55,14 +72,6 @@ public class ReachQuest : QuestBase
     {
         QuestManager.OnReached -= PointReached;
         Debug.LogError("OnReached в Initialize работает");
-    }
-
-    /// <summary>
-    /// Обновляет прогресс квеста при достижении точки.
-    /// </summary>
-    private void PointReached()
-    {
-        CurrentAmount++;
     }
 
     /// <summary>
