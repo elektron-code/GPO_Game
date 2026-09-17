@@ -49,7 +49,7 @@ public class MapGlobal
         this.spriteRenderer = biomeGenerator.spriteRenderer;
         if (this.spriteRenderer == null)
         {
-            Debug.LogError("У объекта отсутствует SpriteRenderer!");
+            Debug.Log("У объекта отсутствует SpriteRenderer!");
         }
     }
 

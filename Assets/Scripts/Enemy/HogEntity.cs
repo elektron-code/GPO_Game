@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(HogAI))]
-public class HogEntity : MonoBehaviour, IDamageable
+public class HogEntity : MonoBehaviour
 {
     /// <summary>
     /// Объект scriptable object.
@@ -25,6 +25,8 @@ public class HogEntity : MonoBehaviour, IDamageable
     public float CurrentHealth => _currentHealth;
 
     public float MaxHealth => _maxHealth;
+
+    public bool IsDead { get; private set; } = false;
 
     /// <summary>
     /// Текущее здоровье врага.
@@ -69,6 +71,39 @@ public class HogEntity : MonoBehaviour, IDamageable
         _currentHealth -= damage;
         OnTakeHit?.Invoke(this, EventArgs.Empty);
         DetectDeath();
+    }
+
+    /// <summary>
+    /// Позже реализовать разные типы урона с рачсчётом резистов.
+    /// </summary>
+    /// <param name="damage"></param>
+    /// <param name="type"></param>
+    public void TakeDamage(float damage, DamageType type)
+    {
+        _currentHealth -= damage;
+        OnTakeHit?.Invoke(this, EventArgs.Empty);
+        DetectDeath();
+    }
+
+    /// <summary>
+    /// Восстанавливает здоровье в размере <see cref="healAmount"/>.
+    /// </summary>
+    /// <param name="healAmount">Объём восстанавливаемого здоровья.</param>
+    /// <returns></returns>
+    public void Heal(float healAmount)
+    {
+        //Если здоровье максимальное - не восстанавливаем
+        if (_currentHealth == _maxHealth) return;
+        //В ином случае - восстанавливаем здоровье
+        else
+        {
+            _currentHealth += healAmount;
+        }
+        //Если перехилили - сбрасываем хп до максимума
+        if (_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
     }
 
     public void CheckKills(string enemyID)

@@ -12,14 +12,15 @@ TagManager:
   - GeneratedObject
   - Enemy
   - Mineable
+  - BlockClick
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Interactable
   - Water
   - UI
-  - 
+  - LoadingScreen
   - 
   - 
   - 
@@ -49,5 +50,10 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: PlacedObjects
+    uniqueID: 1576283227
+    locked: 0
   m_RenderingLayers:
   - Default
+  - UI
+  - LoadingScreen

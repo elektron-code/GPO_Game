@@ -2,9 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VContainer;
 
 public class AlchemyController : MonoBehaviour
 {
+    [Inject] private AlchemySystem _alchemySystem;
+
     private struct AlchemySlotData
     {
         public string ItemId;
@@ -14,7 +17,6 @@ public class AlchemyController : MonoBehaviour
 
     private AlchemySlotData[] _slotsData = new AlchemySlotData[0];
 
-    private AlchemySystem _alchemySystem;
 
     private List<AlchemySlot> _slots = new List<AlchemySlot>();
 
@@ -52,7 +54,6 @@ public class AlchemyController : MonoBehaviour
 
     private void Start()
     {
-        _alchemySystem = new AlchemySystem(Rules);
         InitializeSlots();
     }
 
@@ -96,7 +97,7 @@ public class AlchemyController : MonoBehaviour
 
         if (hasCursorItem)
         {
-            Item item = ItemController.Instance.GetItem(cursorItemId);
+            Item item = ItemCatalog.Instance.GetItem(cursorItemId);
 
             if (!(item is Ingredient)) return;
         }
@@ -187,7 +188,7 @@ public class AlchemyController : MonoBehaviour
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - пытаемся добавить к существующей стопке
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable)
                 {
                     int spaceLeft = _slotsData[slotIndex].MaxStackSize - slotAmount;
@@ -271,7 +272,7 @@ public class AlchemyController : MonoBehaviour
             else if (slotItemId == cursorItemId)
             {
                 // Тот же предмет - добавляем один к стопке, если не превышает максимум
-                Item item = ItemController.Instance.GetItem(slotItemId);
+                Item item = ItemCatalog.Instance.GetItem(slotItemId);
                 if (item != null && item.IsStackable && slotAmount < _slotsData[slotIndex].MaxStackSize)
                 {
                     _slotsData[slotIndex].ItemAmount += 1;
@@ -352,7 +353,7 @@ public class AlchemyController : MonoBehaviour
         if (hasCursorItem && !string.IsNullOrEmpty(slotItemId) &&
             cursorItemId == slotItemId)
         {
-            if (!ItemController.Instance.GetItem(slotItemId).IsStackable) return;
+            if (!ItemCatalog.Instance.GetItem(slotItemId).IsStackable) return;
 
             // Добавляем один предмет к курсору из стопки
             if (slotAmount >= 1 && cursorAmount < _slotsData[slotIndex].MaxStackSize)
@@ -415,6 +416,7 @@ public class AlchemyController : MonoBehaviour
             }
         }
         UpdateSlotsUI();
+
         InventoryController.Instance.UpdateInventoryUI();
     }
 
@@ -433,7 +435,7 @@ public class AlchemyController : MonoBehaviour
                 Ingredient ingredient = null;
                 try
                 {
-                    ingredient = (Ingredient)ItemController.Instance.GetItem(_slotsData[i].ItemId);
+                    ingredient = (Ingredient)ItemCatalog.Instance.GetItem(_slotsData[i].ItemId);
                 }
                 catch { }
                 if (ingredient != null)
@@ -450,7 +452,7 @@ public class AlchemyController : MonoBehaviour
         }
 
         // Варка в зависимости от количества
-        PotionEffect effect = items.Count switch
+        StatusEffect effect = items.Count switch
         {
             1 => _alchemySystem.BrewPotion(items[0].ingredient),
             2 => _alchemySystem.BrewPotion(items[0].ingredient, items[1].ingredient),
@@ -511,9 +513,9 @@ public class AlchemyController : MonoBehaviour
     /// </summary>
     /// <param name="items"></param>
     /// <returns></returns>
-    private PotionEffect CreateComposite(List<(Ingredient ingredient, int slotIndex)> items)
+    private StatusEffect CreateComposite(List<(Ingredient ingredient, int slotIndex)> items)
     {
-        PotionEffect effect;
+        StatusEffect effect;
         if (items.Count == 4)
         {
             effect = _alchemySystem.BrewPotion(

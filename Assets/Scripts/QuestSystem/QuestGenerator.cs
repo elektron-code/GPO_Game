@@ -90,7 +90,7 @@ public class QuestGenerator : MonoBehaviour
 
         string id = "000" + Convert.ToString(randomValue);
 
-        Item item = ItemController.Instance.GetItem(id);
+        Item item = ItemCatalog.Instance.GetItem(id);
 
         return item;
     }

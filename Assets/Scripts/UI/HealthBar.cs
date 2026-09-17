@@ -7,27 +7,51 @@ using UnityEngine.UI;
 /// </summary>
 public class HealthBar : MonoBehaviour
 {
+    [Header("UI References")]
     [SerializeField] private Slider HealthSlider;
     [SerializeField] private TextMeshProUGUI HealthText;
 
-    /// <summary>
-    /// Фиксирование здоровья.
-    /// </summary>
-    /// <param name="health"></param>
-    public void SetMaxHealth(int health)
-    {
-        HealthSlider.maxValue = health;
-        HealthSlider.value = health;
-        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
-    }
+    [Header("Format")]
+    [SerializeField] private string _textFormat = "{0}|{1}";
+
+    private IHealthData _healthData;
 
     /// <summary>
     /// Обновление здоровья.
     /// </summary>
     /// <param name="health"></param>
-    public void UpdateHealth(int health)
+    private void HealthChanged(float currentHealth, float maxHealth)
     {
-        HealthSlider.value = health;
-        HealthText.text = HealthSlider.value.ToString("") + "|" + HealthSlider.maxValue.ToString();
+        if (HealthSlider.maxValue != maxHealth)
+        {
+            HealthSlider.maxValue = maxHealth;
+        }
+        if (HealthSlider.value != currentHealth)
+        {
+            HealthSlider.value = currentHealth;
+        }
+        HealthText.text = string.Format(_textFormat, currentHealth, maxHealth);
+    }
+
+    private void Start()
+    {
+        PlayerEvents.OnPlayerSpawned += OnPlayerSpawned;
+    }
+
+    private void OnPlayerSpawned(Transform player)
+    {
+        if (_healthData != null)
+        {
+            _healthData.OnHealthChanged -= HealthChanged; 
+            _healthData = null;
+        }
+        _healthData = player.GetComponent<IHealthData>();
+        _healthData.OnHealthChanged += HealthChanged;
+        HealthChanged(_healthData.CurrentHealth, _healthData.MaxHealth);
+    }
+
+    private void OnDestroy()
+    {
+        PlayerEvents.OnPlayerSpawned -= OnPlayerSpawned;
     }
 }

@@ -4,14 +4,14 @@ using UnityEngine;
 /// <summary>
 /// Создаёт данные для объекта <see cref="Potion"/>.
 /// </summary>
-public static class PotionDataGenerator 
+public class PotionDataGenerator : IPotionDataGenerator
 {
     /// <summary>
-    /// Возвращает ID для объекта <see cref="Potion"/> на основе <see cref="PotionEffect"/>.
+    /// Возвращает ID для объекта <see cref="Potion"/> на основе <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateId(PotionEffect effect)
+    public string GenerateId(StatusEffect effect)
     {
         // Обработка составного эффекта
         if (effect is CompositeEffect composite)
@@ -45,11 +45,11 @@ public static class PotionDataGenerator
     }
 
     /// <summary>
-    /// Создаёт цвет на основе переданного <see cref="PotionEffect"/>.
+    /// Создаёт цвет на основе переданного <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns>Сгенерированный объект типа <see cref="Color"/>.</returns>
-    public static Color GenerateColor(PotionEffect effect)
+    public Color GenerateColor(StatusEffect effect)
     {
         // Получаем тип эффекта
         string effectType = effect.GetType().Name;
@@ -64,9 +64,8 @@ public static class PotionDataGenerator
             "PoisonDamageEffect" => new Color(0.3f, 0.8f, 0.3f),
             "DoTEffect" => new Color(1f, 0.5f, 0f),
             "PoisonDoTEffect" => new Color(0.3f, 0.6f, 1f),
-            //"LightningEffect" => new Color(1f, 1f, 0.2f),
             "CompositeEffect" => GenerateCompositeColor(effect as CompositeEffect),
-            _ => new Color(1f, 1f, 1f),// GenerateRandomColorFromPower(effect)
+            _ => new Color(1f, 1f, 1f),
         };
 
         // Для отладки
@@ -74,8 +73,7 @@ public static class PotionDataGenerator
 
         return result;
     }
-
-    private static Color GenerateCompositeColor(CompositeEffect composite)
+    private Color GenerateCompositeColor(CompositeEffect composite)
     {
         if (composite == null || composite.GetEffects().Count == 0)
             return Color.white;
@@ -98,43 +96,38 @@ public static class PotionDataGenerator
         );
     }
 
-    private static Color GenerateRandomColorFromPower(PotionEffect effect)
+    public string GetIconPath(StatusEffect effect)
     {
-        // Используем силу эффекта для вариаций
-        float power = Mathf.Clamp01(effect.Power / 100f);
-
-        // Генерируем цвет на основе хэша от имени + сила
-        int hash = effect.GetName.GetHashCode() + (int)(power * 100);
-        System.Random random = new System.Random(hash);
-
-        return new Color(
-            (float)random.NextDouble(),
-            (float)random.NextDouble(),
-            (float)random.NextDouble()
-        );
+        return "Sprites/Icons/Items/Potions/Bottle";
     }
 
+    //public static Sprite GetIcon(PotionEffect effect, PotionLevel level)
+    //{
+    //    string path = $"Sprites/Icons/Potions/{effect.GetType().Name}_{level}";
+    //    return Resources.Load<Sprite>(path);
+    //}
+
     /// <summary>
-    /// Возвращает описание зелья на основе его эффекта <see cref="PotionEffect"/>.
+    /// Возвращает описание зелья на основе его эффекта <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateDescription(PotionEffect effect)
+    public string GenerateDescription(StatusEffect effect)
     {
         return effect.GetDescription;
     }
 
     /// <summary>
-    /// Возвращает имя зелья на основе его эффекта <see cref="PotionEffect"/>.
+    /// Возвращает имя зелья на основе его эффекта <see cref="StatusEffect"/>.
     /// </summary>
     /// <param name="effect"></param>
     /// <returns></returns>
-    public static string GenerateName(PotionEffect effect)
+    public string GenerateName(StatusEffect effect)
     {
         return "Зелье " + ChooseName(effect);
     }
 
-    private static string ChooseName(PotionEffect effect)
+    private string ChooseName(StatusEffect effect)
     {
         return effect.GetType().Name switch
         {
@@ -151,7 +144,7 @@ public static class PotionDataGenerator
         };
     }
 
-    private static string GenerateCompositeName(PotionEffect effect)
+    private string GenerateCompositeName(StatusEffect effect)
     {
         string result = "";
         if (effect is CompositeEffect composite)

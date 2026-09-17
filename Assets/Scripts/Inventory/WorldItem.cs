@@ -1,10 +1,14 @@
+using PrimeTween;
 using UnityEngine;
+using VContainer;
 
 /// <summary>
 /// Хранит информацию о созданном в мире предмете.
 /// </summary>
 public class WorldItem : MonoBehaviour
 {
+    [Inject] private IItemCatalog _catalog;
+
     /// <summary>
     /// Ссылка на SpriteRenderer для установки спрайта.
     /// </summary>
@@ -18,7 +22,7 @@ public class WorldItem : MonoBehaviour
     /// <summary>
     /// Время, через которое созданный предмет можно будет подобрать.
     /// </summary>
-    public float PickupDelay = 1f;
+    public float PickupDelay = 2f;
 
     /// <summary>
     /// Возвращает и задаёт ID предмета.
@@ -30,8 +34,14 @@ public class WorldItem : MonoBehaviour
     /// </summary>
     public int Amount { get; set; }
 
+    public bool IsMove { get; set; } = false;
+
+    public Sequence CurrentSequence { get; set; }
+    public Tween CurrentTween { get; set; }
+
     private void Awake()
     {
+        SpawnTime = Time.time;
         //Поиск SpriteRenderer на том же GameObject'е
         _spriteRenderer = GetComponent<SpriteRenderer>();
 
@@ -42,9 +52,10 @@ public class WorldItem : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void OnDestroy()
     {
-        SpawnTime = Time.time; 
+        CurrentSequence.Stop();
+        CurrentTween.Stop();
     }
 
     /// <summary>
@@ -57,16 +68,15 @@ public class WorldItem : MonoBehaviour
         ItemId = itemId;
         Amount = amount;
 
-        Item item = ItemController.Instance.GetItem(itemId);
+        Item item = ItemCatalog.Instance.GetItem(itemId);
 
         if (item != null)
         {
-            _spriteRenderer.sprite = Resources.Load<Sprite>(item.IconPath);
+            _spriteRenderer.sprite = SpriteProvider.GetSprite(item.IconPath);
         }
         else
         {
             Debug.Log("Can't Set Item.");
         }
-
     }
 }

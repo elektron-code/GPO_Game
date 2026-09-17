@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.IO;
+using NavMeshPlus.Components;
+
+using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// Класс для генерации биомов на Tilemap.
@@ -32,6 +36,7 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     public TileBase desertTile;
     public TileBase jungleTile;
     public TileBase testTitle;
+    public TileBase safeZoneTitle;
 
     [Header("Текстура")]
     public SpriteRenderer spriteRenderer;
@@ -49,16 +54,14 @@ public class BiomeGeneratorTilemap : MonoBehaviour
     [HideInInspector] public int[,] regionMap;
 
     [Header("NavMesh")]
-    //public TilemapToNavMesh navMeshGenerator;
+    public NavMeshSurface surface;
 
+    [Header("Map")]
     private MapGeneration mapGen;
     private TerrainGeneration terrainGen;
     private RiverGeneration riverGen;
     public ObjectGeneration ObjectGen;
     private MapGlobal mapGlobal;
-
-    // Start оставлен пустым — генерацию запускает SceneLoader
-    void Start(){ }
 
     /// <summary>
     /// Запускает полную генерацию мира с прогрессом.
@@ -95,12 +98,12 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             case 2:
 
                 //int randomRegion = Random.Range(1, 5);
-                int randomRegion = 0;
+                int randomRegion = 5;
                 InitializeParameters();
                 yield return RunFullGenerationWithProgress(onProgress, generateObjects: true, randomRegion);
                 break;
         }
-        
+        surface.BuildNavMesh();
 
         onComplete?.Invoke();
     }
@@ -119,20 +122,22 @@ public class BiomeGeneratorTilemap : MonoBehaviour
         float totalSteps = generateObjects ? 5f : 4f;
         int step = 0;
 
-        // Шаг 1: Генерация карт
         mapGen = new MapGeneration(this);
         mapGen.GenerateMaps();
         ReportProgress(++step, totalSteps, onProgress);
         yield return null;
-        // Шаг 2: Террейн
+
+
         terrainGen = new TerrainGeneration(this, mapGen);
+        terrainGen.SetSafeZoneCenter(20,20);
+        terrainGen.GetSafeZoneSpawnPoint();
         terrainGen.GenerateTerrain(typeRegionIndex);
         terrainTilemap = terrainGen.getTerrainTilemap();
         heightMap = mapGen.heightMap;
         ReportProgress(++step, totalSteps, onProgress);
         yield return null;
 
-        // Шаг 3: Реки
+
         if (typeRegionIndex != 1)
         {
             riverGen = new RiverGeneration(this, waterTile);
@@ -141,14 +146,11 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             yield return null;
         }
         
-
-        // Шаг 4: Глобальная карта
         mapGlobal = new MapGlobal(this);
         mapGlobal.GenerateMap();
         ReportProgress(++step, totalSteps, onProgress);
         yield return null;
 
-        // Шаг 5: Объекты
         if (generateObjects)
         {
             ObjectGen = new ObjectGeneration(this);
@@ -157,12 +159,6 @@ public class BiomeGeneratorTilemap : MonoBehaviour
             yield return null;
         }
 
-       /* if (navMeshGenerator != null)
-        {
-            navMeshGenerator.UpdateNavMesh();
-            ReportProgress(++step, totalSteps, onProgress);
-            yield return null;
-        }*/
     }
 
     void ReportProgress(int current, float total, System.Action<float> onProgress)
@@ -297,6 +293,11 @@ public class BiomeGeneratorTilemap : MonoBehaviour
 
                 physical.size = new Vector2(1f, 1f);
                 physical.offset = new Vector2(0f, -1f);
+
+                // Добавляем компонент NavMeshModifier чтобы деревья были непроходимы
+                var navModifier = newObject.AddComponent<NavMeshModifier>();
+                navModifier.overrideArea = true;
+                navModifier.area = 1;
             }
             else
             {

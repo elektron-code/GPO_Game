@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using NavMeshPlus.Components;
+
 
 /// <summary>
 /// Класс для генерации объектов на карте в зависимости от биомов.
@@ -193,16 +195,21 @@ public class ObjectGeneration
         if (setCollider)
         {
             BoxCollider2D physical = newObject.AddComponent<BoxCollider2D>();
-            physical.isTrigger = false; // явно указываем
+            physical.isTrigger = false;
 
             if (itTree)
             {
                 sr.sortingOrder = posTree--;
                 newObject.transform.position += Vector3.up * 1f;
 
-                // Физический коллайдер — только у основания
+                // Физический коллайдер
                 physical.size = new Vector2(1f, 1f);
                 physical.offset = new Vector2(0f, -1f);
+
+                // Добавляем компонент NavMeshModifier чтобы деревья были непроходимы
+                var navModifier = newObject.AddComponent<NavMeshModifier>();
+                navModifier.overrideArea = true;
+                navModifier.area = 1;
 
             }
             else

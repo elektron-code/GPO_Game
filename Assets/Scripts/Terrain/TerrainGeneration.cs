@@ -17,8 +17,15 @@ public class TerrainGeneration
     private TileBase rockTile;
     private TileBase desertTile;
     private TileBase jungleTile;
-    
-    
+    private TileBase safeZoneTitle;
+
+    // Параметры сейф-зоны (обязательная)
+    private int safeZoneCenterX = -1;
+    private int safeZoneCenterY = -1;
+    private const int SafeZoneSize = 20; // Размер зоны 20×20 тайлов
+    private bool safeZonePlaced = false;
+    private bool safeZoneCenterSet = false; // Флаг: заданы ли координаты вручную
+
     public TerrainGeneration(BiomeGeneratorTilemap biomeGenerator, MapGeneration mapGen)
     {
         this.biomeGenerator = biomeGenerator;
@@ -36,26 +43,79 @@ public class TerrainGeneration
         rockTile = biomeGenerator.rockTile;
         desertTile = biomeGenerator.desertTile;
         jungleTile = biomeGenerator.jungleTile;
+        safeZoneTitle = biomeGenerator.safeZoneTitle;
     }
+
     public Tilemap getTerrainTilemap()
     {
         return this.terrainTilemap;
     }
+
+    /// <summary>
+    /// Задаёт центр сейф-зоны. Вызывать ДО GenerateTerrain().
+    /// Если не вызывается — зона автоматически разместится в центре карты.
+    /// </summary>
+    public void SetSafeZoneCenter(int x=-1, int y=-1)
+    {
+        if(x<0 || y < 0)
+        {
+            x = 0; y = 0;
+        }
+        safeZoneCenterX = x;
+        safeZoneCenterY = y;
+        safeZoneCenterSet = true;
+        safeZonePlaced = false;
+    }
+
+    /// <summary>
+    /// Возвращает центр сейф-зоны для спавна персонажа.
+    /// </summary>
+    public Vector3 GetSafeZoneSpawnPoint()
+    {
+        if (!safeZoneCenterSet)
+        {
+            safeZoneCenterX = width / 2;
+            safeZoneCenterY = height / 2;
+        }
+
+        return new Vector3(safeZoneCenterX, safeZoneCenterY);
+    }
+
+    /// <summary>
+    /// Инициализирует координаты сейф-зоны (если не заданы вручную).
+    /// Вызывается в начале генерации.
+    /// </summary>
+    private void InitializeSafeZone()
+    {
+        if (!safeZoneCenterSet)
+        {
+            safeZoneCenterX = width / 2;
+            safeZoneCenterY = height / 2;
+        }
+
+        // Проверка выхода за границы карты
+        int half = SafeZoneSize / 2;
+        safeZoneCenterX = Mathf.Clamp(safeZoneCenterX, half, width - half);
+        safeZoneCenterY = Mathf.Clamp(safeZoneCenterY, half, height - half);
+    }
+
     /// <summary>
     /// Генерирует ландшафт на основе карт высоты, температуры и влажности.
     /// </summary>
-    public void GenerateTerrain(int typeRegionIndex=-1)
+    public void GenerateTerrain(int typeRegionIndex = -1)
     {
-        for (int x = -20; x < width+20; x++)
+        // Инициализация сейф-зоны (обязательная)
+        InitializeSafeZone();
+
+        for (int x = -20; x < width + 20; x++)
         {
-            for (int y = -20; y < height+20; y++)
+            for (int y = -20; y < height + 20; y++)
             {
                 // Проверка, является ли клетка граничной
-
                 if (IsBorderCell(x, y))
                 {
-                    float heightValue = mapGen.heightMap[50-x%50, 50-y%50];
-                    TileBase tile = GetBorderTile(x,y, heightValue);
+                    float heightValue = mapGen.heightMap[50 - x % 50, 50 - y % 50];
+                    TileBase tile = GetBorderTile(x, y, heightValue);
                     terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
                 }
                 else
@@ -67,10 +127,11 @@ public class TerrainGeneration
                     TileBase tile = GetTileForRegion(regionIndex, x, y, heightValue, temperatureValue, moistureValue, typeRegionIndex);
                     terrainTilemap.SetTile(new Vector3Int(x, y, 0), tile);
                 }
-     
-                
             }
         }
+
+        // Лог для отладки (можно убрать в релизе)
+        Debug.Log($"SafeZone placed at ({safeZoneCenterX}, {safeZoneCenterY}), size: {SafeZoneSize}x{SafeZoneSize}");
     }
 
     /// <summary>
@@ -89,8 +150,23 @@ public class TerrainGeneration
         if (x < -10 || x >= width + 10 || y < -10 || y >= height + 10) return waterTile;
 
         if (heightValue < 0.25f) return waterTile; // Океан или море
-        else  return sandTile; // Берег
- 
+        else return sandTile; // Берег
+    }
+
+    /// <summary>
+    /// Проверяет, попадает ли клетка (x, y) в сейф-зону.
+    /// Работает только для режима стандартной генерации (case 2 / default).
+    /// </summary>
+    private bool IsInSafeZone(int x, int y, int typeRegionIndex)
+    {
+        // Зона создаётся только в режиме по умолчанию (case 2 / default)
+        if (typeRegionIndex != 2 && typeRegionIndex != -1)
+            return false;
+
+        // Координаты всегда инициализированы к этому моменту
+        int half = SafeZoneSize / 2;
+        return x >= safeZoneCenterX - half && x < safeZoneCenterX + half &&
+               y >= safeZoneCenterY - half && y < safeZoneCenterY + half;
     }
 
     /// <summary>
@@ -98,9 +174,18 @@ public class TerrainGeneration
     /// </summary>
     private TileBase GetTileForRegion(int regionIndex, int x, int y, float heightValue, float temperatureValue, float moistureValue, int typeRegionIndex)
     {
+
+        if ((typeRegionIndex == 2 || typeRegionIndex == -1) &&
+            regionIndex >= 0 && regionIndex <= 3 &&
+            IsInSafeZone(x, y, typeRegionIndex))
+        {
+            safeZonePlaced = true;
+            return safeZoneTitle;
+        }
+
         switch (typeRegionIndex)
         {
-            case 0: // Джунгли-режим: везде, где возможно — джунгли
+            case 0: // Джунгли-режим
                 switch (regionIndex)
                 {
                     case 0: return GetJungleVersionOfRegion(x, y, heightValue, moistureValue, GetColdRegionTile);
@@ -109,7 +194,7 @@ public class TerrainGeneration
                     default: return waterTile;
                 }
 
-            case 1: // Пустыня-режим: максимум пустыни
+            case 1: // Пустыня-режим
                 switch (regionIndex)
                 {
                     case 0: return GetDesertVersionOfRegion(x, y, heightValue, moistureValue, GetColdRegionTile);
@@ -280,7 +365,7 @@ public class TerrainGeneration
     private TileBase GetJungleVersionOfRegion(int x, int y, float heightValue, float moistureValue, System.Func<int, int, float, float, TileBase> fallback)
     {
         if (heightValue < 0.2f) return waterTile;
-        
+
         return jungleTile;
     }
 
