@@ -2141,6 +2141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HealthSlider: {fileID: 380105513}
   HealthText: {fileID: 425435767}
+  _textFormat: '{0}|{1}'
 --- !u!114 &380105513
 MonoBehaviour:
   m_ObjectHideFlags: 0

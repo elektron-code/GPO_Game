@@ -62,8 +62,7 @@ public class GameLifetimeScope : LifetimeScope
         // === Инициализирует сцену (генерация мира и пр.) ===
         builder.RegisterComponentInHierarchy<HubInitializer>();
 
-        // Хп бар для передачи в Health игрока
-        builder.RegisterComponentInHierarchy<HealthBar>();
+        // Система голода.
         builder.RegisterComponentInHierarchy<HungerBar>();
 
         // === Уведомления о поднятии предмета ===
@@ -92,7 +91,7 @@ public class GameLifetimeScope : LifetimeScope
 
         // === Префаб предмета в мире ===
         builder.RegisterInstance(_worldItemPrefab);
-        // Для теста системы лута. (После тестов эти объекты поулчают зависимости через _container.Instantiate)
+        // Для теста системы лута. (После тестов эти объекты получают зависимости через _container.Instantiate)
         builder.RegisterComponentInHierarchy<LootComponent>();
     }
 }
