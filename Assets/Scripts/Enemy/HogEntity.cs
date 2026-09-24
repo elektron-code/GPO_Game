@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(HogAI))]
-public class HogEntity : MonoBehaviour
+public class HogEntity : MonoBehaviour, IDamageable
 {
     /// <summary>
     /// Объект scriptable object.
@@ -41,6 +41,7 @@ public class HogEntity : MonoBehaviour
     /// Событие получения урона врагом.
     /// </summary>
     public event EventHandler OnTakeHit;
+    public event Action<float> OnDamageTaken;
 
     private void Awake()
     {

@@ -8,7 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(EnemyAI))]
 
-public class EnemyEntity : MonoBehaviour
+public class EnemyEntity : MonoBehaviour, IDamageable
 {
     /// <summary>
     /// Объект scriptable object.
@@ -41,6 +41,8 @@ public class EnemyEntity : MonoBehaviour
     /// Событие получения урона врагом.
     /// </summary>
     public event EventHandler OnTakeHit;
+
+    public event Action<float> OnDamageTaken;
 
     private void Awake()
     {
