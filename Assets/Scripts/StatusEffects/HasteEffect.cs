@@ -23,6 +23,7 @@ public class HasteEffect : StatusEffect
 
         yield return new WaitForSeconds(_duration);
 
+        Cancel(target);
     }
 
     public override void Cancel(GameObject target)
