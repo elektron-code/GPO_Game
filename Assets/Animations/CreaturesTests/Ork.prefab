@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7153685074808582616}
   - component: {fileID: 937778034074597074}
   - component: {fileID: 1425691672189998293}
+  - component: {fileID: 6155023469984607631}
   - component: {fileID: 2363493019868654092}
   - component: {fileID: 5577852166159241018}
   - component: {fileID: 5447412923778115780}
@@ -91,6 +92,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Creature
   _definition: {fileID: 11400000, guid: d82199f9e647bb148a16e71ea9163065, type: 2}
   _behaviorDefinition: {fileID: 11400000, guid: 95dad201fe744014b98344d30b6fcc87, type: 2}
+--- !u!114 &6155023469984607631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331048059068635894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 808442dff5a69fa46ae9aa523c180d8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureFacing
+  _defaultDirection: {x: 0, y: -1}
 --- !u!114 &2363493019868654092
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -41,6 +41,8 @@ public class PatrolState : ICreatureState
         }
 
         _context.Movement.Move(direction);
+
+        _context.Facing.SetDirection(direction);
     }
 
     public void Exit()

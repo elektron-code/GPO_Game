@@ -7,41 +7,38 @@ using UnityEngine;
 /// Также сообщает визуальным и другим системам об изменении направления.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
-public class CreatureMovement : MonoBehaviour, ICreatureMovement
+public class CreatureMovement : MonoBehaviour, IMovement
 {
     private Rigidbody2D _rigidbody;
-    private float _movementSpeed;
-    private Vector2 _currentDirection;
+
+    private float _baseSpeed;
+    private float _currentSpeed;
 
     public Vector2 Position => _rigidbody.position;
     public Vector2 Velocity => _rigidbody.linearVelocity;
 
-    public event Action<Vector2> OnDirectionChanged;
+    public float BaseSpeed => _baseSpeed;
+    public float CurrentSpeed => _currentSpeed;
 
-    public void Initialize(float movementSpeed)
+    public void Initialize(float baseSpeed)
     {
-        _movementSpeed = movementSpeed;
         _rigidbody = GetComponent<Rigidbody2D>();
+
+        _baseSpeed = baseSpeed;
+        _currentSpeed = baseSpeed;
     }
 
     public void Move(Vector2 direction)
     {
-        if (direction.sqrMagnitude > 0f)
+        if (direction.sqrMagnitude <= 0f)
         {
-            Vector2 normalizedDirection = direction.normalized;
-
-            if (_currentDirection != normalizedDirection)
-            {
-                _currentDirection = normalizedDirection;
-                OnDirectionChanged?.Invoke(_currentDirection);
-            }
-
-            _rigidbody.linearVelocity = normalizedDirection * _movementSpeed;
-
+            Stop();
             return;
         }
 
-        Stop();
+        Vector2 normalizedDirection = direction.normalized;
+
+        _rigidbody.linearVelocity = normalizedDirection * _currentSpeed;
     }
 
     public void Stop()
@@ -49,8 +46,18 @@ public class CreatureMovement : MonoBehaviour, ICreatureMovement
         _rigidbody.linearVelocity = Vector2.zero;
     }
 
-    private void Awake()
+    public void ModifyMovementSpeed(float value)
     {
-        _rigidbody = GetComponent<Rigidbody2D>();
+        _currentSpeed = Mathf.Max(0f, _currentSpeed + value);
+    }
+
+    public void ApplyImpulse(Vector2 direction, float force)
+    {
+        if (direction.sqrMagnitude <= 0f || force <= 0f)
+            return;
+
+        _rigidbody.AddForce(
+            direction.normalized * force,
+            ForceMode2D.Impulse);
     }
 }

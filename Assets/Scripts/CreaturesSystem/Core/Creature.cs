@@ -12,9 +12,10 @@ public class Creature : MonoBehaviour
     [SerializeField]
     private CreatureBehaviorDefinition _behaviorDefinition;
 
-    private ICreatureMovement _movement;
+    private IMovement _movement;
     private ICreatureTargetProvider _targetProvider;
     private CreatureVisual _visual;
+    private IFacing _faceDirection;
 
     private CreatureBrain _brain;
 
@@ -49,11 +50,13 @@ public class Creature : MonoBehaviour
             return;
         }
 
-        _movement = GetComponent<ICreatureMovement>();
+        _movement = GetComponent<IMovement>();
 
         _targetProvider = GetComponent<ICreatureTargetProvider>();
 
         _visual = GetComponent<CreatureVisual>();
+
+        _faceDirection = GetComponent<IFacing>();
 
         if (_movement == null)
         {
@@ -65,12 +68,12 @@ public class Creature : MonoBehaviour
         _movement.Initialize(_definition.MovementSpeed);
 
         CreatureStateContext context = 
-            new CreatureStateContext(this, _definition, _movement, _targetProvider);
+            new CreatureStateContext(this, _definition, _movement, _faceDirection, _targetProvider);
 
         CreatureBehaviorBuilder builder = new CreatureBehaviorBuilder();
 
         _brain = builder.Build(_behaviorDefinition, context);
 
-        _visual?.Initialize(_brain.StateMachine, _movement);
+        _visual?.Initialize(_brain.StateMachine, _faceDirection);
     }
 }

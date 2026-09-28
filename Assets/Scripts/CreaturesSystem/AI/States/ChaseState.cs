@@ -36,6 +36,7 @@ public class ChaseState : ICreatureState
         Vector2 direction =  _targetProvider.TargetPosition - _context.Movement.Position;
 
         _context.Movement.Move(direction);
+        _context.Facing.SetDirection(direction);
     }
 
     public void Exit()

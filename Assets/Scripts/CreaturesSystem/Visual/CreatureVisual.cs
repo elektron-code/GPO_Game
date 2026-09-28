@@ -19,17 +19,17 @@ public class CreatureVisual : MonoBehaviour
     private Dictionary<string, CreatureVisualState> _stateLookup;
 
     private CreatureStateMachine _stateMachine;
-    private ICreatureMovement _movement;
+    private IFacing _faceDirection;
 
     public void Initialize(
         CreatureStateMachine stateMachine,
-        ICreatureMovement movement)
+        IFacing movement)
     {
         _stateMachine = stateMachine;
-        _movement = movement;
+        _faceDirection = movement;
 
         _stateMachine.OnStateChanged += HandleStateChanged;
-        _movement.OnDirectionChanged += HandleDirectionChanged;
+        _faceDirection.OnDirectionChanged += HandleDirectionChanged;
 
         if (_stateMachine.CurrentState != null)
         {
@@ -49,9 +49,9 @@ public class CreatureVisual : MonoBehaviour
             _stateMachine.OnStateChanged -= HandleStateChanged;
         }
 
-        if (_movement != null)
+        if (_faceDirection != null)
         {
-            _movement.OnDirectionChanged -= HandleDirectionChanged;
+            _faceDirection.OnDirectionChanged -= HandleDirectionChanged;
         }
     }
 
