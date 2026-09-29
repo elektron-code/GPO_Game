@@ -12,11 +12,14 @@ GameObject:
   - component: {fileID: 7153685074808582616}
   - component: {fileID: 937778034074597074}
   - component: {fileID: 1425691672189998293}
+  - component: {fileID: -5134679816161727339}
   - component: {fileID: 6155023469984607631}
   - component: {fileID: 2363493019868654092}
   - component: {fileID: 5577852166159241018}
   - component: {fileID: 5447412923778115780}
   - component: {fileID: 4889972539372868099}
+  - component: {fileID: -5636700489745992724}
+  - component: {fileID: 7839053366756856193}
   m_Layer: 0
   m_Name: Ork
   m_TagString: Untagged
@@ -92,6 +95,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Creature
   _definition: {fileID: 11400000, guid: d82199f9e647bb148a16e71ea9163065, type: 2}
   _behaviorDefinition: {fileID: 11400000, guid: 95dad201fe744014b98344d30b6fcc87, type: 2}
+--- !u!114 &-5134679816161727339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331048059068635894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abdaae04b6fdd834bb5e476ebd26e3e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NavMeshNavigation
+  _stoppingDistance: 0.1
 --- !u!114 &6155023469984607631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,3 +235,62 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!195 &-5636700489745992724
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331048059068635894}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1
+  m_BaseOffset: 0.5
+  m_WalkableMask: 1
+  m_ObstacleAvoidanceType: 4
+--- !u!70 &7839053366756856193
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8331048059068635894}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.8, y: 0.4}
+  m_Direction: 0

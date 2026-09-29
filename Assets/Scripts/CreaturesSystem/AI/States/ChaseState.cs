@@ -15,10 +15,10 @@ public class ChaseState : ICreatureState
     private readonly CreatureStateContext _context;
     private readonly ICreatureTargetProvider _targetProvider;
 
-    public ChaseState(CreatureStateContext context, ICreatureTargetProvider targetProvider)
+    public ChaseState(CreatureStateContext context)
     {
         _context = context;
-        _targetProvider = targetProvider;
+        _targetProvider = context.TargetProvider;
     }
 
     public void Enter()
@@ -27,13 +27,34 @@ public class ChaseState : ICreatureState
 
     public void Tick(float deltaTime)
     {
-        if (_targetProvider == null || !_targetProvider.HasTarget)
+        if (_targetProvider == null ||
+            !_targetProvider.HasTarget)
+        {
+            _context.Navigation.Stop();
+            _context.Movement.Stop();
+            return;
+        }
+
+        _context.Navigation.SetDestination(
+            _targetProvider.TargetPosition);
+
+        if (_context.Navigation.IsPathPending)
+            return;
+
+        if (_context.Navigation.HasReachedDestination)
         {
             _context.Movement.Stop();
             return;
         }
 
-        Vector2 direction =  _targetProvider.TargetPosition - _context.Movement.Position;
+        Vector2 direction =
+            _context.Navigation.Direction;
+
+        if (direction.sqrMagnitude <= 0.001f)
+        {
+            _context.Movement.Stop();
+            return;
+        }
 
         _context.Movement.Move(direction);
         _context.Facing.SetDirection(direction);
@@ -41,6 +62,7 @@ public class ChaseState : ICreatureState
 
     public void Exit()
     {
+        _context.Navigation.Stop();
         _context.Movement.Stop();
     }
 }

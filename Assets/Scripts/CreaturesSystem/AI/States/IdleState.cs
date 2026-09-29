@@ -23,6 +23,7 @@ public class IdleState : ICreatureState
     public void Enter()
     {
         _remainingTime = _context.Definition.IdleDuration;
+        _context.Navigation.Stop();
         _context.Movement.Stop();
     }
 

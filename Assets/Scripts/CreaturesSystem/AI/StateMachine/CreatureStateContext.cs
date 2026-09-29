@@ -15,18 +15,23 @@ public class CreatureStateContext
     public IMovement Movement { get; }
     public ICreatureTargetProvider TargetProvider { get; }
     public IFacing Facing { get; }
+    public INavigation Navigation { get; }
 
     public CreatureStateContext(
-    Creature creature,
-    CreatureDefinition definition,
-    IMovement movement,
-    IFacing facing,
-    ICreatureTargetProvider targetProvider)
+       Creature creature,
+       CreatureDefinition definition,
+       IMovement movement,
+       IFacing facing,
+       INavigation navigation,
+       ICreatureTargetProvider targetProvider)
     {
         Creature = creature;
         Definition = definition;
+
         Movement = movement;
         Facing = facing;
+        Navigation = navigation;
+
         TargetProvider = targetProvider;
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Представляет конкретный экземпляр существа в игровом мире.
@@ -16,6 +17,7 @@ public class Creature : MonoBehaviour
     private ICreatureTargetProvider _targetProvider;
     private CreatureVisual _visual;
     private IFacing _faceDirection;
+    private INavigation _navigation;
 
     private CreatureBrain _brain;
 
@@ -56,6 +58,8 @@ public class Creature : MonoBehaviour
 
         _visual = GetComponent<CreatureVisual>();
 
+        _navigation = GetComponent<INavigation>();
+
         _faceDirection = GetComponent<IFacing>();
 
         if (_movement == null)
@@ -64,11 +68,30 @@ public class Creature : MonoBehaviour
 
             return;
         }
+        if (_faceDirection == null)
+        {
+            Debug.LogError(
+                $"Creature {name} has no IFacing.",
+                this);
+
+            return;
+        }
+
+        if (_navigation == null)
+        {
+            Debug.LogError(
+                $"Creature {name} has no INavigation.",
+                this);
+
+            return;
+        }
 
         _movement.Initialize(_definition.MovementSpeed);
 
+        _navigation.Initialize(_movement);
+
         CreatureStateContext context = 
-            new CreatureStateContext(this, _definition, _movement, _faceDirection, _targetProvider);
+            new CreatureStateContext(this, _definition, _movement, _faceDirection, _navigation, _targetProvider);
 
         CreatureBehaviorBuilder builder = new CreatureBehaviorBuilder();
 

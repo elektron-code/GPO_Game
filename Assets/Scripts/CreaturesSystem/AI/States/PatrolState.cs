@@ -14,7 +14,7 @@ public class PatrolState : ICreatureState
 
     public string Id => "patrol";
 
-    public bool HasReachedTarget =>  (_patrolTarget - _context.Movement.Position).sqrMagnitude <= 0.05f;
+    public bool HasReachedTarget => _context.Navigation.HasReachedDestination;
 
     public PatrolState(CreatureStateContext context)
     {
@@ -23,31 +23,57 @@ public class PatrolState : ICreatureState
 
     public void Enter()
     {
-        Vector2 currentPosition = _context.Movement.Position;
+        _patrolTarget = FindPatrolTarget();
 
-        Vector2 randomOffset = Random.insideUnitCircle * _context.Definition.PatrolDistance;
-
-        _patrolTarget = currentPosition + randomOffset;
+        _context.Navigation.SetDestination( _patrolTarget);
     }
 
     public void Tick(float deltaTime)
     {
-        Vector2 direction = _patrolTarget - _context.Movement.Position;
+        if (_context.Navigation.IsPathPending)
+            return;
 
-        if (direction.sqrMagnitude <= 0.05f)
+        if (_context.Navigation.HasReachedDestination)
+        {
+            _context.Movement.Stop();
+            return;
+        }
+
+        Vector2 direction =
+            _context.Navigation.Direction;
+
+        if (direction.sqrMagnitude <= 0.001f)
         {
             _context.Movement.Stop();
             return;
         }
 
         _context.Movement.Move(direction);
-
         _context.Facing.SetDirection(direction);
     }
 
     public void Exit()
     {
+        _context.Navigation.Stop();
         _context.Movement.Stop();
     }
 
+    private Vector2 FindPatrolTarget()
+    {
+        Vector2 currentPosition = _context.Movement.Position;
+
+        for (int i = 0; i < 10; i++)
+        {
+            Vector2 randomOffset =
+                Random.insideUnitCircle *
+                _context.Definition.PatrolDistance;
+
+            Vector2 candidate = currentPosition + randomOffset;
+
+            if (_context.Navigation.IsReachable(candidate))
+                return candidate;
+        }
+
+        return currentPosition;
+    }
 }

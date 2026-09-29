@@ -10,6 +10,6 @@ public class ChaseStateDefinition : CreatureStateDefinition
 {
     public override ICreatureState CreateState(CreatureStateContext context)
     {
-        return new ChaseState(context, context.TargetProvider);
+        return new ChaseState(context);
     }
 }
