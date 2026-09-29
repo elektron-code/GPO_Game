@@ -118,5 +118,8 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
         // === Логика жизненного цикла игрока ===
         builder.RegisterComponentInHierarchy<RespawnService>().As<IRespawnService>();
         builder.RegisterComponentInHierarchy<PlayerDeathHandler>();
+
+        // === Логика экрана смерти ===
+        builder.RegisterComponentInHierarchy<DeathScreenView>();
     }
 }

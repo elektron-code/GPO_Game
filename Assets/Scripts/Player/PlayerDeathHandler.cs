@@ -9,6 +9,9 @@ public class PlayerDeathHandler : MonoBehaviour
 {
     [Inject] private IRespawnService _respawnService;
     [Inject] private IGameStateController _gameStateController;
+    [Inject] private DeathScreenView _deathScreenView;
+    [Inject] private ISceneLoader _sceneLoader;
+
     private IHealthData _healthData;
     private Transform _playerTransform;
 
@@ -16,6 +19,15 @@ public class PlayerDeathHandler : MonoBehaviour
     {
         // Подписываемся на динамический спавн игрока.
         PlayerEvents.OnPlayerSpawned += HandlePlayerSpawned;
+    }
+
+    private void Start()
+    {
+        if (_deathScreenView != null)
+        {
+            _deathScreenView.OnRespawnRequested += HandleRespawnRequested; 
+            _deathScreenView.OnExitToMenuRequested += HandleExitToMenuRequested;
+        }
     }
 
     // ВРЕМЕННЫЙ МЕТОД ДЛЯ ТЕСТИРОВАНИЯ ВОЗВРОЖДЕНИЯ ИГРОКА.
@@ -73,7 +85,16 @@ public class PlayerDeathHandler : MonoBehaviour
         */
 
         // 3. Дожидаемся завершения анимации и покажем экран смерти
-        //StartCoroutine(DeathSequenceRoutine());
+        // StartCoroutine(DeathSequenceRoutine());
+        _deathScreenView.Show();
+    }
+    private IEnumerator DeathSequenceRoutine()
+    {
+        // Пауза/задержка для проигрывания анимации смерти перед вызовом UI
+        yield return new WaitForSecondsRealtime(1.2f);
+
+        // Показываем экран смерти[cite: 15]
+        _deathScreenView.Show();
     }
 
     /// <summary>
@@ -81,11 +102,11 @@ public class PlayerDeathHandler : MonoBehaviour
     /// </summary>
     private void HandleRespawnRequested()
     {
-        // 1. Сброс здоровья до максимума
+        // Сброс здоровья до максимума
         _healthData?.ResetHealth();
 
-        // 2. Сброс состояния игрока / Очистка эффектов (Заготовка под EffectContainer.ClearAllEffects())[cite: 15]
-        //ClearPlayerStatusEffects();
+        // Сброс эффектов (Заготовка под EffectContainer.ClearAllEffects())
+        //EffectContainer.ClearAllEffects();
 
         /*
         // Сброс флагов аниматора
@@ -101,8 +122,8 @@ public class PlayerDeathHandler : MonoBehaviour
             _playerTransform.position = _respawnService.GetRespawnPosition();
         }
 
-        // 4. Скрытие экрана смерти[cite: 15]
-        //_deathScreenView.Hide();
+        // 4. Скрытие экрана смерти
+        _deathScreenView.Hide();
 
         // 5. Переключение в исследование мира
         _gameStateController.SwitchState(GameState.Exploring);
@@ -113,9 +134,9 @@ public class PlayerDeathHandler : MonoBehaviour
     /// </summary>
     private void HandleExitToMenuRequested()
     {
-        /*_deathScreenView.HideInstant();
+        _deathScreenView.HideInstant();
         _gameStateController.SwitchState(GameState.MainMenu);
-        _sceneLoader.LoadScene("MainMenu"); */
+        _sceneLoader.LoadScene("MainMenu");
     }
 
     private void UnsubscribeFromCurrentPlayer()
@@ -133,10 +154,10 @@ public class PlayerDeathHandler : MonoBehaviour
         PlayerEvents.OnPlayerSpawned -= HandlePlayerSpawned;
         UnsubscribeFromCurrentPlayer();
 
-        /*if (_deathScreenView != null)
+        if (_deathScreenView != null)
         {
             _deathScreenView.OnRespawnRequested -= HandleRespawnRequested;
             _deathScreenView.OnExitToMenuRequested -= HandleExitToMenuRequested;
-        }*/
+        }
     }
 }
