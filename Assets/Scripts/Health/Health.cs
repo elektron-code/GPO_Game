@@ -128,6 +128,12 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
 
     // ===== IDamageable =====
 
+    //ВРЕМЕННЫЙ МЕТОД ДЛЯ ТЕСТА СМЕРТИ ИГРОКА.
+    private void OnMouseDown()
+    {
+        TakeDamage(500);
+    }
+
     public void TakeDamage(float damage)
     {
         if (_isDead) return;
@@ -200,6 +206,22 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
             Debug.Log($"[Health] {gameObject.name} healed {actualHeal:F1} HP, now {_currentHealth:F1}/{_maxHealth:F1}");
     }
 
+    // ===== IHealthData =====
+    public void ResetHealth()
+    {
+        _isDead = false;
+        _currentHealth = _maxHealth;
+        _isInvincible = false;
+        _invincibilityTimer = 0f;
+        _regenerationTimer = 0f;
+        _regenerationDelayTimer = 0f;
+
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+
+        if (_debugMode)
+            Debug.Log($"[Health] {gameObject.name} health reset to {_currentHealth:F1}/{_maxHealth:F1}");
+    }
+
     // ===== Private Methods =====
 
     private void Die()
@@ -249,6 +271,7 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
 
         return finalDamage;
     }
+
 
 #if UNITY_EDITOR
 

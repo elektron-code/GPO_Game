@@ -18,6 +18,7 @@ public class GameStateController : IGameStateController
         { GameState.InGameMenu, "InGameMenu" },
         { GameState.Interaction, "Interaction" },
         { GameState.QuestBoard, "QuestBoard" },
+        { GameState.Death, "InGameMenu"},
     };
 
     // Instance временно - для обратной совместимости. После перехода всех систем на DI - удалить.

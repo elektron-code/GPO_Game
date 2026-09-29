@@ -4,7 +4,7 @@ using VContainer.Unity;
 
 public class Kirills_SceneLifetimeScope : LifetimeScope
 {
-    // SO для алхимии
+    // SO РґР»СЏ Р°Р»С…РёРјРёРё
     [Header("AlchemyConfigs")]
     [SerializeField] private AlchemyRules _alchemyRules;
     [SerializeField] private StatusEffectLevelConfig _statusEffectLevelConfig;
@@ -17,16 +17,16 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
     protected override void Configure(IContainerBuilder builder)
     {
         builder.RegisterComponentInHierarchy<PlayerSpawner>();
-        // === Система ввода ===
+        // === РЎРёСЃС‚РµРјР° РІРІРѕРґР° ===
         builder.Register<GameInput>(Lifetime.Singleton).As<IGameInput>();
 
-        // === Новая система загрузки сцен ===
+        // === РќРѕРІР°СЏ СЃРёСЃС‚РµРјР° Р·Р°РіСЂСѓР·РєРё СЃС†РµРЅ ===
         builder.Register<SceneLoader>(Lifetime.Singleton).As<ISceneLoader>();
 
-        // === Загрузочный экран между сценами ===
+        // === Р—Р°РіСЂСѓР·РѕС‡РЅС‹Р№ СЌРєСЂР°РЅ РјРµР¶РґСѓ СЃС†РµРЅР°РјРё ===
         builder.Register<LoadingScreen>(Lifetime.Singleton).As<ILoadingScreen>();
 
-        // === Система управления состоянием игры ===
+        // === РЎРёСЃС‚РµРјР° СѓРїСЂР°РІР»РµРЅРёСЏ СЃРѕСЃС‚РѕСЏРЅРёРµРј РёРіСЂС‹ ===
         builder.Register<GameStateController>(Lifetime.Singleton).As<IGameStateController>();
 
         // === AudioManager ===
@@ -36,83 +36,87 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
                .As<IAmbientPlayer>()
                .As<IAudioSettings>()
                .As<IDialoguePlayer>();
-        // === Меню паузы ===
+        // === РњРµРЅСЋ РїР°СѓР·С‹ ===
         builder.RegisterComponentInHierarchy<PauseMenuEvents>();
 
-        // === БД с предметами ===
+        // === Р‘Р” СЃ РїСЂРµРґРјРµС‚Р°РјРё ===
         builder.Register<ItemCatalog>(Lifetime.Singleton).As<IItemCatalog>();
 
-        // === Инвентарь ===
-        // Логика инвентаря
+        // === РРЅРІРµРЅС‚Р°СЂСЊ ===
+        // Р›РѕРіРёРєР° РёРЅРІРµРЅС‚Р°СЂСЏ
         builder.Register<Inventory>(Lifetime.Singleton).As<IInventory>();
 
-        // Перетаскиваемый предмет
+        // РџРµСЂРµС‚Р°СЃРєРёРІР°РµРјС‹Р№ РїСЂРµРґРјРµС‚
         builder.RegisterComponentInHierarchy<InventoryCursor>().As<IInventoryCursor>();
 
-        // Подсказка при наведении на предмет в инвентаре
+        // РџРѕРґСЃРєР°Р·РєР° РїСЂРё РЅР°РІРµРґРµРЅРёРё РЅР° РїСЂРµРґРјРµС‚ РІ РёРЅРІРµРЅС‚Р°СЂРµ
         builder.RegisterComponentInHierarchy<TooltipController>().As<ITooltipService>();
 
-        // UI инвентаря 
+        // UI РёРЅРІРµРЅС‚Р°СЂСЏ 
         builder.RegisterComponentInHierarchy<InventoryUIManager>();
 
-        // Ловит клики вне инвентаря для выбрасывания предметов
+        // Р›РѕРІРёС‚ РєР»РёРєРё РІРЅРµ РёРЅРІРµРЅС‚Р°СЂСЏ РґР»СЏ РІС‹Р±СЂР°СЃС‹РІР°РЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ
         builder.RegisterComponentInHierarchy<DropZone>();
 
-        // Обрабатывает выбрасывание предметов
+        // РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РІС‹Р±СЂР°СЃС‹РІР°РЅРёРµ РїСЂРµРґРјРµС‚РѕРІ
         builder.RegisterComponentInHierarchy<ItemDropHandler>();
 
-        // Обрабатывает нажатия по слотам инвентаря
+        // РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РЅР°Р¶Р°С‚РёСЏ РїРѕ СЃР»РѕС‚Р°Рј РёРЅРІРµРЅС‚Р°СЂСЏ
         builder.Register<InventoryDragDropHandler>(Lifetime.Singleton);
 
-        // Управляет активным слотом хотбара
+        // РЈРїСЂР°РІР»СЏРµС‚ Р°РєС‚РёРІРЅС‹Рј СЃР»РѕС‚РѕРј С…РѕС‚Р±Р°СЂР°
         builder.RegisterComponentInHierarchy<HotbarSelectionManager>();
 
-        // Контроллер (как фасад над инвентарём) для обратной совместимости.
+        // РљРѕРЅС‚СЂРѕР»Р»РµСЂ (РєР°Рє С„Р°СЃР°Рґ РЅР°Рґ РёРЅРІРµРЅС‚Р°СЂС‘Рј) РґР»СЏ РѕР±СЂР°С‚РЅРѕР№ СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё.
         builder.RegisterComponentInHierarchy<InventoryController>();
 
-        // === Логика вкладок (Инвентарь, карта, внутриигровое меню) ===
+        // === Р›РѕРіРёРєР° РІРєР»Р°РґРѕРє (РРЅРІРµРЅС‚Р°СЂСЊ, РєР°СЂС‚Р°, РІРЅСѓС‚СЂРёРёРіСЂРѕРІРѕРµ РјРµРЅСЋ) ===
         builder.RegisterComponentInHierarchy<MenuController>();
 
-        // Переключает вкладки
+        // РџРµСЂРµРєР»СЋС‡Р°РµС‚ РІРєР»Р°РґРєРё
         builder.RegisterComponentInHierarchy<TabsController>();
 
-        // Переключает подвкладки инвентаря
+        // РџРµСЂРµРєР»СЋС‡Р°РµС‚ РїРѕРґРІРєР»Р°РґРєРё РёРЅРІРµРЅС‚Р°СЂСЏ
         builder.RegisterComponentInHierarchy<InventoryPagesController>();
 
-        // === Инициализирует сцену (генерация мира и пр.) ===
+        // === РРЅРёС†РёР°Р»РёР·РёСЂСѓРµС‚ СЃС†РµРЅСѓ (РіРµРЅРµСЂР°С†РёСЏ РјРёСЂР° Рё РїСЂ.) ===
         builder.RegisterComponentInHierarchy<HubInitializer>();
 
-        // Хп бар для передачи в Health игрока
+        // РҐРї Р±Р°СЂ РґР»СЏ РїРµСЂРµРґР°С‡Рё РІ Health РёРіСЂРѕРєР°
         builder.RegisterComponentInHierarchy<HealthBar>();
         builder.RegisterComponentInHierarchy<HungerBar>();
 
-        // === Уведомления о поднятии предмета ===
+        // === РЈРІРµРґРѕРјР»РµРЅРёСЏ Рѕ РїРѕРґРЅСЏС‚РёРё РїСЂРµРґРјРµС‚Р° ===
         builder.RegisterComponentInHierarchy<PickupPopupHandler>().As<IPickupPopupService>();
 
-        // === Управление логикой сундуков (зависимости не внедряются если заранее разместить на сцене несколько сундуков) === 
-        //                                 (работает нормально если создавать сундуки через Instantiate)
+        // === РЈРїСЂР°РІР»РµРЅРёРµ Р»РѕРіРёРєРѕР№ СЃСѓРЅРґСѓРєРѕРІ (Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РЅРµ РІРЅРµРґСЂСЏСЋС‚СЃСЏ РµСЃР»Рё Р·Р°СЂР°РЅРµРµ СЂР°Р·РјРµСЃС‚РёС‚СЊ РЅР° СЃС†РµРЅРµ РЅРµСЃРєРѕР»СЊРєРѕ СЃСѓРЅРґСѓРєРѕРІ) === 
+        //                                 (СЂР°Р±РѕС‚Р°РµС‚ РЅРѕСЂРјР°Р»СЊРЅРѕ РµСЃР»Рё СЃРѕР·РґР°РІР°С‚СЊ СЃСѓРЅРґСѓРєРё С‡РµСЂРµР· Instantiate)
         builder.RegisterComponentInHierarchy<StorageInputHandler>();
         builder.RegisterComponentInHierarchy<StorageUIManager>();
         builder.RegisterComponentInHierarchy<Storage>();
 
-        // === Конфиги (SO) для алхимии ===
+        // === РљРѕРЅС„РёРіРё (SO) РґР»СЏ Р°Р»С…РёРјРёРё ===
         builder.RegisterInstance(_alchemyRules);
 
-        // === Система алхимии ===
+        // === РЎРёСЃС‚РµРјР° Р°Р»С…РёРјРёРё ===
         builder.Register<AlchemySystem>(Lifetime.Singleton);
         builder.RegisterComponentInHierarchy<AlchemyController>();
         builder.Register<PotionDataGenerator>(Lifetime.Singleton).As<IPotionDataGenerator>();
 
-        // === Конфиги (SO) для эффектов === 
+        // === РљРѕРЅС„РёРіРё (SO) РґР»СЏ СЌС„С„РµРєС‚РѕРІ === 
         builder.RegisterInstance(_statusEffectLevelConfig);
         builder.RegisterInstance(_statusEffectParams);
 
-        // === Фабрика эффектов ===
+        // === Р¤Р°Р±СЂРёРєР° СЌС„С„РµРєС‚РѕРІ ===
         builder.Register<StatusEffectFactory>(Lifetime.Singleton).As<IStatusEffectFactory>();
 
-        // === Префаб предмета в мире ===
+        // === РџСЂРµС„Р°Р± РїСЂРµРґРјРµС‚Р° РІ РјРёСЂРµ ===
         builder.RegisterInstance(_worldItemPrefab);
-        // Для теста системы лута. (После тестов эти объекты поулчают зависимости через _container.Instantiate)
+        // Р”Р»СЏ С‚РµСЃС‚Р° СЃРёСЃС‚РµРјС‹ Р»СѓС‚Р°. (РџРѕСЃР»Рµ С‚РµСЃС‚РѕРІ СЌС‚Рё РѕР±СЉРµРєС‚С‹ РїРѕСѓР»С‡Р°СЋС‚ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё С‡РµСЂРµР· _container.Instantiate)
         builder.RegisterComponentInHierarchy<LootComponent>();
+
+        // === Р›РѕРіРёРєР° Р¶РёР·РЅРµРЅРЅРѕРіРѕ С†РёРєР»Р° РёРіСЂРѕРєР° ===
+        builder.RegisterComponentInHierarchy<RespawnService>().As<IRespawnService>();
+        builder.RegisterComponentInHierarchy<PlayerDeathHandler>();
     }
 }

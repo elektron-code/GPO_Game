@@ -10,4 +10,9 @@ public interface IHealthData
 
     event System.Action<float, float> OnHealthChanged; // current, max
     event System.Action OnDeath;
+
+    /// <summary>
+    /// Восстанавливает здоровье игрока до максимума.
+    /// </summary>
+    void ResetHealth();
 }
