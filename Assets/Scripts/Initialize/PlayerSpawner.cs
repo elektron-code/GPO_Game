@@ -2,6 +2,9 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
+/// <summary>
+/// Обеспечивает появление игрока на сцене.
+/// </summary>
 public class PlayerSpawner : MonoBehaviour
 {
     [Inject] private IObjectResolver _container;
@@ -15,10 +18,5 @@ public class PlayerSpawner : MonoBehaviour
         GameObject playerGO = _container.Instantiate(_playerPrefab, _spawnPoint);
 
         PlayerEvents.OnPlayerSpawned?.Invoke(playerGO.transform);
-    }
-
-    void Update()
-    {
-        
     }
 }

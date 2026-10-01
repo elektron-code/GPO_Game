@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Компонент точки респавна на сцене.
+/// Предоставляет сервис для респавна игрока на сцене.
 /// </summary>
 public class RespawnService : MonoBehaviour, IRespawnService
 {

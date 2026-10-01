@@ -128,12 +128,6 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
 
     // ===== IDamageable =====
 
-    //ВРЕМЕННЫЙ МЕТОД ДЛЯ ТЕСТА СМЕРТИ ИГРОКА.
-    private void OnMouseDown()
-    {
-        TakeDamage(500);
-    }
-
     public void TakeDamage(float damage)
     {
         if (_isDead) return;
@@ -302,5 +296,12 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
         if (_debugMode)
             Debug.Log($"[Health] {gameObject.name} health reset to {_currentHealth:F1}/{_maxHealth:F1}");
     }
+
+    [ContextMenu("Debug/Die")]
+    private void DebugDie()
+    {
+        TakeDamage(500);
+    }
+
 #endif
 }

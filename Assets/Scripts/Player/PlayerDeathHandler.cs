@@ -12,8 +12,10 @@ public class PlayerDeathHandler : MonoBehaviour
     [Inject] private DeathScreenView _deathScreenView;
     [Inject] private ISceneLoader _sceneLoader;
 
+    private Animator _playerAnimator;
     private IHealthData _healthData;
     private Transform _playerTransform;
+    private readonly int _isDead = Animator.StringToHash("IsDead");
 
     private void Awake()
     {
@@ -30,15 +32,6 @@ public class PlayerDeathHandler : MonoBehaviour
         }
     }
 
-    // ВРЕМЕННЫЙ МЕТОД ДЛЯ ТЕСТИРОВАНИЯ ВОЗВРОЖДЕНИЯ ИГРОКА.
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            HandleRespawnRequested();
-        }
-    }
-
     /// <summary>
     /// Обрабатывает логику спавна игрока.
     /// </summary>
@@ -52,7 +45,7 @@ public class PlayerDeathHandler : MonoBehaviour
 
         if (_playerTransform != null)
         {
-            //_playerAnimator = _playerTransform.GetComponentInChildren<Animator>();
+            _playerAnimator = _playerTransform.GetComponentInChildren<Animator>();
 
             // Получаем IHealthData с объекта игрока
             if (_playerTransform.TryGetComponent<IHealthData>(out var healthData))
@@ -72,28 +65,27 @@ public class PlayerDeathHandler : MonoBehaviour
     /// </summary>
     private void HandlePlayerDeath()
     {
-        // 1. Блокируем управление, переводя в состояние GameState.Death
+        // Блокируем управление, переводя в состояние GameState.Death
         _gameStateController.SwitchState(GameState.Death);
 
-        /*
-        // 2. Проигрываем анимацию смерти
+        
+        // Проигрываем анимацию смерти
         if (_playerAnimator != null)
         {
-            _playerAnimator.SetTrigger(DeathTriggerHash);
-            _playerAnimator.SetBool(IsDeadBoolHash, true);
+            _playerAnimator.SetBool(_isDead, true);
         }
-        */
 
-        // 3. Дожидаемся завершения анимации и покажем экран смерти
-        // StartCoroutine(DeathSequenceRoutine());
-        _deathScreenView.Show();
+
+        // Дожидаемся завершения анимации и покажем экран смерти
+        StartCoroutine(DeathSequenceRoutine());
+
     }
     private IEnumerator DeathSequenceRoutine()
     {
-        // Пауза/задержка для проигрывания анимации смерти перед вызовом UI
+        // Задержка для проигрывания анимации смерти перед вызовом UI
         yield return new WaitForSecondsRealtime(1.2f);
 
-        // Показываем экран смерти[cite: 15]
+        // Показываем экран смерти
         _deathScreenView.Show();
     }
 
@@ -107,25 +99,23 @@ public class PlayerDeathHandler : MonoBehaviour
 
         // Сброс эффектов (Заготовка под EffectContainer.ClearAllEffects())
         //EffectContainer.ClearAllEffects();
-
-        /*
+  
         // Сброс флагов аниматора
         if (_playerAnimator != null)
         {
-            _playerAnimator.SetBool(IsDeadBoolHash, false);
+            _playerAnimator.SetBool(_isDead, false);
         }
-        */
 
-        // 3. Перемещение в точку респавна
+        // Перемещение в точку респавна
         if (_playerTransform != null && _respawnService != null)
         {
             _playerTransform.position = _respawnService.GetRespawnPosition();
         }
 
-        // 4. Скрытие экрана смерти
+        // Скрытие экрана смерти
         _deathScreenView.Hide();
 
-        // 5. Переключение в исследование мира
+        // Переключение в исследование мира
         _gameStateController.SwitchState(GameState.Exploring);
     }
 

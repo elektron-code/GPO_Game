@@ -4,6 +4,9 @@ using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Содержит логику экрана смерти.
+/// </summary>
 public class DeathScreenView : MonoBehaviour
 {
     /// <summary>
