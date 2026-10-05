@@ -1,8 +1,21 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
 
+/// <summary>
+/// Описывает данные для сохранения/загрузки.
+/// </summary>
 [Serializable]
 public class GameData
 {
+    /// <summary>
+    /// Данные игрока.
+    /// </summary>
     public PlayerSaveData PlayerSaveData = new PlayerSaveData();
+
+    /// <summary>
+    /// Данные инвентаря.
+    /// </summary>
+    public List<InventorySlotData> InventorySlots = new List<InventorySlotData>();
+
 }

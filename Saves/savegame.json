@@ -1,11 +1,253 @@
 {
   "PlayerSaveData": {
     "Position": [
-      0.9228423,
-      -3.00284052,
+      1.17656815,
+      -2.18343019,
       0.0
     ],
-    "CurrentHealth": 115.0,
+    "CurrentHealth": 130.0,
     "MaxHealth": 130.0
-  }
+  },
+  "InventorySlots": [
+    {
+      "ItemId": null,
+      "Amount": 0
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 2
+    },
+    {
+      "ItemId": "0003",
+      "Amount": 100
+    },
+    {
+      "ItemId": "0004",
+      "Amount": 1
+    },
+    {
+      "ItemId": "0004",
+      "Amount": 1
+    },
+    {
+      "ItemId": "tool_001",
+      "Amount": 1
+    },
+    {
+      "ItemId": "tool_002",
+      "Amount": 1
+    },
+    {
+      "ItemId": "food_001",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_001",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_002",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_003",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_004",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_005",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_006",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_007",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_008",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_009",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_010",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_011",
+      "Amount": 20
+    },
+    {
+      "ItemId": "ingr_012",
+      "Amount": 20
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 999
+    },
+    {
+      "ItemId": "0001",
+      "Amount": 990
+    }
+  ]
 }

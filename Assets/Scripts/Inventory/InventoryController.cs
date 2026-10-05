@@ -4,12 +4,17 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using VContainer;
 
-public class InventoryController : MonoBehaviour
+public class InventoryController : MonoBehaviour, ISaveable
 {
     /// <summary>
     /// Ссылка на инвентарь.
     /// </summary>
-    [Inject] private IInventory _inventory; 
+    [Inject] private IInventory _inventory;
+
+    /// <summary>
+    /// Ссылка на сервис с методами сохранения и загрузки данных.
+    /// </summary>
+    [Inject] private ISaveLoadService _saveLoadService;
 
     /// <summary>
     /// Размер инвентаря.
@@ -49,8 +54,18 @@ public class InventoryController : MonoBehaviour
     private void Start()
     {
         InventorySize = _inventory.InventorySize;
+
+        // Регистрируем контроллер в системе сохранений
+        _saveLoadService.Register(this);
+
         // Для тестов
         AddTestItems();
+    }
+
+    private void OnDestroy()
+    {
+        // Отписываемся при уничтожении объекта
+        _saveLoadService?.Unregister(this);
     }
 
     private void AddTestItems()
@@ -217,5 +232,43 @@ public class InventoryController : MonoBehaviour
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// Реализует метод сохранения интерфейса ISaveable.
+    /// </summary>
+    /// <param name="data"></param>
+    public void SaveData(GameData data)
+    {
+        data.InventorySlots.Clear();
+
+        // Копируем данные каждого слота инвентаря
+        foreach (var slot in _inventory.Slots)
+        {
+            // Используем конструктор копирования из InventorySlotData
+            data.InventorySlots.Add(new InventorySlotData(slot));
+        }
+    }
+
+    /// <summary>
+    /// Реализует метод загрузки интерфейса ISaveable.
+    /// </summary>
+    /// <param name="data"></param>
+    public void LoadData(GameData data)
+    {
+        if (data.InventorySlots == null || data.InventorySlots.Count == 0) return;
+
+        // Восстанавливаем данные в слотах
+        for (int i = 0; i < _inventory.InventorySize; i++)
+        {
+            if (i < data.InventorySlots.Count)
+            {
+                _inventory.Slots[i].ItemId = data.InventorySlots[i].ItemId;
+                _inventory.Slots[i].Amount = data.InventorySlots[i].Amount;
+            }
+        }
+
+        // Обновляем визуальную часть инвентаря после загрузки
+        InventoryController.Instance.UpdateInventoryUI();
     }
 }

@@ -11,8 +11,14 @@ public class Player : MonoBehaviour, ISaveable
     /// </summary>
     private PlayerMovement _playerMovement;
 
+    /// <summary>
+    /// Компонент для здоровья персонажа.
+    /// </summary>
     private Health _health;
 
+    /// <summary>
+    /// Ссылка на сервис с методами сохранения и загрузки данных.
+    /// </summary>
     [Inject] private ISaveLoadService _saveLoadService;
 
     /// <summary>
@@ -51,12 +57,17 @@ public class Player : MonoBehaviour, ISaveable
         _saveLoadService?.Unregister(this);
     }
 
+    /// <summary>
+    /// Реализует метод сохранения интерфейса ISaveable.
+    /// </summary>
+    /// <param name="data"></param>
     public void SaveData(GameData data)
     {
         // Сохраняем позицию
         data.PlayerSaveData.Position[0] = transform.position.x;
         data.PlayerSaveData.Position[1] = transform.position.y;
         data.PlayerSaveData.Position[2] = transform.position.z;
+
 
         // Сохраняем здоровье
         if (_health != null)
@@ -66,13 +77,17 @@ public class Player : MonoBehaviour, ISaveable
         }
     }
 
+    /// <summary>
+    /// Реализует метод загрузки интерфейса ISaveable.
+    /// </summary>
+    /// <param name="data"></param>
     public void LoadData(GameData data)
     {
         transform.position = new Vector3(
             data.PlayerSaveData.Position[0],
             data.PlayerSaveData.Position[1],
             data.PlayerSaveData.Position[2]);
-
+        
         // Загружаем здоровье
         if (_health != null)
         {
