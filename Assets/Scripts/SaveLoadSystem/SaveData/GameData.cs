@@ -18,4 +18,9 @@ public class GameData
     /// </summary>
     public List<InventorySlotData> InventorySlots = new List<InventorySlotData>();
 
+    /// <summary>
+    /// Данные предметов в мире.
+    /// </summary>
+    public List<WorldItemSaveData> DroppedItems = new List<WorldItemSaveData>();
+
 }

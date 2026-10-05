@@ -112,6 +112,10 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
 
         // === Префаб предмета в мире ===
         builder.RegisterInstance(_worldItemPrefab);
+
+        // === Обработчик сохранения/загрузки предметов в мире ===
+        builder.RegisterComponentInHierarchy<WorldItemsSaveLoadHandler>();
+
         // Для теста системы лута. (После тестов эти объекты поулчают зависимости через _container.Instantiate)
         builder.RegisterComponentInHierarchy<LootComponent>();
 

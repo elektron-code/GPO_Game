@@ -1,8 +1,8 @@
 {
   "PlayerSaveData": {
     "Position": [
-      1.17656815,
-      -2.18343019,
+      -1.38440692,
+      6.272444,
       0.0
     ],
     "CurrentHealth": 130.0,
@@ -10,16 +10,16 @@
   },
   "InventorySlots": [
     {
-      "ItemId": null,
-      "Amount": 0
+      "ItemId": "0002",
+      "Amount": 100
     },
     {
       "ItemId": "0001",
-      "Amount": 2
+      "Amount": 999
     },
     {
       "ItemId": "0003",
-      "Amount": 100
+      "Amount": 1
     },
     {
       "ItemId": "0004",
@@ -248,6 +248,17 @@
     {
       "ItemId": "0001",
       "Amount": 990
+    }
+  ],
+  "DroppedItems": [
+    {
+      "Position": [
+        -0.7313993,
+        6.69456053,
+        0.0
+      ],
+      "ItemId": "0003",
+      "Amount": 99
     }
   ]
 }
