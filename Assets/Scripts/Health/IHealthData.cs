@@ -15,4 +15,6 @@ public interface IHealthData
     /// Восстанавливает здоровье игрока до максимума.
     /// </summary>
     void ResetHealth();
+
+    void SetHealth(float currentHealth, float maxHealth);
 }

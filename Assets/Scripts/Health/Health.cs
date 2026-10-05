@@ -216,6 +216,14 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
             Debug.Log($"[Health] {gameObject.name} health reset to {_currentHealth:F1}/{_maxHealth:F1}");
     }
 
+    public void SetHealth(float currentHealth, float maxHealth)
+    {
+        _maxHealth = maxHealth;
+        _currentHealth = currentHealth;
+        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+
+    }
+
     // ===== Private Methods =====
 
     private void Die()

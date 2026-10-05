@@ -121,5 +121,8 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
 
         // === Логика экрана смерти ===
         builder.RegisterComponentInHierarchy<DeathScreenView>();
+
+        // === Система сохранений ===
+        builder.Register<SaveLoadService>(Lifetime.Singleton).As<ISaveLoadService>();
     }
 }

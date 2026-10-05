@@ -12,6 +12,8 @@ public class PlayerDeathHandler : MonoBehaviour
     [Inject] private DeathScreenView _deathScreenView;
     [Inject] private ISceneLoader _sceneLoader;
 
+    [Inject] private ISaveLoadService _saveLoadService;
+
     private Animator _playerAnimator;
     private IHealthData _healthData;
     private Transform _playerTransform;

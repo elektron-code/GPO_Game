@@ -4,7 +4,7 @@ using VContainer;
 /// <summary>
 /// Хранит механики игрока.
 /// </summary>
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, ISaveable
 {
     /// <summary>
     /// Компонент для передвижения персонажа.
@@ -12,6 +12,8 @@ public class Player : MonoBehaviour
     private PlayerMovement _playerMovement;
 
     private Health _health;
+
+    [Inject] private ISaveLoadService _saveLoadService;
 
     /// <summary>
     /// Ссылка на экземпляр <see cref="Player"/>.
@@ -28,5 +30,53 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
+        _saveLoadService?.Register(this);
+    }
+
+    // ВРЕМЕННЫЙ МЕТОД ДЛЯ ТКСТИРОВАНИЯ СОХРАНЕНИЯ И ЗАГРУЗКИ ДАННЫХ
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            _saveLoadService.SaveGame();
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            _saveLoadService.LoadGame();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        _saveLoadService?.Unregister(this);
+    }
+
+    public void SaveData(GameData data)
+    {
+        // Сохраняем позицию
+        data.PlayerSaveData.Position[0] = transform.position.x;
+        data.PlayerSaveData.Position[1] = transform.position.y;
+        data.PlayerSaveData.Position[2] = transform.position.z;
+
+        // Сохраняем здоровье
+        if (_health != null)
+        {
+            data.PlayerSaveData.CurrentHealth = _health.CurrentHealth;
+            data.PlayerSaveData.MaxHealth = _health.MaxHealth;
+        }
+    }
+
+    public void LoadData(GameData data)
+    {
+        transform.position = new Vector3(
+            data.PlayerSaveData.Position[0],
+            data.PlayerSaveData.Position[1],
+            data.PlayerSaveData.Position[2]);
+
+        // Загружаем здоровье
+        if (_health != null)
+        {
+            _health.SetHealth(data.PlayerSaveData.CurrentHealth, data.PlayerSaveData.MaxHealth);
+        }
     }
 }
