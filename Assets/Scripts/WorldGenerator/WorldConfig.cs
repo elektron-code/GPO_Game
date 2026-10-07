@@ -54,4 +54,8 @@ public class LayerData
     public float MaxHeight = 1f;
     public float MinMoisture = 0f;
     public float MaxMoisture = 1f;
+
+    [Header("Map")]
+    [Tooltip("Цвет слоя на карте мира")]
+    public Color MapColor = Color.gray;
 }

@@ -14,6 +14,10 @@ public class GameLifetimeScope : LifetimeScope
     [Header("LootSystem")]
     [SerializeField] private GameObject _worldItemPrefab;
 
+    [Header("Погода и время суток (необязательно)")]
+    [SerializeField] private DayNightCycle _dayNightCycle;
+    [SerializeField] private WeatherSystem _weatherSystem;
+
     protected override void Configure(IContainerBuilder builder)
     {
         // === Меню паузы ===
@@ -55,6 +59,14 @@ public class GameLifetimeScope : LifetimeScope
 
         // Переключает вкладки
         builder.RegisterComponentInHierarchy<TabsController>();
+
+        // === Карта мира (данные заполняет WorldGenerator) ===
+        builder.Register<WorldContext>(Lifetime.Singleton);
+        builder.RegisterBuildCallback(WorldMapView.InjectAll);
+
+        // === Погода и смена дня/ночи (регистрируются, только если назначены в инспекторе) ===
+        if (_dayNightCycle != null) builder.RegisterComponent(_dayNightCycle);
+        if (_weatherSystem != null) builder.RegisterComponent(_weatherSystem);
 
         // Переключает подвкладки инвентаря
         builder.RegisterComponentInHierarchy<InventoryPagesController>();

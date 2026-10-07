@@ -12,5 +12,8 @@ public class TestLifetimeScope : LifetimeScope
 
         builder.RegisterComponentInHierarchy<WorldGenerator>();
         builder.RegisterComponentInHierarchy<ObjectPlacer>();
+
+        // Карта мира (может отсутствовать на сцене)
+        builder.RegisterBuildCallback(WorldMapView.InjectAll);
     }
 }

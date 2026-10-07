@@ -38,3 +38,4 @@ MonoBehaviour:
     MaxHeight: 0.6
     MinMoisture: 0
     MaxMoisture: 1
+    MapColor: {r: 0.93, g: 0.85, b: 0.55, a: 1}

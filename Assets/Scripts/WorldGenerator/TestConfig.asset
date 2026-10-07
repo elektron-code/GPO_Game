@@ -38,6 +38,7 @@ MonoBehaviour:
     MaxHeight: 0.3
     MinMoisture: 0
     MaxMoisture: 1
+    MapColor: {r: 0.2, g: 0.5, b: 0.85, a: 1}
   - LayerName: Sand
     RuleTile: {fileID: 11400000, guid: 31231b1ac7723854cb308ae68217aede, type: 2}
     OrderInLayer: 1
@@ -45,6 +46,7 @@ MonoBehaviour:
     MaxHeight: 0.4
     MinMoisture: 0
     MaxMoisture: 1
+    MapColor: {r: 0.93, g: 0.85, b: 0.55, a: 1}
   - LayerName: Grass
     RuleTile: {fileID: 11400000, guid: 84f8afb2e2be7fb4e869fbd960eb0a2c, type: 2}
     OrderInLayer: 2
@@ -52,3 +54,4 @@ MonoBehaviour:
     MaxHeight: 1
     MinMoisture: 0
     MaxMoisture: 1
+    MapColor: {r: 0.3, g: 0.65, b: 0.25, a: 1}

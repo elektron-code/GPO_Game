@@ -18,6 +18,7 @@ public class WorldGenerator : MonoBehaviour
     [SerializeField] private WorldConfig _config;
 
     private Tilemap[] _tilemaps;
+    private Grid _grid;
 
     // Карты
     private float[,] _heightMap;
@@ -62,7 +63,7 @@ public class WorldGenerator : MonoBehaviour
         // 5. Отрисовка мира
         RenderWorld();
 
-        _context.Initialize(_heightMap, _moistureMap, _layerMap);
+        _context.Initialize(_heightMap, _moistureMap, _layerMap, _sortedLayers, _grid);
 
         // 6. Размещение объектов
         if (_objectPlacer != null)
@@ -70,6 +71,8 @@ public class WorldGenerator : MonoBehaviour
             _objectPlacer.PlaceAllObjects();
         }
 
+        // 7. Оповещение подписчиков (карта мира и т.д.)
+        _context.NotifyWorldGenerated();
     }
 
     private void GenerateHeightMap()
@@ -151,6 +154,7 @@ public class WorldGenerator : MonoBehaviour
                 gridGO.transform.SetParent(transform);
                 grid = gridGO.AddComponent<Grid>();
             }
+            _grid = grid;
 
             // Удалить старые дочерние Tilemap (если есть)
             foreach (Transform child in grid.transform)
