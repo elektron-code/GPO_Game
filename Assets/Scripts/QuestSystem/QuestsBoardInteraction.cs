@@ -3,12 +3,24 @@ using TMPro;
 using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.UI;
+using VContainer;
+using VContainer.Unity;
 
 /// <summary>
 /// Обрабатывает взаимодействие с доской квестой.
 /// </summary>
 public class QuestsBoardInteraction : MonoBehaviour
 {
+    /// <summary>
+    /// Список квестов, предлагаемых на доске
+    /// </summary>
+    private List<QuestBase> availableQuests = new List<QuestBase>();
+
+    /// <summary>
+    /// Ссылка на менеджер экономики.
+    /// </summary>
+    [Inject] private EconomyManager _economyManager;
+
     /// <summary>
     /// Ссылка на генератор
     /// </summary>
@@ -48,16 +60,37 @@ public class QuestsBoardInteraction : MonoBehaviour
     public Button AcceptButton2;
     public Button AcceptButton3;
 
-    /// <summary>
-    /// Список квестов, предлагаемых на доске
-    /// </summary>
-    private List<QuestBase> availableQuests = new List<QuestBase>();
+    private void Awake()
+    {
+        /*if (_economyManager == null)
+        {
+            var lifetimeScope = LifetimeScope.Find<Kirills_SceneLifetimeScope>();
+            if (lifetimeScope != null)
+            {
+                _economyManager = lifetimeScope.Container.Resolve<EconomyManager>();
+            }
+            else
+            {
+                Debug.LogError("KirillLifetimeScope не найден на сцене!");
+            }
+        }*/
+    }
 
     private void Start()
     {
+        Debug.Log("ЭТО ЭКОНОМИ МЕНЕДЖЕР: " + _economyManager);
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
         AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
         AcceptButton3.onClick.AddListener(() => AcceptClicked(3));
+
+        if(_economyManager != null)
+        {
+            Debug.Log("Ne null");
+        }
+        else
+        {
+            Debug.Log("null");
+        }
     }
 
     private void OnMouseDown()
@@ -151,7 +184,7 @@ public class QuestsBoardInteraction : MonoBehaviour
                             InventoryController.Instance.RemoveItem(
                                 collectQuest.TargetItem.ID, collectQuest.RequiredAmount);
 
-                            EconomyManager.Instance.AddCoins(collectQuest.RewardAmount.Coins);
+                            _economyManager.AddCoins(collectQuest.RewardAmount.Coins);
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
                             anyQuestCompleted = true;
@@ -165,7 +198,7 @@ public class QuestsBoardInteraction : MonoBehaviour
                         {
                             quest.Status = QuestStatus.Completed;
 
-                            EconomyManager.Instance.AddCoins(killQuest.RewardAmount.Coins);
+                            _economyManager.AddCoins(killQuest.RewardAmount.Coins);
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
@@ -179,7 +212,7 @@ public class QuestsBoardInteraction : MonoBehaviour
                         {
                             quest.Status = QuestStatus.Completed;
 
-                            EconomyManager.Instance.AddCoins(reachQuest.RewardAmount.Coins);
+                            _economyManager.AddCoins(reachQuest.RewardAmount.Coins);
 
                             QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
 
@@ -267,7 +300,7 @@ public class QuestsBoardInteraction : MonoBehaviour
                 multiStepQuest.CompleteMultiStepQuest();
                 quest.Status = QuestStatus.Completed;
 
-                EconomyManager.Instance.AddCoins(multiStepQuest.RewardAmount.Coins);
+                _economyManager.AddCoins(multiStepQuest.RewardAmount.Coins);
 
                 QuestManager.Instance.OnQuestCompleted?.Invoke(quest);
                 anyQuestCompleted = true;

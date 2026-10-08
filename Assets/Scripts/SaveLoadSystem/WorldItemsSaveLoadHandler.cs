@@ -95,7 +95,7 @@ public class WorldItemsSaveLoadHandler : MonoBehaviour, ISaveable
             if (rb != null)
             {
                 // Обнуляем скорость
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
 
                 // Принудительно убираем Z-смещение, если оно накопилось

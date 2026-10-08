@@ -1,8 +1,8 @@
 {
   "PlayerSaveData": {
     "Position": [
-      -1.38440692,
-      6.272444,
+      -3.183855,
+      1.86533868,
       0.0
     ],
     "CurrentHealth": 130.0,
@@ -19,11 +19,11 @@
     },
     {
       "ItemId": "0003",
-      "Amount": 1
+      "Amount": 2
     },
     {
-      "ItemId": "0004",
-      "Amount": 1
+      "ItemId": null,
+      "Amount": 0
     },
     {
       "ItemId": "0004",
@@ -253,12 +253,24 @@
   "DroppedItems": [
     {
       "Position": [
-        -0.7313993,
-        6.69456053,
+        2.07051182,
+        3.36779928,
+        0.0
+      ],
+      "ItemId": "0004",
+      "Amount": 1
+    },
+    {
+      "Position": [
+        1.92828918,
+        3.36779928,
         0.0
       ],
       "ItemId": "0003",
-      "Amount": 99
+      "Amount": 98
     }
-  ]
+  ],
+  "EconomySaveData": {
+    "CoinsAmmout": 4
+  }
 }

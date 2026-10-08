@@ -110,6 +110,12 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
         // === Фабрика эффектов ===
         builder.Register<StatusEffectFactory>(Lifetime.Singleton).As<IStatusEffectFactory>();
 
+        // === Менеджер экономики ===
+        builder.RegisterComponentInHierarchy<EconomyManager>();
+        
+        // === UI монет ===
+        builder.RegisterComponentInHierarchy<CoinsUI>();
+
         // === Префаб предмета в мире ===
         builder.RegisterInstance(_worldItemPrefab);
 
@@ -128,5 +134,8 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
 
         // === Система сохранений ===
         builder.Register<SaveLoadService>(Lifetime.Singleton).As<ISaveLoadService>();
+
+        // === Система квестов ===
+        builder.RegisterComponentInHierarchy<QuestsBoardInteraction>();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using TMPro;
+using VContainer;
 
 /// <summary>
 /// UI системы наград.
@@ -11,9 +12,11 @@ public class CoinsUI : MonoBehaviour
     /// </summary>
     [SerializeField] private TextMeshProUGUI _coinsText;
 
+    [Inject] private EconomyManager _economyManager;
+
     private void Start()
     {
-        EconomyManager.Instance.OnCoinsChanged += UpdateCoinsText;
+        _economyManager.OnCoinsChanged += UpdateCoinsText;
     }
 
     /// <summary>
@@ -30,9 +33,9 @@ public class CoinsUI : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
-        if (EconomyManager.Instance != null)
+        if (_economyManager != null)
         {
-            EconomyManager.Instance.OnCoinsChanged -= UpdateCoinsText;
+            _economyManager.OnCoinsChanged -= UpdateCoinsText;
         }
     }
 }

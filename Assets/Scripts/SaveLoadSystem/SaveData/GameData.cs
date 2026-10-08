@@ -23,4 +23,5 @@ public class GameData
     /// </summary>
     public List<WorldItemSaveData> DroppedItems = new List<WorldItemSaveData>();
 
+    public EconomySaveData EconomySaveData = new EconomySaveData();
 }
