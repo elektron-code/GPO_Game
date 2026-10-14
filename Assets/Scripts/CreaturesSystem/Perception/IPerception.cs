@@ -1,8 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 public interface IPerception
 {
     IReadOnlyList<PerceivedEntity> Entities { get; }
 
-    void Refresh();
+    // Можно дать другое имя методу, если есть более подходящее.
+    void Tick();
 }

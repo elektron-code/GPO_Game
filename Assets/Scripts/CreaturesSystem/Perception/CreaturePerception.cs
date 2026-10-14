@@ -7,7 +7,7 @@ public class CreaturePerception : MonoBehaviour, IPerception
 
     private readonly List<PerceivedEntity> _entities = new();
 
-    public void Refresh()
+    public void Tick()
     {
         ///
     }
