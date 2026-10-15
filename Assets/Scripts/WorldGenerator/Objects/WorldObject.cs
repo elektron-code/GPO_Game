@@ -14,7 +14,11 @@ public class WorldObject : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (_context != null)
-            _context.MarkUnoccupied(Position);
+        if (_context == null) return;
+
+        // Освобождаем весь футпринт, а не только левую нижнюю клетку
+        for (int x = Position.x; x < Position.x + Size.x; x++)
+            for (int y = Position.y; y < Position.y + Size.y; y++)
+                _context.MarkUnoccupied(new Vector2Int(x, y));
     }
 }

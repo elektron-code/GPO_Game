@@ -13,9 +13,13 @@ public class WorldGenerator : MonoBehaviour
     [Inject] private IIslandMaskProvider _maskProvider;
     [Inject] private ObjectPlacer _objectPlacer;
     [Inject] private WorldContext _context;
+    [Inject] private IObjectResolver _container;
 
     [Header("Config")]
     [SerializeField] private WorldConfig _config;
+
+    [Header("Деревни (необязательно)")]
+    [SerializeField] private VillageGenerator _villageGenerator;
 
     private Tilemap[] _tilemaps;
     private Grid _grid;
@@ -65,13 +69,19 @@ public class WorldGenerator : MonoBehaviour
 
         _context.Initialize(_heightMap, _moistureMap, _layerMap, _sortedLayers, _grid);
 
-        // 6. Размещение объектов
+        // 6. Деревни (до остальных объектов, чтобы деревья и камни обходили постройки)
+        if (_villageGenerator != null)
+        {
+            _villageGenerator.Generate(_context, _container, _currentSeed);
+        }
+
+        // 7. Размещение объектов
         if (_objectPlacer != null)
         {
             _objectPlacer.PlaceAllObjects();
         }
 
-        // 7. Оповещение подписчиков (карта мира и т.д.)
+        // 8. Оповещение подписчиков (карта мира и т.д.)
         _context.NotifyWorldGenerated();
     }
 
