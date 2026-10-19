@@ -17,6 +17,7 @@ public class Creature : MonoBehaviour
     private CreatureVisual _visual;
     private IFacing _faceDirection;
     private INavigation _navigation;
+    private IPerception _perception;
 
     private CreatureBrain _brain;
 
@@ -67,6 +68,7 @@ public class Creature : MonoBehaviour
 
             return;
         }
+
         if (_faceDirection == null)
         {
             Debug.LogError(
@@ -84,13 +86,15 @@ public class Creature : MonoBehaviour
 
             return;
         }
+        
+        InitializePerception();
 
         _movement.Initialize(_definition.MovementSpeed);
 
         _navigation.Initialize(_movement);
 
-        CreatureStateContext context = 
-            new CreatureStateContext(this, _definition, _movement, _faceDirection, _navigation, _targetProvider);
+        CreatureStateContext context = new CreatureStateContext
+            (this, _definition, _movement, _faceDirection, _navigation, _targetProvider, _perception);
 
         CreatureBehaviorBuilder builder = new CreatureBehaviorBuilder();
 
@@ -98,4 +102,85 @@ public class Creature : MonoBehaviour
 
         _visual?.Initialize(_brain.StateMachine, _faceDirection);
     }
+
+    private void InitializePerception()
+    {
+        Entity entity = GetComponent<Entity>();
+
+        Sight sight = new Sight(
+            transform,
+            entity,
+            _faceDirection,
+            _definition.SightRadius,
+            _definition.SightAngle);
+
+        _perception = new CreaturePerception(sight);
+    }
+
+
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
+    {
+        if (_definition == null)
+            return;
+
+        IFacing facing = GetComponent<IFacing>();
+
+        Vector2 direction = facing != null
+            ? facing.Direction
+            : Vector2.zero;
+
+        if (direction.sqrMagnitude < 0.0001f)
+            direction = Vector2.down;
+
+        direction.Normalize();
+
+        Vector3 origin = transform.position;
+        float radius = _definition.SightRadius;
+        float angle = Mathf.Clamp(_definition.SightAngle, 0f, 360f);
+
+        Gizmos.color = Color.yellow;
+
+        if (angle >= 360f)
+        {
+            Gizmos.DrawWireSphere(origin, radius);
+            return;
+        }
+
+        float facingAngle =
+            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        float startAngle = facingAngle - angle / 2f;
+        int segments = Mathf.Max(2, Mathf.CeilToInt(angle / 5f));
+
+        Vector3 previousPoint = origin;
+
+        for (int i = 0; i <= segments; i++)
+        {
+            float currentAngle =
+                startAngle + angle * i / segments;
+
+            float radians = currentAngle * Mathf.Deg2Rad;
+
+            Vector3 point = origin + new Vector3(
+                Mathf.Cos(radians),
+                Mathf.Sin(radians),
+                0f) * radius;
+
+            if (i == 0)
+            {
+                Gizmos.DrawLine(origin, point);
+            }
+            else
+            {
+                Gizmos.DrawLine(previousPoint, point);
+            }
+
+            previousPoint = point;
+        }
+
+        Gizmos.DrawLine(origin, previousPoint);
+    }
+#endif
+
 }

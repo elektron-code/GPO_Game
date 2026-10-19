@@ -26,7 +26,7 @@ public class CreatureBehaviorBuilder
 
         stateMachine.ChangeState(initialState);
 
-        return new CreatureBrain( stateMachine, nodes);
+        return new CreatureBrain( stateMachine, nodes, context.Perception);
     }
 
     private Dictionary<CreatureStateDefinition, ICreatureState> CreateStates

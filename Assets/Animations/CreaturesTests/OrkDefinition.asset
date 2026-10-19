@@ -16,3 +16,5 @@ MonoBehaviour:
   _chaseDistance: 5
   _patrolDistance: 3
   _idleDuration: 2
+  _sightRadius: 5
+  _sightAngle: 90

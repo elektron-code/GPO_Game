@@ -34,7 +34,7 @@ public class TransformTargetProvider : MonoBehaviour, ICreatureTargetProvider
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.yellow;
+        Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, _detectionRadius);
     }
 #endif

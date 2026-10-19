@@ -16,9 +16,11 @@
         menuName = "Creatures/Creature Definition")]
 public class CreatureDefinition : ScriptableObject
 {
+    [Header("Параметры передвижения")]
     [SerializeField]
     private float _movementSpeed = 2f;
 
+    [Header("Параметры состояний")]
     [SerializeField]
     private float _chaseDistance = 5f;
 
@@ -27,6 +29,16 @@ public class CreatureDefinition : ScriptableObject
 
     [SerializeField]
     private float _idleDuration = 2f;
+
+    [Header("Параметры восприятия")]
+    [SerializeField, Min(0.1f)]
+    private float _sightRadius = 5f;
+
+    [SerializeField, Range(0f, 360f)]
+    private float _sightAngle = 90f;
+
+    public float SightRadius => _sightRadius;
+    public float SightAngle => _sightAngle;
 
     public float MovementSpeed => _movementSpeed;
     public float ChaseDistance => _chaseDistance;

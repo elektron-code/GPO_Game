@@ -1,4 +1,6 @@
-﻿/// <summary>
+﻿using System;
+
+/// <summary>
 /// Набор зависимостей и данных, необходимых состояниям существа.
 ///
 /// Состояния получают контекст вместо большого количества отдельных
@@ -16,22 +18,23 @@ public class CreatureStateContext
     public ICreatureTargetProvider TargetProvider { get; }
     public IFacing Facing { get; }
     public INavigation Navigation { get; }
+    public IPerception Perception { get; }
 
     public CreatureStateContext(
-       Creature creature,
-       CreatureDefinition definition,
-       IMovement movement,
-       IFacing facing,
-       INavigation navigation,
-       ICreatureTargetProvider targetProvider)
+            Creature creature,
+            CreatureDefinition definition,
+            IMovement movement,
+            IFacing facing,
+            INavigation navigation,
+            ICreatureTargetProvider targetProvider,
+            IPerception perception)
     {
         Creature = creature;
         Definition = definition;
-
         Movement = movement;
         Facing = facing;
         Navigation = navigation;
-
         TargetProvider = targetProvider;
+        Perception = perception;
     }
 }
