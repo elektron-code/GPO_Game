@@ -14,9 +14,14 @@ public class TransformTargetProvider : MonoBehaviour, ICreatureTargetProvider
     [SerializeField]
     private Transform _target;
 
+    private Entity _targetEntity;
+
     [Tooltip("Радиус обнаружения цели")]
     [SerializeField]
     private float _detectionRadius = 5f;
+
+    public Entity Target =>
+        _targetEntity != null && _targetEntity.gameObject.activeInHierarchy ? _targetEntity : null;
 
     public bool HasTarget
     {
@@ -30,6 +35,11 @@ public class TransformTargetProvider : MonoBehaviour, ICreatureTargetProvider
     }
 
     public Vector2 TargetPosition => _target != null ? _target.position : default;
+
+    public void SetTarget(Entity target)
+    {
+        _targetEntity = target;
+    }
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
