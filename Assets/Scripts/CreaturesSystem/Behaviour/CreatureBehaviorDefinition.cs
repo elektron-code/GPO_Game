@@ -23,7 +23,13 @@ public class CreatureBehaviorDefinition : ScriptableObject
 
     public CreatureStateDefinition InitialState => _initialState;
 
+    [SerializeField]
+    private RelationshipProfile _relationshipProfile;
+
     public IReadOnlyList<CreatureStateDefinition> States => _states;
 
     public IReadOnlyList<CreatureTransitionDefinition> Transitions => _transitions;
+
+    public RelationshipProfile RelationshipProfile => _relationshipProfile;
+
 }

@@ -9,9 +9,11 @@ public enum EntityTag
     Poison,
     Cold,
 
-    Goblin, 
     Human,
-    Warrior,
+    Goblin, 
+    Ork,
+    Elf,
+    Dwarf,
 
     // etc
 }

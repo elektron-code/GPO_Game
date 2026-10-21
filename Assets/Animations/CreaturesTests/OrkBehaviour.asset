@@ -33,3 +33,4 @@ MonoBehaviour:
   - _sourceState: {fileID: 11400000, guid: 9e05ae2113da0dc4ba52198005951c9f, type: 2}
     _condition: {fileID: 11400000, guid: 7ecdd2aa743ab9e46a1276f23f343652, type: 2}
     _targetState: {fileID: 11400000, guid: 793bd7591a92e81448cbfb5e8be58ff3, type: 2}
+  _relationshipProfile: {fileID: 11400000, guid: 4033ea59e69bcd84284003d42ea109aa, type: 2}
