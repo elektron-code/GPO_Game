@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 1425691672189998293}
   - component: {fileID: -5134679816161727339}
   - component: {fileID: 6155023469984607631}
-  - component: {fileID: 2363493019868654092}
   - component: {fileID: 5577852166159241018}
   - component: {fileID: 4889972539372868099}
   - component: {fileID: -5636700489745992724}
@@ -181,20 +180,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CreatureFacing
   _defaultDirection: {x: 0, y: -1}
   _directionCount: 4
---- !u!114 &2363493019868654092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8331048059068635894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 389c8c2fe90373f4596d01efa5404a1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TransformTargetProvider
-  _target: {fileID: 0}
-  _detectionRadius: 5
 --- !u!114 &5577852166159241018
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-
 using System;
 using System.Linq;
 
@@ -26,7 +25,20 @@ public class CreatureBehaviorBuilder
 
         stateMachine.ChangeState(initialState);
 
-        return new CreatureBrain( stateMachine, nodes, context.Perception);
+        RelationshipResolver relationshipResolver = 
+            new RelationshipResolver(definition.RelationshipProfile);
+
+        PerceivedEnemyTargetSelector targetSelector =
+            new PerceivedEnemyTargetSelector(
+                context.Perception,
+                relationshipResolver,
+                context.TargetProvider);
+
+        return new CreatureBrain(
+            stateMachine,
+            nodes,
+            context.Perception,
+            targetSelector);
     }
 
     private Dictionary<CreatureStateDefinition, ICreatureState> CreateStates

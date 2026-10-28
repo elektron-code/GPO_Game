@@ -54,7 +54,7 @@ public class Creature : MonoBehaviour
 
         _movement = GetComponent<IMovement>();
 
-        _targetProvider = GetComponent<ICreatureTargetProvider>();
+        _targetProvider = new EntityTargetProvider();
 
         _visual = GetComponent<CreatureVisual>();
 
@@ -106,6 +106,15 @@ public class Creature : MonoBehaviour
     private void InitializePerception()
     {
         Entity entity = GetComponent<Entity>();
+
+        if (entity == null)
+        {
+            Debug.LogError(
+                $"Creature {name} has no Entity component.",
+                this);
+
+            return;
+        }
 
         Sight sight = new Sight(
             transform,

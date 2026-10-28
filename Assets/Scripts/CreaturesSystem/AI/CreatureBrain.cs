@@ -16,6 +16,7 @@ public class CreatureBrain
 {
     private readonly CreatureStateMachine _stateMachine;
     private readonly IPerception _perception;
+    private readonly PerceivedEnemyTargetSelector _targetSelector;
 
     private readonly IReadOnlyDictionary<ICreatureState, CreatureStateNode> _nodes;
 
@@ -25,16 +26,19 @@ public class CreatureBrain
 
     public CreatureBrain(CreatureStateMachine stateMachine,
                         IReadOnlyDictionary<ICreatureState, CreatureStateNode> nodes,
-                        IPerception perception)
+                        IPerception perception,
+                        PerceivedEnemyTargetSelector targetSelector)
     {
         _stateMachine = stateMachine;
         _nodes = nodes;
         _perception = perception;
+        _targetSelector = targetSelector;
     }
 
     public void Tick(float deltaTime)
     {
         _perception?.Tick(); // Обновляем восприятие
+        _targetSelector?.Tick();
 
         ICreatureState currentState = _stateMachine.CurrentState;
 

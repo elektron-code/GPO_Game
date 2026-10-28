@@ -21,10 +21,10 @@ public class CreatureBehaviorDefinition : ScriptableObject
     [SerializeField]
     private List<CreatureTransitionDefinition> _transitions = new();
 
-    public CreatureStateDefinition InitialState => _initialState;
-
     [SerializeField]
     private RelationshipProfile _relationshipProfile;
+
+    public CreatureStateDefinition InitialState => _initialState;
 
     public IReadOnlyList<CreatureStateDefinition> States => _states;
 
