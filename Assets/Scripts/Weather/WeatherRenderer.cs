@@ -35,6 +35,8 @@ public class WeatherRenderer : MonoBehaviour
     [Header("Экран")]
     [SerializeField] private Color _cloudShade = new Color(0.06f, 0.08f, 0.16f, 0.45f);
     [SerializeField] private Color _fogColor = new Color(0.78f, 0.8f, 0.83f, 0.55f);
+    [Tooltip("Sorting Layer частиц. Если пусто — берётся самый верхний слой, чтобы осадки шли поверх деревьев и объектов")]
+    [SerializeField] private string _particleSortingLayer = "";
     [SerializeField] private int _particleSortingOrder = 1000;
     [Tooltip("Порядок Canvas наложения (меньше, чем у игрового UI, чтобы не затемнять интерфейс)")]
     [SerializeField] private int _overlaySortingOrder = -100;
@@ -224,6 +226,7 @@ public class WeatherRenderer : MonoBehaviour
 
         var renderer = go.GetComponent<ParticleSystemRenderer>();
         renderer.sharedMaterial = material;
+        renderer.sortingLayerID = GetParticleSortingLayerId();
         renderer.sortingOrder = _particleSortingOrder;
         if (stretched)
         {
@@ -233,6 +236,18 @@ public class WeatherRenderer : MonoBehaviour
         }
 
         return ps;
+    }
+
+    private int GetParticleSortingLayerId()
+    {
+        if (!string.IsNullOrEmpty(_particleSortingLayer))
+        {
+            int id = SortingLayer.NameToID(_particleSortingLayer);
+            if (SortingLayer.IsValid(id)) return id;
+        }
+
+        var layers = SortingLayer.layers;
+        return layers.Length > 0 ? layers[layers.Length - 1].id : 0;
     }
 
     /// <summary>
