@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-
 using UnityEngine;
 
 /// <summary>
@@ -24,6 +23,10 @@ public class CreatureBehaviorDefinition : ScriptableObject
     [SerializeField]
     private RelationshipProfile _relationshipProfile;
 
+    [SerializeField]
+    private List<UtilityActionDefinition> _utilityActions = new();
+
+
     public CreatureStateDefinition InitialState => _initialState;
 
     public IReadOnlyList<CreatureStateDefinition> States => _states;
@@ -32,4 +35,5 @@ public class CreatureBehaviorDefinition : ScriptableObject
 
     public RelationshipProfile RelationshipProfile => _relationshipProfile;
 
+    public IReadOnlyList<UtilityActionDefinition> UtilityActions => _utilityActions;
 }
