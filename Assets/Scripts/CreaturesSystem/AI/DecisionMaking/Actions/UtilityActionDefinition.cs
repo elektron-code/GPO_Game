@@ -1,22 +1,44 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Описывает вариант поведения, который может выбрать Utility AI.
-/// Связывает оценку поведения с определением выполняемого состояния.
+/// Описывает действие Utility AI: состояние, которое оно запускает,
+/// и набор факторов, определяющих целесообразность его выполнения.
 /// </summary>
-public abstract class UtilityActionDefinition : ScriptableObject
+[CreateAssetMenu(
+    fileName = "UtilityAction",
+    menuName = "Creatures/Utility AI/Action")]
+public class UtilityActionDefinition : ScriptableObject
 {
     [SerializeField]
     private CreatureStateDefinition _state;
 
+    [SerializeField]
+    private List<ConsiderationDefinition> _considerations = new();
+
+    /// <summary>
+    /// Определение состояния, которое будет запущено при выборе действия.
+    /// </summary>
     public CreatureStateDefinition State => _state;
 
     /// <summary>
-    /// Возвращает оценку целесообразности действия.
-    /// Чем выше оценка, тем предпочтительнее действие.
-    /// Ноль означает, что действие сейчас не подходит.
+    /// Факторы, используемые для вычисления оценки действия.
     /// </summary>
-    public abstract float Evaluate(
+    public IReadOnlyList<ConsiderationDefinition> Considerations => _considerations;
+
+    /// <summary>
+    /// Вычисляет итоговую оценку действия для текущей ситуации существа.
+    /// </summary>
+    /// <param name="context">Контекст существа.</param>
+    /// <param name="currentState">Текущее состояние существа.</param>
+    /// <returns>Итоговая оценка действия.</returns>
+    public float Evaluate(
         CreatureStateContext context,
-        ICreatureState currentState);
+        ICreatureState currentState)
+    {
+        return UtilityCalculator.Calculate(
+            _considerations,
+            context,
+            currentState);
+    }
 }

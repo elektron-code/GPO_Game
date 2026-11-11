@@ -13,7 +13,7 @@ public class IdleState : ICreatureState
     private readonly CreatureStateContext _context;
     private float _remainingTime;
 
-    public bool HasFinished => _remainingTime <= 0f;
+    public bool IsFinished => _remainingTime <= 0f;
 
     public IdleState(CreatureStateContext context)
     {

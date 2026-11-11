@@ -16,6 +16,11 @@ public class PatrolState : ICreatureState
 
     public bool HasReachedTarget => _context.Navigation.HasReachedDestination;
 
+    /// <summary>
+    /// Показывает, достигло ли существо выбранной точки патрулирования.
+    /// </summary>
+    public bool IsFinished => HasReachedTarget;
+
     public PatrolState(CreatureStateContext context)
     {
         _context = context;

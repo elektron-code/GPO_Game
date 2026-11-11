@@ -12,6 +12,6 @@ public class IdleFinishedCondition : ICreatureStateCondition
 
     public bool IsMet()
     {
-        return _state.HasFinished;
+        return _state.IsFinished;
     }
 }

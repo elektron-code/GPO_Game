@@ -15,6 +15,12 @@ public class ChaseState : ICreatureState
     private readonly CreatureStateContext _context;
     private readonly ICreatureTargetProvider _targetProvider;
 
+    /// <summary>
+    /// Показывает, завершилось ли преследование.
+    /// Сейчас завершается елси потеряна цель.
+    /// </summary>
+    public bool IsFinished => !_targetProvider.HasTarget;
+
     public ChaseState(CreatureStateContext context)
     {
         _context = context;
