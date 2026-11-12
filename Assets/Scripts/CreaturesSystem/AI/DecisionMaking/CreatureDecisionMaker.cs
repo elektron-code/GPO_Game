@@ -47,6 +47,14 @@ public class CreatureDecisionMaker
             if (!_states.TryGetValue(action.State, out ICreatureState candidateState))
                 continue;
 
+            // Не позволяем повторно выбрать завершённое текущее состояние.
+            if (currentState != null &&
+                currentState.IsFinished &&
+                ReferenceEquals(candidateState, currentState))
+            {
+                continue;
+            }
+
             float score = action.Evaluate(_context, currentState);
 
             if (score > bestScore)

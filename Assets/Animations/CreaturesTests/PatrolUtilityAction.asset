@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 519225adf474e174d9e6230ecbacef47, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f57ada997b82714eac3257f5c2d3248, type: 3}
   m_Name: PatrolUtilityAction
-  m_EditorClassIdentifier: Assembly-CSharp::PatrolUtilityActionDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::UtilityActionDefinition
   _state: {fileID: 11400000, guid: 6b19d7c75a2796f48a27f61848d98625, type: 2}
+  _considerations:
+  - {fileID: 11400000, guid: 26300cbbfdf018b4f80d175b2ac7c629, type: 2}

@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ea12ebe3dcfdce4686ada6ecb286f90, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f57ada997b82714eac3257f5c2d3248, type: 3}
   m_Name: IdleUtilityAction
-  m_EditorClassIdentifier: Assembly-CSharp::IdleUtilityActionDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::UtilityActionDefinition
   _state: {fileID: 11400000, guid: 9e05ae2113da0dc4ba52198005951c9f, type: 2}
+  _considerations:
+  - {fileID: 11400000, guid: 26300cbbfdf018b4f80d175b2ac7c629, type: 2}
