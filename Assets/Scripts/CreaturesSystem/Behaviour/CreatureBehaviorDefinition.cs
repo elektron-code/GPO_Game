@@ -18,20 +18,14 @@ public class CreatureBehaviorDefinition : ScriptableObject
     private List<CreatureStateDefinition> _states = new();
 
     [SerializeField]
-    private List<CreatureTransitionDefinition> _transitions = new();
-
-    [SerializeField]
     private RelationshipProfile _relationshipProfile;
 
     [SerializeField]
     private List<UtilityActionDefinition> _utilityActions = new();
 
-
     public CreatureStateDefinition InitialState => _initialState;
 
     public IReadOnlyList<CreatureStateDefinition> States => _states;
-
-    public IReadOnlyList<CreatureTransitionDefinition> Transitions => _transitions;
 
     public RelationshipProfile RelationshipProfile => _relationshipProfile;
 
