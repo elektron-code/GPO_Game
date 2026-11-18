@@ -19,16 +19,62 @@ MonoBehaviour:
   MinBuildableFraction: 0.85
   MaxHeightDelta: 0.3
   SiteSearchAttempts: 300
-  Plaza: {fileID: 11400000, guid: 6b6e5d9efa0b41a4fb4644860ea28159, type: 2}
+  RadiusVariation: 5
+  AllowedLayouts: 
+  BuildingMixVariation: 0.6
+  ConnectVillages: 1
+  RoadTurnPenalty: 3
+  Plaza: {fileID: 11400000, guid: a265c639c7c035c439bb2347c70a6ab7, type: 2}
   RoadTile: {fileID: 11400000, guid: d358a3e335a83ab48acfbae943510cb7, type: 2}
   RoadSortingOrder: 1
   RoadWidth: 2
   LaneSpacing: 8
   LaneChance: 0.8
   LaneLengthRange: {x: 5, y: 10}
+  BuildFence: 1
+  FenceMargin: 3
+  FencePrefab: {fileID: 0}
+  GatePrefab: {fileID: 0}
+  Tileset: {fileID: 11400000, guid: f429269cc9fa1304c9cbc7370dc36ecb, type: 2}
+  UseProceduralArt: 0
+  BuildDecor: 1
+  LampsPerRoadCell: 0.06
+  PropChancePerBuilding: 0.6
+  FlowerPatches: 10
   Buildings:
-  - {fileID: 11400000, guid: 6b6e5d9efa0b41a4fb4644860ea28159, type: 2}
-  - {fileID: 11400000, guid: 6f6f180be29657047a482c48b05a0817, type: 2}
+  - {fileID: 11400000, guid: 9111571c476c9d34e9246fefbc8a2f44, type: 2}
+  - {fileID: 11400000, guid: ff0fc1043d717c745bc87fb23393aa37, type: 2}
+  - {fileID: 11400000, guid: 7b103e885f6a54546877098869699983, type: 2}
+  - {fileID: 11400000, guid: ffe3a39a5d8034a42acd4abefb9bd9d2, type: 2}
+  - {fileID: 11400000, guid: fa28f3f5f812cb741990b3debd03c820, type: 2}
+  - {fileID: 11400000, guid: aa2916d53cfac0e4590195de4d77e3f5, type: 2}
+  - {fileID: 11400000, guid: e05fddd37fce8754d81ac9474d232699, type: 2}
+  - {fileID: 11400000, guid: 83aa1d993fd8fb840be98cbefa969444, type: 2}
+  - {fileID: 11400000, guid: 185e7a5fcd373184ca70b0b62c46c145, type: 2}
+  - {fileID: 11400000, guid: 22c0dc5593d110747a4639a214a1ac1f, type: 2}
+  - {fileID: 11400000, guid: b79c097d6bb160e4283d55204294309c, type: 2}
+  - {fileID: 11400000, guid: a150a84950f73a243ac455521bf3ca2a, type: 2}
+  - {fileID: 11400000, guid: 62e8f1bb44a38d74c9677411575860aa, type: 2}
+  - {fileID: 11400000, guid: d9e40b881af196641ab85a54de298834, type: 2}
+  - {fileID: 11400000, guid: 7917d737cd2d50f41984e1ec47e77fb6, type: 2}
+  - {fileID: 11400000, guid: e216245b65df7f8459c4a4e13a8d0da3, type: 2}
+  - {fileID: 11400000, guid: 321a0f1514a67474eb7205592fbc5d6f, type: 2}
+  - {fileID: 11400000, guid: ca63197f211f12b42a86089243a5f4c1, type: 2}
+  - {fileID: 11400000, guid: c015755313377ed4b950aee5e10398e6, type: 2}
+  - {fileID: 11400000, guid: e211b822364bd404b9bc490268ecde8e, type: 2}
+  - {fileID: 11400000, guid: 8a4cc3327d7d48a49b42608843479ac4, type: 2}
+  - {fileID: 11400000, guid: 87ae93096c9f9d14d8c713a44edc3d9e, type: 2}
+  - {fileID: 11400000, guid: d2a78e51139fe894e9168f2dbca58849, type: 2}
+  - {fileID: 11400000, guid: 36eb57899e1f37241b44392959f361e4, type: 2}
+  - {fileID: 11400000, guid: f068345884e32714089e2f46e206845e, type: 2}
+  - {fileID: 11400000, guid: e392ef71d9c812c4b8923a87d5036d8c, type: 2}
+  - {fileID: 11400000, guid: c47709cac2089bf41a4ae0773bacb222, type: 2}
+  - {fileID: 11400000, guid: eda66d54d8c1740498b78fa3300de9f0, type: 2}
+  - {fileID: 11400000, guid: 9ffb8587eb03d1546b934af6597bee71, type: 2}
+  - {fileID: 11400000, guid: 125a325faaff0be40ac2c761547c5608, type: 2}
+  - {fileID: 11400000, guid: cbab5f2a967a22947b7498259464aa18, type: 2}
+  - {fileID: 11400000, guid: c8f7b8642986306419893989ddf88e48, type: 2}
+  MinEnterablePerVillage: 1
   BuildingCountRange: {x: 8, y: 14}
   MaxRoadDistance: 2
   BuildingSortingLayer: PlacedObjects

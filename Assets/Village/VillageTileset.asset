@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185393c4b2d04b04396c42567862b2c6, type: 3}
+  m_Name: VillageTileset
+  m_EditorClassIdentifier: Assembly-CSharp::VillageTileset
+  RoadTopLeft: {fileID: 21300000, guid: ac8ae1c866e89ed4396349dba349e7fd, type: 3}
+  RoadTop: {fileID: 21300000, guid: 62478ffa5b85faa4ea4ea79e41fb95b8, type: 3}
+  RoadTopRight: {fileID: 21300000, guid: 2e094cfd8f220fb419e3191b3a6c2532, type: 3}
+  RoadLeft: {fileID: 21300000, guid: 6ec01e1a76af8964fa0f28b0fd458f3a, type: 3}
+  RoadCenter: {fileID: 21300000, guid: 149d6cabf3a338b4bb82937972ae70be, type: 3}
+  RoadRight: {fileID: 21300000, guid: 4b02b55f91ed62a4898a38f70cc97176, type: 3}
+  RoadBottomLeft: {fileID: 21300000, guid: d08092c601dbe2947b6a2692bf93aeb7, type: 3}
+  RoadBottom: {fileID: 21300000, guid: bac49ba31c54849419881a110f79538d, type: 3}
+  RoadBottomRight: {fileID: 21300000, guid: fdd42865b462f83459dd34f0015ac76a, type: 3}
+  FenceHorizontal: {fileID: 21300000, guid: 7ed514ce7e3556d4b9499569e0a23bb8, type: 3}
+  FenceVertical: {fileID: 21300000, guid: f10d1e9f68376c141ab43ce0fbad9f87, type: 3}
+  FenceCornerTopLeft: {fileID: 21300000, guid: 6c4e744ecca69434cae78607877e88f5, type: 3}
+  FenceCornerTopRight: {fileID: 21300000, guid: f6728dbe2f31f7348ba253d3a8363afc, type: 3}
+  FenceCornerBottomLeft: {fileID: 21300000, guid: 77168ed0e34a4d74b8c7cbb460e5f451, type: 3}
+  FenceCornerBottomRight: {fileID: 21300000, guid: d76ad04c9bf462d44afa3d0c96cfc053, type: 3}
+  FenceEndLeft: {fileID: 21300000, guid: ecfef303e8846ca469b7bb5e783461d3, type: 3}
+  FenceEndRight: {fileID: 21300000, guid: 86ab8bd2a2237ba4e98872bf249ee558, type: 3}
+  FenceEndTop: {fileID: 21300000, guid: 8f47a494231f18a45850fab22198ce78, type: 3}
+  FenceEndBottom: {fileID: 21300000, guid: 9dc5b252d858b1b4690fd9263342055b, type: 3}
+  FenceTee: {fileID: 21300000, guid: 766e306ea700a0d4ba58bad7d0a32ec0, type: 3}
+  Props:
+  - {fileID: 21300000, guid: 3e25bc8c8ce192c449576f8b2c653dc8, type: 3}
+  - {fileID: 21300000, guid: 5de713901905c46439e8be3daadd1f85, type: 3}
+  - {fileID: 21300000, guid: 86fa51dc0efe6bd47b263379bc42774d, type: 3}
