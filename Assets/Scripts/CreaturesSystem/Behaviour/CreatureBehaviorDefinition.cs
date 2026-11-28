@@ -23,6 +23,11 @@ public class CreatureBehaviorDefinition : ScriptableObject
     [SerializeField]
     private List<UtilityActionDefinition> _utilityActions = new();
 
+    [SerializeField]
+    private List<MemoryEventDefinition> _memoryEvents = new();
+
+    public IReadOnlyList<MemoryEventDefinition> MemoryEvents => _memoryEvents;
+
     public CreatureStateDefinition InitialState => _initialState;
 
     public IReadOnlyList<CreatureStateDefinition> States => _states;

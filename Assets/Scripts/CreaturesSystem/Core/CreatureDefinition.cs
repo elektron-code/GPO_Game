@@ -12,8 +12,8 @@
 /// один и тот же код Creature, но иметь разные значения параметров.
 /// </summary>
 [CreateAssetMenu(
-        fileName = "CreatureDefinition",
-        menuName = "Creatures/Creature Definition")]
+    fileName = "CreatureDefinition",
+    menuName = "Creatures/Creature Definition")]
 public class CreatureDefinition : ScriptableObject
 {
     [Header("Параметры передвижения")]
@@ -37,6 +37,25 @@ public class CreatureDefinition : ScriptableObject
     [SerializeField, Range(0f, 360f)]
     private float _sightAngle = 90f;
 
+    [Header("Диапазоны характеристик личности")]
+    [SerializeField, Range(0f, 1f)]
+    private float _aggressionMin = 0.2f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _aggressionMax = 0.9f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _fearfulnessMin = 0.1f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _fearfulnessMax = 0.7f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _curiosityMin = 0.3f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float _curiosityMax = 0.8f;
+
     public float SightRadius => _sightRadius;
     public float SightAngle => _sightAngle;
 
@@ -44,4 +63,13 @@ public class CreatureDefinition : ScriptableObject
     public float ChaseDistance => _chaseDistance;
     public float PatrolDistance => _patrolDistance;
     public float IdleDuration => _idleDuration;
+
+    public float AggressionMin => _aggressionMin;
+    public float AggressionMax => _aggressionMax;
+
+    public float FearfulnessMin => _fearfulnessMin;
+    public float FearfulnessMax => _fearfulnessMax;
+
+    public float CuriosityMin => _curiosityMin;
+    public float CuriosityMax => _curiosityMax;
 }

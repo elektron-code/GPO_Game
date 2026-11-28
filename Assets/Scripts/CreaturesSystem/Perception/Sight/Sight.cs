@@ -31,6 +31,21 @@ public class Sight : IPerception
         _angle = Mathf.Clamp(angle, 0f, 360f);
     }
 
+    /// <summary>
+    /// Проверяет, обнаружена ли указанная сущность
+    /// хотя бы одним из сенсоров.
+    /// </summary>
+    public bool IsPerceived(Entity entity)
+    {
+        foreach (PerceivedEntity perceived in _entities)
+        {
+            if (perceived.Entity == entity)
+                return true;
+        }
+
+        return false;
+    }
+
     public void Tick()
     {
         _entities.Clear();

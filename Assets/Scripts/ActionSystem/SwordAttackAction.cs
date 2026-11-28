@@ -104,7 +104,7 @@ public class SwordAttackAction : IAttackAction
             if (_alreadyHit.Contains(hit.gameObject)) continue;
 
             // 2. Проверка по тегу "Enemy"
-            if (!hit.CompareTag("Enemy")) continue;
+            //if (!hit.CompareTag("Enemy")) continue;
 
             // 3. Ищем IDamageable на этом объекте или его родителе
             IDamageable damageable = hit.GetComponent<IDamageable>();

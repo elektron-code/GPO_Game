@@ -1,41 +1,102 @@
+using System.Collections.Generic;
+using UnityEngine;
+
 /// <summary>
-/// Определяет текущее отношение объекта в переданной сущности.
+/// Определяет текущее отношение существа к другим сущностям,
+/// учитывая базовый профиль отношений и воспоминания.
 /// </summary>
 public class RelationshipResolver
 {
-    private readonly RelationshipProfile _profile;
+    private const float AllyThreshold = 34f;
+    private const float EnemyThreshold = -34f;
 
-    public RelationshipResolver(RelationshipProfile profile)
+    private readonly RelationshipProfile _profile;
+    private readonly CreatureMemory _memory;
+
+    /// <summary>
+    /// Создаёт resolver на основе профиля отношений и памяти существа.
+    /// </summary>
+    public RelationshipResolver(RelationshipProfile profile, CreatureMemory memory)
     {
         _profile = profile;
+        _memory = memory;
     }
 
     /// <summary>
-    /// Определяет отношение к переданному объекту.
-    /// Отношения имеют приоритет:
-    /// Enemy -> Ally -> Neutral -> Default.
+    /// Определяет итоговое отношение к переданной сущности.
     /// </summary>
-    /// <param name="entity"></param>
-    /// <returns></returns>
     public Relation GetRelation(Entity entity)
     {
-        if (_profile == null || entity == null)
+        if (entity == null)
             return Relation.Neutral;
 
-        if (HasAnyTag(entity, _profile.EnemyTags)) // Враг
-            return Relation.Enemy;
+        float score = GetBaseRelationScore(entity);
 
-        if (HasAnyTag(entity, _profile.AllyTags)) // Союзник
-            return Relation.Ally;
+        if (_memory != null)
+        {
+            foreach (EntityTag tag in entity.Tags)
+            {
+                score += _memory.GetRelationshipImpact(tag);
+            }
+        }
 
-        if (HasAnyTag(entity, _profile.NeutralTags)) // Нейтрал
-            return Relation.Neutral;
-
-        return _profile.DefaultRelation;
+        return ConvertScoreToRelation(
+            Mathf.Clamp(score, -100f, 100f));
     }
 
-    private bool HasAnyTag(Entity entity,
-        System.Collections.Generic.IReadOnlyList<EntityTag> tags)
+    /// <summary>
+    /// Возвращает числовую оценку базового отношения
+    /// согласно RelationshipProfile.
+    /// </summary>
+    private float GetBaseRelationScore(Entity entity)
+    {
+        if (_profile == null)
+            return 0f;
+
+        if (HasAnyTag(entity, _profile.EnemyTags))
+            return -100f;
+
+        if (HasAnyTag(entity, _profile.AllyTags))
+            return 100f;
+
+        if (HasAnyTag(entity, _profile.NeutralTags))
+            return 0f;
+
+        return RelationToScore(_profile.DefaultRelation);
+    }
+
+    /// <summary>
+    /// Преобразует базовое отношение в числовую оценку.
+    /// </summary>
+    private float RelationToScore(Relation relation)
+    {
+        return relation switch
+        {
+            Relation.Ally => 100f,
+            Relation.Enemy => -100f,
+            Relation.Neutral => 0f,
+            _ => 0f
+        };
+    }
+
+    /// <summary>
+    /// Преобразует числовую оценку в итоговое отношение.
+    /// </summary>
+    private Relation ConvertScoreToRelation(float score)
+    {
+        if (score >= AllyThreshold)
+            return Relation.Ally;
+
+        if (score <= EnemyThreshold)
+            return Relation.Enemy;
+
+        return Relation.Neutral;
+    }
+
+    /// <summary>
+    /// Проверяет, содержит ли сущность хотя бы один из указанных тегов.
+    /// </summary>
+    private bool HasAnyTag(Entity entity, IReadOnlyList<EntityTag> tags)
     {
         foreach (EntityTag tag in tags)
         {

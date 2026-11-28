@@ -18,6 +18,10 @@ public class Creature : MonoBehaviour
     private IFacing _faceDirection;
     private INavigation _navigation;
     private IPerception _perception;
+    private CreatureMemory _memory;
+    private RelationshipResolver _relationshipResolver;
+    private CreaturePersonality _personality;
+    private MemoryEventObserver _memoryEventObserver;
 
     private CreatureBrain _brain;
 
@@ -31,8 +35,21 @@ public class Creature : MonoBehaviour
         _brain?.Tick(Time.deltaTime);
     }
 
+    private void OnEnable()
+    {
+        _memoryEventObserver?.Enable();
+    }
+
+    private void OnDisable()
+    {
+        _memoryEventObserver?.Disable();
+    }
+
     private void OnDestroy()
     {
+        _brain?.Stop();
+
+        _memoryEventObserver?.Disable();
         _brain?.Stop();
     }
 
@@ -41,66 +58,95 @@ public class Creature : MonoBehaviour
         if (_definition == null)
         {
             Debug.LogError($"Creature {name} has no CreatureDefinition.", this);
-
             return;
         }
 
         if (_behaviorDefinition == null)
         {
             Debug.LogError($"Creature {name} has no BehaviorDefinition.", this);
-
             return;
         }
 
         _movement = GetComponent<IMovement>();
-
         _targetProvider = new EntityTargetProvider();
-
         _visual = GetComponent<CreatureVisual>();
-
         _navigation = GetComponent<INavigation>();
-
         _faceDirection = GetComponent<IFacing>();
 
         if (_movement == null)
         {
             Debug.LogError($"Creature {name} has no ICreatureMovement.", this);
-
             return;
         }
 
         if (_faceDirection == null)
         {
-            Debug.LogError(
-                $"Creature {name} has no IFacing.",
-                this);
-
+            Debug.LogError($"Creature {name} has no IFacing.", this);
             return;
         }
 
         if (_navigation == null)
         {
-            Debug.LogError(
-                $"Creature {name} has no INavigation.",
-                this);
-
+            Debug.LogError($"Creature {name} has no INavigation.", this);
             return;
         }
-        
+
         InitializePerception();
 
         _movement.Initialize(_definition.MovementSpeed);
-
         _navigation.Initialize(_movement);
 
-        CreatureStateContext context = new CreatureStateContext
-            (this, _definition, _movement, _faceDirection, _navigation, _targetProvider, _perception);
+        InitializePersonality();
+
+        _memory = new CreatureMemory();
+
+        _relationshipResolver = new RelationshipResolver(_behaviorDefinition.RelationshipProfile, _memory);
+
+        CreatureStateContext context = new CreatureStateContext(
+            this,
+            _definition,
+            _personality,
+            _movement,
+            _faceDirection,
+            _navigation,
+            _targetProvider,
+            _perception);
 
         CreatureBehaviorBuilder builder = new CreatureBehaviorBuilder();
 
-        _brain = builder.Build(_behaviorDefinition, context);
+        _brain = builder.Build(_behaviorDefinition, context, _relationshipResolver);
 
         _visual?.Initialize(_brain.StateMachine, _faceDirection);
+
+        _memoryEventObserver = new MemoryEventObserver(
+                                    GetComponent<Entity>(),
+                                    _perception,
+                                    _relationshipResolver,
+                                    _memory,
+                                    _behaviorDefinition.MemoryEvents);
+    }
+
+    /// <summary>
+    /// Создаёт индивидуальные характеристики личности существа
+    /// на основе диапазонов, заданных в CreatureDefinition.
+    /// </summary>
+    private void InitializePersonality()
+    {
+        if (_personality != null)
+            return;
+
+        _personality = new CreaturePersonality(
+            Random.Range(
+                _definition.AggressionMin,
+                _definition.AggressionMax),
+
+            Random.Range(
+                _definition.FearfulnessMin,
+                _definition.FearfulnessMax),
+
+            Random.Range(
+                _definition.CuriosityMin,
+                _definition.CuriosityMax));
     }
 
     private void InitializePerception()
@@ -109,10 +155,7 @@ public class Creature : MonoBehaviour
 
         if (entity == null)
         {
-            Debug.LogError(
-                $"Creature {name} has no Entity component.",
-                this);
-
+            Debug.LogError($"Creature {name} has no Entity component.", this);
             return;
         }
 
@@ -125,7 +168,6 @@ public class Creature : MonoBehaviour
 
         _perception = new CreaturePerception(sight);
     }
-
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()

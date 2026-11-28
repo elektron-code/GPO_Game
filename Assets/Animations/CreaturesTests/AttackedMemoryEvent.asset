@@ -9,6 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7aa6245712c01c648b33a53d4d0242f7, type: 3}
-  m_Name: TargetDetectedCondition
-  m_EditorClassIdentifier: Assembly-CSharp::TargetDetectedConditionDefinition
+  m_Script: {fileID: 11500000, guid: 4c203e8be4dbad446a78b2df0018f3e6, type: 3}
+  m_Name: AttackedMemoryEvent
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryEventDefinition
+  _eventType: 0
+  _relationshipImpact: -50
+  _lifeTime: 60

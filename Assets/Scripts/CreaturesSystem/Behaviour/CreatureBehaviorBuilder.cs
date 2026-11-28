@@ -7,9 +7,13 @@ using System.Linq;
 /// </summary>
 public class CreatureBehaviorBuilder
 {
+    /// <summary>
+    /// Преобразует ScriptableObject definitions в runtime объекты.
+    /// </summary>
     public CreatureBrain Build(
         CreatureBehaviorDefinition definition,
-        CreatureStateContext context)
+        CreatureStateContext context,
+        RelationshipResolver relationshipResolver)
     {
         ValidateDefinition(definition);
 
@@ -28,9 +32,6 @@ public class CreatureBehaviorBuilder
                 context,
                 definition.UtilityActions,
                 states);
-
-        RelationshipResolver relationshipResolver =
-            new RelationshipResolver(definition.RelationshipProfile);
 
         PerceivedEnemyTargetSelector targetSelector =
             new PerceivedEnemyTargetSelector(
