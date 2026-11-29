@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f57ada997b82714eac3257f5c2d3248, type: 3}
+  m_Name: FleeUtilityAction
+  m_EditorClassIdentifier: Assembly-CSharp::UtilityActionDefinition
+  _state: {fileID: 11400000, guid: d84e7d0389528d446942d6fd0f2d5b9f, type: 2}
+  _considerations:
+  - {fileID: 11400000, guid: 728004b396f92d748bce26b1eb04b407, type: 2}
+  - {fileID: 11400000, guid: 204a6dcd6f354394ba7e342ab06ecced, type: 2}
+  - {fileID: 11400000, guid: eb4a99e7bdd4555469db7f4a82c01026, type: 2}
+  - {fileID: 11400000, guid: e368178b59490204097dc75da4abd943, type: 2}

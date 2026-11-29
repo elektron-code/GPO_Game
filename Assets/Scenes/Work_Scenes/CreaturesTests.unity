@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d47c541a50a589b40a57832c160144e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
-  _tags: 00000000
+  _tags: 08000000
 --- !u!61 &266536350
 BoxCollider2D:
   m_ObjectHideFlags: 0

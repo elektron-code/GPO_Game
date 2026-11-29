@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ffa338c3a1879e45a94291caf5ca49e, type: 3}
-  m_Name: NoAggressionConsideration 1
-  m_EditorClassIdentifier: Assembly-CSharp::AggressionConsideration
-  _inverse: 1
+  m_Script: {fileID: 11500000, guid: cd36509c24262cc468909d75e13c60a4, type: 3}
+  m_Name: FearfulnessConsideration
+  m_EditorClassIdentifier: Assembly-CSharp::FearfulnessConsideration
+  _inverse: 0

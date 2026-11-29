@@ -16,11 +16,12 @@ MonoBehaviour:
   _chaseDistance: 5
   _patrolDistance: 3
   _idleDuration: 2
+  _fleeDistance: 5
   _sightRadius: 5
   _sightAngle: 110
   _aggressionMin: 0
-  _aggressionMax: 0.5
-  _fearfulnessMin: 0.1
-  _fearfulnessMax: 0.7
+  _aggressionMax: 0.534
+  _fearfulnessMin: 0.643
+  _fearfulnessMax: 1
   _curiosityMin: 0.3
   _curiosityMax: 0.8

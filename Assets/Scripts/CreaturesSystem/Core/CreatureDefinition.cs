@@ -30,6 +30,9 @@ public class CreatureDefinition : ScriptableObject
     [SerializeField]
     private float _idleDuration = 2f;
 
+    [SerializeField, Min(0f)]
+    private float _fleeDistance = 5f;
+
     [Header("Параметры восприятия")]
     [SerializeField, Min(0.1f)]
     private float _sightRadius = 5f;
@@ -55,6 +58,8 @@ public class CreatureDefinition : ScriptableObject
 
     [SerializeField, Range(0f, 1f)]
     private float _curiosityMax = 0.8f;
+
+    public float FleeDistance => _fleeDistance;
 
     public float SightRadius => _sightRadius;
     public float SightAngle => _sightAngle;
