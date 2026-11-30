@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 /// <summary>
-/// Преобразует ScriptableObject definitions в runtime объекты.
+/// Преобразует ScriptableObject definitions в runtime-объекты.
 /// </summary>
 public class CreatureBehaviorBuilder
 {
     /// <summary>
-    /// Преобразует ScriptableObject definitions в runtime объекты.
+    /// Создаёт систему поведения существа на основе конфигурации.
     /// </summary>
+    /// <param name="definition">Конфигурация поведения.</param>
+    /// <param name="context">Контекст существа.</param>
+    /// <param name="relationshipResolver">Система определения отношений.</param>
+    /// <returns>Созданный мозг существа.</returns>
     public CreatureBrain Build(
         CreatureBehaviorDefinition definition,
         CreatureStateContext context,
@@ -20,11 +23,11 @@ public class CreatureBehaviorBuilder
         Dictionary<CreatureStateDefinition, ICreatureState> states =
             CreateStates(definition, context);
 
-        ValidateActions(definition, states);
-
         CreatureStateMachine stateMachine = new CreatureStateMachine();
 
-        ICreatureState initialState = states[definition.InitialState];
+        ICreatureState initialState =
+            states[definition.InitialAction.State];
+
         stateMachine.ChangeState(initialState);
 
         CreatureDecisionMaker decisionMaker =
@@ -46,6 +49,12 @@ public class CreatureBehaviorBuilder
             targetSelector);
     }
 
+    /// <summary>
+    /// Создаёт runtime-состояния на основе доступных Utility Actions.
+    ///
+    /// Если несколько действий ссылаются на одно определение состояния,
+    /// соответствующий runtime-экземпляр создаётся только один раз.
+    /// </summary>
     private Dictionary<CreatureStateDefinition, ICreatureState>
         CreateStates(
             CreatureBehaviorDefinition definition,
@@ -53,14 +62,12 @@ public class CreatureBehaviorBuilder
     {
         Dictionary<CreatureStateDefinition, ICreatureState> states = new();
 
-        foreach (CreatureStateDefinition stateDefinition in definition.States)
+        foreach (UtilityActionDefinition action in definition.UtilityActions)
         {
-            if (stateDefinition == null)
-                continue;
+            CreatureStateDefinition stateDefinition = action.State;
 
             if (states.ContainsKey(stateDefinition))
-                throw new InvalidOperationException(
-                    $"State {stateDefinition.name} is listed more than once.");
+                continue;
 
             states.Add(
                 stateDefinition,
@@ -70,19 +77,17 @@ public class CreatureBehaviorBuilder
         return states;
     }
 
+    /// <summary>
+    /// Проверяет корректность конфигурации поведения.
+    /// </summary>
     private void ValidateDefinition(CreatureBehaviorDefinition definition)
     {
         if (definition == null)
             throw new ArgumentNullException(nameof(definition));
 
-        if (definition.InitialState == null)
+        if (definition.InitialAction == null)
             throw new InvalidOperationException(
-                $"Behavior {definition.name} has no initial state.");
-
-        if (!definition.States.Contains(definition.InitialState))
-            throw new InvalidOperationException(
-                $"Initial state {definition.InitialState.name} " +
-                $"is not part of behavior {definition.name}.");
+                $"Behavior {definition.name} has no Initial Action.");
 
         if (definition.UtilityActions == null ||
             definition.UtilityActions.Count == 0)
@@ -90,25 +95,28 @@ public class CreatureBehaviorBuilder
             throw new InvalidOperationException(
                 $"Behavior {definition.name} has no Utility Actions.");
         }
-    }
 
-    private void ValidateActions(
-        CreatureBehaviorDefinition definition,
-        IReadOnlyDictionary<CreatureStateDefinition, ICreatureState> states)
-    {
+        bool initialActionFound = false;
+
         foreach (UtilityActionDefinition action in definition.UtilityActions)
         {
             if (action == null)
-                continue;
+                throw new InvalidOperationException(
+                    $"Behavior {definition.name} contains a null Utility Action.");
+
+            if (ReferenceEquals(action, definition.InitialAction))
+                initialActionFound = true;
 
             if (action.State == null)
                 throw new InvalidOperationException(
                     $"Utility Action {action.name} has no State assigned.");
+        }
 
-            if (!states.ContainsKey(action.State))
-                throw new InvalidOperationException(
-                    $"State {action.State.name} referenced by Utility Action " +
-                    $"{action.name} is not part of behavior {definition.name}.");
+        if (!initialActionFound)
+        {
+            throw new InvalidOperationException(
+                $"Initial Action {definition.InitialAction.name} " +
+                $"is not part of behavior {definition.name}.");
         }
     }
 }

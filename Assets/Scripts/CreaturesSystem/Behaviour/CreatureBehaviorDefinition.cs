@@ -1,9 +1,12 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Описывает полный граф поведения конкретного типа существа.
-/// Содержит набор состояний и переходов между ними.
+/// Описывает конфигурацию поведения конкретного типа существа.
+///
+/// Содержит начальное действие, доступные Utility Actions,
+/// профиль отношений и настройки системы памяти.
 /// Не содержит runtime-состояние.
 /// </summary>
 [CreateAssetMenu(
@@ -12,10 +15,7 @@ using UnityEngine;
 public class CreatureBehaviorDefinition : ScriptableObject
 {
     [SerializeField]
-    private CreatureStateDefinition _initialState;
-
-    [SerializeField]
-    private List<CreatureStateDefinition> _states = new();
+    private UtilityActionDefinition _initialAction;
 
     [SerializeField]
     private RelationshipProfile _relationshipProfile;
@@ -26,13 +26,24 @@ public class CreatureBehaviorDefinition : ScriptableObject
     [SerializeField]
     private List<MemoryEventDefinition> _memoryEvents = new();
 
-    public IReadOnlyList<MemoryEventDefinition> MemoryEvents => _memoryEvents;
+    /// <summary>
+    /// Действие, определяющее начальное состояние существа.
+    /// </summary>
+    public UtilityActionDefinition InitialAction => _initialAction;
 
-    public CreatureStateDefinition InitialState => _initialState;
-
-    public IReadOnlyList<CreatureStateDefinition> States => _states;
-
+    /// <summary>
+    /// Профиль отношений существа с другими сущностями.
+    /// </summary>
     public RelationshipProfile RelationshipProfile => _relationshipProfile;
 
+    /// <summary>
+    /// Доступные действия Utility AI.
+    /// Каждое действие определяет запускаемое runtime-состояние.
+    /// </summary>
     public IReadOnlyList<UtilityActionDefinition> UtilityActions => _utilityActions;
+
+    /// <summary>
+    /// Настройки запоминаемых событий.
+    /// </summary>
+    public IReadOnlyList<MemoryEventDefinition> MemoryEvents => _memoryEvents;
 }
