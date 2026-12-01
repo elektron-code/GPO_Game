@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f57ada997b82714eac3257f5c2d3248, type: 3}
+  m_Name: MeleeAttackUtilityAction
+  m_EditorClassIdentifier: Assembly-CSharp::UtilityActionDefinition
+  _state: {fileID: 11400000, guid: b5d365619918539498571f7d9402efbe, type: 2}
+  _considerations:
+  - {fileID: 11400000, guid: 460e4338ac157f946bd7aff82763dcce, type: 2}
+  - {fileID: 11400000, guid: eb4a99e7bdd4555469db7f4a82c01026, type: 2}
+  - {fileID: 11400000, guid: b7ba81d94cf6ada4baaea496f39af648, type: 2}
+  - {fileID: 11400000, guid: c99508fd9d90abd498b407dbaf73383d, type: 2}
+  - {fileID: 11400000, guid: 1bb161effb8450744966933593411095, type: 2}

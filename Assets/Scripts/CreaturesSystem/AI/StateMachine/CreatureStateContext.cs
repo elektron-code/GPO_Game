@@ -13,6 +13,7 @@ public class CreatureStateContext
     public Creature Creature { get; }
     public CreatureDefinition Definition { get; }
     public CreaturePersonality Personality { get; }
+    public RelationshipResolver RelationshipResolver { get; }
 
     public IMovement Movement { get; }
     public ICreatureTargetProvider TargetProvider { get; }
@@ -20,15 +21,15 @@ public class CreatureStateContext
     public INavigation Navigation { get; }
     public IPerception Perception { get; }
 
-    public CreatureStateContext(
-        Creature creature,
-        CreatureDefinition definition,
-        CreaturePersonality personality,
-        IMovement movement,
-        IFacing facing,
-        INavigation navigation,
-        ICreatureTargetProvider targetProvider,
-        IPerception perception)
+    public CreatureStateContext(Creature creature,
+                                CreatureDefinition definition,
+                                CreaturePersonality personality,
+                                IMovement movement,
+                                IFacing facing,
+                                INavigation navigation,
+                                ICreatureTargetProvider targetProvider,
+                                IPerception perception,
+                                RelationshipResolver relationshipResolver)
     {
         Creature = creature;
         Definition = definition;
@@ -38,5 +39,6 @@ public class CreatureStateContext
         Navigation = navigation;
         TargetProvider = targetProvider;
         Perception = perception;
+        RelationshipResolver = relationshipResolver;
     }
 }

@@ -59,6 +59,19 @@ public class CreatureDefinition : ScriptableObject
     [SerializeField, Range(0f, 1f)]
     private float _curiosityMax = 0.8f;
 
+    [Header("Параметры атаки")]
+    [SerializeField, Min(0.1f)]
+    private float _attackDistance = 1.5f;
+
+    [SerializeField, Min(0.01f)]
+    private float _attackSpeed = 1f;
+
+    [SerializeField, Range(0f, 360f)]
+    private float _attackAngle = 90f;
+
+    [SerializeField, Min(0f)]
+    private float _attackDamage = 10f;
+
     public float FleeDistance => _fleeDistance;
 
     public float SightRadius => _sightRadius;
@@ -77,4 +90,9 @@ public class CreatureDefinition : ScriptableObject
 
     public float CuriosityMin => _curiosityMin;
     public float CuriosityMax => _curiosityMax;
+
+    public float AttackDistance => _attackDistance;
+    public float AttackSpeed => _attackSpeed;
+    public float AttackAngle => _attackAngle;
+    public float AttackDamage => _attackDamage;
 }

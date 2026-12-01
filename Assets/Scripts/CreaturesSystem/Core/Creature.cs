@@ -102,15 +102,15 @@ public class Creature : MonoBehaviour
 
         _relationshipResolver = new RelationshipResolver(_behaviorDefinition.RelationshipProfile, _memory);
 
-        CreatureStateContext context = new CreatureStateContext(
-            this,
-            _definition,
-            _personality,
-            _movement,
-            _faceDirection,
-            _navigation,
-            _targetProvider,
-            _perception);
+        CreatureStateContext context = new CreatureStateContext(this,
+                                                                _definition,
+                                                                _personality,
+                                                                _movement,
+                                                                _faceDirection,
+                                                                _navigation,
+                                                                _targetProvider,
+                                                                _perception,
+                                                                _relationshipResolver);
 
         CreatureBehaviorBuilder builder = new CreatureBehaviorBuilder();
 

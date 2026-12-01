@@ -202,6 +202,8 @@ MonoBehaviour:
     _animationState: Chase
   - _stateId: flee
     _animationState: Chase
+  - _stateId: melee_attack
+    _animationState: Attack
 --- !u!95 &4889972539372868099
 Animator:
   serializedVersion: 7

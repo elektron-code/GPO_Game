@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddc9fe2db5574d145a3d783111ac583f, type: 3}
-  m_Name: TargetDistanceConsideration
+  m_Name: AttackTargetDistanceConsideration
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceConsideration
   _distanceCurve:
     serializedVersion: 2
@@ -19,19 +19,37 @@ MonoBehaviour:
       time: 0
       value: 1
       inSlope: 0
-      outSlope: -1
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -1
-      outSlope: 0
+      time: 0.497261
+      value: 0.99349535
+      inSlope: -0.027028536
+      outSlope: -6.472232
+      tangentMode: 1
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.9991407
+    - serializedVersion: 3
+      time: 0.64922976
+      value: 0.00003806874
+      inSlope: -6.496378
+      outSlope: 0.055516135
+      tangentMode: 1
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.11163546
+    - serializedVersion: 3
+      time: 1.0003967
+      value: -0.00021362305
+      inSlope: -0.013101472
+      outSlope: -0.013101472
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.08967346
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
