@@ -25,7 +25,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.497261
+      time: 0.13824382
       value: 0.99349535
       inSlope: -0.027028536
       outSlope: -6.472232
@@ -34,7 +34,7 @@ MonoBehaviour:
       inWeight: 1
       outWeight: 0.9991407
     - serializedVersion: 3
-      time: 0.64922976
+      time: 0.2902126
       value: 0.00003806874
       inSlope: -6.496378
       outSlope: 0.055516135
