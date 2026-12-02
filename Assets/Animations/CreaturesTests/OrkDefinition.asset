@@ -19,13 +19,13 @@ MonoBehaviour:
   _fleeDistance: 5
   _sightRadius: 5
   _sightAngle: 110
-  _aggressionMin: 1
+  _aggressionMin: 0
   _aggressionMax: 1
   _fearfulnessMin: 0
-  _fearfulnessMax: 0
+  _fearfulnessMax: 1
   _curiosityMin: 0.3
   _curiosityMax: 0.8
-  _attackDistance: 1
+  _attackDistance: 1.8
   _attackSpeed: 1
   _attackAngle: 90
   _attackDamage: 10
