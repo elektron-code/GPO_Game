@@ -18,6 +18,23 @@ public class GameLifetimeScope : LifetimeScope
     [SerializeField] private DayNightCycle _dayNightCycle;
     [SerializeField] private WeatherSystem _weatherSystem;
 
+    private void EnsureWeatherAndTime()
+    {
+        if (_dayNightCycle == null) _dayNightCycle = FindFirstObjectByType<DayNightCycle>(FindObjectsInactive.Include);
+        if (_weatherSystem == null) _weatherSystem = FindFirstObjectByType<WeatherSystem>(FindObjectsInactive.Include);
+
+        if (_dayNightCycle != null && _weatherSystem != null) return;
+
+        var go = new GameObject("WeatherAndTime");
+        if (_dayNightCycle == null) _dayNightCycle = go.AddComponent<DayNightCycle>();
+        if (_weatherSystem == null)
+        {
+            _weatherSystem = go.AddComponent<WeatherSystem>();
+            if (FindFirstObjectByType<WeatherRenderer>(FindObjectsInactive.Include) == null)
+                go.AddComponent<WeatherRenderer>();
+        }
+    }
+
     protected override void Configure(IContainerBuilder builder)
     {
         // === Меню паузы ===
@@ -64,9 +81,10 @@ public class GameLifetimeScope : LifetimeScope
         builder.Register<WorldContext>(Lifetime.Singleton);
         builder.RegisterBuildCallback(WorldMapView.InjectAll);
 
-        // === Погода и смена дня/ночи (регистрируются, только если назначены в инспекторе) ===
-        if (_dayNightCycle != null) builder.RegisterComponent(_dayNightCycle);
-        if (_weatherSystem != null) builder.RegisterComponent(_weatherSystem);
+        // === Погода и смена дня/ночи ===
+        EnsureWeatherAndTime();
+        builder.RegisterComponent(_dayNightCycle);
+        builder.RegisterComponent(_weatherSystem);
 
         // Переключает подвкладки инвентаря
         builder.RegisterComponentInHierarchy<InventoryPagesController>();

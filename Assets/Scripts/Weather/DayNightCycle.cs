@@ -7,6 +7,7 @@ using UnityEngine.Rendering.Universal;
 /// освещение меняется через глобальный Light2D (если он есть на сцене)
 /// или через полноэкранное затемнение.
 /// </summary>
+[DefaultExecutionOrder(-50)]
 public class DayNightCycle : MonoBehaviour
 {
     [Header("Время")]
