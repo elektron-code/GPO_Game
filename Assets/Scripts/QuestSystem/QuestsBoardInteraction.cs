@@ -9,7 +9,7 @@ using VContainer.Unity;
 /// <summary>
 /// Обрабатывает взаимодействие с доской квестой.
 /// </summary>
-public class QuestsBoardInteraction : MonoBehaviour
+public class QuestsBoardInteraction : MonoBehaviour, ISaveable
 {
     /// <summary>
     /// Список квестов, предлагаемых на доске
@@ -20,6 +20,11 @@ public class QuestsBoardInteraction : MonoBehaviour
     /// Ссылка на менеджер экономики.
     /// </summary>
     [Inject] private EconomyManager _economyManager;
+
+    /// <summary>
+    /// Ссылка на сервис сохранения/загрузки.
+    /// </summary>
+    [Inject] private ISaveLoadService _saveLoadService;
 
     /// <summary>
     /// Ссылка на генератор
@@ -60,24 +65,13 @@ public class QuestsBoardInteraction : MonoBehaviour
     public Button AcceptButton2;
     public Button AcceptButton3;
 
-    private void Awake()
-    {
-        /*if (_economyManager == null)
-        {
-            var lifetimeScope = LifetimeScope.Find<Kirills_SceneLifetimeScope>();
-            if (lifetimeScope != null)
-            {
-                _economyManager = lifetimeScope.Container.Resolve<EconomyManager>();
-            }
-            else
-            {
-                Debug.LogError("KirillLifetimeScope не найден на сцене!");
-            }
-        }*/
-    }
-
     private void Start()
     {
+        if (_saveLoadService != null)
+        {
+            _saveLoadService.Register(this);
+        }
+
         Debug.Log("ЭТО ЭКОНОМИ МЕНЕДЖЕР: " + _economyManager);
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
         AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
@@ -90,6 +84,14 @@ public class QuestsBoardInteraction : MonoBehaviour
         else
         {
             Debug.Log("null");
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (_saveLoadService != null)
+        {
+            _saveLoadService.Unregister(this);
         }
     }
 
@@ -408,21 +410,6 @@ public class QuestsBoardInteraction : MonoBehaviour
         // добавялем в список активных
         QuestManager.Instance.AcceptQuest(selectedQuest);
 
-        if (selectedQuest is ReachQuest reachQuest)
-        {
-            reachQuest.TargetPosition = questGenerator.CreateReachPointInWorld();
-        }
-        if (selectedQuest is MultiStepQuest multiStepQuest)
-        {
-            foreach(var step in multiStepQuest.Steps)
-            {
-                if (step.Atom.atomType == AtomType.REACH)
-                {
-                    step.targetPosition = questGenerator.CreateReachPointInWorld();
-                }
-            }
-        }
-
         selectedQuest.Status = QuestStatus.Active;
         QuestManager.Instance.OnQuestAdded?.Invoke(selectedQuest);
 
@@ -435,6 +422,24 @@ public class QuestsBoardInteraction : MonoBehaviour
         for (int i = 0; i < QuestManager.Instance.ActiveQuests.Count; i++)
         {
             Debug.Log($"{i}. {QuestManager.Instance.ActiveQuests[i].QuestDescription} (Status: {QuestManager.Instance.ActiveQuests[i].Status})");
+        }
+    }
+
+    public void SaveData(GameData data)
+    {
+        // Сохраняем текущие сгенерированные квесты на доске
+        data.QuestSaveData.BoardAvailableQuests = new List<QuestBase>(availableQuests);
+    }
+
+    public void LoadData(GameData data)
+    {
+        if (data.QuestSaveData != null && data.QuestSaveData.BoardAvailableQuests != null)
+        {
+            // Загружаем квесты
+            availableQuests = new List<QuestBase>(data.QuestSaveData.BoardAvailableQuests);
+
+            // Перерисовываем доску
+            UpdateQuestBoardUI();
         }
     }
 

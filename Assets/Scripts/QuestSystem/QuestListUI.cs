@@ -59,25 +59,26 @@ public class QuestListUI : MonoBehaviour
         // Проверяем необходимые компоненты
         if (questListParent == null)
         {
-            Debug.LogError("QuestListParent не назначен в инспекторе!", this);
+            Debug.Log("QuestListParent не назначен в инспекторе!", this);
             return;
         }
 
         if (questButtonPrefab == null)
         {
-            Debug.LogError("QuestButtonPrefab не назначен в инспекторе!", this);
+            Debug.Log("QuestButtonPrefab не назначен в инспекторе!", this);
             return;
         }
 
         if (QuestManager.Instance == null)
         {
-            Debug.LogError("QuestManager instance не найден!");
+            Debug.Log("QuestManager instance не найден!");
             return;
         }
 
         // Подписываемся на события
         QuestManager.Instance.OnQuestAdded += OnQuestAdded;
         QuestManager.Instance.OnQuestCompleted += OnQuestCompleted;
+        QuestManager.Instance.OnQuestsLoaded += RefreshQuestList;
 
         // Инициализируем существующие квесты
         RefreshQuestList();

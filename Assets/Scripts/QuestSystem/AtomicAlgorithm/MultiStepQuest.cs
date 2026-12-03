@@ -88,9 +88,9 @@ public class MultiStepQuest : QuestBase
         if (activeStep == null) return;
 
         if (activeStep.Atom.atomType == AtomType.REACH &&
-            activeStep.targetPosition == reachedPoint)
+            activeStep.target == reachedPoint)
         {
-            activeStep.IsReached();
+            activeStep.IsReached = true;
             AddProgress(1, activeStep);
         }
     }

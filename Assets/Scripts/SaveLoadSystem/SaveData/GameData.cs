@@ -23,5 +23,13 @@ public class GameData
     /// </summary>
     public List<WorldItemSaveData> DroppedItems = new List<WorldItemSaveData>();
 
+    /// <summary>
+    /// Данные экономики в игре.
+    /// </summary>
     public EconomySaveData EconomySaveData = new EconomySaveData();
+
+    /// <summary>
+    /// Данные квестов.
+    /// </summary>
+    public QuestSaveData QuestSaveData = new QuestSaveData();
 }

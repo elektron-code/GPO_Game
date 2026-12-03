@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System.Drawing;
 using UnityEngine;
 
@@ -10,12 +11,21 @@ public class ReachQuest : QuestBase
     /// <summary>
     /// Флаг, определяющий достигнута ли точка.
     /// </summary>
-    private bool _isReached = false;
+    //private bool _isReached = false;
 
+    [JsonIgnore]
     /// <summary>
     /// Точка, которой нужно достичь.
     /// </summary>
-    public ReachPoint TargetPosition { get; set; }
+    public ReachPoint Target{ get; set; }
+
+    /// <summary>
+    /// Координаты точки.
+    /// </summary>
+    public Vector2 TargetPosition { get; set; }
+
+    [JsonProperty]
+    public bool IsReached { get; private set; }
 
     /// <summary>
     /// Создает экземпляр класса <see cref="ReachQuest".>
@@ -23,15 +33,16 @@ public class ReachQuest : QuestBase
     public ReachQuest()
     {
         QuestName = "Путешествие";
+        IsReached = false;
     }
 
     /// <summary>
     /// Переводит флаг в состояние true.
     /// </summary>
-    public void IsReached()
+    /*public void IsReached()
     {
         _isReached = true;
-    }
+    }*/
 
     /// <summary>
     /// Обрабатывает достижение точки.
@@ -39,10 +50,11 @@ public class ReachQuest : QuestBase
     private void PointReached(ReachPoint reachedPoint)
     {
         // Проверяем, совпадает ли достигнутая точка с целевой точкой этого квеста
-        if (TargetPosition != null && reachedPoint == TargetPosition)
+        if (Target != null && reachedPoint == Target)
         {
             CurrentAmount++;
-            IsReached();
+            //IsReached();
+            IsReached = true;
         }
     }
 
@@ -52,7 +64,7 @@ public class ReachQuest : QuestBase
     /// <returns></returns>
     public override bool CheckCompletion()
     {
-        return _isReached;
+        return IsReached;
     }
 
     /// <summary>

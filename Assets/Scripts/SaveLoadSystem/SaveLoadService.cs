@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using Newtonsoft.Json;
+using VContainer;
 
 /// <summary>
 /// Обеспечивает сохранение/загрузку игровых данных.
@@ -22,6 +23,11 @@ public class SaveLoadService : ISaveLoadService
     /// Объект игровых данных.
     /// </summary>
     private GameData _currentGameData = new GameData();
+
+    /// <summary>
+    /// Конфигурация сервиса сохранений/загрузки.
+    /// </summary>
+    [Inject] private SaveLoadConfig _config;
 
     /// <summary>
     /// Создает экземпляр класса <see cref="SaveLoadService"></see>
@@ -58,7 +64,7 @@ public class SaveLoadService : ISaveLoadService
         }
 
         // Сериализуем и записываем в файл
-        string json = JsonConvert.SerializeObject(_currentGameData, Formatting.Indented);
+        string json = JsonConvert.SerializeObject(_currentGameData, _config.SerializerSettings);
         File.WriteAllText(_saveFilePath, json);
 
         Debug.Log($"[SaveLoadService] Игра сохранена! Путь: {_saveFilePath}");
@@ -77,7 +83,8 @@ public class SaveLoadService : ISaveLoadService
 
         // Читаем и десериализуем JSON
         string json = File.ReadAllText(_saveFilePath);
-        _currentGameData = JsonConvert.DeserializeObject<GameData>(json) ?? new GameData();
+        _currentGameData = JsonConvert.DeserializeObject<GameData>(json, _config.SerializerSettings) 
+            ?? new GameData();
 
         // Рассылаем загруженные данные всем системам
         foreach (var saveable in _saveables)

@@ -122,6 +122,9 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
         // === Обработчик сохранения/загрузки предметов в мире ===
         builder.RegisterComponentInHierarchy<WorldItemsSaveLoadHandler>();
 
+        // === Конфигурация обработчика сохранений/загрузки ===
+        builder.Register<SaveLoadConfig>(Lifetime.Singleton);
+
         // Для теста системы лута. (После тестов эти объекты поулчают зависимости через _container.Instantiate)
         builder.RegisterComponentInHierarchy<LootComponent>();
 
@@ -137,5 +140,7 @@ public class Kirills_SceneLifetimeScope : LifetimeScope
 
         // === Система квестов ===
         builder.RegisterComponentInHierarchy<QuestsBoardInteraction>();
+        builder.RegisterComponentInHierarchy<QuestManager>();
+        builder.RegisterComponentInHierarchy<QuestGenerator>();
     }
 }

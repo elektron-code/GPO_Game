@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static QuestDataStorage;
 
 /// <summary>
@@ -32,19 +33,14 @@ public class QuestGenerator : MonoBehaviour
     /// <summary>
     /// Префаб точки.
     /// </summary>
-    [SerializeField]
-    private GameObject _reachPointPrefab;
+    //[SerializeField]
+    //private GameObject _reachPointPrefab;
 
     /// <summary>
     /// Доступные враги для KillQuest.
     /// </summary>
     [SerializeField]
     private List<EnemySO> _enemies;
-
-    private void Start()
-    {
-
-    }
 
     /// <summary>
     /// Создает квест указанного типа.
@@ -133,7 +129,7 @@ public class QuestGenerator : MonoBehaviour
         }
         else if (atomStep.Atom.atomType == AtomType.REACH)
         {
-            //atomStep.targetPosition = CreateReachPointInWorld();
+            atomStep.targetPosition = GenerateReachPosition();
         }
         else if (atomStep.Atom.atomType == AtomType.ELIMINATE)
         {
@@ -215,16 +211,15 @@ public class QuestGenerator : MonoBehaviour
     /// <returns></returns>
     public ReachQuest GenerateReachQuest()
     {
-        //ReachQuest quest = ScriptableObject.CreateInstance<ReachQuest>();
-
         ReachQuest quest = new ReachQuest();
+
         // Базовая настройка квеста
         quest.QuestType = QuestType.Reach;
 
         // Генерация описания
         quest.QuestDescription = GetReachDescription();
 
-        //quest.targetPosition = CreateReachPointInWorld();
+        quest.TargetPosition = GenerateReachPosition();
 
         quest.RequiredAmount = 1;
 
@@ -321,52 +316,24 @@ public class QuestGenerator : MonoBehaviour
     }
 
     /// <summary>
-    /// Возвращает сгенерированную точку для ReachQuest.
+    /// Генерирует и возвращает позицию ReachPoint.
     /// </summary>
-    /// <returns>ReachPoint.</returns>
-    public ReachPoint CreateReachPointInWorld()
+    /// <returns></returns>
+    public Vector2 GenerateReachPosition()
     {
-        Vector2 playerPos = GetPlayerPosition();
-
-        // Генерируем случайное направление
-        float angle = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
-        float distance = UnityEngine.Random.Range(_reachMinDistance, _reachMaxDistance);
-
-        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-        //Vector2 targetPos = playerPos + direction * distance;
-        
-        //Случайное значение для выбора спавна точки
         int randomValue = UnityEngine.Random.Range(0, 2);
-        
-        //Vector2 targetPos = playerPos * 0.1f;
-
         Vector2 targetPos;
 
-        //В зависимости от randomValue выбираем позицию точки
         if (randomValue == 0 && !_spawnReachFlag)
         {
-            targetPos.x = -3f;
-            targetPos.y = 0f;
+            targetPos = new Vector2(-3f, 0f);
             _spawnReachFlag = true;
         }
         else
         {
-            targetPos.x = -5f;
-            targetPos.y = 0f;
+            targetPos = new Vector2(-5f, 0f);
         }
 
-        // Если есть префаб - используем его
-        if (_reachPointPrefab != null)
-        {
-            GameObject pointObj = Instantiate(_reachPointPrefab, targetPos, Quaternion.identity);
-            var point = pointObj.GetComponent<ReachPoint>();
-            point.PointName = "Пункт назначения";
-            return point;
-        }
-        else
-        {
-            Debug.LogError("reachPointPrefab равен null");
-            return null;
-        }
+        return targetPos;
     }
 }

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Newtonsoft.Json;
+using UnityEngine;
 
 /// <summary>
 /// Описывает шаг для многошагового квеста.
@@ -38,12 +39,18 @@ public class AtomStep
     /// <summary>
     /// (Для Reach квеста) Флаг, который определяет достигнута ли цель.
     /// </summary>
-    private bool _isReached = false;
-
+    public bool IsReached { get; set; } = false;
+    
+    [JsonIgnore]
     /// <summary>
     /// Цель в виде точки назначения.
     /// </summary>
-    public ReachPoint targetPosition;
+    public ReachPoint target;
+
+    /// <summary>
+    /// Координаты точки назначения.
+    /// </summary>
+    public Vector2 targetPosition;
 
     /// <summary>
     /// Задает и возвращает флаг для выполнения шага.
@@ -53,7 +60,9 @@ public class AtomStep
     /// <summary>
     /// Создает объект типа <see cref="AtomStep">.
     /// </summary>
-    public AtomStep() { }
+    public AtomStep()
+    {
+    }
 
     /// <summary>
     /// Проверяет выполнение шага.
@@ -76,7 +85,7 @@ public class AtomStep
                 }
                 break;
             case AtomType.REACH:
-                if (_isReached)
+                if (IsReached)
                 {
                     return true;
                 }
@@ -87,19 +96,11 @@ public class AtomStep
     }
 
     /// <summary>
-    /// Присваивает флагу _isReached значение true.
-    /// </summary>
-    public void IsReached()
-    {
-        _isReached = true;
-    }
-
-    /// <summary>
     /// Проверяет, достиг ли игрок точки.
     /// </summary>
     /// <returns></returns>
     public bool CheckReached()
     {
-        return _isReached;
+        return IsReached;
     }
 }

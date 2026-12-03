@@ -779,7 +779,7 @@ Transform:
   m_GameObject: {fileID: 159618132}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.51, y: 0.69, z: 0}
+  m_LocalPosition: {x: -2, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2773,7 +2773,6 @@ MonoBehaviour:
   _reachMinDistance: 0.005
   _reachMaxDistance: 0.005
   _spawnReachFlag: 0
-  _reachPointPrefab: {fileID: 7315448882647215215, guid: 2934cebe69f176e47ab06f7998e3b03c, type: 3}
   _enemies:
   - {fileID: 11400000, guid: 4d9a7e270177f55439d3784c6ef24ec7, type: 2}
   - {fileID: 11400000, guid: 34ba6fdca557fc64ba4abb7775b94892, type: 2}
@@ -4143,6 +4142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781932f5999b5ed4b9e2ec6568735143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _reachPointPrefab: {fileID: 7315448882647215215, guid: 2934cebe69f176e47ab06f7998e3b03c, type: 3}
 --- !u!4 &831861424
 Transform:
   m_ObjectHideFlags: 0
