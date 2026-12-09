@@ -18,7 +18,7 @@ MonoBehaviour:
   _idleDuration: 2
   _fleeDistance: 5
   _sightRadius: 4
-  _sightAngle: 100
+  _sightAngle: 300
   _aggressionMin: 0.64
   _aggressionMax: 1
   _fearfulnessMin: 0

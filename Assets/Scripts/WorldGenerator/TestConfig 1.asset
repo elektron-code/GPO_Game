@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73375a80fcfd80248a170454c187f04a, type: 3}
+  m_Name: TestConfig 1
+  m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
+  WorldName: World
+  Size: 500
+  Seed: 0
+  HeightNoise:
+    Scale: 50
+    Octaves: 4
+    Persistence: 0.5
+    Lacunarity: 2
+    Offset: {x: 0, y: 0}
+  MoistureNoise:
+    Scale: 25
+    Octaves: 3
+    Persistence: 0.5
+    Lacunarity: 1
+    Offset: {x: 0, y: 0}
+  UseIslandMask: 1
+  FalloffPower: 3
+  RadiusMultiplier: 0.85
+  Layers:
+  - LayerName: Water
+    RuleTile: {fileID: 11400000, guid: 477b061c9473c8e47a98a9d565adb358, type: 2}
+    OrderInLayer: 0
+    MinHeight: 0
+    MaxHeight: 0.3
+    MinMoisture: 0
+    MaxMoisture: 1
+  - LayerName: Sand
+    RuleTile: {fileID: 11400000, guid: efce770a9008fee49a9e232113ac291a, type: 2}
+    OrderInLayer: 1
+    MinHeight: 0.3
+    MaxHeight: 0.4
+    MinMoisture: 0
+    MaxMoisture: 1
+  - LayerName: Grass
+    RuleTile: {fileID: 11400000, guid: 96fc195ae3d343443a55fbff94128475, type: 2}
+    OrderInLayer: 2
+    MinHeight: 0.4
+    MaxHeight: 1
+    MinMoisture: 0
+    MaxMoisture: 1

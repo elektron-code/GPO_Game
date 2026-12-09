@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5957867115404989815}
   - component: {fileID: 5846394803528271945}
   - component: {fileID: 4305505418885331062}
+  - component: {fileID: -7294064952115058219}
   m_Layer: 0
   m_Name: TRee 1
   m_TagString: Mineable
@@ -157,3 +158,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2817609516234538152}
   m_CullTransparentMesh: 0
+--- !u!114 &-7294064952115058219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2817609516234538152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
