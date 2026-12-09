@@ -71,7 +71,7 @@ public class QuestManager : MonoBehaviour, ISaveable
         {
             Destroy(gameObject); // Уничтожаем дубликаты
         }
-        Debug.Log("QuestManager initialized!");
+        //Debug.Log("QuestManager initialized!");
     }
 
     private void Start()
@@ -153,7 +153,7 @@ public class QuestManager : MonoBehaviour, ISaveable
         }
         else
         {
-            Debug.Log("reachPointPrefab равен null");
+            //Debug.Log("reachPointPrefab равен null");
             return null;
         }
     }

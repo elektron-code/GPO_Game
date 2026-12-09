@@ -84,7 +84,7 @@ public class EnemyVisual : MonoBehaviour
     private void OnTakeHit(object sender, EventArgs e)
     {
         _animator.SetTrigger(_takeHit);
-        Debug.Log("Враг получил урон");
+        //Debug.Log("Враг получил урон");
     }
 
     /// <summary>

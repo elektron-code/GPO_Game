@@ -72,14 +72,14 @@ public class QuestsBoardInteraction : MonoBehaviour, ISaveable
             _saveLoadService.Register(this);
         }
 
-        Debug.Log("ЭТО ЭКОНОМИ МЕНЕДЖЕР: " + _economyManager);
+        //Debug.Log("ЭТО ЭКОНОМИ МЕНЕДЖЕР: " + _economyManager);
         AcceptButton1.onClick.AddListener(() => AcceptClicked(1));
         AcceptButton2.onClick.AddListener(() => AcceptClicked(2));
         AcceptButton3.onClick.AddListener(() => AcceptClicked(3));
 
         if(_economyManager != null)
         {
-            Debug.Log("Ne null");
+            //Debug.Log("Ne null");
         }
         else
         {

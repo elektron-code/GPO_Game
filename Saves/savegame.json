@@ -3,8 +3,8 @@
   "PlayerSaveData": {
     "$id": "2",
     "Position": [
-      -0.243475914,
-      1.1649611,
+      1.33752561,
+      1.79794788,
       0.0
     ],
     "CurrentHealth": 130.0,
@@ -24,12 +24,12 @@
     {
       "$id": "5",
       "ItemId": "0003",
-      "Amount": 100
+      "Amount": 3
     },
     {
       "$id": "6",
-      "ItemId": "0004",
-      "Amount": 1
+      "ItemId": null,
+      "Amount": 0
     },
     {
       "$id": "7",
@@ -312,137 +312,35 @@
       "Amount": 990
     }
   ],
-  "DroppedItems": [],
+  "DroppedItems": [
+    {
+      "$id": "63",
+      "Position": [
+        2.65832162,
+        3.85638785,
+        0.0
+      ],
+      "ItemId": "0003",
+      "Amount": 97
+    },
+    {
+      "$id": "64",
+      "Position": [
+        3.04267478,
+        3.85638785,
+        0.0
+      ],
+      "ItemId": "0004",
+      "Amount": 1
+    }
+  ],
   "EconomySaveData": {
-    "$id": "63",
-    "CoinsAmmout": 3
+    "$id": "65",
+    "CoinsAmmout": 0
   },
   "QuestSaveData": {
-    "$id": "64",
-    "ActiveQuests": [
-      {
-        "$id": "65",
-        "$type": "MultiStepQuest, Assembly-CSharp",
-        "RewardAmount": {
-          "$id": "66",
-          "Coins": 3
-        },
-        "IsCompleted": false,
-        "Steps": [
-          {
-            "$id": "67",
-            "Atom": {
-              "$id": "68",
-              "atomType": 2
-            },
-            "requiredCount": 1,
-            "currentCount": 1,
-            "description": "Доберись до этого места. Посмотри, что там происходит.",
-            "enemyTarget": null,
-            "targetItem": null,
-            "targetPosition": {
-              "$id": "69",
-              "x": -5.0,
-              "y": 0.0,
-              "normalized": {
-                "x": -1.0,
-                "y": 0.0,
-                "magnitude": 1.0,
-                "sqrMagnitude": 1.0
-              },
-              "magnitude": 5.0,
-              "sqrMagnitude": 25.0
-            },
-            "IsReached": true,
-            "IsCompleted": true
-          },
-          {
-            "$id": "70",
-            "Atom": {
-              "$id": "71",
-              "atomType": 1
-            },
-            "requiredCount": 1,
-            "currentCount": 0,
-            "description": "Охотник ищет помощь против Slime. Принеси доказательства убийства 1.",
-            "enemyTarget": {
-              "$id": "72",
-              "enemyName": "Slime",
-              "enemyID": "0001",
-              "enemyHealth": 20,
-              "enemyDamageAmount": 2,
-              "name": "SlimeSO",
-              "hideFlags": 0
-            },
-            "targetItem": null,
-            "targetPosition": {
-              "$id": "73",
-              "x": 0.0,
-              "y": 0.0,
-              "magnitude": 0.0,
-              "sqrMagnitude": 0.0
-            },
-            "IsReached": false,
-            "IsCompleted": false
-          }
-        ],
-        "QuestName": "Многошаговый квест",
-        "QuestDescription": "Доберись до этого места. Посмотри, что там происходит. Охотник ищет помощь против Slime. Принеси доказательства убийства 1. ",
-        "CurrentAmount": 0,
-        "RequiredAmount": 0,
-        "QuestType": 3,
-        "Status": 0
-      }
-    ],
-    "BoardAvailableQuests": [
-      {
-        "$id": "74",
-        "$type": "ReachQuest, Assembly-CSharp",
-        "RewardAmount": {
-          "$id": "75",
-          "Coins": 3
-        },
-        "TargetPosition": {
-          "$id": "76",
-          "x": -5.0,
-          "y": 0.0,
-          "normalized": {
-            "x": -1.0,
-            "y": 0.0,
-            "magnitude": 1.0,
-            "sqrMagnitude": 1.0
-          },
-          "magnitude": 5.0,
-          "sqrMagnitude": 25.0
-        },
-        "IsReached": true,
-        "QuestName": "Путешествие",
-        "QuestDescription": "Доберись до этого места. Посмотри, что там происходит.",
-        "CurrentAmount": 1,
-        "RequiredAmount": 1,
-        "QuestType": 2,
-        "Status": 3
-      },
-      {
-        "$id": "77",
-        "$type": "KillQuest, Assembly-CSharp",
-        "RewardAmount": {
-          "$id": "78",
-          "Coins": 4
-        },
-        "Enemy": {
-          "$ref": "72"
-        },
-        "QuestName": "Устранение врагов",
-        "QuestDescription": "Охотник ищет помощь против Slime. Принеси доказательства убийства 2.",
-        "CurrentAmount": 0,
-        "RequiredAmount": 2,
-        "QuestType": 1,
-        "Status": 1
-      },
-      {
-        "$ref": "65"
-      }
-    ]
+    "$id": "66",
+    "ActiveQuests": [],
+    "BoardAvailableQuests": []
   }
 }

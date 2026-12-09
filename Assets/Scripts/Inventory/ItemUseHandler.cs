@@ -61,7 +61,7 @@ public class ItemUseHandler : MonoBehaviour
             switch (activeItem.Type)
             {
                 case ItemType.Resource:
-                    Debug.Log("Это не может атаковать.");
+                    //Debug.Log("Это не может атаковать.");
                     return;
                 case ItemType.Weapon:
                     if(activeItem.PrimaryAction.CanPerform(gameObject))

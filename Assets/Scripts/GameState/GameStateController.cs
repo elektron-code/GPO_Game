@@ -51,6 +51,6 @@ public class GameStateController : IGameStateController
             Time.timeScale = 0.0f; //Останавливаем время если не в игре
         }
 
-        Debug.Log("State changed: " + state.ToString());
+        //Debug.Log("State changed: " + state.ToString());
     }
 }

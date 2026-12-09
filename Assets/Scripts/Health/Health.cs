@@ -78,8 +78,8 @@ public class Health : MonoBehaviour, IHealthData, IDamageable, IHealable
     {
         OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
 
-        if (_debugMode)
-            Debug.Log($"[Health] {gameObject.name} initialized with {_currentHealth}/{_maxHealth} HP");
+        /*if (_debugMode)
+            Debug.Log($"[Health] {gameObject.name} initialized with {_currentHealth}/{_maxHealth} HP");*/
     }
 
     private void Update()

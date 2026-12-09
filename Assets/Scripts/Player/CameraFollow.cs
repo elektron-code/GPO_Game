@@ -74,6 +74,6 @@ public class CameraFollow : MonoBehaviour
         _target = playerTransform;
         _offset = transform.position - _target.position;
         _hasTarget = true;
-        Debug.Log("[CameraFollow] Target set to player");
+        //Debug.Log("[CameraFollow] Target set to player");
     }
 }

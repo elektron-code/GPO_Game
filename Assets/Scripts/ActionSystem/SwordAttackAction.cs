@@ -115,7 +115,7 @@ public class SwordAttackAction : IAttackAction
             {
                 damageable.TakeDamage(damage);
                 _alreadyHit.Add(hit.gameObject);
-                Debug.Log($"Hit {hit.name} for {damage} damage");
+                //Debug.Log($"Hit {hit.name} for {damage} damage");
             }
         }
 

@@ -143,7 +143,7 @@ public class EnemyEntity : MonoBehaviour, IDamageable
         if (_currentHealth <= 0)
         {
             QuestManager.OnEnemyKilled?.Invoke(_enemyID);
-            Debug.Log("Смерть слайма");
+            //Debug.Log("Смерть слайма");
             Destroy(gameObject);
         }
     }

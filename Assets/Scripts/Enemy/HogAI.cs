@@ -368,14 +368,14 @@ public class HogAI : MonoBehaviour
                 _chargeTimer = _chargePreparationTime;
                 _chargeTargetPosition = Player.Instance.transform.position; // Запоминаем позицию игрока
                 OnChargePreparationStart?.Invoke(this, EventArgs.Empty); // Уведомляем о начале подготовки
-                Debug.Log("Подготовка к заряду! Цель: " + _chargeTargetPosition);
+                //Debug.Log("Подготовка к заряду! Цель: " + _chargeTargetPosition);
                 break;
             case State.Charging:
                 _navMeshAgent.speed = _originalSpeed * _chargeSpeedMultiplier; // Увеличиваем скорость
                 _navMeshAgent.SetDestination(_chargeTargetPosition); // Двигаемся к запомненной позиции
                 _isCharging = true;
                 OnChargeStart?.Invoke(this, EventArgs.Empty); // Уведомляем о начале заряда
-                Debug.Log("Заряд! Скорость: " + _navMeshAgent.speed);
+                //Debug.Log("Заряд! Скорость: " + _navMeshAgent.speed);
                 break;
         }
 
@@ -392,7 +392,7 @@ public class HogAI : MonoBehaviour
         // Проверяем, не ушел ли игрок слишком далеко во время подготовки
         if (distanceToPlayer > _stopChasingDistance)
         {
-            Debug.Log("Игрок слишком далеко, отменяем подготовку");
+            //Debug.Log("Игрок слишком далеко, отменяем подготовку");
             ResetChargeState();
             ChangeState(State.Roaming);
             return;
@@ -407,12 +407,12 @@ public class HogAI : MonoBehaviour
         if (_chargeTimer <= 0.1f && _chargeTimer > 0)
         {
             _chargeTargetPosition = Player.Instance.transform.position;
-            Debug.Log($"Подготовка: запомнили цель = {_chargeTargetPosition}");
+            //Debug.Log($"Подготовка: запомнили цель = {_chargeTargetPosition}");
         }
 
         if (_chargeTimer <= 0)
         {
-            Debug.Log("Подготовка завершена, начинаем заряд!");
+            //Debug.Log("Подготовка завершена, начинаем заряд!");
             ChangeState(State.Charging);
         }
         
@@ -427,7 +427,7 @@ public class HogAI : MonoBehaviour
         // Продолжаем заряд к запомненной позиции
         _navMeshAgent.SetDestination(_chargeTargetPosition);
 
-        Debug.Log($"Заряд: цель={_chargeTargetPosition}, расстояние до цели={_navMeshAgent.remainingDistance}");
+        //Debug.Log($"Заряд: цель={_chargeTargetPosition}, расстояние до цели={_navMeshAgent.remainingDistance}");
 
         if (_navMeshAgent.velocity.magnitude > 0.1f)
         {
@@ -437,7 +437,7 @@ public class HogAI : MonoBehaviour
         // Завершаем заряд только когда действительно достигли цели
         if (!_navMeshAgent.pathPending && _navMeshAgent.remainingDistance <= 0.2f)
         {
-            Debug.Log("Заряд завершен - достиг цели");
+            //Debug.Log("Заряд завершен - достиг цели");
             CompleteCharge();
             return;
         }
@@ -460,7 +460,7 @@ public class HogAI : MonoBehaviour
         // Если после ожидания все еще стоим на месте
         if (_navMeshAgent.velocity.magnitude < 0.1f && _currentState == State.Charging)
         {
-            Debug.Log("Заряд завершен - застрял");
+            //Debug.Log("Заряд завершен - застрял");
             CompleteCharge();
         }
     }
@@ -480,13 +480,13 @@ public class HogAI : MonoBehaviour
 
         if (distanceToPlayer > _stopChasingDistance)
         {
-            Debug.Log("Игрок слишком далеко после заряда, идем бродить");
+            //Debug.Log("Игрок слишком далеко после заряда, идем бродить");
             ResetChargeState();
             ChangeState(State.Roaming);
         }
         else
         {
-            Debug.Log("Игрок еще близко, продолжаем преследование");
+            //Debug.Log("Игрок еще близко, продолжаем преследование");
             StartCoroutine(WaitAfterCharge());
         }
     }
@@ -523,7 +523,7 @@ public class HogAI : MonoBehaviour
         // Проверяем расстояние во время преследования
         if (distanceToPlayer > _stopChasingDistance)
         {
-            Debug.Log("Игрок ушел слишком далеко, прекращаем преследование");
+            //Debug.Log("Игрок ушел слишком далеко, прекращаем преследование");
             ResetChargeState();
             ChangeState(State.Roaming);
             return;

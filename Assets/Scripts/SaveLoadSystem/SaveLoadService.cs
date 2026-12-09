@@ -67,7 +67,7 @@ public class SaveLoadService : ISaveLoadService
         string json = JsonConvert.SerializeObject(_currentGameData, _config.SerializerSettings);
         File.WriteAllText(_saveFilePath, json);
 
-        Debug.Log($"[SaveLoadService] Игра сохранена! Путь: {_saveFilePath}");
+        Debug.Log($"[SaveLoadService] Игра сохранена!");
     }
 
     /// <summary>

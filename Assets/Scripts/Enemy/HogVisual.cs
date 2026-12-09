@@ -99,7 +99,7 @@ public class HogVisual : MonoBehaviour
     private void OnTakeHit(object sender, EventArgs e)
     {
         _animator.SetTrigger(_takeHit);
-        Debug.Log("Враг получил урон");
+        //Debug.Log("Враг получил урон");
     }
 
     /// <summary>
@@ -108,7 +108,7 @@ public class HogVisual : MonoBehaviour
     private void OnChargePreparationStart(object sender, EventArgs e)
     {
         _animator.SetTrigger(_preparingCharge);
-        Debug.Log("Анимация: подготовка к заряду");
+        //Debug.Log("Анимация: подготовка к заряду");
     }
 
     /// <summary>
@@ -117,7 +117,7 @@ public class HogVisual : MonoBehaviour
     private void OnChargeStart(object sender, EventArgs e)
     {
         _animator.SetTrigger(_charging);
-        Debug.Log("Анимация: заряд начался");
+        //Debug.Log("Анимация: заряд начался");
     }
 
     /// <summary>

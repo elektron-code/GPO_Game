@@ -85,7 +85,7 @@ public class AudioManager : MonoBehaviour,
         ConfigureAudioSources();
         ApplyVolumes();
 
-        Debug.Log("[AudioManager] Initialized successfully");
+        //Debug.Log("[AudioManager] Initialized successfully");
     }
 
     public void Cleanup()
@@ -97,8 +97,6 @@ public class AudioManager : MonoBehaviour,
 
         _activeSFXSources.Clear();
         _activeLoopingSources.Clear();
-
-        Debug.Log("[AudioManager] Cleaned up");
     }
 
     // ===== Initialization Helpers =====
@@ -107,7 +105,7 @@ public class AudioManager : MonoBehaviour,
     {
         if (_audioConfig == null)
         {
-            Debug.LogWarning("[AudioManager] AudioConfig not assigned!");
+            //Debug.LogWarning("[AudioManager] AudioConfig not assigned!");
             return;
         }
 
@@ -207,7 +205,7 @@ public class AudioManager : MonoBehaviour,
     {
         if (!_musicDictionary.TryGetValue(musicId, out var clip))
         {
-            Debug.LogWarning($"[AudioManager] Music '{musicId}' not found!");
+            //Debug.LogWarning($"[AudioManager] Music '{musicId}' not found!");
             return;
         }
 
@@ -297,7 +295,7 @@ public class AudioManager : MonoBehaviour,
     {
         if (!_sfxDictionary.TryGetValue(sfxId, out var clip))
         {
-            Debug.LogWarning($"[AudioManager] SFX '{sfxId}' not found!");
+            //Debug.LogWarning($"[AudioManager] SFX '{sfxId}' not found!");
             return;
         }
 
@@ -320,7 +318,7 @@ public class AudioManager : MonoBehaviour,
 
         if (_isPaused)
         {
-            Debug.LogWarning("[AudioManager] Cannot play SFX while paused");
+            //Debug.LogWarning("[AudioManager] Cannot play SFX while paused");
             return;
         }
 
@@ -338,7 +336,7 @@ public class AudioManager : MonoBehaviour,
     {
         if (_isPaused)
         {
-            Debug.LogWarning("[AudioManager] Cannot play SFX while paused");
+            //Debug.LogWarning("[AudioManager] Cannot play SFX while paused");
             return;
         }
 
@@ -360,7 +358,7 @@ public class AudioManager : MonoBehaviour,
     {
         if (!_sfxDictionary.TryGetValue(sfxId, out var clip))
         {
-            Debug.LogWarning($"[AudioManager] SFX '{sfxId}' not found!");
+            //Debug.LogWarning($"[AudioManager] SFX '{sfxId}' not found!");
             return null;
         }
 

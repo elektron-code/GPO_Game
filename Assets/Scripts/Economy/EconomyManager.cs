@@ -29,7 +29,7 @@ public class EconomyManager : MonoBehaviour, ISaveable
         {
             _saveLoadService.Register(this);
         }
-        Debug.Log("economy manager created");
+        //Debug.Log("economy manager created");
     }
 
     private void OnDestroy()

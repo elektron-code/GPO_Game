@@ -60,7 +60,7 @@ public class HogEntity : MonoBehaviour, IDamageable
     /// <param name="collision"></param>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Attack");
+        //Debug.Log("Attack");
     }
 
     /// <summary>
@@ -142,7 +142,7 @@ public class HogEntity : MonoBehaviour, IDamageable
         if (_currentHealth <= 0)
         {
             QuestManager.OnEnemyKilled?.Invoke(_enemyID);
-            Debug.Log("Смерть Hog");
+            //Debug.Log("Смерть Hog");
             Destroy(gameObject);
         }
     }

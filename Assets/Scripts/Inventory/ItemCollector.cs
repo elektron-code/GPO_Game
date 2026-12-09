@@ -62,7 +62,7 @@ public class ItemCollector : MonoBehaviour
                 {
                     // Все предметы подобраны - удаляем объект
                     Destroy(worldItem.gameObject);
-                    Debug.Log($"Picked up {worldItem.ItemId} x{worldItem.Amount}");
+                    //Debug.Log($"Picked up {worldItem.ItemId} x{worldItem.Amount}");
                 }
                 else
                 {
