@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
   WorldName: World
   Size: 500
-  Seed: 1
+  Seed: 0
   HeightNoise:
     Scale: 50
     Octaves: 4

@@ -15,5 +15,7 @@ public enum EntityTag
     Elf,
     Dwarf,
 
+    Boar,
+    Hare,
     // etc
 }
