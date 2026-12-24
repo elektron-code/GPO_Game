@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fca5bbf3ebf16014293b41ee611fa0e1, type: 3}
   m_Name: BoarRelationshipProfile
   m_EditorClassIdentifier: Assembly-CSharp::RelationshipProfile
-  _allyTags: 0c00000000000000
-  _enemyTags: 0d000000
+  _allyTags: 0c000000
+  _enemyTags: 
   _neutralTags: 
   _defaultRelation: 2

@@ -17,5 +17,6 @@ public enum EntityTag
 
     Boar,
     Hare,
+    Fox,
     // etc
 }
